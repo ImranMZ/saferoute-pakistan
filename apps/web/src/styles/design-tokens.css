@@ -1,0 +1,31 @@
+:root {
+  --bg-base: #faf9f6;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f4f2ee;
+  --fg-primary: #14141a;
+  --fg-secondary: #4a4a52;
+  --fg-muted: #8a8a92;
+  --accent-safety: #2d7d32;
+  --accent-warning: #d97706;
+  --accent-danger: #c62828;
+  --accent-info: #1d4ed8;
+  --border-subtle: #e0ddd6;
+  --border-focus: #2d7d32;
+  --type-display: 48px;
+  --type-h1: 32px;
+  --type-h2: 24px;
+  --type-h3: 20px;
+  --type-body: 16px;
+  --type-small: 14px;
+  --type-mono: 14px;
+  --type-caption: 12px;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-8: 48px; --space-10: 64px; --space-12: 96px;
+  --radius-sm: 4px; --radius-md: 8px; --radius-lg: 12px;
+  --shadow-elev: 0 2px 8px rgba(0,0,0,0.08);
+  --container-max: 1200px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg-base); color: var(--fg-primary); font-size: var(--type-body); line-height: 1.6; }
+h1 { font-size: var(--type-h1); } h2 { font-size: var(--type-h2); } h3 { font-size: var(--type-h3); }
+a { color: var(--accent-safety); text-decoration: none; }
+hr { border: none; border-top: 1px solid var(--border-subtle); }
