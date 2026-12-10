@@ -1,0 +1,8 @@
+:root {
+  --bg-base: #faf9f6;
+  --fg-primary: #1a1a1a;
+  --accent-safety: #2d7d32;
+  --border-subtle: #e0ddd6;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg-base); color: var(--fg-primary); }

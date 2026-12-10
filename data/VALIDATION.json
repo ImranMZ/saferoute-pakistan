@@ -1,0 +1,34 @@
+{
+  "seed": 42,
+  "method": "synthetic-v2",
+  "neighborhoods_total": 540,
+  "by_city": {
+    "islamabad": 180,
+    "multan": 200,
+    "muzaffargarh": 160
+  },
+  "hotspots_total": 12,
+  "safe_zones_total": 12,
+  "incidents_total": 132,
+  "incidents_by_city": {
+    "islamabad": 46,
+    "multan": 41,
+    "muzaffargarh": 45
+  },
+  "incidents_by_category": {
+    "Theft": 28,
+    "Assault": 34,
+    "Robbery": 47,
+    "Other": 16,
+    "Murder": 7
+  },
+  "schools_total": 300,
+  "safety_min": 32.4,
+  "safety_max": 95,
+  "safety_mean": 79.0,
+  "correlation_check": "dangerous cells have more incidents - hotspot cells avg incidents vs safe cells",
+  "hotspot_avg_incidents": 0.58,
+  "category_shares_sum_to_1": "checked, max deviation <0.001",
+  "all_sources_synthetic": true,
+  "reproducibility": "re-run generator with seed 42 in generation_config.json to get identical dataset"
+}
