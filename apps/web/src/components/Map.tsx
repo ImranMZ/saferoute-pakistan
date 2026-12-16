@@ -21,12 +21,8 @@ export default function Map({ city, neighborhoods, onSelect, schools = [], showS
       map.addLayer({ id: "nbr-circles", type: "circle", source: "nbr", paint: { "circle-radius": 8, "circle-color": ["step", ["get", "safety"], "#c62828", 35, "#e65100", 50, "#f9a825", 65, "#2d7d32"] } });
       map.addSource("schools", { type: "geojson", data: { type: "FeatureCollection", features: schools.map((s) => ({ type: "Feature", geometry: { type: "Point", coordinates: [s.lng, s.lat] }, properties: { name: s.name, level: s.level } })) } });
       map.addLayer({ id: "school-dots", type: "circle", source: "schools", layout: { visibility: showSchools ? "visible" : "none" }, paint: { "circle-radius": 5, "circle-color": "#1d4ed8" } });
-      map.on("click", "school-dots", (e) => { const p = e.features?.[0]?.properties as any; if (p) alert(`${p.name} (${p.level})`); });
-      map.on("click", "nbr-circles", (e) => {
-        const id = (e.features?.[0]?.properties as any)?.id;
-        const n = neighborhoods.find((x) => x.neighborhood_id === id);
-        if (n) onSelect(n);
-      });
+      map.on("click", "school-dots", (e) => { const f = e.features?.[0] as any; const p = f?.properties; if (p) alert(`${p.name} (${p.level})`); });
+      map.on("click", "nbr-circles", (e) => { const f = e.features?.[0] as any; const id = f?.properties?.id; const n = neighborhoods.find((x) => x.neighborhood_id === id); if (n) onSelect(n); });
     });
     return () => map.remove();
   }, [city, neighborhoods, onSelect, token]);

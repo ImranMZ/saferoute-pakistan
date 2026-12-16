@@ -1,5 +1,5 @@
-import "./styles/globals.css";
-import "./styles/design-tokens.css";
+import "../styles/globals.css";
+import "../styles/design-tokens.css";
 export const metadata = { title: "SaferPath Pakistan" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

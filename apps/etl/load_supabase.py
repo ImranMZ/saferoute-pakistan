@@ -4,8 +4,12 @@ from supabase import create_client
 
 load_dotenv(os.path.join(os.path.dirname(__file__), "..", "..", ".env.local"))
 
-URL = os.environ["NEXT_PUBLIC_SUPABASE_URL"]
-KEY = os.environ["NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY"]
+URL = os.environ.get("SUPABASE_URL")
+KEY = os.environ.get("SUPABASE_SERVICE_KEY")
+if not KEY:
+    raise SystemExit("SERVICE_KEY required")
+if not URL:
+    raise SystemExit("SUPABASE_URL required")
 sb = create_client(URL, KEY)
 
 BASE = os.path.join(os.path.dirname(__file__), "..", "..", "data")
