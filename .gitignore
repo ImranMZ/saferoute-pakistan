@@ -5,4 +5,6 @@ node_modules/
 .env.production
 *.env
 *.log
+tsconfig.tsbuildinfo
+ms-playwright/
 

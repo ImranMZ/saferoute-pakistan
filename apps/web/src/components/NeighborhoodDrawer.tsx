@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { riskBand, clampSafety } from "../lib/safety";
 
 const CATS: Array<{ key: string; label: string; color: string }> = [
   { key: "murder", label: "Murder", color: "#c62828" },
@@ -38,9 +39,9 @@ export default function NeighborhoodDrawer({ neighborhood, onClose }: { neighbor
       </div>
       <div style={{ flex: 1, overflowY: "auto", padding: 16 }}>
         <div style={{ marginBottom: 20 }}>
-          <div style={{ fontSize: "var(--type-display-size)", lineHeight: "var(--type-display-lh)", fontWeight: 700, color: "var(--accent-safety)" }}>{neighborhood.safety_index}</div>
+          <div style={{ fontSize: "var(--type-display-size)", lineHeight: "var(--type-display-lh)", fontWeight: 700, color: "var(--accent-safety)" }}>{clampSafety(neighborhood.safety_index)}</div>
           <div style={{ fontSize: "var(--type-body-size)", color: "var(--fg-secondary)", marginTop: 4 }}>Safety Index</div>
-          <div style={{ fontSize: "var(--type-small-size)", color: neighborhood.is_hotspot ? "#c62828" : neighborhood.is_safe_zone ? "#2d7d32" : "var(--fg-muted)", marginTop: 2, fontWeight: 600 }}>{neighborhood.risk_band}</div>
+          <div style={{ fontSize: "var(--type-small-size)", color: neighborhood.is_hotspot ? "#c62828" : neighborhood.is_safe_zone ? "#2d7d32" : "var(--fg-muted)", marginTop: 2, fontWeight: 600 }}>{riskBand(neighborhood.safety_index)}</div>
           <hr style={{ margin: "12px 0" }} />
         </div>
 

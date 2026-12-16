@@ -10,13 +10,6 @@ const CENTERS: Record<string, [number, number]> = {
   muzaffargarh: [71.1933, 30.0703],
 };
 
-function colorBySafety(safety: number): string {
-  if (safety >= 65) return "#2d7d32";
-  if (safety >= 50) return "#d97706";
-  if (safety >= 35) return "#e65100";
-  return "#c62828";
-}
-
 function radiusByPop(pop: number): number {
   if (pop >= 4000) return 10;
   if (pop >= 2500) return 8;
