@@ -1,4 +1,5 @@
 "use client";
+
 import { useEffect, useRef } from "react";
 import mapboxgl from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
@@ -9,23 +10,94 @@ const CENTERS: Record<string, [number, number]> = {
   muzaffargarh: [71.1933, 30.0703],
 };
 
-export default function Map({ city, neighborhoods, onSelect, schools = [], showSchools = false }: { city: string; neighborhoods: any[]; onSelect: (n: any) => void; schools?: any[]; showSchools?: boolean }) {
+function colorBySafety(safety: number): string {
+  if (safety >= 65) return "#2d7d32";   // green
+  if (safety >= 50) return "#d97706";   // amber
+  if (safety >= 35) return "#e65100";   // orange
+  return "#c62828";                     // red
+}
+
+function radiusByPop(pop: number): number {
+  if (pop >= 4000) return 10;
+  if (pop >= 2500) return 8;
+  if (pop >= 1000) return 6;
+  return 4;
+}
+
+export default function Map({ city, neighborhoods, onSelect }: { city: string; neighborhoods: any[]; onSelect: (n: any) => void }) {
   const ref = useRef<HTMLDivElement>(null);
   const token = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
+
   useEffect(() => {
     if (!token || !ref.current) return;
     mapboxgl.accessToken = token;
-    const map = new mapboxgl.Map({ container: ref.current, style: "mapbox://styles/mapbox/light-v11", center: CENTERS[city] || [73, 33], zoom: 11 });
-    map.on("load", () => {
-      map.addSource("nbr", { type: "geojson", data: { type: "FeatureCollection", features: neighborhoods.map((n) => ({ type: "Feature", geometry: { type: "Point", coordinates: [n.centroid_lng, n.centroid_lat] }, properties: { id: n.neighborhood_id, safety: n.safety_index } })) } });
-      map.addLayer({ id: "nbr-circles", type: "circle", source: "nbr", paint: { "circle-radius": 8, "circle-color": ["step", ["get", "safety"], "#c62828", 35, "#e65100", 50, "#f9a825", 65, "#2d7d32"] } });
-      map.addSource("schools", { type: "geojson", data: { type: "FeatureCollection", features: schools.map((s) => ({ type: "Feature", geometry: { type: "Point", coordinates: [s.lng, s.lat] }, properties: { name: s.name, level: s.level } })) } });
-      map.addLayer({ id: "school-dots", type: "circle", source: "schools", layout: { visibility: showSchools ? "visible" : "none" }, paint: { "circle-radius": 5, "circle-color": "#1d4ed8" } });
-      map.on("click", "school-dots", (e) => { const f = e.features?.[0] as any; const p = f?.properties; if (p) alert(`${p.name} (${p.level})`); });
-      map.on("click", "nbr-circles", (e) => { const f = e.features?.[0] as any; const id = f?.properties?.id; const n = neighborhoods.find((x) => x.neighborhood_id === id); if (n) onSelect(n); });
+    const map = new mapboxgl.Map({
+      container: ref.current,
+      style: "mapbox://styles/mapbox/light-v11",
+      center: CENTERS[city] || [73, 33],
+      zoom: 11,
     });
+
+    map.on("load", () => {
+      map.addSource("nbr", {
+        type: "geojson",
+        data: {
+          type: "FeatureCollection",
+          features: neighborhoods.map((n) => ({
+            type: "Feature",
+            geometry: { type: "Point", coordinates: [n.centroid_lng, n.centroid_lat] },
+            properties: { id: n.neighborhood_id, safety: n.safety_index, pop: n.population_est },
+          })),
+        },
+      });
+
+      map.addLayer({
+        id: "nbr-circles",
+        type: "circle",
+        source: "nbr",
+        paint: {
+          "circle-radius": [
+            "step",
+            ["get", "pop"],
+            4,
+            1000, 6,
+            2500, 8,
+            4000, 10,
+          ],
+          "circle-color": [
+            "step",
+            ["get", "safety"],
+            "#c62828",
+            35, "#e65100",
+            50, "#d97706",
+            65, "#2d7d32",
+          ],
+          "circle-opacity": 0.8,
+          "circle-stroke-color": "#ffffff",
+          "circle-stroke-width": 1,
+        },
+      });
+
+      map.on("click", "nbr-circles", (e) => {
+        const f = e.features?.[0] as any;
+        const id = f?.properties?.id;
+        const n = neighborhoods.find((x) => x.neighborhood_id === id);
+        if (n) onSelect(n);
+      });
+    });
+
     return () => map.remove();
   }, [city, neighborhoods, onSelect, token]);
-  if (!token) return <div style={{ padding: 24 }}>Mapbox token missing. Set NEXT_PUBLIC_MAPBOX_TOKEN.</div>;
-  return <div ref={ref} style={{ width: "100%", height: "calc(100vh - 120px)" }} />;
+
+  if (!token) {
+    return (
+      <div style={{ padding: 24, color: "#c62828", border: "1px solid #c62828", background: "#fdf0f0" }}>
+        Mapbox token missing — check .env.local
+      </div>
+    );
+  }
+
+  return (
+    <div ref={ref} style={{ width: "100%", height: "calc(100vh - 120px)", minHeight: 400 }} />
+  );
 }
