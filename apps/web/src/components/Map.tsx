@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import mapboxgl from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
 
@@ -24,10 +24,12 @@ function radiusByPop(pop: number): number {
   return 4;
 }
 
-export default function Map({ city, neighborhoods, onSelect, flyToCoords }: { city: string; neighborhoods: any[]; onSelect: (n: any) => void; flyToCoords?: [number, number] }) {
+export default function Map({ city, neighborhoods, onSelect, flyToCoords, schools = [], showSchools = false, onToggleSchools }: { city: string; neighborhoods: any[]; onSelect: (n: any) => void; flyToCoords?: [number, number]; schools?: any[]; showSchools?: boolean; onToggleSchools?: (checked: boolean) => void }) {
   const ref = useRef<HTMLDivElement>(null);
   const mapRef = useRef<mapboxgl.Map | null>(null);
+  const popupRef = useRef<mapboxgl.Popup | null>(null);
   const token = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
+  const [layerReady, setLayerReady] = useState(false);
 
   useEffect(() => {
     if (!token || !ref.current) return;
@@ -66,22 +68,72 @@ export default function Map({ city, neighborhoods, onSelect, flyToCoords }: { ci
         },
       });
 
+      map.addSource("schools", {
+        type: "geojson",
+        data: {
+          type: "FeatureCollection",
+          features: schools.map((s) => ({
+            type: "Feature",
+            geometry: { type: "Point", coordinates: [s.lng, s.lat] },
+            properties: { id: s.school_id, name: s.name, level: s.level, nearest: s.nearest_neighborhood_id },
+          })),
+        },
+      });
+
+      map.addLayer({
+        id: "school-dots",
+        type: "circle",
+        source: "schools",
+        layout: { visibility: showSchools ? "visible" : "none" },
+        paint: {
+          "circle-radius": 5,
+          "circle-color": "#1d4ed8",
+          "circle-opacity": 0.8,
+          "circle-stroke-color": "#ffffff",
+          "circle-stroke-width": 1,
+        },
+      });
+
+      map.on("click", "school-dots", (e) => {
+        const f = e.features?.[0] as any;
+        const p = f?.properties;
+        if (p && popupRef.current) {
+          const coords = (f.geometry as any)?.coordinates as [number, number] | undefined;
+          if (coords) {
+            popupRef.current.setLngLat(coords);
+            popupRef.current.setHTML(`<div style="font-family:system-ui,-apple-system,sans-serif;font-size:12px"><div style="font-weight:600">${p.name}</div><div style="color:#666">${p.level}</div><div style="color:#999">Nearest: ${p.nearest}</div></div>`);
+            popupRef.current.addTo(map);
+          }
+        }
+      });
+
       map.on("click", "nbr-circles", (e) => {
         const f = e.features?.[0] as any;
         const id = f?.properties?.id;
         const n = neighborhoods.find((x) => x.neighborhood_id === id);
         if (n) onSelect(n);
       });
+
+      setLayerReady(true);
     });
 
-    return () => map.remove();
-  }, [city, neighborhoods, onSelect, token]);
+    return () => {
+      if (popupRef.current) popupRef.current.remove();
+      map.remove();
+    };
+  }, [city, neighborhoods, schools, showSchools, token]);
 
   useEffect(() => {
     if (flyToCoords && mapRef.current) {
       mapRef.current.flyTo({ center: flyToCoords, zoom: 14, essential: true });
     }
   }, [flyToCoords]);
+
+  useEffect(() => {
+    if (layerReady && mapRef.current) {
+      mapRef.current.setLayoutProperty("school-dots", "visibility", showSchools ? "visible" : "none");
+    }
+  }, [showSchools, layerReady]);
 
   if (!token) {
     return (
@@ -92,6 +144,11 @@ export default function Map({ city, neighborhoods, onSelect, flyToCoords }: { ci
   }
 
   return (
-    <div ref={ref} style={{ width: "100%", height: "calc(100vh - 120px)", minHeight: 400 }} />
+    <div style={{ position: "relative", width: "100%", height: "calc(100vh - 120px)", minHeight: 400 }}>
+      <div ref={ref} style={{ width: "100%", height: "100%" }} />
+      {popupRef.current && (
+        <div style={{ position: "absolute", bottom: 10, right: 10, zIndex: 50 }} />
+      )}
+    </div>
   );
 }

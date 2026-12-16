@@ -4,7 +4,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import Map from "@/components/Map";
 import NeighborhoodDrawer from "@/components/NeighborhoodDrawer";
-import { useNeighborhoods, useSchools, useIncidents } from "@/lib/queries";
+import { useNeighborhoods, useSchools, useIncidents, useSchoolsByCity } from "@/lib/queries";
 
 const VALID_CITIES = ["islamabad", "multan", "muzaffargarh"];
 
@@ -20,24 +20,23 @@ export default function CityPage({ params }: { params: { city: string } }) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [selected, setSelected] = useState<any>(null);
   const [flyToCoords, setFlyToCoords] = useState<[number, number] | undefined>(undefined);
+  const [showSchools, setShowSchools] = useState(false);
 
   const { data, isLoading, error } = useNeighborhoods(city);
+  const { data: citySchools } = useSchoolsByCity(city);
   const { data: schools } = useSchools(selectedId);
   const { data: incidents } = useIncidents(selectedId);
 
-  // Invalid city redirect
   useEffect(() => {
     if (city && !VALID_CITIES.includes(city)) {
       router.replace("/islamabad");
     }
   }, [city, router]);
 
-  // Load neighborhoods
   useEffect(() => {
     if (data) setNeighborhoods(data);
   }, [data]);
 
-  // Handle nid from search results
   useEffect(() => {
     if (nid && neighborhoods.length > 0) {
       const n = neighborhoods.find((x) => x.neighborhood_id === nid);
@@ -51,7 +50,6 @@ export default function CityPage({ params }: { params: { city: string } }) {
     }
   }, [nid, fly, neighborhoods]);
 
-  // Merge schools/incidents into selected
   useEffect(() => {
     if (selected && schools !== undefined) setSelected({ ...selected, schools: schools || [] });
     if (selected && incidents !== undefined) setSelected({ ...selected, incidents: incidents || [] });
@@ -67,7 +65,15 @@ export default function CityPage({ params }: { params: { city: string } }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", height: "100vh", overflow: "hidden" }}>
       <div style={{ flex: 1, minHeight: 0, position: "relative" }}>
-        <Map city={city} neighborhoods={neighborhoods} onSelect={(n) => { setSelectedId(n.neighborhood_id); setSelected(n); router.push(`/${city}?nid=${n.neighborhood_id}&fly=1`); }} flyToCoords={flyToCoords} />
+        <Map
+          city={city}
+          neighborhoods={neighborhoods}
+          onSelect={(n) => { setSelectedId(n.neighborhood_id); setSelected(n); router.push(`/${city}?nid=${n.neighborhood_id}&fly=1`); }}
+          flyToCoords={flyToCoords}
+          schools={citySchools || []}
+          showSchools={showSchools}
+          onToggleSchools={setShowSchools}
+        />
         {selected && <NeighborhoodDrawer neighborhood={selected} onClose={() => { setSelected(null); setSelectedId(null); setFlyToCoords(undefined); router.push(`/${city}`); }} />}
       </div>
     </div>

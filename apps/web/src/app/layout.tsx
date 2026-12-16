@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import ClientTabs from "@/components/ClientTabs";
 import ClientSearchBar from "@/components/ClientSearchBar";
 import QueryProvider from "@/components/QueryProvider";
+import EmergencyButton from "@/components/EmergencyButton";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -27,9 +28,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <a href="/methodology" style={{ color: "var(--accent-safety)", fontWeight: 500 }}>Methodology</a>
             <span>Emergency: 15 / 1122 / 16</span>
           </footer>
+          <EmergencyButton />
         </QueryProvider>
       </body>
     </html>
   );
 }
-

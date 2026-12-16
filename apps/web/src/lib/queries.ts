@@ -69,6 +69,25 @@ export function useSchools(neighborhoodId: string | null) {
   });
 }
 
+export function useSchoolsByCity(city: string) {
+  return useQuery({
+    queryKey: ["schools-by-city", city],
+    queryFn: async () => {
+      if (!city) return [];
+      const sb = createClient();
+      const { data, error } = await sb
+        .from("schools")
+        .select("*")
+        .eq("city", city)
+        .limit(100);
+      if (error) throw error;
+      return data || [];
+    },
+    enabled: Boolean(city),
+    staleTime: 1000 * 60 * 5,
+  });
+}
+
 export function useIncidents(neighborhoodId: string | null) {
   return useQuery({
     queryKey: ["incidents", neighborhoodId],
