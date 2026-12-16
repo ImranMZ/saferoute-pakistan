@@ -10,6 +10,9 @@ export async function GET(req: Request) {
   const sb = createClient(url, key);
   const { searchParams } = new URL(req.url);
   const city = searchParams.get("city") || "islamabad";
-  const { data } = await sb.from("neighborhoods").select("*").eq("city", city);
+  const { data, error } = await sb.from("neighborhoods").select("*").eq("city", city);
+  if (error) {
+    return NextResponse.json({ error: error.message }, { status: 500 });
+  }
   return NextResponse.json(data || []);
 }

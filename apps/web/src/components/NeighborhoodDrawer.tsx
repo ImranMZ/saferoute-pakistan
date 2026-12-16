@@ -122,7 +122,7 @@ export default function NeighborhoodDrawer({ neighborhood, onClose }: { neighbor
               <div style={{ color: "var(--fg-muted)", fontSize: "var(--type-caption-size)" }}>{i.severity} / 5 &nbsp;•&nbsp; {new Date(i.occurred_at).toLocaleDateString()} &nbsp;•&nbsp; Verified: No</div>
             </div>
           ))}
-          {(neighborhood.incidents || []).length === 0 && <div style={{ color: "var(--fg-muted)" }}>No recent incidents</div>}
+          {(neighborhood.incidents || []).length === 0 && <div style={{ color: "var(--fg-muted)" }}>No recent reports for this neighbourhood</div>}
           <hr style={{ margin: "12px 0" }} />
         </div>
 
