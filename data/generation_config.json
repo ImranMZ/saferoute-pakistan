@@ -24,43 +24,43 @@
   },
   "cities": {
     "islamabad": {
+      "district_id": "0",
       "name": "Islamabad",
-      "code": "0",
       "province": "Islamabad Capital Territory",
-      "center_lat": 33.6844,
-      "center_lng": 73.0479,
+      "archetype": "Capital / Low-density",
       "population": 2352000,
       "base_crime_rate_per100k": 78,
+      "center_lat": 33.6844,
+      "center_lng": 73.0479,
       "radius_km": 12,
       "lighting_mean": 72,
-      "police_density": "high",
-      "archetype": "Capital / Low-density"
+      "police_density": "high"
     },
     "multan": {
+      "district_id": "43",
       "name": "Multan",
-      "code": "43",
       "province": "Punjab",
-      "center_lat": 30.1575,
-      "center_lng": 71.5249,
+      "archetype": "Commercial Hub",
       "population": 1984000,
       "base_crime_rate_per100k": 112,
+      "center_lat": 30.1575,
+      "center_lng": 71.5249,
       "radius_km": 14,
       "lighting_mean": 58,
-      "police_density": "medium",
-      "archetype": "Commercial Hub"
+      "police_density": "medium"
     },
     "muzaffargarh": {
+      "district_id": "44",
       "name": "Muzaffargarh",
-      "code": "44",
       "province": "Punjab",
-      "center_lat": 30.0703,
-      "center_lng": 71.1933,
+      "archetype": "Underserved / Semi-rural",
       "population": 1487000,
       "base_crime_rate_per100k": 88,
+      "center_lat": 30.0703,
+      "center_lng": 71.1933,
       "radius_km": 10,
       "lighting_mean": 46,
-      "police_density": "low",
-      "archetype": "Underserved / Semi-rural"
+      "police_density": "low"
     }
   },
   "generation": {
@@ -72,7 +72,7 @@
       95
     ],
     "time_profile": "peak 18-22h ~0.38, trough 4-8h ~0.06",
-    "incidents": "generated from safety_index: prob = (100-safety)/100 * 0.6, category sampled from cell breakdown, time sampled from time_profile",
+    "incidents": "generated from safety_index: prob scaled to safety, category sampled from cell breakdown, time sampled from time_profile",
     "schools": "70% near high-pop cells, 30% random"
   }
 }

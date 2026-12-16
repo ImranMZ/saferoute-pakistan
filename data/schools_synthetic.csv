@@ -1,301 +1,301 @@
 school_id,name,level,lat,lng,district_id,nearest_neighborhood_id,city,data_source
-SCH-0001,Govt. College G-11 #175,higher,33.711187,73.067333,0,ISL-0175,islamabad,synthetic
-SCH-0002,Govt. Primary School Shah Jamal #1,primary,30.040769,71.191877,44,MUZ-0381,muzaffargarh,synthetic
-SCH-0003,Govt. Primary School Margalla Town #113,primary,33.758737,73.013756,0,ISL-0113,islamabad,synthetic
-SCH-0004,Govt. High School New Multan #152,secondary,30.113354,71.534144,43,MUL-0332,multan,synthetic
-SCH-0005,Govt. High School Blue Area #55,secondary,33.685641,73.059389,0,ISL-0055,islamabad,synthetic
-SCH-0006,University Campus Kot Addu Road #99,university,30.058609,71.238782,44,MUZ-0479,muzaffargarh,synthetic
-SCH-0007,Govt. Primary School Kot Addu Road #9,primary,30.078606,71.233502,44,MUZ-0389,muzaffargarh,synthetic
-SCH-0008,Govt. Primary School Bhara Kahu #51,primary,33.598261,73.052942,0,ISL-0051,islamabad,synthetic
-SCH-0009,Govt. Primary School Alipur Road #5,primary,30.066625,71.221378,44,MUZ-0385,muzaffargarh,synthetic
-SCH-0010,Govt. Primary School Makhdoom Rasheed #119,primary,30.173219,71.621014,43,MUL-0299,multan,synthetic
-SCH-0011,Govt. Primary School Blue Area #24,primary,33.743284,73.077735,0,ISL-0024,islamabad,synthetic
-SCH-0012,Govt. Primary School Makhdoom Rasheed #172,primary,30.111401,71.529028,43,MUL-0352,multan,synthetic
-SCH-0013,Govt. Primary School Jatoi Town #76,primary,30.087847,71.218106,44,MUZ-0456,muzaffargarh,synthetic
-SCH-0014,Govt. High School F-11 #124,secondary,33.699728,73.024064,0,ISL-0124,islamabad,synthetic
-SCH-0015,Govt. High School F-10 #76,secondary,33.699834,73.156113,0,ISL-0076,islamabad,synthetic
-SCH-0016,Govt. Primary School Tarnol #61,primary,33.648788,73.010335,0,ISL-0061,islamabad,synthetic
-SCH-0017,Govt. College Gulgasht #181,higher,30.109325,71.507139,43,MUL-0361,multan,synthetic
-SCH-0018,Govt. Primary School Cantt #20,primary,30.141071,71.658586,43,MUL-0200,multan,synthetic
-SCH-0019,Govt. College Gulshan Market #138,higher,30.238622,71.512028,43,MUL-0318,multan,synthetic
-SCH-0020,Govt. High School Shah Shams #44,secondary,30.150285,71.520477,43,MUL-0224,multan,synthetic
-SCH-0021,Govt. Primary School Dera Din Panah #18,primary,30.070055,71.149093,44,MUZ-0398,muzaffargarh,synthetic
-SCH-0022,Govt. College Seetpur #70,higher,30.085311,71.163612,44,MUZ-0450,muzaffargarh,synthetic
-SCH-0023,Govt. High School F-10 #87,secondary,33.634811,73.032736,0,ISL-0087,islamabad,synthetic
-SCH-0024,Govt. High School Gulgasht #140,secondary,30.046581,71.465869,43,MUL-0320,multan,synthetic
-SCH-0025,Govt. Primary School Chowk Sarwar #52,primary,30.078781,71.18194,44,MUZ-0432,muzaffargarh,synthetic
-SCH-0026,Govt. College Qasim Bela #38,higher,30.230616,71.560663,43,MUL-0218,multan,synthetic
-SCH-0027,Govt. Primary School Bosan Town #142,primary,30.103149,71.512516,43,MUL-0322,multan,synthetic
-SCH-0028,Govt. College Tarnol #174,higher,33.676964,73.115441,0,ISL-0174,islamabad,synthetic
-SCH-0029,Govt. High School Gulgasht #193,secondary,30.127971,71.502101,43,MUL-0373,multan,synthetic
-SCH-0030,Govt. Primary School G-11 #175,primary,33.7154,73.066964,0,ISL-0175,islamabad,synthetic
-SCH-0031,University Campus Gulgasht #192,university,30.093481,71.500493,43,MUL-0372,multan,synthetic
-SCH-0032,Govt. High School Shalimar Colony #11,secondary,30.105813,71.432978,43,MUL-0191,multan,synthetic
-SCH-0033,Govt. College I-8 #111,higher,33.720644,73.051537,0,ISL-0111,islamabad,synthetic
-SCH-0034,Govt. Primary School Sher Shah #39,primary,30.17567,71.605761,43,MUL-0219,multan,synthetic
-SCH-0035,Govt. Primary School Bhara Kahu #166,primary,33.687819,72.983654,0,ISL-0166,islamabad,synthetic
-SCH-0036,Govt. High School Rangpur #51,secondary,30.062773,71.179271,44,MUZ-0431,muzaffargarh,synthetic
-SCH-0037,Govt. High School Shah Shams #44,secondary,30.15075,71.516103,43,MUL-0224,multan,synthetic
-SCH-0038,Govt. Primary School G-10 #103,primary,33.677238,72.946356,0,ISL-0103,islamabad,synthetic
-SCH-0039,Govt. Primary School Dera Din Panah #86,primary,30.08083,71.261864,44,MUZ-0466,muzaffargarh,synthetic
-SCH-0040,University Campus Shalimar Colony #170,university,30.24545,71.51877,43,MUL-0350,multan,synthetic
-SCH-0041,Govt. High School Shalimar Colony #11,secondary,30.103094,71.4303,43,MUL-0191,multan,synthetic
-SCH-0042,Govt. Primary School Qasba Colony #34,primary,30.092588,71.193297,44,MUZ-0414,muzaffargarh,synthetic
-SCH-0043,Govt. Primary School Jatoi Road #137,primary,30.145533,71.158615,44,MUZ-0517,muzaffargarh,synthetic
-SCH-0044,Govt. Primary School Saidpur #115,primary,33.651699,72.997387,0,ISL-0115,islamabad,synthetic
-SCH-0045,University Campus Gulgasht #194,university,30.101413,71.499172,43,MUL-0374,multan,synthetic
-SCH-0046,Govt. High School Sher Shah #161,secondary,30.171181,71.539435,43,MUL-0341,multan,synthetic
-SCH-0047,Govt. Primary School I-10 #96,primary,33.660404,73.121293,0,ISL-0096,islamabad,synthetic
-SCH-0048,Govt. Primary School New Multan #152,primary,30.114225,71.535057,43,MUL-0332,multan,synthetic
-SCH-0049,Govt. High School New Multan #152,secondary,30.112608,71.530973,43,MUL-0332,multan,synthetic
-SCH-0050,Govt. College Shah Jamal #57,higher,30.139579,71.179518,44,MUZ-0437,muzaffargarh,synthetic
-SCH-0051,Govt. Primary School Alipur Road #88,primary,30.078576,71.104676,44,MUZ-0468,muzaffargarh,synthetic
-SCH-0052,Govt. High School Rangpur #41,secondary,30.097023,71.138164,44,MUZ-0421,muzaffargarh,synthetic
-SCH-0053,Govt. Primary School Jatoi Town #67,primary,30.111841,71.243604,44,MUZ-0447,muzaffargarh,synthetic
-SCH-0054,Govt. High School Makhdoom Rasheed #83,secondary,30.101427,71.551525,43,MUL-0263,multan,synthetic
-SCH-0055,Govt. High School Seetpur #24,secondary,30.094942,71.107282,44,MUZ-0404,muzaffargarh,synthetic
-SCH-0056,University Campus Shah Rukn-e-Alam #52,university,30.149975,71.474835,43,MUL-0232,multan,synthetic
-SCH-0057,Govt. College Koral #172,higher,33.743487,73.026981,0,ISL-0172,islamabad,synthetic
-SCH-0058,Govt. College New Multan #84,higher,30.139405,71.610873,43,MUL-0264,multan,synthetic
-SCH-0059,Govt. Primary School Alipur Road #5,primary,30.058147,71.222429,44,MUZ-0385,muzaffargarh,synthetic
-SCH-0060,Govt. Primary School Shah Shams #44,primary,30.151513,71.51756,43,MUL-0224,multan,synthetic
-SCH-0061,Govt. Primary School Koral #11,primary,33.713237,73.060229,0,ISL-0011,islamabad,synthetic
-SCH-0062,Govt. College Rangpur #90,higher,30.079736,71.196681,44,MUZ-0470,muzaffargarh,synthetic
-SCH-0063,Govt. Primary School Gulshan Market #90,primary,30.182974,71.487815,43,MUL-0270,multan,synthetic
-SCH-0064,Govt. High School Sher Shah #39,secondary,30.175695,71.609898,43,MUL-0219,multan,synthetic
-SCH-0065,Govt. High School Sanawan #10,secondary,30.02929,71.121614,44,MUZ-0390,muzaffargarh,synthetic
-SCH-0066,Govt. High School Gulshan Market #179,secondary,30.182795,71.44703,43,MUL-0359,multan,synthetic
-SCH-0067,Govt. Primary School Jatoi Town #127,primary,30.134742,71.166494,44,MUZ-0507,muzaffargarh,synthetic
-SCH-0068,Govt. Primary School Bosan Town #110,primary,30.144881,71.414947,43,MUL-0290,multan,synthetic
-SCH-0069,Govt. Primary School Makhdoom Rasheed #199,primary,30.112646,71.46015,43,MUL-0379,multan,synthetic
-SCH-0070,Govt. High School City Centre #100,secondary,30.00499,71.205403,44,MUZ-0480,muzaffargarh,synthetic
-SCH-0071,Govt. Primary School F-10 #131,primary,33.655946,72.987926,0,ISL-0131,islamabad,synthetic
-SCH-0072,Govt. Primary School Makhdoom Rasheed #51,primary,30.083393,71.538587,43,MUL-0231,multan,synthetic
-SCH-0073,Govt. Primary School Jatoi Road #74,primary,30.023809,71.221627,44,MUZ-0454,muzaffargarh,synthetic
-SCH-0074,University Campus Seetpur #110,university,30.042172,71.270401,44,MUZ-0490,muzaffargarh,synthetic
-SCH-0075,Govt. College Margalla Town #163,higher,33.684129,73.081746,0,ISL-0163,islamabad,synthetic
-SCH-0076,Govt. Primary School Shalimar Colony #169,primary,30.184397,71.551518,43,MUL-0349,multan,synthetic
-SCH-0077,Govt. Primary School Kot Addu Road #82,primary,30.00976,71.172812,44,MUZ-0462,muzaffargarh,synthetic
-SCH-0078,Govt. High School Saidpur #170,secondary,33.746043,73.048514,0,ISL-0170,islamabad,synthetic
-SCH-0079,Govt. High School F-11 #135,secondary,33.595973,72.998587,0,ISL-0135,islamabad,synthetic
-SCH-0080,Govt. Primary School Shah Shams #112,primary,30.214118,71.541928,43,MUL-0292,multan,synthetic
-SCH-0081,Govt. Primary School Gulgasht #29,primary,30.087425,71.5521,43,MUL-0209,multan,synthetic
-SCH-0082,Govt. College Bosan Town #43,higher,30.179916,71.456303,43,MUL-0223,multan,synthetic
-SCH-0083,Govt. High School G-11 #175,secondary,33.718802,73.066754,0,ISL-0175,islamabad,synthetic
-SCH-0084,Govt. Primary School Bari Imam #33,primary,33.731707,73.019416,0,ISL-0033,islamabad,synthetic
-SCH-0085,Govt. Primary School Koral #42,primary,33.66395,73.050801,0,ISL-0042,islamabad,synthetic
-SCH-0086,Govt. Primary School Mumtazabad #73,primary,30.118603,71.397717,43,MUL-0253,multan,synthetic
-SCH-0087,Govt. Primary School Koral #151,primary,33.699972,73.086889,0,ISL-0151,islamabad,synthetic
-SCH-0088,Govt. Primary School G-10 #117,primary,33.708646,73.087358,0,ISL-0117,islamabad,synthetic
-SCH-0089,Govt. Primary School Gulgasht #10,primary,30.149578,71.584552,43,MUL-0190,multan,synthetic
-SCH-0090,Govt. High School Koral #42,secondary,33.665317,73.052925,0,ISL-0042,islamabad,synthetic
-SCH-0091,Govt. Primary School Bosan Town #142,primary,30.106223,71.515472,43,MUL-0322,multan,synthetic
-SCH-0092,Govt. High School Dera Din Panah #31,secondary,30.021894,71.204966,44,MUZ-0411,muzaffargarh,synthetic
-SCH-0093,University Campus Bari Imam #33,university,33.722422,73.006596,0,ISL-0033,islamabad,synthetic
-SCH-0094,Govt. Primary School Jatoi Road #84,primary,30.09526,71.135762,44,MUZ-0464,muzaffargarh,synthetic
-SCH-0095,Govt. College Chowk Sarwar #17,higher,30.020433,71.235899,44,MUZ-0397,muzaffargarh,synthetic
-SCH-0096,Govt. Primary School Dera Din Panah #117,primary,30.036466,71.174993,44,MUZ-0497,muzaffargarh,synthetic
-SCH-0097,Govt. High School G-11 #84,secondary,33.653346,73.108453,0,ISL-0084,islamabad,synthetic
-SCH-0098,Govt. Primary School Sher Shah #53,primary,30.238948,71.579455,43,MUL-0233,multan,synthetic
-SCH-0099,Govt. High School G-9 #119,secondary,33.74319,73.102201,0,ISL-0119,islamabad,synthetic
-SCH-0100,Govt. High School Rangpur #2,secondary,30.056841,71.190021,44,MUZ-0382,muzaffargarh,synthetic
-SCH-0101,Govt. High School Seetpur #157,secondary,30.079769,71.130392,44,MUZ-0537,muzaffargarh,synthetic
-SCH-0102,Govt. Primary School Sher Shah #150,primary,30.201714,71.573625,43,MUL-0330,multan,synthetic
-SCH-0103,Govt. High School I-8 #136,secondary,33.653726,72.966785,0,ISL-0136,islamabad,synthetic
-SCH-0104,Govt. Primary School Shah Jamal #55,primary,30.105695,71.202351,44,MUZ-0435,muzaffargarh,synthetic
-SCH-0105,Govt. Primary School Qasim Bela #146,primary,30.218699,71.614167,43,MUL-0326,multan,synthetic
-SCH-0106,Govt. Primary School Sanawan #144,primary,30.041924,71.241735,44,MUZ-0524,muzaffargarh,synthetic
-SCH-0107,Govt. Primary School Cantt #42,primary,30.13991,71.508083,43,MUL-0222,multan,synthetic
-SCH-0108,Govt. High School Jatoi Road #133,secondary,30.055267,71.215248,44,MUZ-0513,muzaffargarh,synthetic
-SCH-0109,Govt. High School Gulshan Market #118,secondary,30.194445,71.609482,43,MUL-0298,multan,synthetic
-SCH-0110,Govt. High School Gulgasht #193,secondary,30.130014,71.500051,43,MUL-0373,multan,synthetic
-SCH-0111,University Campus Tarnol #61,university,33.6476,73.011264,0,ISL-0061,islamabad,synthetic
-SCH-0112,Govt. Primary School Seetpur #70,primary,30.078916,71.164681,44,MUZ-0450,muzaffargarh,synthetic
-SCH-0113,Govt. College Qasba Colony #147,higher,30.002445,71.248855,44,MUZ-0527,muzaffargarh,synthetic
-SCH-0114,Govt. High School Bhara Kahu #101,secondary,33.652583,73.163435,0,ISL-0101,islamabad,synthetic
-SCH-0115,Govt. Primary School F-7 #85,primary,33.686921,72.968467,0,ISL-0085,islamabad,synthetic
-SCH-0116,Govt. Primary School Koral #151,primary,33.699786,73.088072,0,ISL-0151,islamabad,synthetic
-SCH-0117,Govt. Primary School Qasim Bela #38,primary,30.225863,71.561718,43,MUL-0218,multan,synthetic
-SCH-0118,Govt. Primary School E-11 #153,primary,33.664736,72.997039,0,ISL-0153,islamabad,synthetic
-SCH-0119,Govt. Primary School Koral #173,primary,33.610623,73.033002,0,ISL-0173,islamabad,synthetic
-SCH-0120,Govt. High School E-11 #73,secondary,33.706892,73.057123,0,ISL-0073,islamabad,synthetic
-SCH-0121,Govt. High School I-8 #136,secondary,33.660714,72.969177,0,ISL-0136,islamabad,synthetic
-SCH-0122,Govt. Primary School Gulgasht #10,primary,30.148223,71.583991,43,MUL-0190,multan,synthetic
-SCH-0123,Govt. Primary School G-11 #175,primary,33.722787,73.063836,0,ISL-0175,islamabad,synthetic
-SCH-0124,Govt. Primary School City Centre #125,primary,30.10103,71.135817,44,MUZ-0505,muzaffargarh,synthetic
-SCH-0125,Govt. Primary School Nawan Shehr #58,primary,30.109007,71.422457,43,MUL-0238,multan,synthetic
-SCH-0126,Govt. High School Sher Shah #39,secondary,30.176278,71.611674,43,MUL-0219,multan,synthetic
-SCH-0127,University Campus Sanawan #144,university,30.038151,71.251259,44,MUZ-0524,muzaffargarh,synthetic
-SCH-0128,Govt. College Shah Jamal #1,higher,30.045289,71.193269,44,MUZ-0381,muzaffargarh,synthetic
-SCH-0129,Govt. Primary School Qasim Bela #89,primary,30.157857,71.643076,43,MUL-0269,multan,synthetic
-SCH-0130,Govt. Primary School City Centre #140,primary,30.024953,71.202141,44,MUZ-0520,muzaffargarh,synthetic
-SCH-0131,Govt. Primary School New Multan #125,primary,30.1907,71.503441,43,MUL-0305,multan,synthetic
-SCH-0132,Govt. Primary School Seetpur #7,primary,30.136026,71.160867,44,MUZ-0387,muzaffargarh,synthetic
-SCH-0133,Govt. Primary School Bhara Kahu #166,primary,33.684235,72.985833,0,ISL-0166,islamabad,synthetic
-SCH-0134,Govt. Primary School Bosan Town #47,primary,30.143489,71.515471,43,MUL-0227,multan,synthetic
-SCH-0135,Govt. High School Koral #172,secondary,33.744684,73.024148,0,ISL-0172,islamabad,synthetic
-SCH-0136,Govt. College Bhara Kahu #41,higher,33.781318,73.072444,0,ISL-0041,islamabad,synthetic
-SCH-0137,Govt. Primary School Koral #74,primary,33.712322,73.123179,0,ISL-0074,islamabad,synthetic
-SCH-0138,Govt. High School New Multan #128,secondary,30.150297,71.4098,43,MUL-0308,multan,synthetic
-SCH-0139,Govt. Primary School Gulgasht #160,primary,30.163088,71.482903,43,MUL-0340,multan,synthetic
-SCH-0140,Govt. College City Centre #143,higher,30.044989,71.243172,44,MUZ-0523,muzaffargarh,synthetic
-SCH-0141,Govt. Primary School Alipur Road #159,primary,30.061014,71.147973,44,MUZ-0539,muzaffargarh,synthetic
-SCH-0142,Govt. Primary School F-7 #85,primary,33.690369,72.976077,0,ISL-0085,islamabad,synthetic
-SCH-0143,Govt. Primary School Qasba Colony #75,primary,30.060911,71.261636,44,MUZ-0455,muzaffargarh,synthetic
-SCH-0144,Govt. Primary School Tarnol #164,primary,33.693804,72.997249,0,ISL-0164,islamabad,synthetic
-SCH-0145,Govt. Primary School Rangpur #80,primary,30.055029,71.185261,44,MUZ-0460,muzaffargarh,synthetic
-SCH-0146,Govt. Primary School Chowk Sarwar #119,primary,30.149134,71.191455,44,MUZ-0499,muzaffargarh,synthetic
-SCH-0147,Govt. Primary School F-10 #87,primary,33.646547,73.029703,0,ISL-0087,islamabad,synthetic
-SCH-0148,Govt. Primary School I-10 #71,primary,33.718446,73.088231,0,ISL-0071,islamabad,synthetic
-SCH-0149,Govt. High School Blue Area #55,secondary,33.681487,73.059426,0,ISL-0055,islamabad,synthetic
-SCH-0150,Govt. High School Gulshan Market #90,secondary,30.17986,71.484913,43,MUL-0270,multan,synthetic
-SCH-0151,Govt. Primary School G-10 #21,primary,33.652,73.057788,0,ISL-0021,islamabad,synthetic
-SCH-0152,University Campus Bari Imam #133,university,33.718987,73.084729,0,ISL-0133,islamabad,synthetic
-SCH-0153,Govt. High School Wapda Town #133,secondary,30.14499,71.43433,43,MUL-0313,multan,synthetic
-SCH-0154,Govt. Primary School Shah Shams #44,primary,30.153455,71.518524,43,MUL-0224,multan,synthetic
-SCH-0155,Govt. High School G-10 #161,secondary,33.689371,73.138278,0,ISL-0161,islamabad,synthetic
-SCH-0156,Govt. Primary School F-11 #20,primary,33.671822,72.95923,0,ISL-0020,islamabad,synthetic
-SCH-0157,Govt. High School Sher Shah #39,secondary,30.170596,71.609133,43,MUL-0219,multan,synthetic
-SCH-0158,Govt. High School Sher Shah #150,secondary,30.198811,71.576395,43,MUL-0330,multan,synthetic
-SCH-0159,Govt. Primary School Makhdoom Rasheed #172,primary,30.112536,71.525497,43,MUL-0352,multan,synthetic
-SCH-0160,Govt. College Jatoi Town #160,higher,30.121752,71.165482,44,MUZ-0540,muzaffargarh,synthetic
-SCH-0161,Govt. Primary School Wapda Town #164,primary,30.229408,71.419533,43,MUL-0344,multan,synthetic
-SCH-0162,Govt. Primary School Sher Shah #159,primary,30.171356,71.598289,43,MUL-0339,multan,synthetic
-SCH-0163,Govt. Primary School Cantt #104,primary,30.139456,71.554701,43,MUL-0284,multan,synthetic
-SCH-0164,Govt. Primary School Gulshan Market #5,primary,30.219461,71.491486,43,MUL-0185,multan,synthetic
-SCH-0165,Govt. High School Bari Imam #132,secondary,33.602607,73.029286,0,ISL-0132,islamabad,synthetic
-SCH-0166,Govt. College Qasba Colony #115,higher,30.017505,71.22512,44,MUZ-0495,muzaffargarh,synthetic
-SCH-0167,Govt. Primary School Saidpur #170,primary,33.745629,73.048152,0,ISL-0170,islamabad,synthetic
-SCH-0168,Govt. Primary School Shah Shams #44,primary,30.148135,71.518489,43,MUL-0224,multan,synthetic
-SCH-0169,Govt. Primary School Shah Rukn-e-Alam #136,primary,30.215058,71.613758,43,MUL-0316,multan,synthetic
-SCH-0170,Govt. Primary School Jatoi Road #61,primary,30.018643,71.161671,44,MUZ-0441,muzaffargarh,synthetic
-SCH-0171,Govt. Primary School Qasim Bela #89,primary,30.157316,71.644264,43,MUL-0269,multan,synthetic
-SCH-0172,Govt. High School Jatoi Town #138,secondary,30.115869,71.260149,44,MUZ-0518,muzaffargarh,synthetic
-SCH-0173,University Campus Shalimar Colony #85,university,30.19548,71.483238,43,MUL-0265,multan,synthetic
-SCH-0174,Govt. Primary School E-11 #73,primary,33.707434,73.054501,0,ISL-0073,islamabad,synthetic
-SCH-0175,University Campus Wapda Town #147,university,30.226685,71.478897,43,MUL-0327,multan,synthetic
-SCH-0176,Govt. College Chowk Sarwar #52,higher,30.076339,71.183994,44,MUZ-0432,muzaffargarh,synthetic
-SCH-0177,Govt. College Gulshan Market #173,higher,30.166911,71.5474,43,MUL-0353,multan,synthetic
-SCH-0178,Govt. Primary School Gulgasht #140,primary,30.050471,71.462403,43,MUL-0320,multan,synthetic
-SCH-0179,Govt. College Koral #173,higher,33.607655,73.032778,0,ISL-0173,islamabad,synthetic
-SCH-0180,Govt. Primary School Gulgasht #16,primary,30.160439,71.587412,43,MUL-0196,multan,synthetic
-SCH-0181,Govt. High School Jatoi Town #127,secondary,30.137375,71.164851,44,MUZ-0507,muzaffargarh,synthetic
-SCH-0182,Govt. College Blue Area #67,higher,33.750523,73.063963,0,ISL-0067,islamabad,synthetic
-SCH-0183,Govt. College G-9 #90,higher,33.741072,73.126841,0,ISL-0090,islamabad,synthetic
-SCH-0184,Govt. High School F-10 #177,secondary,33.696153,73.094407,0,ISL-0177,islamabad,synthetic
-SCH-0185,Govt. High School Blue Area #118,secondary,33.686402,73.059358,0,ISL-0118,islamabad,synthetic
-SCH-0186,Govt. College Cantt #42,higher,30.149288,71.507245,43,MUL-0222,multan,synthetic
-SCH-0187,Govt. High School Blue Area #5,secondary,33.64447,72.991522,0,ISL-0005,islamabad,synthetic
-SCH-0188,Govt. Primary School New Multan #84,primary,30.133993,71.6081,43,MUL-0264,multan,synthetic
-SCH-0189,Govt. Primary School Gulgasht #181,primary,30.113773,71.509378,43,MUL-0361,multan,synthetic
-SCH-0190,Govt. High School G-9 #106,secondary,33.69779,72.996968,0,ISL-0106,islamabad,synthetic
-SCH-0191,Govt. Primary School Makhdoom Rasheed #57,primary,30.230584,71.598403,43,MUL-0237,multan,synthetic
-SCH-0192,Govt. Primary School Saidpur #79,primary,33.679655,73.111276,0,ISL-0079,islamabad,synthetic
-SCH-0193,Govt. High School Kot Addu Road #114,secondary,30.112705,71.11041,44,MUZ-0494,muzaffargarh,synthetic
-SCH-0194,Govt. Primary School Shah Jamal #151,primary,30.071114,71.204301,44,MUZ-0531,muzaffargarh,synthetic
-SCH-0195,Govt. High School Qasba Colony #92,secondary,30.113577,71.219031,44,MUZ-0472,muzaffargarh,synthetic
-SCH-0196,Govt. High School G-10 #53,secondary,33.630055,73.032001,0,ISL-0053,islamabad,synthetic
-SCH-0197,Govt. Primary School Mumtazabad #88,primary,30.224484,71.537885,43,MUL-0268,multan,synthetic
-SCH-0198,Govt. Primary School Margalla Town #27,primary,33.648144,73.017338,0,ISL-0027,islamabad,synthetic
-SCH-0199,Govt. High School G-11 #72,secondary,33.760418,73.036329,0,ISL-0072,islamabad,synthetic
-SCH-0200,Govt. College Shah Shams #44,higher,30.152904,71.512274,43,MUL-0224,multan,synthetic
-SCH-0201,Govt. Primary School Rangpur #51,primary,30.063124,71.168076,44,MUZ-0431,muzaffargarh,synthetic
-SCH-0202,Govt. Primary School Qasba Colony #134,primary,30.070875,71.124523,44,MUZ-0514,muzaffargarh,synthetic
-SCH-0203,Govt. High School City Centre #158,secondary,30.033216,71.221594,44,MUZ-0538,muzaffargarh,synthetic
-SCH-0204,Govt. Primary School Qasim Bela #38,primary,30.227133,71.56142,43,MUL-0218,multan,synthetic
-SCH-0205,Govt. College Nawan Shehr #58,higher,30.103613,71.416597,43,MUL-0238,multan,synthetic
-SCH-0206,Govt. Primary School Gulgasht #140,primary,30.04883,71.459431,43,MUL-0320,multan,synthetic
-SCH-0207,Govt. Primary School Dera Din Panah #117,primary,30.035151,71.16824,44,MUZ-0497,muzaffargarh,synthetic
-SCH-0208,Govt. High School Shah Jamal #128,secondary,30.07962,71.245905,44,MUZ-0508,muzaffargarh,synthetic
-SCH-0209,Govt. Primary School Shalimar Colony #169,primary,30.180533,71.557893,43,MUL-0349,multan,synthetic
-SCH-0210,University Campus Gulgasht #10,university,30.147194,71.588832,43,MUL-0190,multan,synthetic
-SCH-0211,Govt. Primary School Seetpur #70,primary,30.087643,71.161375,44,MUZ-0450,muzaffargarh,synthetic
-SCH-0212,Govt. High School G-10 #138,secondary,33.739872,73.02773,0,ISL-0138,islamabad,synthetic
-SCH-0213,Govt. Primary School New Multan #125,primary,30.17974,71.500541,43,MUL-0305,multan,synthetic
-SCH-0214,Govt. Primary School Nawan Shehr #149,primary,30.15281,71.528901,43,MUL-0329,multan,synthetic
-SCH-0215,University Campus Blue Area #67,university,33.7466,73.062614,0,ISL-0067,islamabad,synthetic
-SCH-0216,Govt. High School Jatoi Town #71,secondary,30.042481,71.23424,44,MUZ-0451,muzaffargarh,synthetic
-SCH-0217,Govt. Primary School Makhdoom Rasheed #95,primary,30.139175,71.52599,43,MUL-0275,multan,synthetic
-SCH-0218,Govt. Primary School Seetpur #81,primary,30.042335,71.236721,44,MUZ-0461,muzaffargarh,synthetic
-SCH-0219,Govt. Primary School G-11 #147,primary,33.653792,73.155972,0,ISL-0147,islamabad,synthetic
-SCH-0220,Govt. College Seetpur #149,higher,30.117626,71.170558,44,MUZ-0529,muzaffargarh,synthetic
-SCH-0221,Govt. College Rangpur #60,higher,30.119796,71.216976,44,MUZ-0440,muzaffargarh,synthetic
-SCH-0222,Govt. Primary School G-10 #16,primary,33.651948,73.052987,0,ISL-0016,islamabad,synthetic
-SCH-0223,Govt. Primary School Makhdoom Rasheed #95,primary,30.144441,71.523645,43,MUL-0275,multan,synthetic
-SCH-0224,Govt. Primary School Dera Din Panah #66,primary,30.07511,71.170886,44,MUZ-0446,muzaffargarh,synthetic
-SCH-0225,Govt. High School Shah Rukn-e-Alam #178,secondary,30.0692,71.435106,43,MUL-0358,multan,synthetic
-SCH-0226,Govt. Primary School F-7 #149,primary,33.681826,73.068368,0,ISL-0149,islamabad,synthetic
-SCH-0227,Govt. College Saidpur #114,higher,33.759402,73.041511,0,ISL-0114,islamabad,synthetic
-SCH-0228,Govt. High School Gulshan Market #2,secondary,30.091987,71.472762,43,MUL-0182,multan,synthetic
-SCH-0229,Govt. Primary School Qasim Bela #38,primary,30.220217,71.56024,43,MUL-0218,multan,synthetic
-SCH-0230,Govt. High School G-10 #103,secondary,33.685094,72.944388,0,ISL-0103,islamabad,synthetic
-SCH-0231,Govt. Primary School Jatoi Road #94,primary,30.028399,71.207051,44,MUZ-0474,muzaffargarh,synthetic
-SCH-0232,Govt. Primary School Saidpur #170,primary,33.744414,73.03925,0,ISL-0170,islamabad,synthetic
-SCH-0233,Govt. High School F-10 #87,secondary,33.642657,73.028826,0,ISL-0087,islamabad,synthetic
-SCH-0234,Govt. College Shah Rukn-e-Alam #52,higher,30.146742,71.474275,43,MUL-0232,multan,synthetic
-SCH-0235,Govt. Primary School Margalla Town #44,primary,33.603218,73.017535,0,ISL-0044,islamabad,synthetic
-SCH-0236,Govt. High School Koral #148,secondary,33.640181,72.953407,0,ISL-0148,islamabad,synthetic
-SCH-0237,Govt. Primary School E-11 #69,primary,33.600331,73.050306,0,ISL-0069,islamabad,synthetic
-SCH-0238,Govt. Primary School F-11 #20,primary,33.673245,72.96037,0,ISL-0020,islamabad,synthetic
-SCH-0239,Govt. Primary School Jatoi Town #76,primary,30.082327,71.212057,44,MUZ-0456,muzaffargarh,synthetic
-SCH-0240,Govt. High School Jatoi Road #16,secondary,30.123947,71.155812,44,MUZ-0396,muzaffargarh,synthetic
-SCH-0241,Govt. High School I-10 #2,secondary,33.636535,73.048872,0,ISL-0002,islamabad,synthetic
-SCH-0242,Govt. Primary School New Multan #126,primary,30.111475,71.624788,43,MUL-0306,multan,synthetic
-SCH-0243,Govt. College Shalimar Colony #85,higher,30.188469,71.486921,43,MUL-0265,multan,synthetic
-SCH-0244,Govt. High School Bosan Town #18,secondary,30.097076,71.425515,43,MUL-0198,multan,synthetic
-SCH-0245,Govt. Primary School Koral #104,primary,33.697243,73.097697,0,ISL-0104,islamabad,synthetic
-SCH-0246,Govt. College F-7 #129,higher,33.724472,73.116059,0,ISL-0129,islamabad,synthetic
-SCH-0247,Govt. Primary School G-10 #138,primary,33.747548,73.023484,0,ISL-0138,islamabad,synthetic
-SCH-0248,Govt. Primary School Jatoi Road #132,primary,30.099934,71.264518,44,MUZ-0512,muzaffargarh,synthetic
-SCH-0249,Govt. College Sher Shah #12,higher,30.141169,71.566765,43,MUL-0192,multan,synthetic
-SCH-0250,Govt. Primary School G-11 #93,primary,33.651181,73.122737,0,ISL-0093,islamabad,synthetic
-SCH-0251,Govt. High School G-9 #100,secondary,33.731399,73.052338,0,ISL-0100,islamabad,synthetic
-SCH-0252,Govt. Primary School Sher Shah #28,primary,30.236384,71.579434,43,MUL-0208,multan,synthetic
-SCH-0253,Govt. High School Jatoi Road #8,secondary,30.035244,71.203678,44,MUZ-0388,muzaffargarh,synthetic
-SCH-0254,Govt. College Alipur Road #159,higher,30.059382,71.141664,44,MUZ-0539,muzaffargarh,synthetic
-SCH-0255,Govt. High School Makhdoom Rasheed #51,secondary,30.0892,71.526102,43,MUL-0231,multan,synthetic
-SCH-0256,University Campus Shah Jamal #128,university,30.075719,71.25245,44,MUZ-0508,muzaffargarh,synthetic
-SCH-0257,Govt. College G-9 #106,higher,33.693741,72.991611,0,ISL-0106,islamabad,synthetic
-SCH-0258,Govt. High School Bhara Kahu #154,secondary,33.749076,73.131062,0,ISL-0154,islamabad,synthetic
-SCH-0259,Govt. College Bhara Kahu #23,higher,33.591021,73.008509,0,ISL-0023,islamabad,synthetic
-SCH-0260,Govt. High School G-10 #58,secondary,33.700484,73.123091,0,ISL-0058,islamabad,synthetic
-SCH-0261,Govt. Primary School Sher Shah #161,primary,30.170906,71.525239,43,MUL-0341,multan,synthetic
-SCH-0262,Govt. College Wapda Town #133,higher,30.156413,71.432814,43,MUL-0313,multan,synthetic
-SCH-0263,Govt. Primary School Gulgasht #181,primary,30.109805,71.510696,43,MUL-0361,multan,synthetic
-SCH-0264,Govt. Primary School Blue Area #5,primary,33.642132,72.999039,0,ISL-0005,islamabad,synthetic
-SCH-0265,Govt. High School Sher Shah #161,secondary,30.163937,71.529066,43,MUL-0341,multan,synthetic
-SCH-0266,Govt. High School Qasim Bela #124,secondary,30.234741,71.441433,43,MUL-0304,multan,synthetic
-SCH-0267,Govt. High School Jatoi Road #37,secondary,30.096307,71.124339,44,MUZ-0417,muzaffargarh,synthetic
-SCH-0268,Govt. High School F-11 #18,secondary,33.734152,73.002276,0,ISL-0018,islamabad,synthetic
-SCH-0269,Govt. Primary School Gulgasht #10,primary,30.148242,71.574948,43,MUL-0190,multan,synthetic
-SCH-0270,Govt. Primary School Cantt #145,primary,30.064606,71.562019,43,MUL-0325,multan,synthetic
-SCH-0271,Govt. Primary School Kot Addu Road #9,primary,30.07259,71.224292,44,MUZ-0389,muzaffargarh,synthetic
-SCH-0272,Govt. Primary School Bosan Town #47,primary,30.14417,71.513458,43,MUL-0227,multan,synthetic
-SCH-0273,Govt. Primary School Tarnol #98,primary,33.691318,73.02285,0,ISL-0098,islamabad,synthetic
-SCH-0274,Govt. Primary School Shah Rukn-e-Alam #52,primary,30.15103,71.475369,43,MUL-0232,multan,synthetic
-SCH-0275,Govt. College Gulgasht #77,higher,30.078908,71.470806,43,MUL-0257,multan,synthetic
-SCH-0276,Govt. Primary School Seetpur #73,primary,30.146108,71.170865,44,MUZ-0453,muzaffargarh,synthetic
-SCH-0277,Govt. Primary School New Multan #152,primary,30.112308,71.537042,43,MUL-0332,multan,synthetic
-SCH-0278,Govt. High School New Multan #171,secondary,30.186321,71.412398,43,MUL-0351,multan,synthetic
-SCH-0279,Govt. High School G-9 #130,secondary,33.735697,73.021192,0,ISL-0130,islamabad,synthetic
-SCH-0280,Govt. High School Qasim Bela #74,secondary,30.14284,71.523927,43,MUL-0254,multan,synthetic
-SCH-0281,Govt. Primary School Cantt #198,primary,30.179658,71.520574,43,MUL-0378,multan,synthetic
-SCH-0282,Govt. Primary School Wapda Town #111,primary,30.201725,71.566674,43,MUL-0291,multan,synthetic
-SCH-0283,Govt. Primary School Qasim Bela #146,primary,30.211058,71.61276,43,MUL-0326,multan,synthetic
-SCH-0284,Govt. Primary School Koral #42,primary,33.668851,73.054029,0,ISL-0042,islamabad,synthetic
-SCH-0285,Govt. High School Tarnol #162,secondary,33.750355,73.056528,0,ISL-0162,islamabad,synthetic
-SCH-0286,Govt. High School Bosan Town #47,secondary,30.151395,71.516347,43,MUL-0227,multan,synthetic
-SCH-0287,University Campus Seetpur #11,university,30.048036,71.173509,44,MUZ-0391,muzaffargarh,synthetic
-SCH-0288,Govt. Primary School Gulshan Market #31,primary,30.171171,71.443326,43,MUL-0211,multan,synthetic
-SCH-0289,Govt. Primary School Sher Shah #14,primary,30.215738,71.516987,43,MUL-0194,multan,synthetic
-SCH-0290,Govt. High School Qasim Bela #166,secondary,30.139441,71.610501,43,MUL-0346,multan,synthetic
-SCH-0291,Govt. Primary School Shah Shams #112,primary,30.211631,71.549652,43,MUL-0292,multan,synthetic
-SCH-0292,Govt. Primary School Shalimar Colony #85,primary,30.191518,71.479774,43,MUL-0265,multan,synthetic
-SCH-0293,Govt. Primary School Sanawan #144,primary,30.044568,71.253291,44,MUZ-0524,muzaffargarh,synthetic
-SCH-0294,Govt. College I-10 #13,higher,33.671821,73.118267,0,ISL-0013,islamabad,synthetic
-SCH-0295,Govt. Primary School Gulgasht #116,primary,30.077537,71.531428,43,MUL-0296,multan,synthetic
-SCH-0296,University Campus Alipur Road #5,university,30.068274,71.22469,44,MUZ-0385,muzaffargarh,synthetic
-SCH-0297,Govt. Primary School G-9 #88,primary,33.69848,73.124558,0,ISL-0088,islamabad,synthetic
-SCH-0298,University Campus Koral #151,university,33.693524,73.091718,0,ISL-0151,islamabad,synthetic
-SCH-0299,Govt. Primary School Shah Rukn-e-Alam #72,primary,30.059686,71.536972,43,MUL-0252,multan,synthetic
-SCH-0300,Govt. Primary School Shah Jamal #47,primary,30.02981,71.155889,44,MUZ-0427,muzaffargarh,synthetic
+SCH-0001,Govt. Primary School I-10 #20 #1,primary,33.698515,72.985062,0,ISL-0020,islamabad,synthetic
+SCH-0002,Govt. Primary School G-11 #69 #2,primary,33.739172,72.997643,0,ISL-0069,islamabad,synthetic
+SCH-0003,University Campus Blue Area #3 #3,university,33.690178,72.921465,0,ISL-0003,islamabad,synthetic
+SCH-0004,Govt. Primary School Blue Area #136 #4,primary,33.754991,73.012467,0,ISL-0136,islamabad,synthetic
+SCH-0005,University Campus Tarnol #142 #5,university,33.649626,73.060868,0,ISL-0142,islamabad,synthetic
+SCH-0006,Govt. Primary School Koral #152 #6,primary,33.592076,73.029029,0,ISL-0152,islamabad,synthetic
+SCH-0007,Govt. Primary School Koral #147 #7,primary,33.708951,72.950066,0,ISL-0147,islamabad,synthetic
+SCH-0008,Govt. Primary School Koral #155 #8,primary,33.640562,72.958278,0,ISL-0155,islamabad,synthetic
+SCH-0009,University Campus E-11 #19 #9,university,33.603,73.020197,0,ISL-0019,islamabad,synthetic
+SCH-0010,University Campus I-8 #4 #10,university,33.60558,73.086724,0,ISL-0004,islamabad,synthetic
+SCH-0011,University Campus G-11 #69 #11,university,33.739074,72.995149,0,ISL-0069,islamabad,synthetic
+SCH-0012,University Campus Koral #22 #12,university,33.609925,72.962217,0,ISL-0022,islamabad,synthetic
+SCH-0013,Govt. College E-11 #123 #13,higher,33.682079,73.150872,0,ISL-0123,islamabad,synthetic
+SCH-0014,Govt. Primary School Margalla Town #11 #14,primary,33.698385,72.988361,0,ISL-0011,islamabad,synthetic
+SCH-0015,Govt. High School I-8 #31 #15,secondary,33.627748,73.074081,0,ISL-0031,islamabad,synthetic
+SCH-0016,University Campus Saidpur #169 #16,university,33.710868,72.984374,0,ISL-0169,islamabad,synthetic
+SCH-0017,Govt. Primary School I-8 #47 #17,primary,33.688557,73.128528,0,ISL-0047,islamabad,synthetic
+SCH-0018,Govt. College I-8 #87 #18,higher,33.577887,73.040635,0,ISL-0087,islamabad,synthetic
+SCH-0019,Govt. College G-11 #172 #19,higher,33.694092,73.133613,0,ISL-0172,islamabad,synthetic
+SCH-0020,Govt. College Blue Area #61 #20,higher,33.640109,73.063779,0,ISL-0061,islamabad,synthetic
+SCH-0021,Govt. College Saidpur #169 #21,higher,33.713305,72.984585,0,ISL-0169,islamabad,synthetic
+SCH-0022,Govt. Primary School G-11 #108 #22,primary,33.649965,73.017124,0,ISL-0108,islamabad,synthetic
+SCH-0023,Govt. High School I-10 #113 #23,secondary,33.637373,72.978831,0,ISL-0113,islamabad,synthetic
+SCH-0024,Govt. High School F-10 #42 #24,secondary,33.621116,73.130544,0,ISL-0042,islamabad,synthetic
+SCH-0025,Govt. College I-8 #153 #25,higher,33.750685,73.052923,0,ISL-0153,islamabad,synthetic
+SCH-0026,Govt. High School E-11 #123 #26,secondary,33.68552,73.148968,0,ISL-0123,islamabad,synthetic
+SCH-0027,Govt. High School E-11 #123 #27,secondary,33.679102,73.146553,0,ISL-0123,islamabad,synthetic
+SCH-0028,Govt. Primary School Saidpur #169 #28,primary,33.709973,72.989018,0,ISL-0169,islamabad,synthetic
+SCH-0029,Govt. High School Blue Area #3 #29,secondary,33.692286,72.92379,0,ISL-0003,islamabad,synthetic
+SCH-0030,Govt. High School I-8 #7 #30,secondary,33.644016,72.964975,0,ISL-0007,islamabad,synthetic
+SCH-0031,University Campus G-11 #92 #31,university,33.699604,72.972648,0,ISL-0092,islamabad,synthetic
+SCH-0032,Govt. Primary School I-10 #168 #32,primary,33.677242,73.039387,0,ISL-0168,islamabad,synthetic
+SCH-0033,Govt. High School Blue Area #61 #33,secondary,33.644201,73.06403,0,ISL-0061,islamabad,synthetic
+SCH-0034,Govt. College G-11 #69 #34,higher,33.740146,72.996963,0,ISL-0069,islamabad,synthetic
+SCH-0035,University Campus E-11 #19 #35,university,33.59591,73.017248,0,ISL-0019,islamabad,synthetic
+SCH-0036,Govt. High School Tarnol #35 #36,secondary,33.669833,72.950551,0,ISL-0035,islamabad,synthetic
+SCH-0037,Govt. Primary School E-11 #123 #37,primary,33.682648,73.150289,0,ISL-0123,islamabad,synthetic
+SCH-0038,Govt. College F-7 #180 #38,higher,33.688964,72.939932,0,ISL-0180,islamabad,synthetic
+SCH-0039,University Campus I-8 #58 #39,university,33.603538,73.011292,0,ISL-0058,islamabad,synthetic
+SCH-0040,Govt. College Koral #174 #40,higher,33.593838,73.080197,0,ISL-0174,islamabad,synthetic
+SCH-0041,Govt. High School Margalla Town #71 #41,secondary,33.624025,73.108987,0,ISL-0071,islamabad,synthetic
+SCH-0042,Govt. High School G-11 #108 #42,secondary,33.649549,73.015197,0,ISL-0108,islamabad,synthetic
+SCH-0043,University Campus G-11 #69 #43,university,33.736118,72.996043,0,ISL-0069,islamabad,synthetic
+SCH-0044,University Campus Koral #176 #44,university,33.629058,73.067493,0,ISL-0176,islamabad,synthetic
+SCH-0045,Govt. Primary School G-11 #108 #45,primary,33.649901,73.015996,0,ISL-0108,islamabad,synthetic
+SCH-0046,Govt. Primary School E-11 #19 #46,primary,33.597415,73.020952,0,ISL-0019,islamabad,synthetic
+SCH-0047,University Campus G-11 #172 #47,university,33.693605,73.131471,0,ISL-0172,islamabad,synthetic
+SCH-0048,University Campus I-8 #88 #48,university,33.618583,73.068325,0,ISL-0088,islamabad,synthetic
+SCH-0049,Govt. High School G-11 #132 #49,secondary,33.710941,72.96757,0,ISL-0132,islamabad,synthetic
+SCH-0050,Govt. Primary School F-10 #13 #50,primary,33.615811,73.122389,0,ISL-0013,islamabad,synthetic
+SCH-0051,Govt. Primary School Margalla Town #160 #51,primary,33.738966,73.026322,0,ISL-0160,islamabad,synthetic
+SCH-0052,University Campus Saidpur #169 #52,university,33.71233,72.986341,0,ISL-0169,islamabad,synthetic
+SCH-0053,Govt. High School Koral #43 #53,secondary,33.709225,72.980384,0,ISL-0043,islamabad,synthetic
+SCH-0054,Govt. College F-10 #30 #54,higher,33.728285,73.027475,0,ISL-0030,islamabad,synthetic
+SCH-0055,Govt. College F-10 #127 #55,higher,33.715702,73.01146,0,ISL-0127,islamabad,synthetic
+SCH-0056,Govt. Primary School F-10 #42 #56,primary,33.620812,73.135924,0,ISL-0042,islamabad,synthetic
+SCH-0057,Govt. Primary School Tarnol #86 #57,primary,33.714789,73.023295,0,ISL-0086,islamabad,synthetic
+SCH-0058,Govt. High School Margalla Town #141 #58,secondary,33.643782,73.002959,0,ISL-0141,islamabad,synthetic
+SCH-0059,Govt. High School Koral #176 #59,secondary,33.627428,73.070789,0,ISL-0176,islamabad,synthetic
+SCH-0060,Govt. College E-11 #19 #60,higher,33.597506,73.018115,0,ISL-0019,islamabad,synthetic
+SCH-0061,Govt. High School Saidpur #79 #61,secondary,33.705888,73.05432,0,ISL-0079,islamabad,synthetic
+SCH-0062,Govt. College Koral #43 #62,higher,33.710204,72.983031,0,ISL-0043,islamabad,synthetic
+SCH-0063,Govt. College F-10 #30 #63,higher,33.729225,73.030465,0,ISL-0030,islamabad,synthetic
+SCH-0064,Govt. High School Saidpur #52 #64,secondary,33.780158,73.062635,0,ISL-0052,islamabad,synthetic
+SCH-0065,Govt. Primary School Blue Area #3 #65,primary,33.694635,72.921518,0,ISL-0003,islamabad,synthetic
+SCH-0066,Govt. College Margalla Town #91 #66,higher,33.786233,73.028094,0,ISL-0091,islamabad,synthetic
+SCH-0067,Govt. College G-10 #55 #67,higher,33.640611,73.122535,0,ISL-0055,islamabad,synthetic
+SCH-0068,Govt. College I-8 #153 #68,higher,33.749623,73.058167,0,ISL-0153,islamabad,synthetic
+SCH-0069,University Campus Margalla Town #57 #69,university,33.747553,73.018681,0,ISL-0057,islamabad,synthetic
+SCH-0070,University Campus F-7 #94 #70,university,33.688964,72.94432,0,ISL-0094,islamabad,synthetic
+SCH-0071,Govt. College Blue Area #135 #71,higher,33.728034,73.086306,0,ISL-0135,islamabad,synthetic
+SCH-0072,Govt. College Koral #34 #72,higher,33.681716,73.098746,0,ISL-0034,islamabad,synthetic
+SCH-0073,Govt. High School I-8 #31 #73,secondary,33.62409,73.074147,0,ISL-0031,islamabad,synthetic
+SCH-0074,University Campus Blue Area #135 #74,university,33.730582,73.090542,0,ISL-0135,islamabad,synthetic
+SCH-0075,Govt. High School Koral #176 #75,secondary,33.630341,73.072084,0,ISL-0176,islamabad,synthetic
+SCH-0076,University Campus I-8 #14 #76,university,33.748014,73.119426,0,ISL-0014,islamabad,synthetic
+SCH-0077,Govt. College F-10 #127 #77,higher,33.710185,73.015989,0,ISL-0127,islamabad,synthetic
+SCH-0078,Govt. College Saidpur #158 #78,higher,33.736,73.104293,0,ISL-0158,islamabad,synthetic
+SCH-0079,Govt. Primary School I-8 #38 #79,primary,33.637373,73.107648,0,ISL-0038,islamabad,synthetic
+SCH-0080,Govt. High School F-10 #42 #80,secondary,33.624707,73.130119,0,ISL-0042,islamabad,synthetic
+SCH-0081,Govt. Primary School I-10 #113 #81,primary,33.63656,72.983672,0,ISL-0113,islamabad,synthetic
+SCH-0082,University Campus I-10 #20 #82,university,33.702313,72.983544,0,ISL-0020,islamabad,synthetic
+SCH-0083,Govt. College I-10 #36 #83,higher,33.674564,72.937189,0,ISL-0036,islamabad,synthetic
+SCH-0084,Govt. High School Tarnol #35 #84,secondary,33.672655,72.950265,0,ISL-0035,islamabad,synthetic
+SCH-0085,Govt. High School E-11 #117 #85,secondary,33.695606,73.174857,0,ISL-0117,islamabad,synthetic
+SCH-0086,Govt. High School Koral #50 #86,secondary,33.634102,73.007404,0,ISL-0050,islamabad,synthetic
+SCH-0087,University Campus I-8 #38 #87,university,33.632974,73.112806,0,ISL-0038,islamabad,synthetic
+SCH-0088,Govt. High School G-10 #55 #88,secondary,33.633779,73.117097,0,ISL-0055,islamabad,synthetic
+SCH-0089,Govt. Primary School Saidpur #111 #89,primary,33.719855,73.071963,0,ISL-0111,islamabad,synthetic
+SCH-0090,Govt. Primary School G-11 #39 #90,primary,33.731587,73.045754,0,ISL-0039,islamabad,synthetic
+SCH-0091,Govt. College Koral #174 #91,higher,33.595736,73.080286,0,ISL-0174,islamabad,synthetic
+SCH-0092,Govt. High School G-10 #130 #92,secondary,33.737004,73.093529,0,ISL-0130,islamabad,synthetic
+SCH-0093,University Campus G-10 #103 #93,university,33.688236,72.933634,0,ISL-0103,islamabad,synthetic
+SCH-0094,University Campus Saidpur #128 #94,university,33.664901,73.101538,0,ISL-0128,islamabad,synthetic
+SCH-0095,Govt. College Tarnol #59 #95,higher,33.679752,72.921887,0,ISL-0059,islamabad,synthetic
+SCH-0096,University Campus G-10 #130 #96,university,33.735671,73.08886,0,ISL-0130,islamabad,synthetic
+SCH-0097,Govt. College E-11 #154 #97,higher,33.71372,73.061765,0,ISL-0154,islamabad,synthetic
+SCH-0098,Govt. Primary School Tarnol #72 #98,primary,33.66605,73.0163,0,ISL-0072,islamabad,synthetic
+SCH-0099,Govt. Primary School I-8 #38 #99,primary,33.632533,73.110021,0,ISL-0038,islamabad,synthetic
+SCH-0100,Govt. Primary School Tarnol #56 #100,primary,33.726754,73.144586,0,ISL-0056,islamabad,synthetic
+SCH-0101,Govt. College Shah Jamal #150 #1,higher,30.235634,71.541519,43,MUL-0150,multan,synthetic
+SCH-0102,Govt. Primary School Multan Cantt #136 #2,primary,30.158726,71.512089,43,MUL-0136,multan,synthetic
+SCH-0103,Govt. Primary School Khanewal Road #18 #3,primary,30.134796,71.594531,43,MUL-0018,multan,synthetic
+SCH-0104,Govt. High School Khanewal Road #53 #4,secondary,30.185653,71.451366,43,MUL-0053,multan,synthetic
+SCH-0105,Govt. Primary School Bosan Road #192 #5,primary,30.248251,71.445109,43,MUL-0192,multan,synthetic
+SCH-0106,Govt. Primary School Shah Jamal #150 #6,primary,30.234827,71.545715,43,MUL-0150,multan,synthetic
+SCH-0107,Govt. College Bosan Road #79 #7,higher,30.239111,71.430015,43,MUL-0079,multan,synthetic
+SCH-0108,Govt. Primary School New Multan #31 #8,primary,30.249035,71.437799,43,MUL-0031,multan,synthetic
+SCH-0109,University Campus Multan Cantt #133 #9,university,30.173293,71.5123,43,MUL-0133,multan,synthetic
+SCH-0110,Govt. Primary School Kot Addu Road #50 #10,primary,30.097174,71.445041,43,MUL-0050,multan,synthetic
+SCH-0111,University Campus New Multan #129 #11,university,30.24588,71.463702,43,MUL-0129,multan,synthetic
+SCH-0112,Govt. High School Gulgasht #135 #12,secondary,30.187342,71.621244,43,MUL-0135,multan,synthetic
+SCH-0113,University Campus Vehari Road #161 #13,university,30.220895,71.546241,43,MUL-0161,multan,synthetic
+SCH-0114,University Campus Gulgasht #166 #14,university,30.094966,71.407056,43,MUL-0166,multan,synthetic
+SCH-0115,Govt. High School Multan Cantt #99 #15,secondary,30.122411,71.435147,43,MUL-0099,multan,synthetic
+SCH-0116,Govt. Primary School Gulgasht #56 #16,primary,30.250452,71.580017,43,MUL-0056,multan,synthetic
+SCH-0117,Govt. High School Khanewal Road #8 #17,secondary,30.161769,71.39665,43,MUL-0008,multan,synthetic
+SCH-0118,Govt. College Bosan Road #98 #18,higher,30.159857,71.517825,43,MUL-0098,multan,synthetic
+SCH-0119,Govt. High School Gulgasht #37 #19,secondary,30.193278,71.421252,43,MUL-0037,multan,synthetic
+SCH-0120,Govt. High School Vehari Road #4 #20,secondary,30.107152,71.535172,43,MUL-0004,multan,synthetic
+SCH-0121,University Campus Gulgasht #73 #21,university,30.106974,71.582241,43,MUL-0073,multan,synthetic
+SCH-0122,Govt. Primary School Vehari Road #180 #22,primary,30.171728,71.597908,43,MUL-0180,multan,synthetic
+SCH-0123,University Campus Bosan Road #60 #23,university,30.111685,71.497824,43,MUL-0060,multan,synthetic
+SCH-0124,Govt. High School Shah Jamal #107 #24,secondary,30.062811,71.57944,43,MUL-0107,multan,synthetic
+SCH-0125,University Campus Multan Cantt #142 #25,university,30.153048,71.510385,43,MUL-0142,multan,synthetic
+SCH-0126,Govt. High School Gulgasht #73 #26,secondary,30.107213,71.585586,43,MUL-0073,multan,synthetic
+SCH-0127,Govt. Primary School Khanewal Road #53 #27,primary,30.190267,71.457363,43,MUL-0053,multan,synthetic
+SCH-0128,Govt. College Multan Cantt #196 #28,higher,30.051933,71.524135,43,MUL-0196,multan,synthetic
+SCH-0129,Govt. High School Vehari Road #4 #29,secondary,30.099288,71.534899,43,MUL-0004,multan,synthetic
+SCH-0130,University Campus New Multan #2 #30,university,30.044328,71.50911,43,MUL-0002,multan,synthetic
+SCH-0131,Govt. High School Vehari Road #124 #31,secondary,30.268669,71.465761,43,MUL-0124,multan,synthetic
+SCH-0132,University Campus Shah Jamal #141 #32,university,30.161534,71.433546,43,MUL-0141,multan,synthetic
+SCH-0133,Govt. College New Multan #149 #33,higher,30.201363,71.576437,43,MUL-0149,multan,synthetic
+SCH-0134,University Campus Multan Cantt #196 #34,university,30.050481,71.525016,43,MUL-0196,multan,synthetic
+SCH-0135,Govt. High School Kot Addu Road #20 #35,secondary,30.168049,71.544468,43,MUL-0020,multan,synthetic
+SCH-0136,Govt. High School Gulgasht #147 #36,secondary,30.242819,71.446359,43,MUL-0147,multan,synthetic
+SCH-0137,Govt. Primary School Vehari Road #118 #37,primary,30.158427,71.671933,43,MUL-0118,multan,synthetic
+SCH-0138,University Campus Shah Jamal #25 #38,university,30.233793,71.429883,43,MUL-0025,multan,synthetic
+SCH-0139,University Campus Shah Jamal #25 #39,university,30.233062,71.431023,43,MUL-0025,multan,synthetic
+SCH-0140,Govt. Primary School Multan Cantt #174 #40,primary,30.161751,71.529613,43,MUL-0174,multan,synthetic
+SCH-0141,University Campus Multan Cantt #49 #41,university,30.191,71.43938,43,MUL-0049,multan,synthetic
+SCH-0142,University Campus Khanewal Road #82 #42,university,30.064406,71.538096,43,MUL-0082,multan,synthetic
+SCH-0143,Govt. Primary School Vehari Road #4 #43,primary,30.100811,71.536776,43,MUL-0004,multan,synthetic
+SCH-0144,Govt. College Vehari Road #29 #44,higher,30.155311,71.651083,43,MUL-0029,multan,synthetic
+SCH-0145,Govt. High School Shah Jamal #173 #45,secondary,30.10198,71.486081,43,MUL-0173,multan,synthetic
+SCH-0146,Govt. High School Multan Cantt #160 #46,secondary,30.103965,71.569859,43,MUL-0160,multan,synthetic
+SCH-0147,Govt. Primary School New Multan #149 #47,primary,30.201004,71.572424,43,MUL-0149,multan,synthetic
+SCH-0148,Govt. High School Vehari Road #29 #48,secondary,30.159638,71.64742,43,MUL-0029,multan,synthetic
+SCH-0149,Govt. Primary School New Multan #149 #49,primary,30.203073,71.576666,43,MUL-0149,multan,synthetic
+SCH-0150,Govt. Primary School Shah Jamal #150 #50,primary,30.233597,71.546258,43,MUL-0150,multan,synthetic
+SCH-0151,Govt. Primary School Gulgasht #135 #51,primary,30.185143,71.616323,43,MUL-0135,multan,synthetic
+SCH-0152,Govt. College Khanewal Road #148 #52,higher,30.171556,71.401046,43,MUL-0148,multan,synthetic
+SCH-0153,Govt. High School Multan Cantt #87 #53,secondary,30.237853,71.525343,43,MUL-0087,multan,synthetic
+SCH-0154,Govt. College Multan Cantt #7 #54,higher,30.11094,71.616012,43,MUL-0007,multan,synthetic
+SCH-0155,University Campus Shah Jamal #187 #55,university,30.207211,71.429579,43,MUL-0187,multan,synthetic
+SCH-0156,University Campus Shah Jamal #187 #56,university,30.208956,71.431792,43,MUL-0187,multan,synthetic
+SCH-0157,Govt. High School Khanewal Road #100 #57,secondary,30.24935,71.604777,43,MUL-0100,multan,synthetic
+SCH-0158,University Campus Bosan Road #6 #58,university,30.230672,71.41214,43,MUL-0006,multan,synthetic
+SCH-0159,Govt. High School Khanewal Road #105 #59,secondary,30.266965,71.526609,43,MUL-0105,multan,synthetic
+SCH-0160,Govt. High School New Multan #30 #60,secondary,30.124883,71.409923,43,MUL-0030,multan,synthetic
+SCH-0161,Govt. Primary School New Multan #128 #61,primary,30.249061,71.488299,43,MUL-0128,multan,synthetic
+SCH-0162,Govt. High School Gulgasht #177 #62,secondary,30.106708,71.649046,43,MUL-0177,multan,synthetic
+SCH-0163,University Campus Gulgasht #69 #63,university,30.196991,71.524383,43,MUL-0069,multan,synthetic
+SCH-0164,Govt. College Khanewal Road #82 #64,higher,30.060236,71.532502,43,MUL-0082,multan,synthetic
+SCH-0165,Govt. High School Gulgasht #147 #65,secondary,30.241052,71.445046,43,MUL-0147,multan,synthetic
+SCH-0166,Govt. High School Gulgasht #166 #66,secondary,30.092713,71.407738,43,MUL-0166,multan,synthetic
+SCH-0167,University Campus Vehari Road #88 #67,university,30.24464,71.489925,43,MUL-0088,multan,synthetic
+SCH-0168,Govt. Primary School New Multan #31 #68,primary,30.255193,71.433401,43,MUL-0031,multan,synthetic
+SCH-0169,Govt. High School Gulgasht #178 #69,secondary,30.148302,71.496678,43,MUL-0178,multan,synthetic
+SCH-0170,Govt. College Gulgasht #37 #70,higher,30.191801,71.422706,43,MUL-0037,multan,synthetic
+SCH-0171,Govt. High School Kot Addu Road #137 #71,secondary,30.207464,71.503435,43,MUL-0137,multan,synthetic
+SCH-0172,Govt. High School Shah Jamal #186 #72,secondary,30.144904,71.482762,43,MUL-0186,multan,synthetic
+SCH-0173,Govt. College Khanewal Road #18 #73,higher,30.138035,71.592181,43,MUL-0018,multan,synthetic
+SCH-0174,Govt. High School Gulgasht #163 #74,secondary,30.157987,71.66119,43,MUL-0163,multan,synthetic
+SCH-0175,Govt. Primary School Kot Addu Road #101 #75,primary,30.142172,71.582104,43,MUL-0101,multan,synthetic
+SCH-0176,University Campus Kot Addu Road #65 #76,university,30.240565,71.473236,43,MUL-0065,multan,synthetic
+SCH-0177,Govt. College Khanewal Road #148 #77,higher,30.173896,71.402226,43,MUL-0148,multan,synthetic
+SCH-0178,Govt. Primary School Vehari Road #179 #78,primary,30.234233,71.448064,43,MUL-0179,multan,synthetic
+SCH-0179,Govt. Primary School Bosan Road #184 #79,primary,30.126388,71.465295,43,MUL-0184,multan,synthetic
+SCH-0180,Govt. High School Khanewal Road #148 #80,secondary,30.172519,71.402879,43,MUL-0148,multan,synthetic
+SCH-0181,University Campus Multan Cantt #49 #81,university,30.192179,71.437812,43,MUL-0049,multan,synthetic
+SCH-0182,Govt. Primary School Vehari Road #118 #82,primary,30.162346,71.665582,43,MUL-0118,multan,synthetic
+SCH-0183,University Campus Shah Jamal #36 #83,university,30.208883,71.542808,43,MUL-0036,multan,synthetic
+SCH-0184,Govt. Primary School Kot Addu Road #188 #84,primary,30.127803,71.537996,43,MUL-0188,multan,synthetic
+SCH-0185,Govt. Primary School Multan Cantt #117 #85,primary,30.206218,71.43326,43,MUL-0117,multan,synthetic
+SCH-0186,Govt. High School Shah Jamal #25 #86,secondary,30.230188,71.431533,43,MUL-0025,multan,synthetic
+SCH-0187,Govt. College Vehari Road #4 #87,higher,30.102713,71.534752,43,MUL-0004,multan,synthetic
+SCH-0188,Govt. High School Gulgasht #69 #88,secondary,30.198711,71.529951,43,MUL-0069,multan,synthetic
+SCH-0189,University Campus Bosan Road #192 #89,university,30.246546,71.442308,43,MUL-0192,multan,synthetic
+SCH-0190,Govt. Primary School Gulgasht #37 #90,primary,30.191751,71.422418,43,MUL-0037,multan,synthetic
+SCH-0191,University Campus Bosan Road #6 #91,university,30.227239,71.414584,43,MUL-0006,multan,synthetic
+SCH-0192,Govt. Primary School Gulgasht #84 #92,primary,30.262759,71.486475,43,MUL-0084,multan,synthetic
+SCH-0193,Govt. Primary School Kot Addu Road #188 #93,primary,30.125565,71.539282,43,MUL-0188,multan,synthetic
+SCH-0194,Govt. High School New Multan #145 #94,secondary,30.218736,71.407566,43,MUL-0145,multan,synthetic
+SCH-0195,Govt. High School Gulgasht #84 #95,secondary,30.264448,71.482273,43,MUL-0084,multan,synthetic
+SCH-0196,Govt. College Shah Jamal #95 #96,higher,30.238523,71.514009,43,MUL-0095,multan,synthetic
+SCH-0197,Govt. College Khanewal Road #74 #97,higher,30.22785,71.602345,43,MUL-0074,multan,synthetic
+SCH-0198,University Campus Gulgasht #37 #98,university,30.188508,71.424467,43,MUL-0037,multan,synthetic
+SCH-0199,Govt. High School Bosan Road #104 #99,secondary,30.183264,71.491277,43,MUL-0104,multan,synthetic
+SCH-0200,Govt. Primary School New Multan #62 #100,primary,30.279268,71.546735,43,MUL-0062,multan,synthetic
+SCH-0201,Govt. College Gulgasht #37 #101,higher,30.188275,71.417802,43,MUL-0037,multan,synthetic
+SCH-0202,Govt. Primary School Khanewal Road #82 #102,primary,30.059997,71.537521,43,MUL-0082,multan,synthetic
+SCH-0203,Govt. High School Multan Cantt #94 #103,secondary,30.203946,71.579202,43,MUL-0094,multan,synthetic
+SCH-0204,Govt. College Kot Addu Road #50 #104,higher,30.097272,71.451864,43,MUL-0050,multan,synthetic
+SCH-0205,Govt. High School Khanewal Road #18 #105,secondary,30.138074,71.59548,43,MUL-0018,multan,synthetic
+SCH-0206,Govt. High School Gulgasht #83 #106,secondary,30.184863,71.404964,43,MUL-0083,multan,synthetic
+SCH-0207,Govt. Primary School Vehari Road #124 #107,primary,30.264068,71.463694,43,MUL-0124,multan,synthetic
+SCH-0208,University Campus Shah Jamal #141 #108,university,30.158506,71.434951,43,MUL-0141,multan,synthetic
+SCH-0209,Govt. High School Khanewal Road #54 #109,secondary,30.114603,71.54359,43,MUL-0054,multan,synthetic
+SCH-0210,Govt. Primary School Bosan Road #6 #110,primary,30.226924,71.413094,43,MUL-0006,multan,synthetic
+SCH-0211,Govt. Primary School Gulgasht #83 #111,primary,30.186951,71.406206,43,MUL-0083,multan,synthetic
+SCH-0212,Govt. High School DG Khan Road #128 #1,secondary,30.159911,71.205044,44,MUZ-0128,muzaffargarh,synthetic
+SCH-0213,University Campus Khanpur #45 #2,university,30.06492,71.11086,44,MUZ-0045,muzaffargarh,synthetic
+SCH-0214,Govt. High School Jatoi #78 #3,secondary,30.061896,71.211368,44,MUZ-0078,muzaffargarh,synthetic
+SCH-0215,Govt. Primary School DG Khan Road #144 #4,primary,30.000929,71.153856,44,MUZ-0144,muzaffargarh,synthetic
+SCH-0216,Govt. Primary School Sheikh Wasil #33 #5,primary,30.135832,71.264744,44,MUZ-0033,muzaffargarh,synthetic
+SCH-0217,Govt. College Shah Jamal #71 #6,higher,30.103998,71.280243,44,MUZ-0071,muzaffargarh,synthetic
+SCH-0218,University Campus Multan Road #127 #7,university,30.081604,71.183847,44,MUZ-0127,muzaffargarh,synthetic
+SCH-0219,Govt. College Shah Jamal #93 #8,higher,30.057368,71.195357,44,MUZ-0093,muzaffargarh,synthetic
+SCH-0220,University Campus Khanpur #56 #9,university,30.074598,71.225079,44,MUZ-0056,muzaffargarh,synthetic
+SCH-0221,Govt. High School Kot Addu Road #138 #10,secondary,30.077407,71.102292,44,MUZ-0138,muzaffargarh,synthetic
+SCH-0222,Govt. College Shah Jamal #38 #11,higher,30.001277,71.170521,44,MUZ-0038,muzaffargarh,synthetic
+SCH-0223,Govt. College Jatoi #156 #12,higher,30.037869,71.126197,44,MUZ-0156,muzaffargarh,synthetic
+SCH-0224,University Campus Alipur #121 #13,university,30.117896,71.161771,44,MUZ-0121,muzaffargarh,synthetic
+SCH-0225,Govt. College Khanpur #56 #14,higher,30.072275,71.225967,44,MUZ-0056,muzaffargarh,synthetic
+SCH-0226,University Campus Alipur #130 #15,university,30.055625,71.297174,44,MUZ-0130,muzaffargarh,synthetic
+SCH-0227,Govt. College Multan Road #83 #16,higher,30.064181,71.123653,44,MUZ-0083,muzaffargarh,synthetic
+SCH-0228,Govt. High School Kot Addu Road #118 #17,secondary,30.050736,71.259872,44,MUZ-0118,muzaffargarh,synthetic
+SCH-0229,University Campus Khanpur #76 #18,university,30.047415,71.201188,44,MUZ-0076,muzaffargarh,synthetic
+SCH-0230,Govt. Primary School Sheikh Wasil #87 #19,primary,30.097545,71.093023,44,MUZ-0087,muzaffargarh,synthetic
+SCH-0231,Govt. Primary School Khanpur #79 #20,primary,30.041865,71.168496,44,MUZ-0079,muzaffargarh,synthetic
+SCH-0232,Govt. Primary School Alipur #7 #21,primary,30.00072,71.133387,44,MUZ-0007,muzaffargarh,synthetic
+SCH-0233,Govt. High School Shah Jamal #108 #22,secondary,30.154151,71.167897,44,MUZ-0108,muzaffargarh,synthetic
+SCH-0234,University Campus Jatoi #78 #23,university,30.059197,71.209576,44,MUZ-0078,muzaffargarh,synthetic
+SCH-0235,Govt. College Jatoi #152 #24,higher,30.148988,71.178012,44,MUZ-0152,muzaffargarh,synthetic
+SCH-0236,Govt. Primary School DG Khan Road #14 #25,primary,30.11192,71.108845,44,MUZ-0014,muzaffargarh,synthetic
+SCH-0237,Govt. Primary School Shah Jamal #96 #26,primary,30.050759,71.187126,44,MUZ-0096,muzaffargarh,synthetic
+SCH-0238,Govt. Primary School DG Khan Road #14 #27,primary,30.112943,71.109925,44,MUZ-0014,muzaffargarh,synthetic
+SCH-0239,Govt. Primary School Khanpur #56 #28,primary,30.068987,71.224314,44,MUZ-0056,muzaffargarh,synthetic
+SCH-0240,University Campus Khanpur #56 #29,university,30.070618,71.223352,44,MUZ-0056,muzaffargarh,synthetic
+SCH-0241,Govt. High School Kot Addu Road #118 #30,secondary,30.049135,71.261983,44,MUZ-0118,muzaffargarh,synthetic
+SCH-0242,Govt. College Shah Jamal #126 #31,higher,30.031123,71.24224,44,MUZ-0126,muzaffargarh,synthetic
+SCH-0243,Govt. Primary School Sheikh Wasil #35 #32,primary,30.078591,71.199856,44,MUZ-0035,muzaffargarh,synthetic
+SCH-0244,Govt. High School Khanpur #147 #33,secondary,30.002712,71.159393,44,MUZ-0147,muzaffargarh,synthetic
+SCH-0245,Govt. High School Shah Jamal #112 #34,secondary,30.125763,71.20558,44,MUZ-0112,muzaffargarh,synthetic
+SCH-0246,Govt. College Multan Road #122 #35,higher,30.072939,71.195748,44,MUZ-0122,muzaffargarh,synthetic
+SCH-0247,Govt. High School DG Khan Road #114 #36,secondary,30.146642,71.22846,44,MUZ-0114,muzaffargarh,synthetic
+SCH-0248,Govt. Primary School DG Khan Road #14 #37,primary,30.114683,71.106687,44,MUZ-0014,muzaffargarh,synthetic
+SCH-0249,Govt. Primary School DG Khan Road #8 #38,primary,30.082803,71.249277,44,MUZ-0008,muzaffargarh,synthetic
+SCH-0250,Govt. College Sheikh Wasil #33 #39,higher,30.132623,71.262302,44,MUZ-0033,muzaffargarh,synthetic
+SCH-0251,University Campus Jatoi #135 #40,university,30.069194,71.146469,44,MUZ-0135,muzaffargarh,synthetic
+SCH-0252,Govt. High School Kot Addu Road #95 #41,secondary,30.057852,71.160913,44,MUZ-0095,muzaffargarh,synthetic
+SCH-0253,University Campus Sheikh Wasil #87 #42,university,30.093939,71.094368,44,MUZ-0087,muzaffargarh,synthetic
+SCH-0254,Govt. Primary School Sheikh Wasil #87 #43,primary,30.098594,71.093893,44,MUZ-0087,muzaffargarh,synthetic
+SCH-0255,Govt. High School Multan Road #122 #44,secondary,30.071339,71.196206,44,MUZ-0122,muzaffargarh,synthetic
+SCH-0256,University Campus Khanpur #66 #45,university,30.003242,71.166339,44,MUZ-0066,muzaffargarh,synthetic
+SCH-0257,University Campus Khanpur #141 #46,university,29.987463,71.191497,44,MUZ-0141,muzaffargarh,synthetic
+SCH-0258,University Campus Alipur #100 #47,university,30.038037,71.264042,44,MUZ-0100,muzaffargarh,synthetic
+SCH-0259,Govt. Primary School Shah Jamal #126 #48,primary,30.030987,71.239033,44,MUZ-0126,muzaffargarh,synthetic
+SCH-0260,Govt. Primary School Alipur #61 #49,primary,30.106582,71.205841,44,MUZ-0061,muzaffargarh,synthetic
+SCH-0261,Govt. Primary School Kot Addu Road #72 #50,primary,30.091411,71.168058,44,MUZ-0072,muzaffargarh,synthetic
+SCH-0262,Govt. High School Kot Addu Road #158 #51,secondary,30.011193,71.193327,44,MUZ-0158,muzaffargarh,synthetic
+SCH-0263,Govt. Primary School Shah Jamal #108 #52,primary,30.155434,71.165969,44,MUZ-0108,muzaffargarh,synthetic
+SCH-0264,Govt. Primary School Khanpur #56 #53,primary,30.071045,71.224667,44,MUZ-0056,muzaffargarh,synthetic
+SCH-0265,Govt. College Jatoi #135 #54,higher,30.073495,71.141719,44,MUZ-0135,muzaffargarh,synthetic
+SCH-0266,Govt. High School DG Khan Road #114 #55,secondary,30.143615,71.229355,44,MUZ-0114,muzaffargarh,synthetic
+SCH-0267,Govt. High School Alipur #18 #56,secondary,30.067501,71.123881,44,MUZ-0018,muzaffargarh,synthetic
+SCH-0268,University Campus Alipur #61 #57,university,30.100055,71.203102,44,MUZ-0061,muzaffargarh,synthetic
+SCH-0269,Govt. Primary School Alipur #18 #58,primary,30.070664,71.122177,44,MUZ-0018,muzaffargarh,synthetic
+SCH-0270,Govt. College Khanpur #56 #59,higher,30.071144,71.223028,44,MUZ-0056,muzaffargarh,synthetic
+SCH-0271,Govt. High School Shah Jamal #108 #60,secondary,30.15907,71.164726,44,MUZ-0108,muzaffargarh,synthetic
+SCH-0272,Govt. High School Alipur #130 #61,secondary,30.057878,71.295209,44,MUZ-0130,muzaffargarh,synthetic
+SCH-0273,Govt. High School Kot Addu Road #22 #62,secondary,30.094417,71.22226,44,MUZ-0022,muzaffargarh,synthetic
+SCH-0274,Govt. Primary School Jatoi #37 #63,primary,30.11577,71.160587,44,MUZ-0037,muzaffargarh,synthetic
+SCH-0275,University Campus Jatoi #46 #64,university,29.986492,71.231047,44,MUZ-0046,muzaffargarh,synthetic
+SCH-0276,Govt. Primary School Sheikh Wasil #110 #65,primary,30.003502,71.239593,44,MUZ-0110,muzaffargarh,synthetic
+SCH-0277,University Campus Jatoi #55 #66,university,30.160078,71.170374,44,MUZ-0055,muzaffargarh,synthetic
+SCH-0278,University Campus Shah Jamal #137 #67,university,30.112278,71.124213,44,MUZ-0137,muzaffargarh,synthetic
+SCH-0279,Govt. High School Shah Jamal #137 #68,secondary,30.112856,71.124568,44,MUZ-0137,muzaffargarh,synthetic
+SCH-0280,Govt. High School Alipur #61 #69,secondary,30.099802,71.203637,44,MUZ-0061,muzaffargarh,synthetic
+SCH-0281,Govt. Primary School Khanpur #84 #70,primary,30.138302,71.159654,44,MUZ-0084,muzaffargarh,synthetic
+SCH-0282,Govt. Primary School Shah Jamal #42 #71,primary,30.028053,71.131301,44,MUZ-0042,muzaffargarh,synthetic
+SCH-0283,Govt. Primary School Shah Jamal #71 #72,primary,30.104327,71.277434,44,MUZ-0071,muzaffargarh,synthetic
+SCH-0284,Govt. Primary School Shah Jamal #108 #73,primary,30.15236,71.162748,44,MUZ-0108,muzaffargarh,synthetic
+SCH-0285,University Campus Shah Jamal #112 #74,university,30.118731,71.205252,44,MUZ-0112,muzaffargarh,synthetic
+SCH-0286,Govt. Primary School Jatoi #134 #75,primary,30.078867,71.294551,44,MUZ-0134,muzaffargarh,synthetic
+SCH-0287,Govt. High School Multan Road #80 #76,secondary,30.11371,71.230194,44,MUZ-0080,muzaffargarh,synthetic
+SCH-0288,Govt. Primary School Sheikh Wasil #159 #77,primary,30.137736,71.232859,44,MUZ-0159,muzaffargarh,synthetic
+SCH-0289,Govt. High School Kot Addu Road #118 #78,secondary,30.044045,71.256672,44,MUZ-0118,muzaffargarh,synthetic
+SCH-0290,Govt. College DG Khan Road #14 #79,higher,30.1174,71.109782,44,MUZ-0014,muzaffargarh,synthetic
+SCH-0291,University Campus Alipur #7 #80,university,30.004255,71.130849,44,MUZ-0007,muzaffargarh,synthetic
+SCH-0292,Govt. High School Sheikh Wasil #87 #81,secondary,30.09097,71.099879,44,MUZ-0087,muzaffargarh,synthetic
+SCH-0293,Govt. Primary School Jatoi #140 #82,primary,30.083447,71.116736,44,MUZ-0140,muzaffargarh,synthetic
+SCH-0294,Govt. College Shah Jamal #117 #83,higher,30.033904,71.217969,44,MUZ-0117,muzaffargarh,synthetic
+SCH-0295,Govt. High School Alipur #100 #84,secondary,30.034112,71.260862,44,MUZ-0100,muzaffargarh,synthetic
+SCH-0296,Govt. High School Alipur #130 #85,secondary,30.055782,71.296457,44,MUZ-0130,muzaffargarh,synthetic
+SCH-0297,Govt. Primary School Jatoi #140 #86,primary,30.090111,71.11611,44,MUZ-0140,muzaffargarh,synthetic
+SCH-0298,Govt. High School DG Khan Road #106 #87,secondary,30.133189,71.197666,44,MUZ-0106,muzaffargarh,synthetic
+SCH-0299,University Campus DG Khan Road #14 #88,university,30.117223,71.105035,44,MUZ-0014,muzaffargarh,synthetic
+SCH-0300,Govt. College Multan Road #98 #89,higher,30.067961,71.265061,44,MUZ-0098,muzaffargarh,synthetic

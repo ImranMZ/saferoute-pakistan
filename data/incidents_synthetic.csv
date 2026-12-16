@@ -1,133 +1,136 @@
 incident_id,neighborhood_id,city,source,source_url,category,severity,lat,lng,occurred_at,verified,title,data_source
-INC-0001,ISL-0004,islamabad,synthetic,,Theft,2,33.701452,73.017074,2026-09-14 09:00:00,false,Simulated theft incident in Saidpur #4 (SYNTHETIC - not a real report),synthetic
-INC-0002,ISL-0016,islamabad,synthetic,,Assault,3,33.653765,73.049055,2026-09-24 05:00:00,false,Simulated assault incident in G-10 #16 (SYNTHETIC - not a real report),synthetic
-INC-0003,ISL-0016,islamabad,synthetic,,Assault,3,33.654097,73.051722,2026-11-23 14:00:00,false,Simulated assault incident in G-10 #16 (SYNTHETIC - not a real report),synthetic
-INC-0004,ISL-0016,islamabad,synthetic,,Robbery,4,33.655888,73.051708,2026-12-05 16:00:00,false,Simulated robbery incident in G-10 #16 (SYNTHETIC - not a real report),synthetic
-INC-0005,ISL-0022,islamabad,synthetic,,Robbery,4,33.698208,73.08519,2026-11-13 10:00:00,false,Simulated robbery incident in E-11 #22 (SYNTHETIC - not a real report),synthetic
-INC-0006,ISL-0022,islamabad,synthetic,,Robbery,4,33.696021,73.088389,2026-10-12 15:00:00,false,Simulated robbery incident in E-11 #22 (SYNTHETIC - not a real report),synthetic
-INC-0007,ISL-0022,islamabad,synthetic,,Robbery,4,33.693646,73.084029,2026-10-23 06:00:00,false,Simulated robbery incident in E-11 #22 (SYNTHETIC - not a real report),synthetic
-INC-0008,ISL-0023,islamabad,synthetic,,Theft,2,33.593017,73.012317,2026-11-05 05:00:00,false,Simulated theft incident in Bhara Kahu #23 (SYNTHETIC - not a real report),synthetic
-INC-0009,ISL-0028,islamabad,synthetic,,Robbery,4,33.606283,73.004396,2026-10-28 23:00:00,false,Simulated robbery incident in Bari Imam #28 (SYNTHETIC - not a real report),synthetic
-INC-0010,ISL-0031,islamabad,synthetic,,Robbery,4,33.764909,73.040418,2026-11-25 03:00:00,false,Simulated robbery incident in E-11 #31 (SYNTHETIC - not a real report),synthetic
-INC-0011,ISL-0032,islamabad,synthetic,,Theft,2,33.654545,73.036157,2026-11-13 22:00:00,false,Simulated theft incident in Bhara Kahu #32 (SYNTHETIC - not a real report),synthetic
-INC-0012,ISL-0032,islamabad,synthetic,,Assault,3,33.652519,73.035291,2026-11-29 17:00:00,false,Simulated assault incident in Bhara Kahu #32 (SYNTHETIC - not a real report),synthetic
-INC-0013,ISL-0032,islamabad,synthetic,,Assault,3,33.653014,73.032511,2026-12-03 10:00:00,false,Simulated assault incident in Bhara Kahu #32 (SYNTHETIC - not a real report),synthetic
-INC-0014,ISL-0038,islamabad,synthetic,,Assault,3,33.69598,72.988607,2026-10-21 22:00:00,false,Simulated assault incident in I-8 #38 (SYNTHETIC - not a real report),synthetic
-INC-0015,ISL-0043,islamabad,synthetic,,Robbery,4,33.671069,73.020021,2026-10-01 05:00:00,false,Simulated robbery incident in Koral #43 (SYNTHETIC - not a real report),synthetic
-INC-0016,ISL-0045,islamabad,synthetic,,Robbery,4,33.630945,73.025089,2026-10-18 20:00:00,false,Simulated robbery incident in G-9 #45 (SYNTHETIC - not a real report),synthetic
-INC-0017,ISL-0045,islamabad,synthetic,,Assault,3,33.627093,73.030039,2026-11-06 20:00:00,false,Simulated assault incident in G-9 #45 (SYNTHETIC - not a real report),synthetic
-INC-0018,ISL-0045,islamabad,synthetic,,Theft,2,33.629678,73.030489,2026-11-26 19:00:00,false,Simulated theft incident in G-9 #45 (SYNTHETIC - not a real report),synthetic
-INC-0019,ISL-0051,islamabad,synthetic,,Theft,2,33.592768,73.045825,2026-11-14 14:00:00,false,Simulated theft incident in Bhara Kahu #51 (SYNTHETIC - not a real report),synthetic
-INC-0020,ISL-0051,islamabad,synthetic,,Theft,2,33.598412,73.045945,2026-11-08 21:00:00,false,Simulated theft incident in Bhara Kahu #51 (SYNTHETIC - not a real report),synthetic
-INC-0021,ISL-0054,islamabad,synthetic,,Assault,3,33.697886,73.020395,2026-09-12 20:00:00,false,Simulated assault incident in Saidpur #54 (SYNTHETIC - not a real report),synthetic
-INC-0022,ISL-0054,islamabad,synthetic,,Robbery,4,33.699384,73.024183,2026-10-24 02:00:00,false,Simulated robbery incident in Saidpur #54 (SYNTHETIC - not a real report),synthetic
-INC-0023,ISL-0054,islamabad,synthetic,,Robbery,4,33.699553,73.019604,2026-10-17 18:00:00,false,Simulated robbery incident in Saidpur #54 (SYNTHETIC - not a real report),synthetic
-INC-0024,ISL-0055,islamabad,synthetic,,Theft,2,33.679601,73.0556,2026-11-29 20:00:00,false,Simulated theft incident in Blue Area #55 (SYNTHETIC - not a real report),synthetic
-INC-0025,ISL-0055,islamabad,synthetic,,Assault,3,33.679998,73.056477,2026-11-15 21:00:00,false,Simulated assault incident in Blue Area #55 (SYNTHETIC - not a real report),synthetic
-INC-0026,ISL-0060,islamabad,synthetic,,Assault,3,33.688799,73.064058,2026-10-07 22:00:00,false,Simulated assault incident in I-10 #60 (SYNTHETIC - not a real report),synthetic
-INC-0027,ISL-0067,islamabad,synthetic,,Assault,3,33.742954,73.062117,2026-09-20 19:00:00,false,Simulated assault incident in Blue Area #67 (SYNTHETIC - not a real report),synthetic
-INC-0028,ISL-0077,islamabad,synthetic,,Other,2,33.623217,72.98611,2026-10-15 10:00:00,false,Simulated other incident in G-11 #77 (SYNTHETIC - not a real report),synthetic
-INC-0029,ISL-0078,islamabad,synthetic,,Robbery,4,33.682475,73.049021,2026-09-18 00:00:00,false,Simulated robbery incident in F-11 #78 (SYNTHETIC - not a real report),synthetic
-INC-0030,ISL-0078,islamabad,synthetic,,Robbery,4,33.679646,73.049734,2026-11-20 21:00:00,false,Simulated robbery incident in F-11 #78 (SYNTHETIC - not a real report),synthetic
-INC-0031,ISL-0096,islamabad,synthetic,,Robbery,4,33.659592,73.117531,2026-11-12 10:00:00,false,Simulated robbery incident in I-10 #96 (SYNTHETIC - not a real report),synthetic
-INC-0032,ISL-0098,islamabad,synthetic,,Theft,2,33.691003,73.023569,2026-11-05 14:00:00,false,Simulated theft incident in Tarnol #98 (SYNTHETIC - not a real report),synthetic
-INC-0033,ISL-0098,islamabad,synthetic,,Robbery,4,33.693458,73.022499,2026-10-21 22:00:00,false,Simulated robbery incident in Tarnol #98 (SYNTHETIC - not a real report),synthetic
-INC-0034,ISL-0100,islamabad,synthetic,,Robbery,4,33.739031,73.052824,2026-10-12 22:00:00,false,Simulated robbery incident in G-9 #100 (SYNTHETIC - not a real report),synthetic
-INC-0035,ISL-0114,islamabad,synthetic,,Theft,2,33.758837,73.031351,2026-10-14 18:00:00,false,Simulated theft incident in Saidpur #114 (SYNTHETIC - not a real report),synthetic
-INC-0036,ISL-0130,islamabad,synthetic,,Theft,2,33.737476,73.021175,2026-10-06 09:00:00,false,Simulated theft incident in G-9 #130 (SYNTHETIC - not a real report),synthetic
-INC-0037,ISL-0143,islamabad,synthetic,,Assault,3,33.633325,72.956245,2026-12-06 00:00:00,false,Simulated assault incident in G-9 #143 (SYNTHETIC - not a real report),synthetic
-INC-0038,ISL-0148,islamabad,synthetic,,Assault,3,33.638141,72.949204,2026-09-26 18:00:00,false,Simulated assault incident in Koral #148 (SYNTHETIC - not a real report),synthetic
-INC-0039,ISL-0148,islamabad,synthetic,,Assault,3,33.64224,72.952572,2026-10-25 18:00:00,false,Simulated assault incident in Koral #148 (SYNTHETIC - not a real report),synthetic
-INC-0040,ISL-0154,islamabad,synthetic,,Other,2,33.742606,73.129194,2026-09-29 19:00:00,false,Simulated other incident in Bhara Kahu #154 (SYNTHETIC - not a real report),synthetic
-INC-0041,ISL-0164,islamabad,synthetic,,Robbery,4,33.694448,72.996096,2026-09-29 02:00:00,false,Simulated robbery incident in Tarnol #164 (SYNTHETIC - not a real report),synthetic
-INC-0042,ISL-0167,islamabad,synthetic,,Robbery,4,33.59758,73.089382,2026-10-05 22:00:00,false,Simulated robbery incident in Bhara Kahu #167 (SYNTHETIC - not a real report),synthetic
-INC-0043,ISL-0168,islamabad,synthetic,,Robbery,4,33.708404,72.963131,2026-11-20 20:00:00,false,Simulated robbery incident in Blue Area #168 (SYNTHETIC - not a real report),synthetic
-INC-0044,ISL-0175,islamabad,synthetic,,Other,2,33.719567,73.069196,2026-11-04 12:00:00,false,Simulated other incident in G-11 #175 (SYNTHETIC - not a real report),synthetic
-INC-0045,ISL-0177,islamabad,synthetic,,Other,2,33.698408,73.089739,2026-11-12 00:00:00,false,Simulated other incident in F-10 #177 (SYNTHETIC - not a real report),synthetic
-INC-0046,ISL-0179,islamabad,synthetic,,Other,2,33.712823,73.042651,2026-10-13 22:00:00,false,Simulated other incident in G-9 #179 (SYNTHETIC - not a real report),synthetic
-INC-0047,MUL-0184,multan,synthetic,,Theft,2,30.084173,71.486813,2026-12-08 07:00:00,false,Simulated theft incident in Qasim Bela #4 (SYNTHETIC - not a real report),synthetic
-INC-0048,MUL-0185,multan,synthetic,,Robbery,4,30.21672,71.488803,2026-10-06 20:00:00,false,Simulated robbery incident in Gulshan Market #5 (SYNTHETIC - not a real report),synthetic
-INC-0049,MUL-0191,multan,synthetic,,Assault,3,30.106898,71.43225,2026-10-16 18:00:00,false,Simulated assault incident in Shalimar Colony #11 (SYNTHETIC - not a real report),synthetic
-INC-0050,MUL-0191,multan,synthetic,,Robbery,4,30.106799,71.428645,2026-12-03 14:00:00,false,Simulated robbery incident in Shalimar Colony #11 (SYNTHETIC - not a real report),synthetic
-INC-0051,MUL-0191,multan,synthetic,,Robbery,4,30.106025,71.426504,2026-10-14 18:00:00,false,Simulated robbery incident in Shalimar Colony #11 (SYNTHETIC - not a real report),synthetic
-INC-0052,MUL-0199,multan,synthetic,,Robbery,4,30.22678,71.624888,2026-10-17 23:00:00,false,Simulated robbery incident in Cantt #19 (SYNTHETIC - not a real report),synthetic
-INC-0053,MUL-0203,multan,synthetic,,Robbery,4,30.178347,71.654441,2026-12-03 05:00:00,false,Simulated robbery incident in Qasim Bela #23 (SYNTHETIC - not a real report),synthetic
-INC-0054,MUL-0227,multan,synthetic,,Robbery,4,30.139997,71.51655,2026-09-13 07:00:00,false,Simulated robbery incident in Bosan Town #47 (SYNTHETIC - not a real report),synthetic
-INC-0055,MUL-0228,multan,synthetic,,Robbery,4,30.208978,71.431848,2026-10-07 09:00:00,false,Simulated robbery incident in Nawan Shehr #48 (SYNTHETIC - not a real report),synthetic
-INC-0056,MUL-0234,multan,synthetic,,Assault,3,30.17009,71.585086,2026-11-21 10:00:00,false,Simulated assault incident in Gulshan Market #54 (SYNTHETIC - not a real report),synthetic
-INC-0057,MUL-0243,multan,synthetic,,Other,2,30.189483,71.583779,2026-10-18 10:00:00,false,Simulated other incident in Shalimar Colony #63 (SYNTHETIC - not a real report),synthetic
-INC-0058,MUL-0252,multan,synthetic,,Robbery,4,30.05465,71.535518,2026-11-21 19:00:00,false,Simulated robbery incident in Shah Rukn-e-Alam #72 (SYNTHETIC - not a real report),synthetic
-INC-0059,MUL-0252,multan,synthetic,,Assault,3,30.055746,71.532861,2026-10-21 08:00:00,false,Simulated assault incident in Shah Rukn-e-Alam #72 (SYNTHETIC - not a real report),synthetic
-INC-0060,MUL-0252,multan,synthetic,,Theft,2,30.054241,71.532783,2026-10-07 11:00:00,false,Simulated theft incident in Shah Rukn-e-Alam #72 (SYNTHETIC - not a real report),synthetic
-INC-0061,MUL-0270,multan,synthetic,,Robbery,4,30.187589,71.490516,2026-09-21 15:00:00,false,Simulated robbery incident in Gulshan Market #90 (SYNTHETIC - not a real report),synthetic
-INC-0062,MUL-0270,multan,synthetic,,Assault,3,30.183138,71.485981,2026-10-10 20:00:00,false,Simulated assault incident in Gulshan Market #90 (SYNTHETIC - not a real report),synthetic
-INC-0063,MUL-0271,multan,synthetic,,Other,2,30.153052,71.637497,2026-10-17 14:00:00,false,Simulated other incident in Qasim Bela #91 (SYNTHETIC - not a real report),synthetic
-INC-0064,MUL-0273,multan,synthetic,,Assault,3,30.205332,71.635083,2026-10-14 02:00:00,false,Simulated assault incident in New Multan #93 (SYNTHETIC - not a real report),synthetic
-INC-0065,MUL-0273,multan,synthetic,,Assault,3,30.203328,71.63746,2026-09-17 20:00:00,false,Simulated assault incident in New Multan #93 (SYNTHETIC - not a real report),synthetic
-INC-0066,MUL-0273,multan,synthetic,,Robbery,4,30.206629,71.636309,2026-09-12 20:00:00,false,Simulated robbery incident in New Multan #93 (SYNTHETIC - not a real report),synthetic
-INC-0067,MUL-0277,multan,synthetic,,Robbery,4,30.162611,71.523373,2026-09-12 18:00:00,false,Simulated robbery incident in Cantt #97 (SYNTHETIC - not a real report),synthetic
-INC-0068,MUL-0281,multan,synthetic,,Assault,3,30.241335,71.506634,2026-10-17 00:00:00,false,Simulated assault incident in Shah Shams #101 (SYNTHETIC - not a real report),synthetic
-INC-0069,MUL-0283,multan,synthetic,,Theft,2,30.151996,71.488507,2026-10-19 08:00:00,false,Simulated theft incident in New Multan #103 (SYNTHETIC - not a real report),synthetic
-INC-0070,MUL-0284,multan,synthetic,,Robbery,4,30.146035,71.556134,2026-10-08 22:00:00,false,Simulated robbery incident in Cantt #104 (SYNTHETIC - not a real report),synthetic
-INC-0071,MUL-0292,multan,synthetic,,Robbery,4,30.211526,71.54752,2026-11-04 21:00:00,false,Simulated robbery incident in Shah Shams #112 (SYNTHETIC - not a real report),synthetic
-INC-0072,MUL-0294,multan,synthetic,,Robbery,4,30.16797,71.465449,2026-10-16 21:00:00,false,Simulated robbery incident in Mumtazabad #114 (SYNTHETIC - not a real report),synthetic
-INC-0073,MUL-0320,multan,synthetic,,Theft,2,30.051703,71.46635,2026-09-18 03:00:00,false,Simulated theft incident in Gulgasht #140 (SYNTHETIC - not a real report),synthetic
-INC-0074,MUL-0322,multan,synthetic,,Other,2,30.106368,71.515148,2026-09-29 18:00:00,false,Simulated other incident in Bosan Town #142 (SYNTHETIC - not a real report),synthetic
-INC-0075,MUL-0326,multan,synthetic,,Assault,3,30.21336,71.608477,2026-11-19 02:00:00,false,Simulated assault incident in Qasim Bela #146 (SYNTHETIC - not a real report),synthetic
-INC-0076,MUL-0326,multan,synthetic,,Assault,3,30.211691,71.607983,2026-10-24 10:00:00,false,Simulated assault incident in Qasim Bela #146 (SYNTHETIC - not a real report),synthetic
-INC-0077,MUL-0327,multan,synthetic,,Theft,2,30.223103,71.47874,2026-10-10 05:00:00,false,Simulated theft incident in Wapda Town #147 (SYNTHETIC - not a real report),synthetic
-INC-0078,MUL-0329,multan,synthetic,,Assault,3,30.154387,71.532395,2026-10-23 02:00:00,false,Simulated assault incident in Nawan Shehr #149 (SYNTHETIC - not a real report),synthetic
-INC-0079,MUL-0332,multan,synthetic,,Murder,5,30.11494,71.535548,2026-09-15 19:00:00,false,Simulated murder incident in New Multan #152 (SYNTHETIC - not a real report),synthetic
-INC-0080,MUL-0333,multan,synthetic,,Theft,2,30.116939,71.468133,2026-09-22 19:00:00,false,Simulated theft incident in Shah Shams #153 (SYNTHETIC - not a real report),synthetic
-INC-0081,MUL-0352,multan,synthetic,,Assault,3,30.116317,71.527758,2026-11-17 11:00:00,false,Simulated assault incident in Makhdoom Rasheed #172 (SYNTHETIC - not a real report),synthetic
-INC-0082,MUL-0352,multan,synthetic,,Robbery,4,30.115327,71.527775,2026-11-15 20:00:00,false,Simulated robbery incident in Makhdoom Rasheed #172 (SYNTHETIC - not a real report),synthetic
-INC-0083,MUL-0353,multan,synthetic,,Assault,3,30.168471,71.546153,2026-11-27 00:00:00,false,Simulated assault incident in Gulshan Market #173 (SYNTHETIC - not a real report),synthetic
-INC-0084,MUL-0357,multan,synthetic,,Robbery,4,30.138297,71.483552,2026-10-30 05:00:00,false,Simulated robbery incident in Sher Shah #177 (SYNTHETIC - not a real report),synthetic
-INC-0085,MUL-0357,multan,synthetic,,Robbery,4,30.141241,71.48396,2026-10-11 10:00:00,false,Simulated robbery incident in Sher Shah #177 (SYNTHETIC - not a real report),synthetic
-INC-0086,MUL-0358,multan,synthetic,,Robbery,4,30.069416,71.433196,2026-09-17 18:00:00,false,Simulated robbery incident in Shah Rukn-e-Alam #178 (SYNTHETIC - not a real report),synthetic
-INC-0087,MUL-0372,multan,synthetic,,Theft,2,30.097489,71.50423,2026-11-01 22:00:00,false,Simulated theft incident in Gulgasht #192 (SYNTHETIC - not a real report),synthetic
-INC-0088,MUZ-0386,muzaffargarh,synthetic,,Assault,3,30.070894,71.156933,2026-12-07 10:00:00,false,Simulated assault incident in Jatoi Town #6 (SYNTHETIC - not a real report),synthetic
-INC-0089,MUZ-0389,muzaffargarh,synthetic,,Assault,3,30.073664,71.235889,2026-11-03 20:00:00,false,Simulated assault incident in Kot Addu Road #9 (SYNTHETIC - not a real report),synthetic
-INC-0090,MUZ-0392,muzaffargarh,synthetic,,Theft,2,30.01594,71.169959,2026-09-25 15:00:00,false,Simulated theft incident in Jatoi Town #12 (SYNTHETIC - not a real report),synthetic
-INC-0091,MUZ-0392,muzaffargarh,synthetic,,Murder,5,30.015762,71.171987,2026-10-31 21:00:00,false,Simulated murder incident in Jatoi Town #12 (SYNTHETIC - not a real report),synthetic
-INC-0092,MUZ-0398,muzaffargarh,synthetic,,Robbery,4,30.074794,71.145845,2026-10-25 19:00:00,false,Simulated robbery incident in Dera Din Panah #18 (SYNTHETIC - not a real report),synthetic
-INC-0093,MUZ-0411,muzaffargarh,synthetic,,Murder,5,30.01902,71.201506,2026-12-10 10:00:00,false,Simulated murder incident in Dera Din Panah #31 (SYNTHETIC - not a real report),synthetic
-INC-0094,MUZ-0415,muzaffargarh,synthetic,,Murder,5,30.067697,71.183935,2026-09-16 19:00:00,false,Simulated murder incident in Rangpur #35 (SYNTHETIC - not a real report),synthetic
-INC-0095,MUZ-0415,muzaffargarh,synthetic,,Other,2,30.069398,71.180828,2026-10-08 11:00:00,false,Simulated other incident in Rangpur #35 (SYNTHETIC - not a real report),synthetic
-INC-0096,MUZ-0419,muzaffargarh,synthetic,,Theft,2,30.096583,71.224106,2026-10-10 14:00:00,false,Simulated theft incident in Jatoi Town #39 (SYNTHETIC - not a real report),synthetic
-INC-0097,MUZ-0420,muzaffargarh,synthetic,,Assault,3,30.029326,71.210198,2026-09-27 16:00:00,false,Simulated assault incident in Dera Din Panah #40 (SYNTHETIC - not a real report),synthetic
-INC-0098,MUZ-0420,muzaffargarh,synthetic,,Robbery,4,30.030782,71.208985,2026-12-01 18:00:00,false,Simulated robbery incident in Dera Din Panah #40 (SYNTHETIC - not a real report),synthetic
-INC-0099,MUZ-0421,muzaffargarh,synthetic,,Other,2,30.096794,71.136788,2026-11-03 01:00:00,false,Simulated other incident in Rangpur #41 (SYNTHETIC - not a real report),synthetic
-INC-0100,MUZ-0435,muzaffargarh,synthetic,,Theft,2,30.101837,71.203417,2026-09-15 23:00:00,false,Simulated theft incident in Shah Jamal #55 (SYNTHETIC - not a real report),synthetic
-INC-0101,MUZ-0440,muzaffargarh,synthetic,,Robbery,4,30.118242,71.225161,2026-11-14 19:00:00,false,Simulated robbery incident in Rangpur #60 (SYNTHETIC - not a real report),synthetic
-INC-0102,MUZ-0440,muzaffargarh,synthetic,,Other,2,30.121595,71.221834,2026-11-04 03:00:00,false,Simulated other incident in Rangpur #60 (SYNTHETIC - not a real report),synthetic
-INC-0103,MUZ-0446,muzaffargarh,synthetic,,Theft,2,30.069217,71.170852,2026-12-02 21:00:00,false,Simulated theft incident in Dera Din Panah #66 (SYNTHETIC - not a real report),synthetic
-INC-0104,MUZ-0455,muzaffargarh,synthetic,,Other,2,30.066487,71.259171,2026-11-15 18:00:00,false,Simulated other incident in Qasba Colony #75 (SYNTHETIC - not a real report),synthetic
-INC-0105,MUZ-0455,muzaffargarh,synthetic,,Robbery,4,30.069199,71.260399,2026-09-21 12:00:00,false,Simulated robbery incident in Qasba Colony #75 (SYNTHETIC - not a real report),synthetic
-INC-0106,MUZ-0470,muzaffargarh,synthetic,,Robbery,4,30.090432,71.194039,2026-09-14 04:00:00,false,Simulated robbery incident in Rangpur #90 (SYNTHETIC - not a real report),synthetic
-INC-0107,MUZ-0470,muzaffargarh,synthetic,,Theft,2,30.08526,71.197045,2026-10-08 01:00:00,false,Simulated theft incident in Rangpur #90 (SYNTHETIC - not a real report),synthetic
-INC-0108,MUZ-0476,muzaffargarh,synthetic,,Robbery,4,30.05376,71.110704,2026-10-09 22:00:00,false,Simulated robbery incident in Qasba Colony #96 (SYNTHETIC - not a real report),synthetic
-INC-0109,MUZ-0476,muzaffargarh,synthetic,,Murder,5,30.054755,71.111205,2026-11-21 15:00:00,false,Simulated murder incident in Qasba Colony #96 (SYNTHETIC - not a real report),synthetic
-INC-0110,MUZ-0476,muzaffargarh,synthetic,,Assault,3,30.054014,71.106483,2026-11-05 21:00:00,false,Simulated assault incident in Qasba Colony #96 (SYNTHETIC - not a real report),synthetic
-INC-0111,MUZ-0478,muzaffargarh,synthetic,,Robbery,4,30.051101,71.210687,2026-09-17 20:00:00,false,Simulated robbery incident in Rangpur #98 (SYNTHETIC - not a real report),synthetic
-INC-0112,MUZ-0493,muzaffargarh,synthetic,,Robbery,4,30.077894,71.131636,2026-09-14 19:00:00,false,Simulated robbery incident in Kot Addu Road #113 (SYNTHETIC - not a real report),synthetic
-INC-0113,MUZ-0500,muzaffargarh,synthetic,,Other,2,30.114559,71.271441,2026-10-03 18:00:00,false,Simulated other incident in Qasba Colony #120 (SYNTHETIC - not a real report),synthetic
-INC-0114,MUZ-0500,muzaffargarh,synthetic,,Assault,3,30.116795,71.267713,2026-11-04 22:00:00,false,Simulated assault incident in Qasba Colony #120 (SYNTHETIC - not a real report),synthetic
-INC-0115,MUZ-0500,muzaffargarh,synthetic,,Robbery,4,30.117797,71.26779,2026-10-19 21:00:00,false,Simulated robbery incident in Qasba Colony #120 (SYNTHETIC - not a real report),synthetic
-INC-0116,MUZ-0506,muzaffargarh,synthetic,,Robbery,4,30.075811,71.0996,2026-11-25 20:00:00,false,Simulated robbery incident in Jatoi Road #126 (SYNTHETIC - not a real report),synthetic
-INC-0117,MUZ-0509,muzaffargarh,synthetic,,Assault,3,30.018504,71.157028,2026-11-30 12:00:00,false,Simulated assault incident in Dera Din Panah #129 (SYNTHETIC - not a real report),synthetic
-INC-0118,MUZ-0512,muzaffargarh,synthetic,,Theft,2,30.097621,71.265343,2026-09-30 09:00:00,false,Simulated theft incident in Jatoi Road #132 (SYNTHETIC - not a real report),synthetic
-INC-0119,MUZ-0512,muzaffargarh,synthetic,,Assault,3,30.09497,71.268753,2026-09-19 22:00:00,false,Simulated assault incident in Jatoi Road #132 (SYNTHETIC - not a real report),synthetic
-INC-0120,MUZ-0516,muzaffargarh,synthetic,,Other,2,30.079245,71.130981,2026-11-07 00:00:00,false,Simulated other incident in Shah Jamal #136 (SYNTHETIC - not a real report),synthetic
-INC-0121,MUZ-0516,muzaffargarh,synthetic,,Assault,3,30.077407,71.129707,2026-10-11 23:00:00,false,Simulated assault incident in Shah Jamal #136 (SYNTHETIC - not a real report),synthetic
-INC-0122,MUZ-0522,muzaffargarh,synthetic,,Theft,2,30.120467,71.216921,2026-10-18 21:00:00,false,Simulated theft incident in Sanawan #142 (SYNTHETIC - not a real report),synthetic
-INC-0123,MUZ-0522,muzaffargarh,synthetic,,Other,2,30.122515,71.219861,2026-09-27 22:00:00,false,Simulated other incident in Sanawan #142 (SYNTHETIC - not a real report),synthetic
-INC-0124,MUZ-0525,muzaffargarh,synthetic,,Theft,2,29.995463,71.238736,2026-10-27 14:00:00,false,Simulated theft incident in Chowk Sarwar #145 (SYNTHETIC - not a real report),synthetic
-INC-0125,MUZ-0525,muzaffargarh,synthetic,,Theft,2,29.995139,71.240198,2026-11-21 02:00:00,false,Simulated theft incident in Chowk Sarwar #145 (SYNTHETIC - not a real report),synthetic
-INC-0126,MUZ-0527,muzaffargarh,synthetic,,Murder,5,30.004704,71.251375,2026-11-05 16:00:00,false,Simulated murder incident in Qasba Colony #147 (SYNTHETIC - not a real report),synthetic
-INC-0127,MUZ-0527,muzaffargarh,synthetic,,Theft,2,30.001302,71.250914,2026-11-18 20:00:00,false,Simulated theft incident in Qasba Colony #147 (SYNTHETIC - not a real report),synthetic
-INC-0128,MUZ-0529,muzaffargarh,synthetic,,Theft,2,30.115993,71.173428,2026-10-01 14:00:00,false,Simulated theft incident in Seetpur #149 (SYNTHETIC - not a real report),synthetic
-INC-0129,MUZ-0529,muzaffargarh,synthetic,,Robbery,4,30.11865,71.168127,2026-12-01 17:00:00,false,Simulated robbery incident in Seetpur #149 (SYNTHETIC - not a real report),synthetic
-INC-0130,MUZ-0531,muzaffargarh,synthetic,,Murder,5,30.06724,71.2091,2026-11-16 19:00:00,false,Simulated murder incident in Shah Jamal #151 (SYNTHETIC - not a real report),synthetic
-INC-0131,MUZ-0531,muzaffargarh,synthetic,,Other,2,30.072612,71.211745,2026-09-19 01:00:00,false,Simulated other incident in Shah Jamal #151 (SYNTHETIC - not a real report),synthetic
-INC-0132,MUZ-0534,muzaffargarh,synthetic,,Assault,3,30.057989,71.181224,2026-09-15 21:00:00,false,Simulated assault incident in Kot Addu Road #154 (SYNTHETIC - not a real report),synthetic
+INC-0001,ISL-0063,islamabad,synthetic,,theft,5,33.750977,73.032287,2026-11-13 01:20:00,false,Simulated theft incident in G-11 #63 (SYNTHETIC - not a real report),synthetic
+INC-0002,ISL-0058,islamabad,synthetic,,other,4,33.606045,73.010361,2026-10-27 06:44:00,false,Simulated other incident in I-8 #58 (SYNTHETIC - not a real report),synthetic
+INC-0003,ISL-0061,islamabad,synthetic,,theft,3,33.643925,73.059619,2026-12-05 20:57:00,false,Simulated theft incident in Blue Area #61 (SYNTHETIC - not a real report),synthetic
+INC-0004,ISL-0088,islamabad,synthetic,,theft,2,33.623173,73.068107,2026-10-22 19:28:00,false,Simulated theft incident in I-8 #88 (SYNTHETIC - not a real report),synthetic
+INC-0005,ISL-0165,islamabad,synthetic,,murder,3,33.689167,73.170844,2026-11-28 16:43:00,false,Simulated murder incident in Margalla Town #165 (SYNTHETIC - not a real report),synthetic
+INC-0006,ISL-0072,islamabad,synthetic,,robbery,3,33.663759,73.016459,2026-11-16 11:34:00,false,Simulated robbery incident in Tarnol #72 (SYNTHETIC - not a real report),synthetic
+INC-0007,ISL-0017,islamabad,synthetic,,robbery,2,33.689641,73.004718,2026-09-18 16:41:00,false,Simulated robbery incident in F-7 #17 (SYNTHETIC - not a real report),synthetic
+INC-0008,ISL-0059,islamabad,synthetic,,other,1,33.677578,72.92578,2026-09-18 21:12:00,false,Simulated other incident in Tarnol #59 (SYNTHETIC - not a real report),synthetic
+INC-0009,ISL-0084,islamabad,synthetic,,assault,4,33.768575,73.05812,2026-11-19 14:38:00,false,Simulated assault incident in I-10 #84 (SYNTHETIC - not a real report),synthetic
+INC-0010,ISL-0116,islamabad,synthetic,,assault,3,33.754441,73.099558,2026-09-30 18:14:00,false,Simulated assault incident in Koral #116 (SYNTHETIC - not a real report),synthetic
+INC-0011,ISL-0092,islamabad,synthetic,,assault,2,33.698575,72.970686,2026-11-03 11:30:00,false,Simulated assault incident in G-11 #92 (SYNTHETIC - not a real report),synthetic
+INC-0012,ISL-0109,islamabad,synthetic,,theft,2,33.642745,72.940446,2026-10-20 15:52:00,false,Simulated theft incident in Koral #109 (SYNTHETIC - not a real report),synthetic
+INC-0013,ISL-0157,islamabad,synthetic,,robbery,3,33.616469,73.028881,2026-11-14 08:32:00,false,Simulated robbery incident in Blue Area #157 (SYNTHETIC - not a real report),synthetic
+INC-0014,ISL-0150,islamabad,synthetic,,other,4,33.742315,72.980096,2026-10-02 13:38:00,false,Simulated other incident in Tarnol #150 (SYNTHETIC - not a real report),synthetic
+INC-0015,ISL-0060,islamabad,synthetic,,robbery,2,33.598428,72.982328,2026-11-22 14:49:00,false,Simulated robbery incident in Blue Area #60 (SYNTHETIC - not a real report),synthetic
+INC-0016,ISL-0145,islamabad,synthetic,,theft,2,33.66117,73.166278,2026-10-29 12:58:00,false,Simulated theft incident in Margalla Town #145 (SYNTHETIC - not a real report),synthetic
+INC-0017,ISL-0059,islamabad,synthetic,,robbery,5,33.68113,72.922074,2026-10-30 11:54:00,false,Simulated robbery incident in Tarnol #59 (SYNTHETIC - not a real report),synthetic
+INC-0018,ISL-0089,islamabad,synthetic,,assault,4,33.704167,72.924697,2026-10-13 10:37:00,false,Simulated assault incident in G-10 #89 (SYNTHETIC - not a real report),synthetic
+INC-0019,ISL-0054,islamabad,synthetic,,robbery,1,33.772278,72.986181,2026-11-11 20:45:00,false,Simulated robbery incident in I-10 #54 (SYNTHETIC - not a real report),synthetic
+INC-0020,ISL-0089,islamabad,synthetic,,theft,4,33.705472,72.927892,2026-11-20 18:18:00,false,Simulated theft incident in G-10 #89 (SYNTHETIC - not a real report),synthetic
+INC-0021,ISL-0069,islamabad,synthetic,,theft,3,33.739003,72.996614,2026-11-29 22:07:00,false,Simulated theft incident in G-11 #69 (SYNTHETIC - not a real report),synthetic
+INC-0022,ISL-0004,islamabad,synthetic,,other,5,33.604743,73.087043,2026-09-21 22:32:00,false,Simulated other incident in I-8 #4 (SYNTHETIC - not a real report),synthetic
+INC-0023,ISL-0019,islamabad,synthetic,,assault,3,33.601575,73.018837,2026-09-24 22:14:00,false,Simulated assault incident in E-11 #19 (SYNTHETIC - not a real report),synthetic
+INC-0024,ISL-0171,islamabad,synthetic,,assault,2,33.596099,73.009824,2026-09-19 20:45:00,false,Simulated assault incident in E-11 #171 (SYNTHETIC - not a real report),synthetic
+INC-0025,ISL-0178,islamabad,synthetic,,assault,2,33.688981,73.077978,2026-09-15 15:47:00,false,Simulated assault incident in I-10 #178 (SYNTHETIC - not a real report),synthetic
+INC-0026,ISL-0138,islamabad,synthetic,,assault,2,33.712586,73.124909,2026-10-12 19:12:00,false,Simulated assault incident in I-8 #138 (SYNTHETIC - not a real report),synthetic
+INC-0027,ISL-0109,islamabad,synthetic,,other,2,33.646971,72.941365,2026-09-15 19:36:00,false,Simulated other incident in Koral #109 (SYNTHETIC - not a real report),synthetic
+INC-0028,ISL-0030,islamabad,synthetic,,assault,4,33.726571,73.031089,2026-10-30 07:28:00,false,Simulated assault incident in F-10 #30 (SYNTHETIC - not a real report),synthetic
+INC-0029,ISL-0107,islamabad,synthetic,,assault,2,33.596294,73.115062,2026-09-12 22:08:00,false,Simulated assault incident in G-11 #107 (SYNTHETIC - not a real report),synthetic
+INC-0030,ISL-0072,islamabad,synthetic,,robbery,2,33.667265,73.015658,2026-09-16 22:08:00,false,Simulated robbery incident in Tarnol #72 (SYNTHETIC - not a real report),synthetic
+INC-0031,ISL-0175,islamabad,synthetic,,theft,2,33.604504,73.100747,2026-11-29 09:37:00,false,Simulated theft incident in G-10 #175 (SYNTHETIC - not a real report),synthetic
+INC-0032,ISL-0113,islamabad,synthetic,,other,1,33.636017,72.981242,2026-11-04 18:31:00,false,Simulated other incident in I-10 #113 (SYNTHETIC - not a real report),synthetic
+INC-0033,ISL-0122,islamabad,synthetic,,other,4,33.618975,73.071932,2026-10-23 19:09:00,false,Simulated other incident in Margalla Town #122 (SYNTHETIC - not a real report),synthetic
+INC-0034,ISL-0031,islamabad,synthetic,,robbery,1,33.626389,73.077043,2026-10-03 00:13:00,false,Simulated robbery incident in I-8 #31 (SYNTHETIC - not a real report),synthetic
+INC-0035,ISL-0118,islamabad,synthetic,,robbery,4,33.737228,73.094645,2026-10-28 14:27:00,false,Simulated robbery incident in I-8 #118 (SYNTHETIC - not a real report),synthetic
+INC-0036,ISL-0014,islamabad,synthetic,,robbery,5,33.742852,73.115608,2026-11-13 13:48:00,false,Simulated robbery incident in I-8 #14 (SYNTHETIC - not a real report),synthetic
+INC-0037,ISL-0150,islamabad,synthetic,,theft,3,33.742217,72.979882,2026-12-03 12:24:00,false,Simulated theft incident in Tarnol #150 (SYNTHETIC - not a real report),synthetic
+INC-0038,ISL-0150,islamabad,synthetic,,theft,3,33.739487,72.981185,2026-11-13 19:43:00,false,Simulated theft incident in Tarnol #150 (SYNTHETIC - not a real report),synthetic
+INC-0039,ISL-0024,islamabad,synthetic,,robbery,5,33.703081,72.973635,2026-10-09 01:59:00,false,Simulated robbery incident in G-11 #24 (SYNTHETIC - not a real report),synthetic
+INC-0040,ISL-0083,islamabad,synthetic,,murder,2,33.619565,72.97286,2026-10-24 06:21:00,false,Simulated murder incident in E-11 #83 (SYNTHETIC - not a real report),synthetic
+INC-0041,ISL-0070,islamabad,synthetic,,theft,2,33.774073,73.026176,2026-10-14 22:56:00,false,Simulated theft incident in I-10 #70 (SYNTHETIC - not a real report),synthetic
+INC-0042,ISL-0137,islamabad,synthetic,,other,2,33.663973,73.090703,2026-09-12 09:19:00,false,Simulated other incident in Blue Area #137 (SYNTHETIC - not a real report),synthetic
+INC-0043,ISL-0017,islamabad,synthetic,,robbery,4,33.688557,73.004606,2026-10-30 13:46:00,false,Simulated robbery incident in F-7 #17 (SYNTHETIC - not a real report),synthetic
+INC-0044,ISL-0075,islamabad,synthetic,,theft,5,33.746217,72.991686,2026-10-27 08:05:00,false,Simulated theft incident in I-10 #75 (SYNTHETIC - not a real report),synthetic
+INC-0045,ISL-0118,islamabad,synthetic,,assault,1,33.732319,73.099053,2026-10-22 16:13:00,false,Simulated assault incident in I-8 #118 (SYNTHETIC - not a real report),synthetic
+INC-0046,MUL-0075,multan,synthetic,,murder,1,30.125808,71.544341,2026-10-13 11:28:00,false,Simulated murder incident in Shah Jamal #75 (SYNTHETIC - not a real report),synthetic
+INC-0047,MUL-0132,multan,synthetic,,robbery,5,30.134235,71.642188,2026-10-29 19:32:00,false,Simulated robbery incident in Multan Cantt #132 (SYNTHETIC - not a real report),synthetic
+INC-0048,MUL-0123,multan,synthetic,,other,1,30.241018,71.590506,2026-10-08 02:37:00,false,Simulated other incident in New Multan #123 (SYNTHETIC - not a real report),synthetic
+INC-0049,MUL-0065,multan,synthetic,,robbery,1,30.24423,71.478811,2026-11-03 16:10:00,false,Simulated robbery incident in Kot Addu Road #65 (SYNTHETIC - not a real report),synthetic
+INC-0050,MUL-0125,multan,synthetic,,theft,5,30.081839,71.456448,2026-11-09 02:06:00,false,Simulated theft incident in Vehari Road #125 (SYNTHETIC - not a real report),synthetic
+INC-0051,MUL-0082,multan,synthetic,,assault,1,30.060865,71.537163,2026-11-09 03:53:00,false,Simulated assault incident in Khanewal Road #82 (SYNTHETIC - not a real report),synthetic
+INC-0052,MUL-0037,multan,synthetic,,theft,1,30.190099,71.422741,2026-12-05 21:12:00,false,Simulated theft incident in Gulgasht #37 (SYNTHETIC - not a real report),synthetic
+INC-0053,MUL-0096,multan,synthetic,,other,2,30.163117,71.567115,2026-10-07 06:00:00,false,Simulated other incident in Vehari Road #96 (SYNTHETIC - not a real report),synthetic
+INC-0054,MUL-0014,multan,synthetic,,robbery,1,30.110706,71.460737,2026-10-24 17:41:00,false,Simulated robbery incident in Kot Addu Road #14 (SYNTHETIC - not a real report),synthetic
+INC-0055,MUL-0173,multan,synthetic,,robbery,2,30.104386,71.481955,2026-10-03 21:18:00,false,Simulated robbery incident in Shah Jamal #173 (SYNTHETIC - not a real report),synthetic
+INC-0056,MUL-0007,multan,synthetic,,assault,5,30.108331,71.613221,2026-09-25 16:20:00,false,Simulated assault incident in Multan Cantt #7 (SYNTHETIC - not a real report),synthetic
+INC-0057,MUL-0145,multan,synthetic,,robbery,5,30.220113,71.405959,2026-11-02 02:27:00,false,Simulated robbery incident in New Multan #145 (SYNTHETIC - not a real report),synthetic
+INC-0058,MUL-0037,multan,synthetic,,robbery,5,30.188822,71.419806,2026-10-17 21:02:00,false,Simulated robbery incident in Gulgasht #37 (SYNTHETIC - not a real report),synthetic
+INC-0059,MUL-0034,multan,synthetic,,robbery,5,30.154162,71.61781,2026-10-29 06:24:00,false,Simulated robbery incident in Shah Jamal #34 (SYNTHETIC - not a real report),synthetic
+INC-0060,MUL-0194,multan,synthetic,,murder,5,30.14668,71.590455,2026-10-08 02:16:00,false,Simulated murder incident in Vehari Road #194 (SYNTHETIC - not a real report),synthetic
+INC-0061,MUL-0026,multan,synthetic,,robbery,1,30.114054,71.491472,2026-10-28 19:11:00,false,Simulated robbery incident in Shah Jamal #26 (SYNTHETIC - not a real report),synthetic
+INC-0062,MUL-0055,multan,synthetic,,robbery,3,30.14064,71.390754,2026-10-14 20:21:00,false,Simulated robbery incident in Vehari Road #55 (SYNTHETIC - not a real report),synthetic
+INC-0063,MUL-0086,multan,synthetic,,robbery,5,30.224552,71.455597,2026-11-15 11:25:00,false,Simulated robbery incident in Vehari Road #86 (SYNTHETIC - not a real report),synthetic
+INC-0064,MUL-0114,multan,synthetic,,assault,3,30.091941,71.623693,2026-10-15 00:37:00,false,Simulated assault incident in Gulgasht #114 (SYNTHETIC - not a real report),synthetic
+INC-0065,MUL-0045,multan,synthetic,,theft,4,30.051883,71.521905,2026-11-25 20:22:00,false,Simulated theft incident in Shah Jamal #45 (SYNTHETIC - not a real report),synthetic
+INC-0066,MUL-0161,multan,synthetic,,other,3,30.221845,71.550209,2026-10-17 21:42:00,false,Simulated other incident in Vehari Road #161 (SYNTHETIC - not a real report),synthetic
+INC-0067,MUL-0046,multan,synthetic,,theft,2,30.178501,71.379148,2026-10-27 21:25:00,false,Simulated theft incident in New Multan #46 (SYNTHETIC - not a real report),synthetic
+INC-0068,MUL-0099,multan,synthetic,,other,4,30.124985,71.433119,2026-10-24 14:36:00,false,Simulated other incident in Multan Cantt #99 (SYNTHETIC - not a real report),synthetic
+INC-0069,MUL-0041,multan,synthetic,,robbery,4,30.061188,71.582848,2026-12-02 10:32:00,false,Simulated robbery incident in New Multan #41 (SYNTHETIC - not a real report),synthetic
+INC-0070,MUL-0077,multan,synthetic,,robbery,3,30.158728,71.381977,2026-10-29 16:14:00,false,Simulated robbery incident in Bosan Road #77 (SYNTHETIC - not a real report),synthetic
+INC-0071,MUL-0041,multan,synthetic,,robbery,3,30.065413,71.579957,2026-10-16 15:59:00,false,Simulated robbery incident in New Multan #41 (SYNTHETIC - not a real report),synthetic
+INC-0072,MUL-0171,multan,synthetic,,robbery,2,30.201125,71.447288,2026-11-25 08:44:00,false,Simulated robbery incident in Vehari Road #171 (SYNTHETIC - not a real report),synthetic
+INC-0073,MUL-0196,multan,synthetic,,theft,3,30.04797,71.523669,2026-11-21 20:56:00,false,Simulated theft incident in Multan Cantt #196 (SYNTHETIC - not a real report),synthetic
+INC-0074,MUL-0052,multan,synthetic,,theft,1,30.200686,71.549986,2026-10-31 19:31:00,false,Simulated theft incident in Vehari Road #52 (SYNTHETIC - not a real report),synthetic
+INC-0075,MUL-0087,multan,synthetic,,assault,2,30.237939,71.525039,2026-11-09 05:55:00,false,Simulated assault incident in Multan Cantt #87 (SYNTHETIC - not a real report),synthetic
+INC-0076,MUL-0191,multan,synthetic,,theft,4,30.180774,71.419642,2026-10-23 22:17:00,false,Simulated theft incident in Bosan Road #191 (SYNTHETIC - not a real report),synthetic
+INC-0077,MUL-0141,multan,synthetic,,assault,1,30.1584,71.430677,2026-10-13 20:42:00,false,Simulated assault incident in Shah Jamal #141 (SYNTHETIC - not a real report),synthetic
+INC-0078,MUL-0101,multan,synthetic,,theft,5,30.14535,71.577192,2026-11-23 04:30:00,false,Simulated theft incident in Kot Addu Road #101 (SYNTHETIC - not a real report),synthetic
+INC-0079,MUL-0193,multan,synthetic,,theft,2,30.141043,71.657223,2026-12-05 18:04:00,false,Simulated theft incident in Bosan Road #193 (SYNTHETIC - not a real report),synthetic
+INC-0080,MUL-0173,multan,synthetic,,other,4,30.104631,71.485315,2026-11-01 02:57:00,false,Simulated other incident in Shah Jamal #173 (SYNTHETIC - not a real report),synthetic
+INC-0081,MUL-0023,multan,synthetic,,murder,2,30.193267,71.459893,2026-10-08 00:30:00,false,Simulated murder incident in Shah Jamal #23 (SYNTHETIC - not a real report),synthetic
+INC-0082,MUL-0199,multan,synthetic,,theft,4,30.271804,71.580051,2026-09-24 00:17:00,false,Simulated theft incident in Shah Jamal #199 (SYNTHETIC - not a real report),synthetic
+INC-0083,MUL-0142,multan,synthetic,,theft,1,30.155711,71.513567,2026-09-29 00:24:00,false,Simulated theft incident in Multan Cantt #142 (SYNTHETIC - not a real report),synthetic
+INC-0084,MUL-0034,multan,synthetic,,other,4,30.154502,71.622254,2026-11-01 23:50:00,false,Simulated other incident in Shah Jamal #34 (SYNTHETIC - not a real report),synthetic
+INC-0085,MUL-0102,multan,synthetic,,robbery,2,30.086891,71.621849,2026-09-30 19:47:00,false,Simulated robbery incident in Gulgasht #102 (SYNTHETIC - not a real report),synthetic
+INC-0086,MUL-0100,multan,synthetic,,theft,1,30.249028,71.601495,2026-11-02 11:13:00,false,Simulated theft incident in Khanewal Road #100 (SYNTHETIC - not a real report),synthetic
+INC-0087,MUL-0118,multan,synthetic,,robbery,4,30.160912,71.665893,2026-11-26 22:40:00,false,Simulated robbery incident in Vehari Road #118 (SYNTHETIC - not a real report),synthetic
+INC-0088,MUL-0147,multan,synthetic,,robbery,4,30.238747,71.448982,2026-09-22 21:42:00,false,Simulated robbery incident in Gulgasht #147 (SYNTHETIC - not a real report),synthetic
+INC-0089,MUL-0184,multan,synthetic,,robbery,4,30.128335,71.46238,2026-11-30 15:26:00,false,Simulated robbery incident in Bosan Road #184 (SYNTHETIC - not a real report),synthetic
+INC-0090,MUL-0175,multan,synthetic,,theft,4,30.241912,71.490024,2026-10-24 09:14:00,false,Simulated theft incident in Gulgasht #175 (SYNTHETIC - not a real report),synthetic
+INC-0091,MUL-0028,multan,synthetic,,robbery,2,30.173015,71.660952,2026-11-24 21:01:00,false,Simulated robbery incident in Kot Addu Road #28 (SYNTHETIC - not a real report),synthetic
+INC-0092,MUL-0146,multan,synthetic,,assault,2,30.216109,71.44297,2026-09-16 20:48:00,false,Simulated assault incident in Vehari Road #146 (SYNTHETIC - not a real report),synthetic
+INC-0093,MUL-0070,multan,synthetic,,other,2,30.178692,71.599736,2026-12-06 09:26:00,false,Simulated other incident in Multan Cantt #70 (SYNTHETIC - not a real report),synthetic
+INC-0094,MUL-0176,multan,synthetic,,robbery,3,30.04298,71.511174,2026-10-18 21:02:00,false,Simulated robbery incident in Bosan Road #176 (SYNTHETIC - not a real report),synthetic
+INC-0095,MUL-0023,multan,synthetic,,theft,3,30.196085,71.459765,2026-11-06 22:31:00,false,Simulated theft incident in Shah Jamal #23 (SYNTHETIC - not a real report),synthetic
+INC-0096,MUZ-0140,muzaffargarh,synthetic,,murder,1,30.087986,71.115275,2026-10-18 14:37:00,false,Simulated murder incident in Jatoi #140 (SYNTHETIC - not a real report),synthetic
+INC-0097,MUZ-0007,muzaffargarh,synthetic,,murder,5,30.005038,71.131582,2026-10-02 11:57:00,false,Simulated murder incident in Alipur #7 (SYNTHETIC - not a real report),synthetic
+INC-0098,MUZ-0107,muzaffargarh,synthetic,,theft,1,30.064213,71.180215,2026-11-02 22:58:00,false,Simulated theft incident in Shah Jamal #107 (SYNTHETIC - not a real report),synthetic
+INC-0099,MUZ-0159,muzaffargarh,synthetic,,assault,3,30.141267,71.232387,2026-09-30 10:07:00,false,Simulated assault incident in Sheikh Wasil #159 (SYNTHETIC - not a real report),synthetic
+INC-0100,MUZ-0129,muzaffargarh,synthetic,,theft,1,30.086583,71.220923,2026-10-20 22:35:00,false,Simulated theft incident in DG Khan Road #129 (SYNTHETIC - not a real report),synthetic
+INC-0101,MUZ-0054,muzaffargarh,synthetic,,robbery,1,30.054538,71.221062,2026-09-19 02:44:00,false,Simulated robbery incident in Multan Road #54 (SYNTHETIC - not a real report),synthetic
+INC-0102,MUZ-0125,muzaffargarh,synthetic,,theft,1,30.126785,71.264965,2026-09-24 22:13:00,false,Simulated theft incident in Multan Road #125 (SYNTHETIC - not a real report),synthetic
+INC-0103,MUZ-0083,muzaffargarh,synthetic,,theft,2,30.061931,71.120232,2026-12-10 02:56:00,false,Simulated theft incident in Multan Road #83 (SYNTHETIC - not a real report),synthetic
+INC-0104,MUZ-0035,muzaffargarh,synthetic,,theft,2,30.079376,71.198512,2026-12-08 02:19:00,false,Simulated theft incident in Sheikh Wasil #35 (SYNTHETIC - not a real report),synthetic
+INC-0105,MUZ-0078,muzaffargarh,synthetic,,other,1,30.062281,71.211883,2026-09-12 19:10:00,false,Simulated other incident in Jatoi #78 (SYNTHETIC - not a real report),synthetic
+INC-0106,MUZ-0075,muzaffargarh,synthetic,,robbery,2,30.005313,71.175662,2026-11-19 03:29:00,false,Simulated robbery incident in Multan Road #75 (SYNTHETIC - not a real report),synthetic
+INC-0107,MUZ-0125,muzaffargarh,synthetic,,other,5,30.127079,71.265531,2026-11-28 02:13:00,false,Simulated other incident in Multan Road #125 (SYNTHETIC - not a real report),synthetic
+INC-0108,MUZ-0095,muzaffargarh,synthetic,,assault,1,30.056364,71.16226,2026-11-05 11:12:00,false,Simulated assault incident in Kot Addu Road #95 (SYNTHETIC - not a real report),synthetic
+INC-0109,MUZ-0010,muzaffargarh,synthetic,,other,5,30.055494,71.281748,2026-11-29 17:07:00,false,Simulated other incident in Alipur #10 (SYNTHETIC - not a real report),synthetic
+INC-0110,MUZ-0074,muzaffargarh,synthetic,,robbery,2,30.075172,71.236726,2026-09-27 19:22:00,false,Simulated robbery incident in Alipur #74 (SYNTHETIC - not a real report),synthetic
+INC-0111,MUZ-0022,muzaffargarh,synthetic,,other,2,30.091905,71.220375,2026-09-18 09:26:00,false,Simulated other incident in Kot Addu Road #22 (SYNTHETIC - not a real report),synthetic
+INC-0112,MUZ-0100,muzaffargarh,synthetic,,robbery,4,30.035327,71.259518,2026-10-26 18:21:00,false,Simulated robbery incident in Alipur #100 (SYNTHETIC - not a real report),synthetic
+INC-0113,MUZ-0080,muzaffargarh,synthetic,,theft,1,30.111304,71.228474,2026-12-02 00:23:00,false,Simulated theft incident in Multan Road #80 (SYNTHETIC - not a real report),synthetic
+INC-0114,MUZ-0120,muzaffargarh,synthetic,,assault,3,29.991731,71.20548,2026-11-29 18:17:00,false,Simulated assault incident in Khanpur #120 (SYNTHETIC - not a real report),synthetic
+INC-0115,MUZ-0110,muzaffargarh,synthetic,,assault,3,29.998601,71.233263,2026-11-23 11:38:00,false,Simulated assault incident in Sheikh Wasil #110 (SYNTHETIC - not a real report),synthetic
+INC-0116,MUZ-0028,muzaffargarh,synthetic,,assault,4,30.08293,71.127689,2026-10-25 19:27:00,false,Simulated assault incident in Jatoi #28 (SYNTHETIC - not a real report),synthetic
+INC-0117,MUZ-0054,muzaffargarh,synthetic,,assault,4,30.052544,71.221099,2026-10-19 20:56:00,false,Simulated assault incident in Multan Road #54 (SYNTHETIC - not a real report),synthetic
+INC-0118,MUZ-0023,muzaffargarh,synthetic,,assault,1,30.060053,71.277753,2026-09-29 14:48:00,false,Simulated assault incident in Multan Road #23 (SYNTHETIC - not a real report),synthetic
+INC-0119,MUZ-0067,muzaffargarh,synthetic,,robbery,3,30.132599,71.246475,2026-09-14 00:42:00,false,Simulated robbery incident in Kot Addu Road #67 (SYNTHETIC - not a real report),synthetic
+INC-0120,MUZ-0029,muzaffargarh,synthetic,,theft,2,30.105652,71.274256,2026-10-30 00:32:00,false,Simulated theft incident in Multan Road #29 (SYNTHETIC - not a real report),synthetic
+INC-0121,MUZ-0067,muzaffargarh,synthetic,,murder,1,30.13719,71.249973,2026-11-07 19:49:00,false,Simulated murder incident in Kot Addu Road #67 (SYNTHETIC - not a real report),synthetic
+INC-0122,MUZ-0106,muzaffargarh,synthetic,,assault,1,30.138341,71.196762,2026-12-07 19:17:00,false,Simulated assault incident in DG Khan Road #106 (SYNTHETIC - not a real report),synthetic
+INC-0123,MUZ-0125,muzaffargarh,synthetic,,robbery,1,30.122271,71.265681,2026-11-11 04:26:00,false,Simulated robbery incident in Multan Road #125 (SYNTHETIC - not a real report),synthetic
+INC-0124,MUZ-0032,muzaffargarh,synthetic,,robbery,2,30.00191,71.183848,2026-10-02 21:08:00,false,Simulated robbery incident in Multan Road #32 (SYNTHETIC - not a real report),synthetic
+INC-0125,MUZ-0045,muzaffargarh,synthetic,,assault,5,30.061508,71.111848,2026-11-19 11:17:00,false,Simulated assault incident in Khanpur #45 (SYNTHETIC - not a real report),synthetic
+INC-0126,MUZ-0050,muzaffargarh,synthetic,,assault,1,30.147418,71.153238,2026-11-27 18:19:00,false,Simulated assault incident in Sheikh Wasil #50 (SYNTHETIC - not a real report),synthetic
+INC-0127,MUZ-0142,muzaffargarh,synthetic,,robbery,1,30.031745,71.112841,2026-09-26 18:14:00,false,Simulated robbery incident in DG Khan Road #142 (SYNTHETIC - not a real report),synthetic
+INC-0128,MUZ-0064,muzaffargarh,synthetic,,robbery,4,30.146343,71.229264,2026-10-22 00:12:00,false,Simulated robbery incident in Jatoi #64 (SYNTHETIC - not a real report),synthetic
+INC-0129,MUZ-0038,muzaffargarh,synthetic,,robbery,4,30.005677,71.169981,2026-11-26 19:08:00,false,Simulated robbery incident in Shah Jamal #38 (SYNTHETIC - not a real report),synthetic
+INC-0130,MUZ-0075,muzaffargarh,synthetic,,robbery,1,30.005945,71.177207,2026-12-06 20:23:00,false,Simulated robbery incident in Multan Road #75 (SYNTHETIC - not a real report),synthetic
+INC-0131,MUZ-0154,muzaffargarh,synthetic,,theft,1,30.096531,71.120416,2026-09-15 18:08:00,false,Simulated theft incident in Sheikh Wasil #154 (SYNTHETIC - not a real report),synthetic
+INC-0132,MUZ-0007,muzaffargarh,synthetic,,other,2,30.004767,71.136338,2026-10-18 02:58:00,false,Simulated other incident in Alipur #7 (SYNTHETIC - not a real report),synthetic
+INC-0133,MUZ-0078,muzaffargarh,synthetic,,murder,1,30.06103,71.213324,2026-09-28 12:50:00,false,Simulated murder incident in Jatoi #78 (SYNTHETIC - not a real report),synthetic
+INC-0134,MUZ-0068,muzaffargarh,synthetic,,robbery,5,30.047391,71.22192,2026-11-09 18:18:00,false,Simulated robbery incident in Alipur #68 (SYNTHETIC - not a real report),synthetic
+INC-0135,MUZ-0010,muzaffargarh,synthetic,,robbery,4,30.057106,71.280814,2026-12-07 19:35:00,false,Simulated robbery incident in Alipur #10 (SYNTHETIC - not a real report),synthetic
