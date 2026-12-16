@@ -2,7 +2,7 @@ import csv, os, json
 from dotenv import load_dotenv
 from supabase import create_client
 
-load_dotenv(os.path.join(os.path.dirname(__file__), "..", "..", ".env.local"))
+load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))
 
 URL = os.environ.get("SUPABASE_URL")
 KEY = os.environ.get("SUPABASE_SERVICE_KEY")
