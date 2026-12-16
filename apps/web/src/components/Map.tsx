@@ -11,10 +11,10 @@ const CENTERS: Record<string, [number, number]> = {
 };
 
 function colorBySafety(safety: number): string {
-  if (safety >= 65) return "#2d7d32";   // green
-  if (safety >= 50) return "#d97706";   // amber
-  if (safety >= 35) return "#e65100";   // orange
-  return "#c62828";                     // red
+  if (safety >= 65) return "#2d7d32";
+  if (safety >= 50) return "#d97706";
+  if (safety >= 35) return "#e65100";
+  return "#c62828";
 }
 
 function radiusByPop(pop: number): number {
@@ -24,8 +24,9 @@ function radiusByPop(pop: number): number {
   return 4;
 }
 
-export default function Map({ city, neighborhoods, onSelect }: { city: string; neighborhoods: any[]; onSelect: (n: any) => void }) {
+export default function Map({ city, neighborhoods, onSelect, flyToCoords }: { city: string; neighborhoods: any[]; onSelect: (n: any) => void; flyToCoords?: [number, number] }) {
   const ref = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<mapboxgl.Map | null>(null);
   const token = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
 
   useEffect(() => {
@@ -37,6 +38,7 @@ export default function Map({ city, neighborhoods, onSelect }: { city: string; n
       center: CENTERS[city] || [73, 33],
       zoom: 11,
     });
+    mapRef.current = map;
 
     map.on("load", () => {
       map.addSource("nbr", {
@@ -56,22 +58,8 @@ export default function Map({ city, neighborhoods, onSelect }: { city: string; n
         type: "circle",
         source: "nbr",
         paint: {
-          "circle-radius": [
-            "step",
-            ["get", "pop"],
-            4,
-            1000, 6,
-            2500, 8,
-            4000, 10,
-          ],
-          "circle-color": [
-            "step",
-            ["get", "safety"],
-            "#c62828",
-            35, "#e65100",
-            50, "#d97706",
-            65, "#2d7d32",
-          ],
+          "circle-radius": ["step", ["get", "pop"], 4, 1000, 6, 2500, 8, 4000, 10],
+          "circle-color": ["step", ["get", "safety"], "#c62828", 35, "#e65100", 50, "#d97706", 65, "#2d7d32"],
           "circle-opacity": 0.8,
           "circle-stroke-color": "#ffffff",
           "circle-stroke-width": 1,
@@ -88,6 +76,12 @@ export default function Map({ city, neighborhoods, onSelect }: { city: string; n
 
     return () => map.remove();
   }, [city, neighborhoods, onSelect, token]);
+
+  useEffect(() => {
+    if (flyToCoords && mapRef.current) {
+      mapRef.current.flyTo({ center: flyToCoords, zoom: 14, essential: true });
+    }
+  }, [flyToCoords]);
 
   if (!token) {
     return (
