@@ -136,7 +136,7 @@ def main():
             prox = round(rng.uniform(0.01, 0.6), 3)
             cell_weight = round(pop_d * WEIGHTS["population_density"] + road_d * WEIGHTS["road_density"] + com_d * WEIGHTS["commercial_density"] + prox * WEIGHTS["police_proximity"], 4)
 
-            lighting = round(rng.normalvariate(cfg["lighting_mean"], 12), 1)
+            lighting = clamp(round(rng.normalvariate(cfg["lighting_mean"], 12), 1), 0, 99.9)
 
             forced = None
             if i in hotspot_picks:

@@ -2,10 +2,10 @@ import csv, os, json
 from dotenv import load_dotenv
 from supabase import create_client
 
-load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))
+load_dotenv(os.path.join(os.path.dirname(__file__), "..", "..", ".env.local"))
 
-URL = os.environ["SUPABASE_URL"]
-KEY = os.environ["SUPABASE_SERVICE_KEY"]
+URL = os.environ["NEXT_PUBLIC_SUPABASE_URL"]
+KEY = os.environ["NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY"]
 sb = create_client(URL, KEY)
 
 BASE = os.path.join(os.path.dirname(__file__), "..", "..", "data")
