@@ -3,10 +3,14 @@ import ClientTabs from "@/components/ClientTabs";
 import ClientSearchBar from "@/components/ClientSearchBar";
 import QueryProvider from "@/components/QueryProvider";
 import EmergencyButton from "@/components/EmergencyButton";
+import PwaInstallPrompt from "@/components/PwaInstallPrompt";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
+      <head>
+        <link rel="manifest" href="/manifest.json" />
+      </head>
       <body style={{ minWidth: "320px", overflowX: "hidden" }}>
         <QueryProvider>
           <header style={{ display: "flex", alignItems: "center", gap: 12, padding: "12px 16px", borderBottom: "1px solid var(--border-subtle)", background: "var(--bg-surface)", position: "sticky", top: 0, zIndex: 10 }}>
@@ -29,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <span>Emergency: 15 / 1122 / 16</span>
           </footer>
           <EmergencyButton />
+          <PwaInstallPrompt />
         </QueryProvider>
       </body>
     </html>
