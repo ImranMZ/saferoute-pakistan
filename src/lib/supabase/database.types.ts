@@ -33,6 +33,36 @@ export type Database = {
         };
         Relationships: [];
       };
+      trusted_contacts: {
+        Row: {
+          id: string;
+          user_id: string;
+          name: string;
+          phone: string;
+          relationship: string | null;
+          consent_confirmed: boolean;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          name: string;
+          phone: string;
+          relationship?: string | null;
+          consent_confirmed: true;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          name?: string;
+          phone?: string;
+          relationship?: string | null;
+          consent_confirmed?: true;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
       community_reports: {
         Row: {
           category: string;
