@@ -125,7 +125,7 @@ The supplied ZIP contains PNG screenshot references, not SVG source assets. Figm
 - Supabase project `SafePath` is healthy in `ap-south-1` (Mumbai), PostgreSQL 17. A read-only connection check succeeded.
 - The minimal private `profiles` table and owner-only RLS policies are live. Email/password authentication UI is deployed; the user confirmed the Supabase Auth Site URL and production callback allow-list are configured.
 - The current Mapbox public token has no URL restrictions. Restrict it to the SafePath Vercel hostnames (and any approved custom domain) before public launch.
-- Production deployment is connected to the `master` branch. The latest deployment is building the Supabase foundation commit; the previous application build completed successfully.
+- Production deployment is connected to the `master` branch. Deployment for commit `22ba1ef37bff20df3f71255a984fc855d0f6b1f6` is READY; the production home and `/login` endpoints both returned HTTP 200. Vercel reported no production runtime error logs in the inspected 30-minute window. This HTTP check does not prove client-side Mapbox tile rendering or interactive behavior.
 
 **Next action:** complete Mapbox point-selection checks and test the deployed email/password account flow.
 
@@ -206,4 +206,5 @@ The current sign-up flow uses Supabase's email confirmation link when email conf
 - Added workspace account status that reads the authenticated user from Supabase Auth, displays the signed-in email, and provides sign-out.
 - The account status uses the existing browser Supabase client and auth-state listener; it does not add phone, SMS, or OTP authentication.
 - Remaining account verification: test registration, email confirmation, sign-in, session persistence, and sign-out with a real account. The user confirmed the Site URL and callback allow-list are configured.
-- Remaining map verification: check live map rendering, map click selection, address search, and responsive/Figma alignment in a browser.
+- Production verification checkpoint: deployment `22ba1ef37bff20df3f71255a984fc855d0f6b1f6` is READY; `/` and `/login` return HTTP 200; no runtime error logs appeared in the inspected 30-minute window. This is a server/HTTP check only, not a browser interaction test.
+- Remaining map verification: check live Mapbox tile rendering, map click selection, address search, and responsive/Figma alignment in a real browser. Do not mark these complete based on HTTP responses alone.
