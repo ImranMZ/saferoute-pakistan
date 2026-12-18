@@ -97,6 +97,7 @@ export default function ModerationQueuePage() {
   useEffect(() => {
     if (!selected || !allowed) { setReviews([]); setEvidence([]); return; }
     let active = true;
+    setCanReviewSelected(false);
     const supabase = createSupabaseBrowserClient();
     supabase.rpc("can_review_community_report", { p_report_id: selected.id }).then(({ data, error }) => {
       if (!active) return;
