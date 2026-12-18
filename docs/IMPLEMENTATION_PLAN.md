@@ -378,3 +378,15 @@ The next releases are ordered by dependency and risk. Each production is a small
 - No approved report is publicly displayed yet. Public safety indicators remain disabled until confidence, freshness, coverage, and privacy-safe publication rules are completed.
 - [ ] Build the moderator review queue and report detail UI against the existing Figma moderation screen.
 - [ ] Define and document verification, confidence, freshness/expiry, coverage, and public display rules before publishing any reviewed observations.
+
+
+### Production 3 — moderation queue UI first slice — 18 December 2026
+- Added the moderator workspace at `/admin/reports`, aligned to the existing Figma moderation queue structure and visual language; Figma remains unchanged.
+- The page checks the signed-in user and a narrow `has_moderator_access()` RPC before loading any queue data. Database RLS remains authoritative for report and audit reads/updates.
+- Queue supports filtering pending, under-review, needs-information, approved, and rejected reports; report detail shows description, timestamps, coordinates, private evidence metadata, and review history.
+- Moderators can mark under review, request information, approve, or reject with an optional internal note. Status transitions are recorded by the existing database audit trigger. Approval receives a 30-day expiry; the page explicitly states that approval does not automatically publish a public safety indicator.
+- Evidence contents are not yet downloadable in the moderator UI; only private attachment metadata is shown. This avoids broadening storage access before a dedicated moderator evidence-access policy and workflow are designed.
+- Empty queues show an honest empty state; no synthetic report records are used.
+- [ ] Production build, route HTTP check, and security advisor verification for this UI slice.
+- [ ] Assign the first trusted moderator only after the account identity is confirmed.
+- [ ] Define verification, freshness, confidence, geographic coverage, and public publication methodology.
