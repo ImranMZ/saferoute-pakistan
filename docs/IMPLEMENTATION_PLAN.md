@@ -330,12 +330,23 @@ The next releases are ordered by dependency and risk. Each production is a small
 - Reports are private by default. Authenticated users can insert their own pending reports and read only their own reports. Anonymous access, client updates, deletes, and client-supplied moderation status are denied by grants/RLS.
 - Added the authenticated report form at `/report`, with field validation, submission lock, privacy notice, and pending-review confirmation.
 - Selecting a map point now provides a direct link to the report form with its coordinates prefilled.
-- Evidence uploads are deliberately not enabled in this slice; they require a separate private Storage bucket and object-level RLS review before accepting files.
+- Added a private `community-report-evidence` Storage bucket (5 MB maximum; JPG, PNG, WebP, PDF only), owner-scoped object RLS, and private evidence metadata. Upload paths are bound to the authenticated user and an existing report. No public object URLs are generated.
 - Unreviewed reports are not displayed on the map and must not be treated as verified safety information.
 - [x] Apply database migration `20261218180000_create_community_reports`.
 - [x] Add generated TypeScript table shape.
-- [x] Add private report submission UI and map-location handoff.
+- [x] Add private report submission UI, optional evidence upload, and map-location handoff.
+- [x] Add private evidence metadata table and owner-scoped Storage upload/read/delete policies.
 - [x] Verify RLS is enabled, anonymous table access is denied, authenticated update/delete are denied, and the client cannot set moderation status.
 - [x] Vercel production build completed successfully; `/report` returns HTTP 200 on the production alias.
 - [x] Run a rolled-back database RLS test transaction: authenticated owner insert succeeded and a second authenticated identity could not read the first user's report; no test rows were retained.
 - [ ] Complete browser-level form submission and invalid-input testing; the live account lifecycle remains deferred rather than being claimed as tested.
+
+
+### Production 2 evidence handling — 18 December 2026
+- Applied and versioned migration `20261218154512_add_private_report_evidence`.
+- Private bucket: `community-report-evidence`; maximum 5 MB per object; allowed MIME types are JPEG, PNG, WebP, and PDF.
+- Storage object policies require the authenticated user's folder and an existing report owned by that same user for upload. Reads and deletes are restricted to the uploader's folder.
+- Evidence metadata records report ID, reporter ID, opaque object path, content type, byte size, and timestamp; table RLS keeps metadata owner-only and disallows client update/delete.
+- Added an index on `reporter_id` after the Supabase performance advisor identified the missing foreign-key index.
+- Security advisor returns no findings. Performance advisor's remaining unused-index notices are expected on newly created indexes before real report traffic.
+- File content is not malware-scanned yet; attachments remain private and must not be treated as verified evidence until moderator review and an operational review process exist.
