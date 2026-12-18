@@ -10,7 +10,7 @@
 | 2. Community reporting | Report submission, private evidence, review states and moderation foundation | **Implemented; final checks pending** | Integration and browser smoke tests |
 | 3. Moderation and verification | Structured checklist, evidence access, audit trail, serious-case escalation, recusal, expiry/re-review, private audit RLS | **Implemented and security-hardened; not closed** | Real moderator and ordinary-user end-to-end authorization tests |
 | 4. Route planner | Pakistan place search, driving/walking/cycling alternatives, map display, route selection | **Implemented; production deployment READY** | Verify live provider responses and browser workflows |
-| 5. SOS and trusted contacts | Emergency activation, trusted contacts, scoped location sharing and privacy controls | **Not started** | Design and implement the complete emergency workflow |
+| 5. SOS and trusted contacts | Private trusted contacts, consent capture, manual location sharing and call links | **Foundation implemented; verification pending** | Browser-test contact CRUD and location-sharing permissions; design and implement any future opt-in alert delivery safely |
 | 6. Remaining frontend | User-facing screens, admin overview, Scoring Lab integration and desktop layouts | **Pending** | Complete Figma-aligned screens; mobile layouts follow desktop |
 | 7. Backend completion | Remaining APIs, data integration, operational safeguards and security review | **Pending** | Complete integrations and backend verification |
 | 8. Integration and release | End-to-end testing, accessibility, performance, security and release checks | **Pending** | Browser tests, resolve blockers and document release readiness |
@@ -18,6 +18,10 @@
 **Data policy:** The Pakistan city-level crime intelligence dataset is deliberately deferred until the core frontend and backend are complete. Do not fabricate incidents, crime rates, live locations, safety scores, or imply that missing data means an area is safe.
 
 ## Current verified position
+
+- Production 5 foundation: `trusted_contacts` is created with owner-only RLS and no anonymous access; the SOS page supports consent-confirmed contact management and user-initiated location sharing. This is not an automatic emergency notification service.
+- Home and route-planner SOS navigation now point to `/sos`; home place search now uses the same server-side Nominatim proxy as route search.
+- Initial SOS deployment for commit `d20f124` failed type-checking because that build preceded the generated database type update. The subsequent `master` commit `01bbd1d` includes the type fix; its deployment must be checked separately.
 
 - The latest route API correction is committed as `f1eea63f1fd93e350d748020723e900cf36b0a27`.
 - The corresponding Vercel **production** deployment is **READY**. Production alias: [safepath-2024csf056-7681.vercel.app](https://safepath-2024csf056-7681.vercel.app).
@@ -31,7 +35,7 @@
 1. Run production checks against the deployed route API for driving, walking and cycling, if the environment permits external requests; record provider limitations accurately.
 2. Browser-test place search, route calculation, route switching, map drawing, swap and provider-error states. Do not mark these complete until actually tested.
 3. When a trusted moderator account is designated, test moderator, ordinary-user and recused-moderator access, including evidence links, checklist decisions, escalation and audit records.
-4. Start Production 5 — SOS and trusted contacts — after the outstanding Production 3/4 verification is either completed or explicitly recorded as blocked.
+4. Production 5 foundation is now implemented: private owner-scoped contacts, consent capture, manual browser location sharing and direct call links. Verify the deployed build and browser permissions before marking it complete; automatic SMS/alerts are not implemented.
 5. Continue the remaining Figma-aligned frontend and backend work. Build the city crime dataset only after these core tracks are complete.
 
 ---
