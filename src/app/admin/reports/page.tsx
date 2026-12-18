@@ -189,6 +189,7 @@ export default function ModerationQueuePage() {
       <aside className="admin-rail">
         <Link href="/" className="admin-brand"><span className="admin-brand-mark">S</span><span><strong>SafeRoute</strong><small>Admin console</small></span></Link>
         <nav aria-label="Admin navigation">
+          <Link href="/admin" className="admin-nav-item">▦ <span>Overview</span></Link>
           <Link href="/" className="admin-nav-item">⌂ <span>Map workspace</span></Link>
           <span className="admin-nav-item active">▤ <span>Moderation queue</span></span>
         </nav>
