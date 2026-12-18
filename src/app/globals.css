@@ -149,12 +149,19 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .time-card { left: 16px; bottom: 16px; }
 }
 @media (max-width: 700px) {
-  .workspace { grid-template-columns: 56px minmax(0, 1fr); }
-  .area-panel { display: none; }
-  .nav-rail { padding: 16px 4px; }
-  .map-topbar { top: 12px; left: 12px; right: 12px; }
-  .map-legend { top: 76px; right: 12px; min-width: 170px; }
-  .time-card { left: 12px; bottom: 12px; flex-direction: column; align-items: flex-start; gap: 8px; max-width: calc(100% - 24px); }
+  .workspace { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(520px, 68vh); height: auto; min-height: 100dvh; overflow: visible; }
+  .nav-rail { position: sticky; top: 0; z-index: 10; flex-direction: row; justify-content: flex-start; gap: 8px; padding: 8px 12px; border-right: 0; border-bottom: 1px solid var(--sp-hairline); }
+  .brand-mark { flex: 0 0 30px; margin: 0 8px 0 0; }
+  .rail-divider, .rail-spacer { display: none; }
+  .rail-item, .rail-sos { flex: 0 0 40px; width: 40px; height: 40px; }
+  .area-panel { display: flex; gap: 14px; padding: 16px; overflow: visible; border-right: 0; border-bottom: 1px solid var(--sp-hairline); }
+  .city-heading h1 { font-size: 24px; }
+  .map-workspace { min-height: 520px; }
+  .map-topbar { top: 12px; left: 12px; right: 12px; gap: 8px; }
+  .map-context, .map-actions { gap: 8px; padding: 10px 11px; font-size: 11px; }
+  .map-legend { top: 76px; right: 12px; min-width: 150px; gap: 7px; padding: 12px; }
+  .time-card { left: 12px; bottom: 12px; flex-direction: column; align-items: flex-start; gap: 8px; max-width: calc(100% - 24px); padding: 13px 15px; }
+  .time-copy > strong { font-size: 26px; }
   .time-card p { max-width: 260px; }
 }
 
