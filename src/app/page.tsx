@@ -1,14 +1,61 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import MapCanvas from "@/components/map-canvas";
 import type { MapPoint } from "@/lib/mapbox/types";
 
 const timeOptions = ["Dawn", "Day", "Dusk", "Night"] as const;
 
+type SearchResult = { place_id: number; display_name: string; lat: string; lon: string };
+
 export default function Home() {
   const [time, setTime] = useState<(typeof timeOptions)[number]>("Night");
   const [selectedPoint, setSelectedPoint] = useState<MapPoint | null>(null);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [searchResults, setSearchResults] = useState<SearchResult[]>([]);
+  const [searchStatus, setSearchStatus] = useState("");
+  const [isSearching, setIsSearching] = useState(false);
+  const lastSearchAt = useRef(0);
+
+  async function searchAddress(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const query = searchQuery.trim();
+    if (!query) {
+      setSearchStatus("Enter an address or place to search.");
+      setSearchResults([]);
+      return;
+    }
+    if (Date.now() - lastSearchAt.current < 1100) {
+      setSearchStatus("Please wait a moment before searching again.");
+      return;
+    }
+
+    lastSearchAt.current = Date.now();
+    setIsSearching(true);
+    setSearchStatus("");
+    setSearchResults([]);
+    try {
+      const params = new URLSearchParams({ q: query, format: "jsonv2", addressdetails: "1", limit: "5", countrycodes: "pk" });
+      const response = await fetch("https://nominatim.openstreetmap.org/search?" + params, {
+        headers: { Accept: "application/json" },
+      });
+      if (!response.ok) throw new Error("Search unavailable");
+      const results = (await response.json()) as SearchResult[];
+      setSearchResults(results);
+      if (results.length === 0) setSearchStatus("No matching places found in Pakistan.");
+    } catch {
+      setSearchStatus("Could not search right now. Please try again later.");
+    } finally {
+      setIsSearching(false);
+    }
+  }
+
+  function chooseSearchResult(result: SearchResult) {
+    setSelectedPoint({ coordinates: [Number(result.lon), Number(result.lat)], label: result.display_name });
+    setSearchResults([]);
+    setSearchStatus("");
+    setSearchQuery(result.display_name.split(",").slice(0, 2).join(","));
+  }
 
   return (
     <main className="workspace" data-theme="night">
@@ -24,15 +71,31 @@ export default function Home() {
       </aside>
 
       <aside className="area-panel">
-        <label className="search-box">
-          <span aria-hidden="true">⌕</span>
-          <input
-            aria-label="Search area or address"
-            placeholder="Address search not enabled"
-            disabled
-            title="Address search needs additional permission on the Mapbox public token."
-          />
-        </label>
+        <div className="search-area">
+          <form className="search-box" onSubmit={searchAddress}>
+            <span aria-hidden="true">⌕</span>
+            <input
+              aria-label="Search area or address"
+              placeholder="Search an address or place"
+              value={searchQuery}
+              onChange={(event) => setSearchQuery(event.target.value)}
+            />
+            <button type="submit" disabled={isSearching} aria-label="Search address">
+              {isSearching ? "…" : "Search"}
+            </button>
+          </form>
+          {searchStatus && <p className="search-status" role="status">{searchStatus}</p>}
+          {searchResults.length > 0 && (
+            <div className="search-results" role="listbox" aria-label="Address search results">
+              {searchResults.map((result) => (
+                <button type="button" role="option" aria-selected="false" key={result.place_id} onClick={() => chooseSearchResult(result)}>
+                  {result.display_name}
+                </button>
+              ))}
+              <span>Search results © OpenStreetMap contributors</span>
+            </div>
+          )}
+        </div>
 
         <div className="city-heading">
           <h1>Lahore</h1>
@@ -43,7 +106,7 @@ export default function Home() {
           <div className="section-kicker">Selected area</div>
           {selectedPoint ? (
             <>
-              <h2>Selected map point</h2>
+              <h2>{selectedPoint.label ?? "Selected map point"}</h2>
               <p className="coordinate-value">
                 {selectedPoint.coordinates[1].toFixed(5)}, {selectedPoint.coordinates[0].toFixed(5)}
               </p>
@@ -55,7 +118,7 @@ export default function Home() {
           ) : (
             <>
               <h2>No area selected</h2>
-              <p>Choose a point on the map to view available area information.</p>
+              <p>Choose a point on the map or search for an address to inspect its location.</p>
               <div className="data-status">
                 <span className="status-dot" />
                 Safety data not connected
