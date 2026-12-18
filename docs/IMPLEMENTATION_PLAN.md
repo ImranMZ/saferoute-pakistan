@@ -20,6 +20,7 @@
 ## Current verified position
 
 - Production 6: added a role-protected `/admin` overview with live counts derived only from reports visible to the authenticated moderator. It includes queue entry points and an explicit Scoring Lab placeholder; no fabricated metrics or public safety scores are shown. The moderation queue now links back to the overview. CI is queued for the latest commit; this page is not deployed until Vercel deployment quota is available.
+- Production 6: implemented `/admin/scoring`, protected by the same authenticated moderator access check. It presents proposed evidence dimensions, source/data-readiness states and mandatory publication gates. It intentionally contains no fabricated map, score, sample weights or synthetic dataset; scoring controls remain disabled. The admin overview now links to this workspace. CI and deployment verification are pending.
 
 - Production 5 foundation: `trusted_contacts` is created with owner-only RLS and no anonymous access; the SOS page supports consent-confirmed contact management and user-initiated location sharing. This is not an automatic emergency notification service. The Supabase security advisor shows only the previously accepted INFO notices for the three private deny-by-default moderation audit tables.
 - Home and route-planner SOS navigation now point to `/sos`; home place search now uses the same server-side Nominatim proxy as route search.
