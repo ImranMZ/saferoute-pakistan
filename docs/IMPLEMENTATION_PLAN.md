@@ -336,5 +336,6 @@ The next releases are ordered by dependency and risk. Each production is a small
 - [x] Add generated TypeScript table shape.
 - [x] Add private report submission UI and map-location handoff.
 - [x] Verify RLS is enabled, anonymous table access is denied, authenticated update/delete are denied, and the client cannot set moderation status.
-- [ ] Run CI/build on the completed implementation and verify the deployed `/report` route.
-- [ ] Exercise a valid/invalid submission with an authenticated test account and verify another account cannot read it.
+- [x] Vercel production build completed successfully; `/report` returns HTTP 200 on the production alias.
+- [x] Run a rolled-back database RLS test transaction: authenticated owner insert succeeded and a second authenticated identity could not read the first user's report; no test rows were retained.
+- [ ] Complete browser-level form submission and invalid-input testing; the live account lifecycle remains deferred rather than being claimed as tested.
