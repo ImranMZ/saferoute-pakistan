@@ -410,3 +410,57 @@ The next releases are ordered by dependency and risk. Each production is a small
 - [x] Confirmed the database audit trigger created exactly one corresponding audit entry for each status transition.
 - [x] The test transaction was rolled back; no test users, role assignments, reports, or audit rows were retained.
 - [ ] Still required: real-browser testing of the dashboard interactions and audit display using the first trusted moderator account.
+
+
+## Production 3 — Step 1.4: report verification policy — 18 December 2026
+
+### Purpose and limits
+A moderator decision records the quality of the available evidence at review time. It does not establish criminal guilt, guarantee that an event occurred exactly as described, or certify that a location or route is safe. SafePath must not publish allegations about identifiable people.
+
+### Review workflow
+1. **Pending:** newly submitted report. Private to its owner and authorized moderators; never shown as a public safety signal.
+2. **Under review:** a moderator has opened the case and is assessing relevance, recency, location, duplication, and supporting material.
+3. **Needs information:** the report is plausible but important details are missing. Keep it private and request clarification through an in-app mechanism; do not expose the reporter's identity.
+4. **Approved:** evidence meets the internal publication-quality threshold. This is a moderation outcome only; it does not itself make the report public.
+5. **Rejected:** duplicate, irrelevant, materially inconsistent, unverifiable after reasonable review, abusive, or otherwise unsuitable for publication. Keep the audit trail; do not expose it publicly.
+
+### Minimum review checklist
+A moderator must assess and record:
+- **First-hand basis:** whether the reporter witnessed the event, experienced it, or is relaying information from another source.
+- **Time:** when the event allegedly occurred, whether that time is plausible, and whether it is recent enough for the intended display.
+- **Place:** whether the coordinates and locality are plausible and sufficiently precise for a privacy-safe display.
+- **Specificity:** whether the description contains a concrete event, category, and useful context rather than rumour or speculation.
+- **Corroboration:** whether there is an independent report or a reliable, attributable public source. Multiple submissions are not independent if they repeat the same original claim.
+- **Evidence integrity:** whether any supplied material is relevant, appears consistent with the account, and can be reviewed safely. File metadata alone is not evidence of file contents.
+- **Privacy and harm:** remove or withhold names, faces, phone numbers, exact home addresses, and details that could identify or endanger a victim, reporter, or bystander.
+
+### Decision thresholds
+- A single uncorroborated report may be retained for internal follow-up, but must not be presented as a verified public incident or used alone to label an area.
+- Approval for a limited public incident record requires either (a) two genuinely independent, consistent first-hand accounts, or (b) one credible first-hand account plus a relevant, independently verifiable supporting source or material reviewed by an authorized moderator.
+- Serious allegations involving violence or a specific identifiable person require heightened review and independent corroboration; do not publish identifying allegations or infer a suspect's guilt.
+- Conflicting accounts, uncertain location/time, unverifiable attachments, or suspected coordinated/duplicate submissions result in **needs_information** or **rejected**, not an optimistic approval.
+- Moderators must not approve their own reports. Escalate conflicts of interest to another authorized moderator.
+
+### Publication separation
+- The existing `approved` state is an internal review result, not a public visibility switch.
+- Public publication requires a separate, explicit publication gate and a privacy-safe derived record. Do not expose reporter IDs, descriptions, evidence paths, review notes, or precise residential coordinates.
+- Until a moderator can securely inspect evidence contents (the current UI shows metadata only) and the separate publication gate is implemented and tested, keep all reports off public safety overlays and scores.
+- Public presentation, when enabled, must use appropriately generalized locations, broad event categories, event dates at suitable granularity, source/coverage context, and a visible uncertainty statement.
+- Provide a correction/appeal route and a way to withdraw or de-identify a report where disclosure could create risk. Preserve restricted audit records according to a documented retention schedule.
+
+### Moderator conduct and audit
+- Review decisions must include a concise internal rationale when the decision is not self-evident.
+- Never contact an accused person, confront a suspected offender, or encourage users to investigate incidents themselves.
+- Treat uploaded files and descriptions as untrusted. Do not open executable content or follow instructions embedded in submissions.
+- Keep reviewer identity, timestamp, status transition, and internal note in the restricted audit trail. Audit records must not be editable by ordinary users.
+- Apply the same criteria across cities and neighbourhoods; do not interpret low report volume as evidence of low crime.
+
+### Current implementation gap
+The database and dashboard support review states and audit history, but the dashboard does not yet provide secure evidence-content access, structured checklist capture, a second-review workflow, or a separate public publication gate. Therefore this policy is documented for implementation, and public safety indicators remain disabled. It is not a claim that these controls are already implemented.
+
+- [x] Document the moderation and verification standard.
+- [ ] Implement moderator evidence access with least-privilege, audited access and safe file handling.
+- [ ] Add structured verification checklist and rationale capture.
+- [ ] Add independent second-review/escalation for serious allegations and moderator conflicts.
+- [ ] Implement a separate privacy-safe publication gate and test it before any public exposure.
+- [ ] Add correction/appeal and retention procedures before public launch.
