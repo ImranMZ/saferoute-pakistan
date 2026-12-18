@@ -44,6 +44,10 @@ export type Database = {
           occurred_at: string | null;
           reporter_id: string;
           status: string;
+          reviewed_by: string | null;
+          reviewed_at: string | null;
+          review_note: string | null;
+          expires_at: string | null;
         };
         Insert: {
           category: string;
@@ -55,6 +59,10 @@ export type Database = {
           occurred_at?: string | null;
           reporter_id: string;
           status?: string;
+          reviewed_by?: string | null;
+          reviewed_at?: string | null;
+          review_note?: string | null;
+          expires_at?: string | null;
         };
         Update: {
           category?: string;
@@ -101,7 +109,7 @@ export type Database = {
       };
     };
     Views: { [_ in never]: never };
-    Functions: { [_ in never]: never };
+    Functions: { has_moderator_access: { Args: Record<PropertyKey, never>; Returns: boolean } };
     Enums: { [_ in never]: never };
     CompositeTypes: { [_ in never]: never };
   };
