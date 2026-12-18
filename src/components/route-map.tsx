@@ -16,6 +16,7 @@ export default function RouteMap({ routes, selectedRoute, origin, destination }:
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<mapboxgl.Map | null>(null);
   const [mapError, setMapError] = useState("");
+  const [mapLoaded, setMapLoaded] = useState(false);
 
   useEffect(() => {
     const token = process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN;
@@ -30,6 +31,7 @@ export default function RouteMap({ routes, selectedRoute, origin, destination }:
       attributionControl: true,
     });
     mapRef.current = map;
+    map.on("load", () => setMapLoaded(true));
     map.addControl(new mapboxgl.NavigationControl({ showCompass: false }), "bottom-right");
     map.on("error", () => setMapError("Map tiles could not be loaded."));
     return () => {
@@ -86,7 +88,7 @@ export default function RouteMap({ routes, selectedRoute, origin, destination }:
 
   useEffect(() => {
     const map = mapRef.current;
-    if (!map) return;
+    if (!map || !mapLoaded) return;
     const markers: mapboxgl.Marker[] = [];
 
     if (origin) {
@@ -97,7 +99,7 @@ export default function RouteMap({ routes, selectedRoute, origin, destination }:
     }
 
     return () => markers.forEach((marker) => marker.remove());
-  }, [origin, destination]);
+  }, [origin, destination, mapLoaded]);
 
   const hasToken = Boolean(process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN);
 
