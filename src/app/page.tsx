@@ -37,12 +37,10 @@ export default function Home() {
     setSearchStatus("");
     setSearchResults([]);
     try {
-      const params = new URLSearchParams({ q: query, format: "jsonv2", addressdetails: "1", limit: "5", countrycodes: "pk" });
-      const response = await fetch("https://nominatim.openstreetmap.org/search?" + params, {
-        headers: { Accept: "application/json" },
-      });
-      if (!response.ok) throw new Error("Search unavailable");
-      const results = (await response.json()) as SearchResult[];
+      const response = await fetch("/api/places?q=" + encodeURIComponent(query), { cache: "force-cache" });
+      const payload = (await response.json()) as { results?: SearchResult[]; error?: string };
+      if (!response.ok) throw new Error(payload.error || "Search unavailable");
+      const results = payload.results ?? [];
       setSearchResults(results);
       if (results.length === 0) setSearchStatus("No matching places found in Pakistan.");
     } catch {
@@ -68,7 +66,7 @@ export default function Home() {
         <Link className="rail-item" href="/routes" aria-label="Routes" title="Routes">↗</Link>
         <button className="rail-item" aria-label="Saved places" title="Saved places" disabled>☆</button>
         <div className="rail-spacer" />
-        <button className="rail-sos" aria-label="SOS" disabled>SOS</button>
+        <Link className="rail-sos" href="/sos" aria-label="SOS">SOS</Link>
         <button className="rail-item" aria-label="More" title="More" disabled>···</button>
       </aside>
 
