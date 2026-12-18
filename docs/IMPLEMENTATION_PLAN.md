@@ -524,3 +524,32 @@ For the current release, all reports remain private to their owners and authoriz
 - [ ] Implement duplicate detection and privacy-safe geographic aggregation.
 - [ ] Build a coverage assessment before presenting area-level information.
 - [ ] Publish a methodology and limitations page before any public indicator.
+
+
+## Production 3 — Step 1.6: public publication security gate — 18 December 2026
+
+### Current live security posture
+- [x] Confirmed RLS is enabled on `community_reports`, `community_report_reviews`, and `community_report_evidence`.
+- [x] Confirmed anonymous table SELECT/INSERT/UPDATE privileges are denied on all three report tables.
+- [x] Confirmed authenticated SELECT remains filtered by RLS: reporters can see their own reports/evidence metadata, while moderator policies gate review queue and audit access.
+- [x] Confirmed report review audit has no client INSERT/UPDATE grant; review rows are produced by the database transition trigger.
+- [x] Confirmed the evidence bucket is private, limited to 5 MB, and restricted to JPEG, PNG, WebP, and PDF. Storage object policies are owner-folder scoped; no public bucket is enabled.
+- [x] Confirmed there is no public report/safety view in the public schema.
+- [x] Confirmed no public safety indicator or incident layer is currently enabled.
+- [x] Supabase security advisor previously returned no findings.
+
+### Publication decision
+Do **not** create a public view or loosen report-table policies at this stage. The current schema does not yet contain a separately reviewed, privacy-safe publication record. Public access must not be granted to raw reports, evidence metadata, review notes, reviewer identities, or precise coordinates.
+
+A future publication implementation must use a separate derived/publication table or tightly scoped server-side projection containing only approved, privacy-reviewed fields. It must have:
+- a separate explicit publish/unpublish decision and audit record;
+- a second check that approval is current and not expired;
+- coarse location generalization and sparse-result suppression;
+- no reporter/reviewer identifiers, raw descriptions, evidence object paths, or internal notes;
+- a time-bounded public representation and correction/withdrawal handling;
+- tests proving anonymous users can read only deliberately published derived records and cannot infer private source records.
+
+### Step 1.6 outcome
+- [x] Existing report data remains private; no public permissions were loosened.
+- [x] No public publication view was added because the required derived-record and privacy controls do not yet exist.
+- [ ] Implement and test the separate publication workflow only after moderator evidence review and privacy controls are ready.
