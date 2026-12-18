@@ -13,6 +13,14 @@ const categories = [
   ["infrastructure", "Street or infrastructure issue"],
   ["other", "Other"],
 ] as const;
+const evidenceTypes = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
+const evidenceExtensions: Record<string, string> = {
+  "image/jpeg": "jpg",
+  "image/png": "png",
+  "image/webp": "webp",
+  "application/pdf": "pdf",
+};
+const maxEvidenceBytes = 5 * 1024 * 1024;
 
 export default function ReportPage() {
   const [userId, setUserId] = useState<string | null>(null);
@@ -22,6 +30,8 @@ export default function ReportPage() {
   const [latitude, setLatitude] = useState("");
   const [longitude, setLongitude] = useState("");
   const [occurredAt, setOccurredAt] = useState("");
+  const [evidence, setEvidence] = useState<File | null>(null);
+  const [fileInputKey, setFileInputKey] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -64,22 +74,57 @@ export default function ReportPage() {
       setError("Sign in before submitting a report.");
       return;
     }
+    if (evidence && (!evidenceTypes.includes(evidence.type) || evidence.size > maxEvidenceBytes || evidence.size === 0)) {
+      setError("Evidence must be a JPG, PNG, WebP, or PDF file no larger than 5 MB.");
+      return;
+    }
 
     setSubmitting(true);
     try {
       const supabase = createSupabaseBrowserClient();
-      const { error: insertError } = await supabase.from("community_reports").insert({
-        reporter_id: userId,
-        category,
-        description: description.trim(),
-        latitude: lat,
-        longitude: lng,
-        occurred_at: occurredAt ? new Date(occurredAt).toISOString() : null,
-      });
+      const { data: report, error: insertError } = await supabase
+        .from("community_reports")
+        .insert({
+          reporter_id: userId,
+          category,
+          description: description.trim(),
+          latitude: lat,
+          longitude: lng,
+          occurred_at: occurredAt ? new Date(occurredAt).toISOString() : null,
+        })
+        .select("id")
+        .single();
       if (insertError) throw insertError;
-      setSuccess("Your report has been submitted privately for review. It will not appear as verified safety information.");
+
+      let evidenceNotice = "";
+      if (evidence) {
+        const objectPath = `${userId}/${report.id}/${crypto.randomUUID()}.${evidenceExtensions[evidence.type]}`;
+        const { error: uploadError } = await supabase.storage
+          .from("community-report-evidence")
+          .upload(objectPath, evidence, { contentType: evidence.type, upsert: false });
+
+        if (uploadError) {
+          evidenceNotice = " The report was saved, but the evidence file could not be uploaded; no public link was created.";
+        } else {
+          const { error: metadataError } = await supabase.from("community_report_evidence").insert({
+            report_id: report.id,
+            reporter_id: userId,
+            object_path: objectPath,
+            content_type: evidence.type,
+            byte_size: evidence.size,
+          });
+          if (metadataError) {
+            await supabase.storage.from("community-report-evidence").remove([objectPath]);
+            evidenceNotice = " The report was saved, but the evidence could not be attached and the uploaded file was removed.";
+          }
+        }
+      }
+
+      setSuccess(`Your report has been submitted privately for review. It will not appear as verified safety information.${evidenceNotice}`);
       setDescription("");
       setOccurredAt("");
+      setEvidence(null);
+      setFileInputKey((key) => key + 1);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "The report could not be submitted. Please try again.");
     } finally {
@@ -127,7 +172,11 @@ export default function ReportPage() {
             <label htmlFor="report-occurred-at">When did it happen? <span>(optional)</span></label>
             <input id="report-occurred-at" type="datetime-local" value={occurredAt} onChange={(event) => setOccurredAt(event.target.value)} />
 
-            <p className="report-privacy">Privacy: reports are private to your account while pending. Your report is not shown publicly, does not create a safety score, and is not treated as verified information. Do not include identifying or highly sensitive personal details. Evidence uploads are not enabled yet.</p>
+            <label htmlFor="report-evidence">Evidence attachment <span>(optional, max 5 MB)</span></label>
+            <input key={fileInputKey} id="report-evidence" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" onChange={(event) => setEvidence(event.target.files?.[0] ?? null)} />
+            <span className="report-hint">JPG, PNG, WebP, or PDF. Files are stored privately and are not publicly accessible.</span>
+
+            <p className="report-privacy">Privacy: reports and attachments are private to your account while pending. They are not shown publicly, do not create a safety score, and are not treated as verified information. Do not include identifying or highly sensitive personal details.</p>
             {error && <p className="report-feedback error" role="alert">{error}</p>}
             {success && <p className="report-feedback success" role="status">{success}</p>}
             <button className="report-submit" type="submit" disabled={submitting}>{submitting ? "Submitting…" : "Submit for review"}</button>
