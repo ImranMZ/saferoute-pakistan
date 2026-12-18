@@ -65,7 +65,7 @@ export default function Home() {
         <div className="brand-mark" aria-label="SafePath">S</div>
         <div className="rail-divider" />
         <button className="rail-item active" aria-label="Map" title="Map">⌖</button>
-        <button className="rail-item" aria-label="Routes" title="Routes" disabled>↗</button>
+        <Link className="rail-item" href="/routes" aria-label="Routes" title="Routes">↗</Link>
         <button className="rail-item" aria-label="Saved places" title="Saved places" disabled>☆</button>
         <div className="rail-spacer" />
         <button className="rail-sos" aria-label="SOS" disabled>SOS</button>
