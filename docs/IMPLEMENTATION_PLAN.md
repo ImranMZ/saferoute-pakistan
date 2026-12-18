@@ -19,7 +19,7 @@
 | 1. Foundation audit | Inspect the repository, identify temporary scaffolding, record architecture and implementation guardrails. | Baseline documented; no existing work or Figma screens overwritten. | **Complete** |
 | 2. Figma-to-code map | Inspect the Figma pages, screens, components, tokens, and interactions; map each to implementation tasks. | Screen/component inventory and implementation order documented. | **Complete** |
 | 3. Frontend foundation | Implement the first approved Figma screen in Next.js; establish only the reusable components and styles it needs. | Desktop map workspace structure implemented; responsive behavior checked. | **In progress** |
-| 4. Supabase foundation | Add typed client setup, environment validation, schema migrations, and Row Level Security. | No privileged keys in the browser; policies tested. | **In progress** |
+| 4. Supabase foundation | Add typed client setup, environment validation, schema migrations, and Row Level Security. | No privileged keys in the browser; policies tested. | **Complete** |
 | 5. Map foundation | Complete Mapbox integration and real map interactions for the approved desktop design. | Map loads with safe handling for missing configuration and location permission. | **In progress** |
 | 6. Accounts and profiles | Implement the authentication and profile flows shown in Figma. | Sign-in, sign-out, and profile access work securely. | **Planned** |
 | 7. Community reports | Add report submission, evidence handling, review states, and moderation. | Unreviewed reports do not affect public safety indicators. | **Planned** |
@@ -125,3 +125,28 @@ The supplied ZIP contains PNG screenshot references, not SVG source assets. Figm
 - The first production deployment succeeded. A new production build was triggered after configuring the environment variables and adding `.env.example`.
 
 **Next action:** verify the latest Vercel build and live Mapbox basemap; then implement a typed Supabase client and a minimal profile schema with tested RLS.
+
+
+## Step 4 — Supabase foundation
+
+- Added `@supabase/supabase-js` and `@supabase/ssr` for typed, cookie-aware clients.
+- Added separate browser and server client factories; server sessions use Next.js cookies.
+- Added Next.js middleware session refresh using `auth.getClaims()`. It does not treat an unverified cookie session as authorization.
+- Added generated TypeScript database types for the public schema.
+- Applied migration `20261218000000_create_private_user_profiles` to the SafePath Supabase project.
+- The `profiles` table contains only user ID, optional display name, and timestamps. New auth users receive a profile row automatically.
+- RLS is enabled. Authenticated users can select only their own profile and update only the display-name column. Anonymous access and client inserts are denied; profile creation is handled by a restricted database trigger.
+- Verified database grants: anonymous SELECT denied; authenticated SELECT allowed; authenticated INSERT denied; display-name UPDATE allowed; ID UPDATE denied.
+- No service-role or secret key is used by the application.
+
+### Checklist
+
+- [x] Add typed browser and server Supabase clients.
+- [x] Add cookie session refresh middleware.
+- [x] Apply the minimal profile migration.
+- [x] Enable and verify owner-only Row Level Security and column-level grants.
+- [x] Generate TypeScript database types.
+- [ ] Pass GitHub lint and production build on the new commit.
+- [ ] Verify the deployed application after the new build completes.
+
+**Next action:** finish CI verification, then implement the sign-in/sign-up experience against the existing Figma screens.
