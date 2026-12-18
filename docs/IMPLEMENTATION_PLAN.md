@@ -221,3 +221,96 @@ The current sign-up flow uses Supabase's email confirmation link when email conf
 - Do not mark client-side checks complete based on HTTP status or server-rendered HTML alone.
 
 **Next action:** perform a real-browser smoke test of the map and the email/password account flow before beginning community-report implementation.
+
+## Next production roadmap — delivery sequence
+
+The next releases are ordered by dependency and risk. Each production is a small, testable increment; do not start the next production until its exit criteria are met. The existing Figma file remains read-only and is the UI source of truth. Authentication remains email/password only—no phone OTP or SMS.
+
+### Production 1 — Foundation stabilisation (current priority)
+
+**Goal:** prove that the deployed map workspace and account foundation work in a real browser.
+
+- Verify the current Vercel production deployment and CI result.
+- Browser-test Mapbox style/tile rendering, map click selection, selected coordinates, Pakistan address search, and responsive layout.
+- Compare the live desktop workspace with Figma node `7:2`; record visual gaps before making targeted fixes.
+- Test email/password registration, confirmation link, login, session persistence, and sign-out.
+- Fix issues found; keep the existing map free of invented safety scores or incident overlays.
+
+**Exit criteria:** lint/build pass; production browser smoke test passes; auth lifecycle is verified; remaining limitations are documented. Do not infer client-side success from HTTP 200 alone.
+
+### Production 2 — Community reports
+
+**Goal:** allow authenticated users to submit structured incident observations safely.
+
+- Agree report categories and required/optional fields before schema implementation.
+- Create a reports schema with reporter ownership, location, category, description, timestamps, and moderation status.
+- Add strict RLS so users can create and view only the records permitted by the product rules; protect evidence storage and metadata.
+- Build the report form and submission states, including validation, duplicate-submit prevention, and clear privacy notice.
+- Keep new reports private/pending until moderation; never treat an unreviewed submission as verified public safety data.
+
+**Exit criteria:** schema migration and RLS checks pass; valid and invalid submissions are tested; users cannot read or alter another user's private report; pending reports are not exposed as verified map indicators.
+
+### Production 3 — Moderation and verified safety information
+
+**Goal:** create a trustworthy review pipeline before showing community data publicly.
+
+- Implement authorized moderator roles and server-enforced permissions.
+- Add review queue, report detail, approve/reject/request-more-information actions, and audit history.
+- Define verification rules, freshness/expiry, geographic coverage, and confidence methodology.
+- Display only appropriately reviewed records, with status, date, source/coverage context, and clear uncertainty.
+- Show “insufficient data” rather than implying an area is safe when evidence is absent.
+
+**Exit criteria:** unauthorized moderation is blocked; every decision is auditable; approved and unverified records are visibly distinct; safety indicators are explainable and time-bounded.
+
+### Production 4 — Route planning
+
+**Goal:** provide useful route planning without promising a safe journey.
+
+- Add origin/destination search and route alternatives using supported Mapbox services.
+- Show distance, estimated duration, route geometry, and data coverage where available.
+- Add safety context only where the underlying reviewed data supports it; explain gaps and freshness.
+- Handle unavailable routes, geocoding failures, and network errors.
+
+**Exit criteria:** route requests and failure states are tested; route claims are appropriately qualified; no route is labelled “safe” as a guarantee.
+
+### Production 5 — SOS and trusted contacts
+
+**Goal:** implement a reliable, privacy-preserving emergency workflow.
+
+- Define trigger, cancellation, escalation, delivery acknowledgement, and failure behavior before coding.
+- Add trusted-contact management with explicit consent and ownership checks.
+- Scope location sharing to the emergency event and authorized recipients; minimize retention.
+- Provide clear fallback instructions if connectivity or delivery fails.
+- Test abuse prevention, accidental activation, permissions, and emergency-state transitions.
+
+**Exit criteria:** end-to-end emergency scenarios are tested; location access is narrowly authorized; failure states are explicit; no unsupported claim of emergency-service dispatch is made.
+
+### Production 6 — Admin and operations
+
+**Goal:** operate the service safely as usage grows.
+
+- Add role-controlled admin overview and moderation tools aligned with Figma admin nodes `9:30`, `9:287`, and `11:106`.
+- Add audit trails for privileged actions and changes to safety methodology.
+- Add operational monitoring, error reporting, backup/restore checks, and abuse controls.
+- Document moderator procedures and incident response.
+
+**Exit criteria:** privileged access is tested; important actions are auditable; backup/restore and operational runbooks are checked.
+
+### Production 7 — Public release readiness
+
+**Goal:** complete security, accessibility, performance, and operational checks before broad public launch.
+
+- Restrict the Mapbox public token to approved production/preview hostnames and any approved custom domain.
+- Review Supabase RLS, storage policies, environment variables, and exposed endpoints.
+- Test accessibility, keyboard use, reduced motion, RTL/Urdu handling where in scope, mobile layouts, and low-bandwidth behavior.
+- Check performance, monitoring, backups, privacy notices, retention rules, and support/escalation process.
+- Publish known limitations and data methodology; run a final production smoke test.
+
+**Exit criteria:** security and release checklist signed off; critical defects closed; monitoring and recovery procedures ready; production limitations communicated.
+
+### Delivery rules
+
+- Work in this order; do not skip foundation verification or expose unreviewed reports as safety indicators.
+- For each production: inspect current code/schema, implement the smallest complete slice, run lint/build, verify database permissions where relevant, deploy, and record the commit/deployment and test evidence here.
+- Keep Figma unchanged. Keep dependencies minimal. Never commit secrets.
+- Treat Mapbox URL restrictions as a pre-launch requirement, not a blocker for current development.
