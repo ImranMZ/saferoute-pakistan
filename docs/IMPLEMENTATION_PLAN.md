@@ -11,7 +11,7 @@
 | 3. Moderation and verification | Structured checklist, evidence access, audit trail, serious-case escalation, recusal, expiry/re-review, private audit RLS | **Implemented and security-hardened; not closed** | Real moderator and ordinary-user end-to-end authorization tests |
 | 4. Route planner | Pakistan place search, driving/walking/cycling alternatives, map display, route selection | **Implemented; production deployment READY** | Verify live provider responses and browser workflows |
 | 5. SOS and trusted contacts | Private trusted contacts, consent capture, manual location sharing and call links | **Foundation implemented; verification pending** | Browser-test contact CRUD and location-sharing permissions; design and implement any future opt-in alert delivery safely |
-| 6. Remaining frontend | User-facing screens, admin overview, Scoring Lab integration and desktop layouts | **In progress** | Complete Scoring Lab integration and remaining Figma-aligned screens; mobile layouts follow desktop |
+| 6. Remaining frontend | User-facing screens, admin overview, Scoring Lab and audit history | **In progress** | Continue remaining Figma-aligned desktop screens; mobile layouts follow desktop |
 | 7. Backend completion | Remaining APIs, data integration, operational safeguards and security review | **Pending** | Complete integrations and backend verification |
 | 8. Integration and release | End-to-end testing, accessibility, performance, security and release checks | **Pending** | Browser tests, resolve blockers and document release readiness |
 
@@ -19,8 +19,8 @@
 
 ## Current verified position
 
-- Production 6: added a role-protected `/admin` overview with live counts derived only from reports visible to the authenticated moderator. It includes queue entry points and an explicit Scoring Lab placeholder; no fabricated metrics or public safety scores are shown. The moderation queue now links back to the overview. CI is queued for the latest commit; this page is not deployed until Vercel deployment quota is available.
-- Production 6: implemented `/admin/scoring`, protected by the same authenticated moderator access check. It presents proposed evidence dimensions, source/data-readiness states and mandatory publication gates. It intentionally contains no fabricated map, score, sample weights or synthetic dataset; scoring controls remain disabled. The admin overview now links to this workspace. CI and deployment verification are pending.
+- Production 6: added a role-protected `/admin` overview with live counts derived only from reports visible to the authenticated moderator. It links to moderation, Scoring Lab and audit history; no fabricated metrics or public safety scores are shown. The initial Scoring Lab implementation CI run passed; the subsequent audit-log commits are still being validated.
+- Production 6: implemented `/admin/scoring`, protected by the same authenticated moderator access check. It presents proposed evidence dimensions, source/data-readiness states and mandatory publication gates. It intentionally contains no fabricated map, score, sample weights or synthetic dataset; scoring controls remain disabled. Its initial GitHub Actions lint/build validation passed.
 
 - Production 5 foundation: `trusted_contacts` is created with owner-only RLS and no anonymous access; the SOS page supports consent-confirmed contact management and user-initiated location sharing. This is not an automatic emergency notification service. The Supabase security advisor shows only the previously accepted INFO notices for the three private deny-by-default moderation audit tables.
 - Home and route-planner SOS navigation now point to `/sos`; home place search now uses the same server-side Nominatim proxy as route search.
@@ -39,8 +39,8 @@
 2. Browser-test place search, route calculation, route switching, map drawing, swap and provider-error states. Do not mark these complete until actually tested.
 3. When a trusted moderator account is designated, test moderator, ordinary-user and recused-moderator access, including evidence links, checklist decisions, escalation and audit records.
 4. Production 5 foundation is implemented: private owner-scoped contacts, consent capture, manual browser location sharing and direct call links. Verify the deployed build and browser permissions before marking it complete; automatic SMS/alerts are not implemented.
-5. Production 6 has started with a role-protected operational overview. Continue with the Scoring Lab methodology/data-quality interface; do not enable any score or publish a dataset until methodology and validated source coverage exist.
-5. Continue the remaining Figma-aligned frontend and backend work. Build the city crime dataset only after these core tracks are complete.
+5. Production 6 now includes a moderator-only Scoring Lab and moderation audit log. The audit page reads only the latest 100 authorized review records; private escalation, recusal and evidence-access logs remain inaccessible to this client interface. The audit-log CI run is pending.
+6. Continue the remaining Figma-aligned desktop frontend and backend work. Build the city crime dataset only after these core tracks are complete.
 
 ---
 
