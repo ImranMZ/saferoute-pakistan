@@ -19,8 +19,8 @@
 | 1. Foundation audit | Inspect the repository, identify temporary scaffolding, record architecture and implementation guardrails. | Baseline documented; no existing work or Figma screens overwritten. | **Complete** |
 | 2. Figma-to-code map | Inspect the Figma pages, screens, components, tokens, and interactions; map each to implementation tasks. | Screen/component inventory and implementation order documented. | **Complete** |
 | 3. Frontend foundation | Implement the first approved Figma screen in Next.js; establish only the reusable components and styles it needs. | Desktop map workspace structure implemented; responsive behavior checked. | **In progress** |
-| 4. Supabase foundation | Add typed client setup, environment validation, schema migrations, and Row Level Security. | No privileged keys in the browser; policies tested. | **Planned** |
-| 5. Map foundation | Complete Mapbox integration and real map interactions for the approved desktop design. | Map loads with safe handling for missing configuration and location permission. | **Planned** |
+| 4. Supabase foundation | Add typed client setup, environment validation, schema migrations, and Row Level Security. | No privileged keys in the browser; policies tested. | **In progress** |
+| 5. Map foundation | Complete Mapbox integration and real map interactions for the approved desktop design. | Map loads with safe handling for missing configuration and location permission. | **In progress** |
 | 6. Accounts and profiles | Implement the authentication and profile flows shown in Figma. | Sign-in, sign-out, and profile access work securely. | **Planned** |
 | 7. Community reports | Add report submission, evidence handling, review states, and moderation. | Unreviewed reports do not affect public safety indicators. | **Planned** |
 | 8. Safety information | Add transparent area indicators, methodology, coverage, confidence, and freshness. | No-data is never presented as safe; indicators are explainable. | **Planned** |
@@ -111,3 +111,17 @@ The supplied ZIP contains PNG screenshot references, not SVG source assets. Figm
 - [ ] Verify Mapbox configuration in a local browser.
 
 **Next action:** finish Mapbox setup and validate the desktop map workspace against the Figma reference.
+
+
+## Deployment and integration checkpoint
+
+- Vercel Hobby project `safepath` is linked to `ImranMZ/saferoute-pakistan`; production branch is `master`.
+- Production URL: https://safepath-2024csf056-7681.vercel.app
+- Public environment variables are configured in Vercel for production, preview, and development: `NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN`, `NEXT_PUBLIC_SUPABASE_URL`, and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
+- `.env.example` lists the public variables only. No credentials or service-role keys are committed.
+- Supabase project `SafePath` is healthy in `ap-south-1` (Mumbai), PostgreSQL 17. A read-only connection check succeeded.
+- No application tables, auth flows, or RLS policies have been created yet. These must be designed and tested before connecting user data to the UI.
+- The current Mapbox public token has no URL restrictions. Restrict it to the SafePath Vercel hostnames (and any approved custom domain) before public launch.
+- The first production deployment succeeded. A new production build was triggered after configuring the environment variables and adding `.env.example`.
+
+**Next action:** verify the latest Vercel build and live Mapbox basemap; then implement a typed Supabase client and a minimal profile schema with tested RLS.
