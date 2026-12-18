@@ -220,3 +220,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .nearby-empty strong { display: block; margin-bottom: 4px; font-size: 12px; }
 .nearby-empty p { margin: 0; color: var(--sp-text-muted); font-size: 11px; line-height: 1.5; }
 @media (max-width: 1000px) { .area-panel { gap: 16px; } }
+
+
+/* Workspace account session controls */
+.account-status { display: inline-flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; min-width: 0; margin-left: auto; }
+.account-email { max-width: 180px; overflow: hidden; color: var(--sp-text-muted); text-overflow: ellipsis; white-space: nowrap; }
+.account-signout { padding: 0; border: 0; background: transparent; cursor: pointer; }
