@@ -600,3 +600,26 @@ A future publication implementation must use a separate derived/publication tabl
 - [ ] Verify non-moderator denial, moderator file access, audit row creation, and expired-link behavior in a real signed-in browser session. No real moderator is currently assigned, so the end-to-end moderator test remains blocked until the trusted account is identified.
 
 **Next action:** verify CI and production deployment, then implement serious-case escalation, conflict-of-interest controls, and expiry/re-review workflow.
+
+
+## Production 3 — Step 3: serious-case escalation, conflict controls, and re-review
+
+- Added a serious-case flag and escalation lifecycle: open, acknowledged, resolved. Every escalation action requires a reason and writes to a private append-only audit table.
+- Serious cases are prioritized at the top of the moderation queue.
+- Added moderator self-recusal with a required reason. Recusal is stored privately and is unique per moderator/report.
+- Report-specific review authorization now rejects a moderator who has recused from that report. The database blocks status transitions, evidence metadata reads, storage reads, evidence signed-link issuance, and evidence-access audit writes for recused moderators.
+- Added an expired-approval queue. Approved reports whose 30-day expiry has passed remain private and are surfaced for re-review; a moderator can move them back to under-review. No public safety layer is activated by expiry or re-review.
+- Escalation, recusal, and review actions do not grant public access to raw reports or evidence.
+
+### Verification
+
+- [x] Apply serious-case, escalation, and conflict-of-interest schema and RPC controls.
+- [x] Apply report-specific moderator access check and enforce recusal on evidence policies and audit RPC.
+- [x] Add UI controls for escalation, acknowledgement, resolution, and self-recusal.
+- [x] Add expired-approval re-review filter and prioritize serious cases.
+- [x] Update TypeScript database types and secure evidence route.
+- [ ] Run CI lint and production build.
+- [ ] Verify moderator/non-moderator/recused-user behavior in a signed-in browser session. This remains blocked by the lack of an assigned moderator account.
+- [ ] Verify escalation and conflict audit records using a trusted moderator account.
+
+**Next action:** verify CI and deployment; then complete the remaining frontend/backend workflows and integration checks.
