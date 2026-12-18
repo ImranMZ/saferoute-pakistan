@@ -99,7 +99,7 @@ export default function Home() {
 
         <div className="city-heading">
           <h1>Lahore</h1>
-          <span className="theme-chip">Night</span>
+          <span className="theme-chip">{time}</span>
         </div>
 
         <section className="area-card" aria-live="polite">
@@ -127,17 +127,46 @@ export default function Home() {
           )}
         </section>
 
-        <section className="panel-section">
+        <section className="panel-section clock-section">
           <div className="section-heading">
-            <h3>Safety information</h3>
-            <span className="muted-tag">Unavailable</span>
+            <h3>24-hour safety clock</h3>
+            <span className="muted-tag">No data</span>
           </div>
-          <p className="empty-copy">Area indicators will appear when verified reports and coverage data are available. No data does not mean an area is safe.</p>
+          <div className="clock-empty" role="status">
+            <div className="clock-track" aria-hidden="true"><span /></div>
+            <div className="clock-labels"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>12a</span></div>
+            <p>Time-based safety readings will appear here when verified, time-stamped data is available.</p>
+          </div>
+        </section>
+
+        <section className="panel-section factors-section">
+          <div className="section-heading">
+            <h3>What informs safety insights</h3>
+            <span className="muted-tag">Planned</span>
+          </div>
+          <div className="factor-list">
+            {["Street lighting", "Pedestrian activity", "Transit access", "Verified community reports"].map((factor) => (
+              <div className="factor-row" key={factor}>
+                <span>{factor}</span>
+                <span className="factor-unavailable">No data</span>
+              </div>
+            ))}
+          </div>
+          <p className="empty-copy">These are planned information categories, not current measurements or scores.</p>
         </section>
 
         <section className="panel-section nearby-section">
-          <div className="section-heading"><h3>Nearby areas</h3></div>
-          <p className="empty-copy">Nearby area information will appear when verified geographic data is connected.</p>
+          <div className="section-heading">
+            <h3>Nearby areas</h3>
+            <span className="muted-tag">Not available</span>
+          </div>
+          <div className="nearby-empty">
+            <span className="nearby-pin" aria-hidden="true">⌖</span>
+            <div>
+              <strong>Nearby comparisons are not ready</strong>
+              <p>Area boundaries and verified safety data are needed before comparisons can be shown.</p>
+            </div>
+          </div>
         </section>
 
         <div className="panel-footer">
