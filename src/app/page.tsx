@@ -2,16 +2,13 @@
 
 import { useState } from "react";
 import MapCanvas from "@/components/map-canvas";
+import type { MapPoint } from "@/lib/mapbox/types";
 
 const timeOptions = ["Dawn", "Day", "Dusk", "Night"] as const;
 
-type SelectedPoint = {
-  coordinates: [number, number];
-};
-
 export default function Home() {
   const [time, setTime] = useState<(typeof timeOptions)[number]>("Night");
-  const [selectedPoint, setSelectedPoint] = useState<SelectedPoint | null>(null);
+  const [selectedPoint, setSelectedPoint] = useState<MapPoint | null>(null);
 
   return (
     <main className="workspace" data-theme="night">

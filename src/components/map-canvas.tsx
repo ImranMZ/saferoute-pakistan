@@ -3,14 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import mapboxgl from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
-
-type SelectedPoint = {
-  coordinates: [number, number];
-};
+import type { MapPoint } from "@/lib/mapbox/types";
 
 type MapCanvasProps = {
-  onLocationSelect: (point: SelectedPoint) => void;
-  selectedPoint: SelectedPoint | null;
+  onLocationSelect: (point: MapPoint) => void;
+  selectedPoint: MapPoint | null;
 };
 
 export default function MapCanvas({ onLocationSelect, selectedPoint }: MapCanvasProps) {
