@@ -48,6 +48,7 @@ export type Database = {
           reviewed_at: string | null;
           review_note: string | null;
           expires_at: string | null;
+          review_checklist: Json;
         };
         Insert: {
           category: string;
@@ -63,6 +64,7 @@ export type Database = {
           reviewed_at?: string | null;
           review_note?: string | null;
           expires_at?: string | null;
+          review_checklist?: Json;
         };
         Update: {
           category?: string;
@@ -78,6 +80,7 @@ export type Database = {
           reviewed_at?: string | null;
           review_note?: string | null;
           expires_at?: string | null;
+          review_checklist?: Json;
         };
         Relationships: [];
       };
@@ -89,6 +92,7 @@ export type Database = {
           action: string;
           note: string | null;
           created_at: string;
+          checklist: Json;
         };
         Insert: {
           id?: string;
@@ -97,6 +101,7 @@ export type Database = {
           action: string;
           note?: string | null;
           created_at?: string;
+          checklist?: Json;
         };
         Update: {
           id?: string;
@@ -105,6 +110,7 @@ export type Database = {
           action?: string;
           note?: string | null;
           created_at?: string;
+          checklist?: Json;
         };
         Relationships: [];
       };
