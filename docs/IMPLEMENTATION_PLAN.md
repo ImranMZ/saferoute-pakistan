@@ -156,7 +156,9 @@ The supplied ZIP contains PNG screenshot references, not SVG source assets. Figm
 - The desktop map now accepts a deliberate map click and places a marker at the selected coordinate.
 - The selected point and its latitude/longitude are reflected in the area panel; no device geolocation is requested or collected.
 - The map camera moves to the selected point. The basemap remains the only geographic layer; no safety overlay or score is fabricated.
-- Address search is visibly disabled for now because the configured public Mapbox token does not currently include a search/geocoding scope. Add a least-privilege search scope to a URL-restricted token before enabling address search.
+- Mapbox remains responsible for basemap rendering. Address lookup uses OpenStreetMap Nominatim on explicit form submission, restricted to Pakistan and capped at five results. There is no keystroke autocomplete; the client enforces a minimum 1.1-second interval between requests.
+- Search results include OpenStreetMap attribution. Selecting a result moves the existing map marker to its coordinates.
+- The public Nominatim service is a community resource, not a guaranteed SLA. Keep traffic modest and comply with its usage policy; move to a self-hosted or contracted geocoder if SafePath grows.
 - The map remains centered on Lahore initially. The selection interaction does not transmit the clicked coordinate to Supabase.
 
 ### Checklist
@@ -165,7 +167,7 @@ The supplied ZIP contains PNG screenshot references, not SVG source assets. Figm
 - [x] Add deliberate map-click selection and a selected-point marker.
 - [x] Display selected coordinates without implying verified safety data.
 - [ ] Restrict the Mapbox public token to the production and preview hostnames.
-- [ ] Add a least-privilege search/geocoding scope and implement address search.
+- [x] Add explicit-submit OpenStreetMap address lookup for Pakistan with attribution and request pacing.
 - [ ] Verify map click behavior in the live browser and complete Figma visual comparison.
 
-**Next action:** complete token restriction and deployed interaction checks, then continue with the Figma-aligned authentication flow.
+**Next action:** verify the search flow in production, then implement the desktop authentication experience against the existing Figma screens.
