@@ -107,6 +107,7 @@ The supplied ZIP contains PNG screenshot references, not SVG source assets. Figm
 - [x] Inspect desktop map Figma node `7:2` read-only.
 - [x] Confirm screenshot reference and desktop-first scope.
 - [x] Remove the temporary marketing homepage from the implementation target.
+- [x] Align the workspace palette with the Figma cream-and-teal theme and switch the basemap to Mapbox Light.
 - [ ] Complete local lint/build and visual comparison.
 - [ ] Verify Mapbox configuration in a local browser.
 
