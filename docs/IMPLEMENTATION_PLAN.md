@@ -123,11 +123,11 @@ The supplied ZIP contains PNG screenshot references, not SVG source assets. Figm
 - Public environment variables are configured in Vercel for production, preview, and development: `NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN`, `NEXT_PUBLIC_SUPABASE_URL`, and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
 - `.env.example` lists the public variables only. No credentials or service-role keys are committed.
 - Supabase project `SafePath` is healthy in `ap-south-1` (Mumbai), PostgreSQL 17. A read-only connection check succeeded.
-- The minimal private `profiles` table and owner-only RLS policies are live. Authentication UI and provider configuration remain pending.
+- The minimal private `profiles` table and owner-only RLS policies are live. Email/password authentication UI is deployed; the user confirmed the Supabase Auth Site URL and production callback allow-list are configured.
 - The current Mapbox public token has no URL restrictions. Restrict it to the SafePath Vercel hostnames (and any approved custom domain) before public launch.
 - Production deployment is connected to the `master` branch. The latest deployment is building the Supabase foundation commit; the previous application build completed successfully.
 
-**Next action:** complete Mapbox point-selection and token-permission checks; then implement the authentication flow shown in Figma once its provider settings are confirmed.
+**Next action:** complete Mapbox point-selection checks and test the deployed email/password account flow.
 
 
 ## Step 4 — Supabase foundation
@@ -187,7 +187,7 @@ The supplied ZIP contains PNG screenshot references, not SVG source assets. Figm
 - [x] Keep the Figma source file unchanged.
 - [x] Pass GitHub Actions lint and production build checks.
 - [x] Deploy the implementation to Vercel production.
-- [ ] Set the Supabase Auth Site URL and allow-list the production callback URL.
+- [x] User confirmed the Supabase Auth Site URL and production callback URL allow-list are configured.
 - [ ] Test a real registration, email confirmation, sign-in, and session persistence.
 - [x] Add sign-out and profile/session UI to the workspace.
 
@@ -205,5 +205,5 @@ The current sign-up flow uses Supabase's email confirmation link when email conf
 - Mapbox URL restriction was deliberately deferred to avoid blocking development. The existing public token remains configured; restrict it before public launch.
 - Added workspace account status that reads the authenticated user from Supabase Auth, displays the signed-in email, and provides sign-out.
 - The account status uses the existing browser Supabase client and auth-state listener; it does not add phone, SMS, or OTP authentication.
-- Remaining account verification: configure the Supabase Auth Site URL and callback allow-list, then test registration, email confirmation, sign-in, session persistence, and sign-out with a real account.
+- Remaining account verification: test registration, email confirmation, sign-in, session persistence, and sign-out with a real account. The user confirmed the Site URL and callback allow-list are configured.
 - Remaining map verification: check live map rendering, map click selection, address search, and responsive/Figma alignment in a browser.
