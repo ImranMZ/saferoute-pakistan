@@ -143,6 +143,7 @@ export default function Home() {
         <div className="panel-footer">
           <span className="status-dot" />
           Map view · Geographic basemap only
+          <a className="account-link" href="/login">Sign in / Create account</a>
         </div>
       </aside>
 
