@@ -19,7 +19,7 @@
 
 ## Current verified position
 
-- Production 5 foundation: `trusted_contacts` is created with owner-only RLS and no anonymous access; the SOS page supports consent-confirmed contact management and user-initiated location sharing. This is not an automatic emergency notification service.
+- Production 5 foundation: `trusted_contacts` is created with owner-only RLS and no anonymous access; the SOS page supports consent-confirmed contact management and user-initiated location sharing. This is not an automatic emergency notification service. The Supabase security advisor shows only the previously accepted INFO notices for the three private deny-by-default moderation audit tables.
 - Home and route-planner SOS navigation now point to `/sos`; home place search now uses the same server-side Nominatim proxy as route search.
 - Initial SOS deployment for commit `d20f124` failed type-checking because that build preceded the generated database type update. The subsequent `master` commit `01bbd1d` includes the type fix; its deployment must be checked separately. The Vercel deployment API subsequently returned a 402 Hobby quota limit (100 deployment API calls per 24 hours), so the latest code is committed but has not yet been redeployed.
 
