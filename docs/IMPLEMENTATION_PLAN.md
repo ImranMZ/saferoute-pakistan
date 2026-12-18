@@ -623,3 +623,9 @@ A future publication implementation must use a separate derived/publication tabl
 - [ ] Verify escalation and conflict audit records using a trusted moderator account.
 
 **Next action:** verify CI and deployment; then complete the remaining frontend/backend workflows and integration checks.
+
+### Additional security hardening
+
+- Moved privileged write implementations for escalation, recusal, and evidence-access auditing into the non-exposed `private` schema. Public RPC endpoints are SECURITY INVOKER wrappers with explicit authenticated grants.
+- Supabase security advisor now reports no findings for the new moderation controls.
+- Recused moderators are also denied report details and review-history reads through report-specific RLS policies, not merely blocked from making decisions or opening evidence.
