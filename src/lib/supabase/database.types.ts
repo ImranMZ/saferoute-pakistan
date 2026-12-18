@@ -74,6 +74,10 @@ export type Database = {
           occurred_at?: string | null;
           reporter_id?: string;
           status?: string;
+          reviewed_by?: string | null;
+          reviewed_at?: string | null;
+          review_note?: string | null;
+          expires_at?: string | null;
         };
         Relationships: [];
       };
