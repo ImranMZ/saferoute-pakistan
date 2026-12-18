@@ -92,6 +92,8 @@ export default function AdminOverviewPage() {
         <nav aria-label="Admin navigation">
           <span className="admin-nav-item active">▦ <span>Overview</span></span>
           <Link href="/admin/reports" className="admin-nav-item">▤ <span>Moderation queue</span></Link>
+          <Link href="/admin/scoring" className="admin-nav-item">◈ <span>Scoring Lab</span></Link>
+          <Link href="/admin/audit" className="admin-nav-item">≡ <span>Audit log</span></Link>
           <Link href="/" className="admin-nav-item">⌂ <span>Map workspace</span></Link>
         </nav>
         <div className="admin-rail-footer"><span className="admin-status-dot" /> Private moderator workspace</div>
@@ -120,6 +122,7 @@ export default function AdminOverviewPage() {
           <div className="admin-entry-grid">
             <Link href="/admin/reports" className="admin-entry-card"><span className="admin-entry-icon">▤</span><strong>Moderation queue</strong><p>Review submissions, inspect private evidence, record verification decisions, and manage escalations.</p><span className="admin-entry-link">Open queue →</span></Link>
             <Link href="/admin/scoring" className="admin-entry-card"><span className="admin-entry-icon">◈</span><strong>Scoring Lab</strong><p>Review candidate evidence dimensions, dataset readiness and publication gates. No safety score is enabled.</p><span className="admin-entry-link">Open methodology workspace →</span></Link>
+            <Link href="/admin/audit" className="admin-entry-card"><span className="admin-entry-icon">≡</span><strong>Audit log</strong><p>Inspect immutable moderation status changes and their verification snapshots.</p><span className="admin-entry-link">Open review history →</span></Link>
           </div>
         </section>
 
