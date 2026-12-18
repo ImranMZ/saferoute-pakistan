@@ -171,3 +171,27 @@ The supplied ZIP contains PNG screenshot references, not SVG source assets. Figm
 - [ ] Verify map click behavior in the live browser and complete Figma visual comparison.
 
 **Next action:** verify the search flow in production, then implement the desktop authentication experience against the existing Figma screens.
+
+
+## Step 6 — Email and password accounts
+
+**Decision:** Use email + password. Do not implement phone-number sign-in, SMS, phone OTP, or six-digit verification-code entry.
+
+- [x] Add email/password sign-in and registration using Supabase Auth.
+- [x] Add password confirmation and client-side validation.
+- [x] Add the email confirmation callback route for Supabase PKCE links.
+- [x] Add a map-workspace entry point to the account screen.
+- [x] Keep the Figma source file unchanged.
+- [x] Pass GitHub Actions lint and production build checks.
+- [x] Deploy the implementation to Vercel production.
+- [ ] Set the Supabase Auth Site URL and allow-list the production callback URL.
+- [ ] Test a real registration, email confirmation, sign-in, and session persistence.
+- [ ] Add sign-out and profile/session UI after the account flow is verified.
+
+**Production URL:** https://safepath-2024csf056-7681.vercel.app
+
+**Supabase Auth URL settings required:**
+- Site URL: `https://safepath-2024csf056-7681.vercel.app`
+- Additional Redirect URL: `https://safepath-2024csf056-7681.vercel.app/auth/callback`
+
+The current sign-up flow uses Supabase's email confirmation link when email confirmation is enabled. This is not a phone OTP or SMS flow.
