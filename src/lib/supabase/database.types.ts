@@ -146,7 +146,7 @@ export type Database = {
       };
     };
     Views: { [_ in never]: never };
-    Functions: { has_moderator_access: { Args: Record<PropertyKey, never>; Returns: boolean } };
+    Functions: { has_moderator_access: { Args: Record<PropertyKey, never>; Returns: boolean }; log_community_report_evidence_access: { Args: { p_evidence_id: string }; Returns: undefined } };
     Enums: { [_ in never]: never };
     CompositeTypes: { [_ in never]: never };
   };
