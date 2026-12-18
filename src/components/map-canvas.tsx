@@ -23,7 +23,7 @@ export default function MapCanvas({ onLocationSelect, selectedPoint }: MapCanvas
     mapboxgl.accessToken = token;
     const map = new mapboxgl.Map({
       container: containerRef.current,
-      style: "mapbox://styles/mapbox/dark-v11",
+      style: "mapbox://styles/mapbox/light-v11",
       center: [74.3587, 31.5204],
       zoom: 11,
       attributionControl: true,
