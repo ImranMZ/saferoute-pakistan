@@ -32,6 +32,7 @@ export type Database = {
           updated_at?: string;
         };
         Relationships: [];
+      };
       community_reports: {
         Row: {
           category: string;
@@ -67,7 +68,6 @@ export type Database = {
           status?: string;
         };
         Relationships: [];
-      };
       };
     };
     Views: { [_ in never]: never };
