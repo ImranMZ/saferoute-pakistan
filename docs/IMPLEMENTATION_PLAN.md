@@ -133,7 +133,7 @@ The supplied ZIP contains PNG screenshot references, not SVG source assets. Figm
 - Added separate browser and server client factories; server sessions use Next.js cookies.
 - Added Next.js middleware session refresh using `auth.getClaims()`. It does not treat an unverified cookie session as authorization.
 - Added generated TypeScript database types for the public schema.
-- Applied migration `20261218000000_create_private_user_profiles` to the SafePath Supabase project.
+- Applied migration `20261218135111_create_private_user_profiles` to the SafePath Supabase project.
 - The `profiles` table contains only user ID, optional display name, and timestamps. New auth users receive a profile row automatically.
 - RLS is enabled. Authenticated users can select only their own profile and update only the display-name column. Anonymous access and client inserts are denied; profile creation is handled by a restricted database trigger.
 - Verified database grants: anonymous SELECT denied; authenticated SELECT allowed; authenticated INSERT denied; display-name UPDATE allowed; ID UPDATE denied.
