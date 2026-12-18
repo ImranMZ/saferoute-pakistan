@@ -119,7 +119,7 @@ export default function AdminOverviewPage() {
           <div className="admin-panel-heading"><h2>Workspaces</h2><span>Role-restricted tools</span></div>
           <div className="admin-entry-grid">
             <Link href="/admin/reports" className="admin-entry-card"><span className="admin-entry-icon">▤</span><strong>Moderation queue</strong><p>Review submissions, inspect private evidence, record verification decisions, and manage escalations.</p><span className="admin-entry-link">Open queue →</span></Link>
-            <article className="admin-entry-card planned"><span className="admin-entry-icon">◈</span><strong>Scoring Lab</strong><p>Methodology and data-quality workspace. No public safety score or crime dataset is enabled.</p><span className="admin-entry-link">Frontend integration pending</span></article>
+            <Link href="/admin/scoring" className="admin-entry-card"><span className="admin-entry-icon">◈</span><strong>Scoring Lab</strong><p>Review candidate evidence dimensions, dataset readiness and publication gates. No safety score is enabled.</p><span className="admin-entry-link">Open methodology workspace →</span></Link>
           </div>
         </section>
 
