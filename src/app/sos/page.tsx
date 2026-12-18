@@ -23,6 +23,7 @@ export default function SosPage() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [sharing, setSharing] = useState(false);
+  const [sharePayload, setSharePayload] = useState("");
 
   const loadContacts = useCallback(async () => {
     setLoading(true);
@@ -103,33 +104,37 @@ export default function SosPage() {
   function shareLocation() {
     setError("");
     setMessage("");
+    setSharePayload("");
     setSharing(true);
     if (!navigator.geolocation) {
       setError("Location sharing is not supported by this browser.");
       setSharing(false);
       return;
     }
-    navigator.geolocation.getCurrentPosition(async (position) => {
+    navigator.geolocation.getCurrentPosition((position) => {
       const { latitude, longitude } = position.coords;
-      const url = `https://www.google.com/maps?q=${latitude},${longitude}`;
-      const text = `I may need help. My current location: ${url}`;
-      try {
-        if (navigator.share) await navigator.share({ title: "My location", text, url });
-        else {
-          await navigator.clipboard.writeText(text);
-          setMessage("Location link copied. Open your messaging app and send it to someone you trust.");
-        }
-      } catch (cause) {
-        if (cause instanceof Error && cause.name !== "AbortError") {
-          setError("Could not share your location. Check browser permissions and try again.");
-        }
-      } finally {
-        setSharing(false);
-      }
+      const url = "https://www.google.com/maps?q=" + latitude + "," + longitude;
+      setSharePayload("I may need help. My current location: " + url);
+      setMessage("Your location is ready on this device. Tap Open share sheet to choose a recipient.");
+      setSharing(false);
     }, () => {
       setError("Location access was denied or unavailable. You can still call a trusted contact below.");
       setSharing(false);
     }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 });
+  }
+
+  async function sharePreparedLocation() {
+    if (!sharePayload) return;
+    setError("");
+    try {
+      if (navigator.share) await navigator.share({ title: "SafePath location", text: sharePayload });
+      else {
+        await navigator.clipboard.writeText(sharePayload);
+        setMessage("Location link copied. Open your messaging app and send it to someone you trust.");
+      }
+    } catch (cause) {
+      if (cause instanceof Error && cause.name !== "AbortError") setError("Could not share your location. Try again.");
+    }
   }
 
   return (
@@ -151,8 +156,9 @@ export default function SosPage() {
             <h2 id="sos-share-title">Share my current location</h2>
             <p>SafePath will ask your browser for your location, then open your device’s share sheet. You choose who receives it.</p>
             <button className="sos-primary" type="button" onClick={shareLocation} disabled={sharing}>
-              {sharing ? "Getting your location…" : "Share location"}
+              {sharing ? "Getting your location…" : "Get current location"}
             </button>
+            {sharePayload && <button className="sos-secondary" type="button" onClick={sharePreparedLocation}>Open share sheet</button>}
           </div>
         </section>
 
