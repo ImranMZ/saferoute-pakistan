@@ -208,3 +208,16 @@ The current sign-up flow uses Supabase's email confirmation link when email conf
 - Remaining account verification: test registration, email confirmation, sign-in, session persistence, and sign-out with a real account. The user confirmed the Site URL and callback allow-list are configured.
 - Production verification checkpoint: deployment `22ba1ef37bff20df3f71255a984fc855d0f6b1f6` is READY; `/` and `/login` return HTTP 200; no runtime error logs appeared in the inspected 30-minute window. This is a server/HTTP check only, not a browser interaction test.
 - Remaining map verification: check live Mapbox tile rendering, map click selection, address search, and responsive/Figma alignment in a real browser. Do not mark these complete based on HTTP responses alone.
+
+## Latest production verification — 18 December 2026
+
+- Production deployment for commit `03bbf010ebf4d6afa2ddc294162050ab40e82be9` is READY on Vercel; GitHub's Vercel status is successful.
+- The production home page (`/`) and login page (`/login`) both return HTTP 200.
+- The live home page does not render the missing-Mapbox-token fallback, confirming the public token is supplied to the client build. This does not prove that style tiles load or that map interactions work in a browser.
+- The Mapbox account currently has only its unrestricted default public token; URL restrictions remain a pre-launch task, as previously agreed.
+- No production error/fatal runtime logs were returned for the inspected 30-minute window.
+- The login page includes email/password sign-in and account creation, and explicitly states that phone number, SMS, and phone OTP are not required. The expired/invalid email-confirmation feedback fix is included in the READY deployment.
+- Still unverified: real registration and email confirmation, session persistence and sign-out; Mapbox tile rendering, click selection and address search; desktop/mobile visual comparison against Figma node `7:2`.
+- Do not mark client-side checks complete based on HTTP status or server-rendered HTML alone.
+
+**Next action:** perform a real-browser smoke test of the map and the email/password account flow before beginning community-report implementation.
