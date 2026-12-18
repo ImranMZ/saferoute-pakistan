@@ -390,3 +390,15 @@ The next releases are ordered by dependency and risk. Each production is a small
 - [ ] Production build, route HTTP check, and security advisor verification for this UI slice.
 - [ ] Assign the first trusted moderator only after the account identity is confirmed.
 - [ ] Define verification, freshness, confidence, geographic coverage, and public publication methodology.
+
+
+### Production 3 — moderator authorization verification — 18 December 2026
+- [x] Confirmed the latest moderation UI commit `eca5850f456bcf336c75d97832416814e84421a3` is READY on Vercel production.
+- [x] Confirmed the deployed `/admin/reports` route responds HTTP 200 and is present in the production build. This is an HTTP/build check, not a browser interaction test.
+- [x] Verified the public moderator-access RPC is not executable by `anon` and is executable by `authenticated`.
+- [x] Simulated an authenticated user with no assigned role: `has_moderator_access()` returned false and the report query returned zero rows.
+- [x] Simulated an assigned moderator using a temporary auth user and role inserted inside a transaction: the RPC returned true. The same test confirmed authenticated users cannot directly SELECT the private role table. The transaction was rolled back; no test account or role remains.
+- [x] Confirmed there are currently zero real moderator assignments; no account was promoted.
+- [x] Supabase security advisor returned no findings.
+- [ ] Test authorization and review actions through a real signed-in browser session once the first trusted moderator account is confirmed.
+- [ ] Continue with Step 1.2: exercise every moderation decision and verify the resulting audit records.
