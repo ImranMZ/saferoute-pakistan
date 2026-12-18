@@ -122,3 +122,9 @@ create trigger log_community_report_review
   for each row
   when (old.status is distinct from new.status)
   execute function private.log_community_report_review();
+
+create policy "user_roles_no_direct_access"
+  on private.user_roles for all
+  to anon, authenticated
+  using (false)
+  with check (false);
