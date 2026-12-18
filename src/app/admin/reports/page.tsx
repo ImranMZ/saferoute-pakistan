@@ -5,6 +5,7 @@ import Link from "next/link";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 type Status = "pending" | "under_review" | "needs_information" | "approved" | "rejected";
+type QueueFilter = Status | "all" | "review_due";
 type Checklist = { first_hand_basis: "first_hand" | "direct_witness" | "third_party" | "unknown"; time_checked: boolean; time_verified: boolean; location_checked: boolean; location_verified: boolean; corroboration: "independent" | "single_source" | "conflicting" | "none"; privacy_reviewed: boolean; evidence_reviewed: boolean; rationale: string };
 const emptyChecklist: Checklist = { first_hand_basis: "unknown", time_checked: false, time_verified: false, location_checked: false, location_verified: false, corroboration: "none", privacy_reviewed: false, evidence_reviewed: false, rationale: "" };
 type Report = {
@@ -20,12 +21,17 @@ type Report = {
   review_note: string | null;
   expires_at: string | null;
   review_checklist: Checklist;
+  serious_case: boolean;
+  escalation_status: "none" | "open" | "acknowledged" | "resolved";
+  escalation_reason: string | null;
+  escalated_at: string | null;
 };
 type Review = { id: string; action: string; note: string | null; created_at: string; reviewer_id: string; checklist: Checklist };
 type Evidence = { id: string; content_type: string; byte_size: number; created_at: string };
 
 const statuses: { value: Status | "all"; label: string }[] = [
   { value: "all", label: "All waiting" },
+  { value: "review_due", label: "Expired · re-review" },
   { value: "pending", label: "Pending" },
   { value: "under_review", label: "Under review" },
   { value: "needs_information", label: "Needs information" },
@@ -46,7 +52,10 @@ export default function ModerationQueuePage() {
   const [loading, setLoading] = useState(true);
   const [reports, setReports] = useState<Report[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [filter, setFilter] = useState<Status | "all">("all");
+  const [filter, setFilter] = useState<QueueFilter>("all");
+  const [conflictReason, setConflictReason] = useState("");
+  const [escalationReason, setEscalationReason] = useState("");
+  const [canReviewSelected, setCanReviewSelected] = useState(false);
   const [note, setNote] = useState("");
   const [decision, setDecision] = useState<Status>("under_review");
   const [checklist, setChecklist] = useState<Checklist>(emptyChecklist);
@@ -70,7 +79,7 @@ export default function ModerationQueuePage() {
       setAllowed(true);
       const { data, error: reportError } = await supabase
         .from("community_reports")
-        .select("id,category,description,latitude,longitude,occurred_at,created_at,status,reviewed_at,review_note,expires_at,review_checklist")
+        .select("id,category,description,latitude,longitude,occurred_at,created_at,status,reviewed_at,review_note,expires_at,review_checklist,serious_case,escalation_status,escalation_reason,escalated_at")
         .order("created_at", { ascending: true });
       if (reportError) throw reportError;
       const rows = (data ?? []) as Report[];
@@ -89,6 +98,11 @@ export default function ModerationQueuePage() {
     if (!selected || !allowed) { setReviews([]); setEvidence([]); return; }
     let active = true;
     const supabase = createSupabaseBrowserClient();
+    supabase.rpc("can_review_community_report", { p_report_id: selected.id }).then(({ data, error }) => {
+      if (!active) return;
+      if (error) setError(error.message);
+      setCanReviewSelected(Boolean(data));
+    });
     Promise.all([
       supabase.from("community_report_reviews").select("id,action,note,created_at,reviewer_id,checklist").eq("report_id", selected.id).order("created_at", { ascending: false }),
       supabase.from("community_report_evidence").select("id,content_type,byte_size,created_at").eq("report_id", selected.id).order("created_at", { ascending: true }),
@@ -105,7 +119,45 @@ export default function ModerationQueuePage() {
     return () => { active = false; };
   }, [selected, allowed]);
 
-  const visibleReports = useMemo(() => reports.filter((report) => filter === "all" ? report.status === "pending" || report.status === "under_review" || report.status === "needs_information" : report.status === filter), [reports, filter]);
+  const visibleReports = useMemo(() => reports.filter((report) => {
+    const due = report.status === "approved" && !!report.expires_at && new Date(report.expires_at).getTime() <= Date.now();
+    if (filter === "review_due") return due;
+    if (filter === "all") return report.status === "pending" || report.status === "under_review" || report.status === "needs_information" || due;
+    return report.status === filter;
+  }), [reports, filter]);
+
+  async function declareConflict() {
+    if (!selected) return;
+    setBusy(true); setError(""); setMessage("");
+    try {
+      const supabase = createSupabaseBrowserClient();
+      const { error: rpcError } = await supabase.rpc("report_community_report_conflict", {
+        p_report_id: selected.id, p_reason: conflictReason,
+      });
+      if (rpcError) throw rpcError;
+      setCanReviewSelected(false);
+      setMessage("Conflict declared. You are recused from this report and cannot review its evidence or make decisions.");
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Could not record the conflict.");
+    } finally { setBusy(false); }
+  }
+
+  async function updateEscalation(action: "escalate" | "acknowledge" | "resolve") {
+    if (!selected) return;
+    setBusy(true); setError(""); setMessage("");
+    try {
+      const supabase = createSupabaseBrowserClient();
+      const { error: rpcError } = await supabase.rpc("set_community_report_escalation", {
+        p_report_id: selected.id, p_action: action, p_reason: escalationReason,
+      });
+      if (rpcError) throw rpcError;
+      setEscalationReason("");
+      setMessage(action === "escalate" ? "Serious case escalated and recorded." : `Escalation ${action}d and recorded.`);
+      await load();
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Could not update the escalation.");
+    } finally { setBusy(false); }
+  }
 
   async function submitDecision(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -161,7 +213,7 @@ export default function ModerationQueuePage() {
               <div className="admin-report-list">
                 {visibleReports.map((report) => <button type="button" key={report.id} onClick={() => { setSelectedId(report.id); setMessage(""); }} className={selectedId === report.id ? "admin-report selected" : "admin-report"}>
                   <span className="admin-report-copy"><strong>{label(report.category)}</strong><small>{date(report.occurred_at || report.created_at)}</small><small>{report.latitude.toFixed(4)}, {report.longitude.toFixed(4)}</small></span>
-                  <span className={"admin-status-pill " + report.status}>{label(report.status)}</span>
+                  <span className={"admin-status-pill " + report.status}>{report.status === "approved" && report.expires_at && new Date(report.expires_at).getTime() <= Date.now() ? "Review due" : label(report.status)}</span>{report.serious_case && <span className="admin-status-pill rejected">Serious · {label(report.escalation_status)}</span>}
                 </button>)}
               </div>
             )}
@@ -172,8 +224,18 @@ export default function ModerationQueuePage() {
               <div className="admin-panel-heading"><div><p className="admin-kicker">REPORT DETAIL</p><h2>{label(selected.category)}</h2></div><span className={"admin-status-pill " + selected.status}>{label(selected.status)}</span></div>
               <p className="admin-description">{selected.description}</p>
               <div className="admin-detail-grid"><div><small>Observed</small><strong>{date(selected.occurred_at)}</strong></div><div><small>Submitted</small><strong>{date(selected.created_at)}</strong></div><div><small>Coordinates</small><strong>{selected.latitude.toFixed(6)}, {selected.longitude.toFixed(6)}</strong></div><div><small>Expiry</small><strong>{date(selected.expires_at)}</strong></div></div>
-              <div className="admin-subsection"><h3>Private evidence</h3>{evidence.length ? evidence.map((file) => <div className="admin-evidence" key={file.id}><span>{file.content_type}</span><small>{(file.byte_size / 1024).toFixed(0)} KB · {date(file.created_at)}</small><a className="admin-button secondary" href={`/api/admin/reports/${selected.id}/evidence/${file.id}`} target="_blank" rel="noopener noreferrer">Open securely · 60 sec link</a></div>) : <p>No attachments submitted.</p>}<small>Only assigned moderators can open these files. Every successful access is logged; links expire after 60 seconds and are never public.</small></div>
-              <form className="admin-review-form" onSubmit={submitDecision}>
+              <div className="admin-subsection"><h3>Case controls</h3>
+                <p><strong>{selected.serious_case ? "Serious case" : "Standard case"}</strong> · Escalation: {label(selected.escalation_status)}</p>
+                {selected.escalation_reason && <p>{selected.escalation_reason}</p>}
+                {canReviewSelected && <div className="admin-escalation-controls">
+                  <label htmlFor="escalation-reason">Escalation / action rationale (minimum 20 characters)</label>
+                  <textarea id="escalation-reason" rows={2} maxLength={1000} value={escalationReason} onChange={(event) => setEscalationReason(event.target.value)} placeholder="Explain why this needs urgent specialist attention or record the follow-up." />
+                  {selected.escalation_status === "none" ? <button type="button" className="admin-button" disabled={busy || escalationReason.trim().length < 20} onClick={() => void updateEscalation("escalate")}>Escalate serious case</button> : selected.escalation_status === "open" ? <><button type="button" className="admin-button secondary" disabled={busy || escalationReason.trim().length < 20} onClick={() => void updateEscalation("acknowledge")}>Acknowledge escalation</button><button type="button" className="admin-button secondary" disabled={busy || escalationReason.trim().length < 20} onClick={() => void updateEscalation("resolve")}>Resolve escalation</button></> : selected.escalation_status === "acknowledged" ? <button type="button" className="admin-button secondary" disabled={busy || escalationReason.trim().length < 20} onClick={() => void updateEscalation("resolve")}>Resolve escalation</button> : null}
+                </div>}
+                <div className="admin-escalation-controls"><label htmlFor="conflict-reason">Conflict of interest / recusal (minimum 20 characters)</label><textarea id="conflict-reason" rows={2} maxLength={1000} value={conflictReason} onChange={(event) => setConflictReason(event.target.value)} placeholder="Declare any personal, financial, or other conflict related to this report." /><button type="button" className="admin-button secondary" disabled={busy || conflictReason.trim().length < 20 || !canReviewSelected} onClick={() => void declareConflict()}>Declare conflict and recuse</button>{!canReviewSelected && <small>You are recused from this case or do not have review permission.</small>}</div>
+              </div>
+              <div className="admin-subsection"><h3>Private evidence</h3>{canReviewSelected && evidence.length ? evidence.map((file) => <div className="admin-evidence" key={file.id}><span>{file.content_type}</span><small>{(file.byte_size / 1024).toFixed(0)} KB · {date(file.created_at)}</small><a className="admin-button secondary" href={`/api/admin/reports/${selected.id}/evidence/${file.id}`} target="_blank" rel="noopener noreferrer">Open securely · 60 sec link</a></div>) : !canReviewSelected ? <p>Evidence is hidden while you are recused from this report.</p> : <p>No attachments submitted.</p>}<small>Only unconflicted moderators can open these files. Every successful access is logged; links expire after 60 seconds and are never public.</small></div>
+              {canReviewSelected && <form className="admin-review-form" onSubmit={submitDecision}>
                 <h3>Review decision</h3>
                 <label htmlFor="review-decision">Update status</label>
                 <select id="review-decision" value={decision} onChange={(event) => setDecision(event.target.value as Status)}>
@@ -202,7 +264,7 @@ export default function ModerationQueuePage() {
                 <textarea id="review-note" rows={3} maxLength={1000} value={note} onChange={(event) => setNote(event.target.value)} placeholder="Record the reason for this decision. Avoid unnecessary personal information." />
                 {decision === "approved" && <p className="admin-note">Approval is time-limited to 30 days by default. It does not automatically publish a public safety indicator.</p>}
                 <button className="admin-button" type="submit" disabled={busy}>{busy ? "Saving…" : "Save review decision"}</button>
-              </form>
+              </form>}
               <div className="admin-subsection"><h3>Review history</h3>{reviews.length ? reviews.map((review) => <div className="admin-history-item" key={review.id}><strong>{label(review.action)}</strong><small>{date(review.created_at)} · Reviewer {review.reviewer_id.slice(0, 8)}…</small>{review.note && <p>{review.note}</p>}{review.checklist?.rationale && <p><strong>Verification:</strong> {review.checklist.rationale}</p>}<small>Source: {label(review.checklist?.first_hand_basis ?? "unknown")} · Corroboration: {label(review.checklist?.corroboration ?? "none")}</small></div>) : <p>No review actions recorded yet.</p>}</div>
             </> : <div className="admin-empty detail-empty"><strong>Select a report</strong><p>Choose a report from the queue to inspect its details and review history.</p></div>}
           </section>
