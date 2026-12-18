@@ -81,6 +81,33 @@ export type Database = {
         };
         Relationships: [];
       };
+      community_report_reviews: {
+        Row: {
+          id: string;
+          report_id: string;
+          reviewer_id: string;
+          action: string;
+          note: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          report_id: string;
+          reviewer_id: string;
+          action: string;
+          note?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          report_id?: string;
+          reviewer_id?: string;
+          action?: string;
+          note?: string | null;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
       community_report_evidence: {
         Row: {
           byte_size: number;
