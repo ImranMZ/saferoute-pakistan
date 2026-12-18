@@ -1,0 +1,130 @@
+"use client";
+
+import Link from "next/link";
+import { useCallback, useEffect, useState } from "react";
+import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+
+type Metrics = {
+  total: number;
+  pending: number;
+  underReview: number;
+  needsInformation: number;
+  approved: number;
+  rejected: number;
+  seriousOpen: number;
+  reviewDue: number;
+};
+
+const emptyMetrics: Metrics = {
+  total: 0, pending: 0, underReview: 0, needsInformation: 0,
+  approved: 0, rejected: 0, seriousOpen: 0, reviewDue: 0,
+};
+
+export default function AdminOverviewPage() {
+  const [allowed, setAllowed] = useState<boolean | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [metrics, setMetrics] = useState<Metrics | null>(null);
+  const [error, setError] = useState("");
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError("");
+    try {
+      const supabase = createSupabaseBrowserClient();
+      const { data: auth, error: authError } = await supabase.auth.getUser();
+      if (authError || !auth.user) { setAllowed(false); return; }
+      const { data: access, error: accessError } = await supabase.rpc("has_moderator_access");
+      if (accessError) throw accessError;
+      if (!access) { setAllowed(false); return; }
+      setAllowed(true);
+
+      const { data, error: reportsError } = await supabase
+        .from("community_reports")
+        .select("status,serious_case,escalation_status,expires_at");
+      if (reportsError) throw reportsError;
+      const rows = data ?? [];
+      const now = Date.now();
+      setMetrics(rows.reduce((result, report) => {
+        result.total += 1;
+        if (report.status === "pending") result.pending += 1;
+        if (report.status === "under_review") result.underReview += 1;
+        if (report.status === "needs_information") result.needsInformation += 1;
+        if (report.status === "approved") result.approved += 1;
+        if (report.status === "rejected") result.rejected += 1;
+        if (report.serious_case && report.escalation_status !== "resolved") result.seriousOpen += 1;
+        if (report.status === "approved" && report.expires_at && new Date(report.expires_at).getTime() <= now) result.reviewDue += 1;
+        return result;
+      }, { ...emptyMetrics }));
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Could not load the admin overview.");
+      setMetrics(null);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => { void load(); }, [load]);
+
+  if (loading || allowed === null) return <main className="admin-shell"><p className="admin-state">Checking moderator access…</p></main>;
+  if (!allowed) return (
+    <main className="admin-shell">
+      <section className="admin-denied">
+        <span className="admin-brand-mark">S</span>
+        <p className="admin-kicker">SAFEPATH ADMIN</p>
+        <h1>Moderator access required</h1>
+        <p>This overview contains private operational information and is restricted to assigned moderators and administrators.</p>
+        <Link href="/" className="admin-button secondary">Return to map</Link>
+      </section>
+    </main>
+  );
+
+  const cards = [
+    { label: "Pending", value: metrics?.pending, note: "Awaiting first review" },
+    { label: "Under review", value: metrics?.underReview, note: "Currently being assessed" },
+    { label: "Needs information", value: metrics?.needsInformation, note: "Awaiting clarification" },
+    { label: "Review due", value: metrics?.reviewDue, note: "Expired approvals" },
+  ];
+
+  return (
+    <main className="admin-shell">
+      <aside className="admin-rail">
+        <Link href="/" className="admin-brand"><span className="admin-brand-mark">S</span><span><strong>SafeRoute</strong><small>Admin console</small></span></Link>
+        <nav aria-label="Admin navigation">
+          <span className="admin-nav-item active">▦ <span>Overview</span></span>
+          <Link href="/admin/reports" className="admin-nav-item">▤ <span>Moderation queue</span></Link>
+          <Link href="/" className="admin-nav-item">⌂ <span>Map workspace</span></Link>
+        </nav>
+        <div className="admin-rail-footer"><span className="admin-status-dot" /> Private moderator workspace</div>
+      </aside>
+
+      <section className="admin-main">
+        <header className="admin-heading">
+          <div><p className="admin-kicker">SAFEPATH OPERATIONS</p><h1>Overview</h1><p>Current moderation workload and operational entry points.</p></div>
+          <button type="button" className="admin-button secondary" onClick={() => void load()} disabled={loading}>Refresh data</button>
+        </header>
+
+        {error && <p className="admin-alert error" role="alert">{error}</p>}
+
+        <section className="admin-overview-section">
+          <div className="admin-panel-heading"><h2>Report workload</h2><span>{metrics ? metrics.total + " records visible to your role" : "Data unavailable"}</span></div>
+          {metrics ? (
+            <div className="admin-metric-grid">
+              {cards.map((card) => <article className="admin-metric-card" key={card.label}><span>{card.label}</span><strong>{card.value}</strong><small>{card.note}</small></article>)}
+            </div>
+          ) : <div className="admin-panel admin-empty"><strong>Metrics unavailable</strong><p>Operational counts are not shown until the authorized database query succeeds.</p></div>}
+          {metrics && <div className="admin-summary-row"><span>Serious cases not resolved <strong>{metrics.seriousOpen}</strong></span><span>Approved <strong>{metrics.approved}</strong></span><span>Rejected <strong>{metrics.rejected}</strong></span></div>}
+        </section>
+
+        <section className="admin-overview-section">
+          <div className="admin-panel-heading"><h2>Workspaces</h2><span>Role-restricted tools</span></div>
+          <div className="admin-entry-grid">
+            <Link href="/admin/reports" className="admin-entry-card"><span className="admin-entry-icon">▤</span><strong>Moderation queue</strong><p>Review submissions, inspect private evidence, record verification decisions, and manage escalations.</p><span className="admin-entry-link">Open queue →</span></Link>
+            <article className="admin-entry-card planned"><span className="admin-entry-icon">◈</span><strong>Scoring Lab</strong><p>Methodology and data-quality workspace. No public safety score or crime dataset is enabled.</p><span className="admin-entry-link">Frontend integration pending</span></article>
+          </div>
+        </section>
+
+        <aside className="admin-policy-note"><strong>Data integrity</strong><p>These are counts of reports visible to your moderator role, not crime rates or measures of area safety. Missing data is not evidence that an area is safe. Public safety scoring remains disabled until its dataset, coverage and methodology are validated.</p></aside>
+      </section>
+    </main>
+  );
+}
