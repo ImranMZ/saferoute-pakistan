@@ -652,3 +652,29 @@ A future publication implementation must use a separate derived/publication tabl
 - [ ] Re-run GitHub lint and production build; inspect the Vercel deployment.
 
 **Next action:** verify CI and Vercel build, then resolve any integration errors before marking route planning complete.
+
+
+## Production 3 & 4 — closeout audit — 18 December 2026
+
+### Production 3 — moderation and verification
+- [x] Rechecked moderation schema: report, evidence, and review tables in `public` have RLS enabled.
+- [x] Rechecked append-only audit posture: authenticated clients have no direct INSERT/UPDATE/DELETE privileges on review audit rows.
+- [x] Rechecked private-schema access: `anon` has no USAGE on `private`; `anon` and `authenticated` have no direct table privileges on the three private conflict/escalation/evidence-access audit tables. Their privileged operations are reached through authenticated RPC wrappers and private SECURITY DEFINER implementations.
+- [ ] Three private tables still have RLS disabled. Supabase table inventory raises a critical RLS-disabled advisory. Do not enable RLS without deliberately defining and testing the required policies; the current grant checks show no direct anon/authenticated table privileges, but RLS is still required as defense in depth.
+- [ ] Real moderator end-to-end verification is blocked: the project currently has zero Auth users and zero assigned moderator/admin roles. No user has been invented or assigned.
+- [ ] Test signed evidence access, recusal, escalation audit, checklist decision validation, and expiry/re-review with a trusted moderator and ordinary account.
+- [x] Supabase security advisor returned no lints in its current run; this does not override the table-inventory RLS-disabled advisory.
+
+### Production 4 — route planning
+- [x] Desktop route planner and Figma frame implemented.
+- [x] Pakistan-scoped place search now goes through a server route with a SafePath User-Agent, one-day response caching, input validation, and a best-effort per-instance request throttle. The public Nominatim service remains a low-volume dependency; per-instance throttling is not a global distributed rate limiter.
+- [x] Route map marker rendering now waits for the map style to load.
+- [x] Verified that the connected Mapbox directions service can return driving, walking, and cycling route geometries for a Lahore sample. This validates the provider profiles, not the production app's credential.
+- [ ] The only Mapbox public token currently configured has scopes `styles:tiles`, `styles:read`, `fonts:read`, `datasets:read`, `vision:read`, and `datasources:read`; it has no Directions scope. The deployed `/api/routes` call therefore remains unverified and cannot be marked complete until an eligible token or approved routing provider is configured.
+- [ ] Browser-test place selection, route calculation, route switching, map drawing, swap, and provider failure states.
+- [ ] Re-run CI and inspect the newest production deployment after the latest search proxy and map-load fixes.
+
+### Explicit closeout blockers
+1. Approve and apply a reviewed RLS policy migration for the three private tables (the current grants are already denied to client roles; policies must preserve privileged RPC behavior).
+2. Create/sign in the trusted moderator account and assign its moderator role, then run the real moderator and non-moderator tests.
+3. Provide/enable a Mapbox Directions-capable public token for the deployed SafePath domain, or approve a different production routing provider.
