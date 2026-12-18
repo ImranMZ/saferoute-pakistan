@@ -464,3 +464,63 @@ The database and dashboard support review states and audit history, but the dash
 - [ ] Add independent second-review/escalation for serious allegations and moderator conflicts.
 - [ ] Implement a separate privacy-safe publication gate and test it before any public exposure.
 - [ ] Add correction/appeal and retention procedures before public launch.
+
+
+## Production 3 — Step 1.5: confidence, freshness, and coverage methodology — 18 December 2026
+
+### Keep three concepts separate
+- **Verification confidence** describes how well a particular report is supported. It is not a probability that a crime occurred and must not be displayed as a percentage.
+- **Freshness** describes how old the event information is and whether it remains useful for the specific context. It is not the same as verification.
+- **Coverage** describes where SafePath has usable, sufficiently recent information and where it does not. A lack of reports is not evidence of safety or low crime.
+
+### Report-level confidence labels
+Use evidence-based labels internally; do not calculate a pseudo-precise numerical score:
+- **Unverified:** pending, incomplete, single-source, or not yet checked. Private only.
+- **Limited:** basic plausibility and first-hand basis checked, but independent corroboration is absent or incomplete. May remain in internal review; not a verified public incident.
+- **Corroborated:** meets the documented approval threshold with independent support and privacy review. Eligible for a separate publication assessment, not automatically public.
+- **Disputed:** material contradictions or credible challenges exist. Remove from current public display pending re-review, if it had been published.
+
+A moderator's approval must not be converted into a claim of certainty. Retain the evidence basis and review timestamp for audit.
+
+### Freshness and expiry
+- Store the event time separately from submission and review timestamps. If the event time is unknown, do not invent one; mark it unknown and exclude it from time-sensitive public aggregation.
+- Keep the current 30-day default `expires_at` as a review/visibility checkpoint, not a claim that the event ceases to matter after 30 days.
+- At expiry, remove the item from any current public view pending re-review. Retain restricted audit history under the retention policy.
+- If re-reviewed, a moderator must check whether the information remains accurate and useful; renewal must be an explicit, audited action.
+- Treat dynamic hazards (for example, a blocked road) as requiring much shorter operational freshness than historical incident records. A stale hazard must never remain marked active merely because it was once approved.
+- Historical incident records may remain in a clearly dated archive if lawful, privacy-safe, and accurately labelled as historical; never blend them into a current live-risk signal.
+- Do not publish an event with unknown or unreliable timing as a current warning.
+
+### Area-level aggregation and confidence
+- Do not average individual report labels into an area safety score.
+- Do not use a raw report count as a crime rate, risk probability, or comparison between neighbourhoods. Reports are affected by awareness, access, trust, willingness to report, moderation capacity, and population size.
+- Before any area-level indicator is designed, require a defined geographic unit, a stated time window, duplicate handling, category-specific inclusion rules, a credible denominator where rates are claimed, and a published methodology.
+- Where those inputs are unavailable, show **Insufficient data** and explain the gap. Never map an empty area as safe.
+- Suppress or generalize sparse geographic/category/time combinations where a person or household could be inferred. Do not expose exact incident coordinates in public layers.
+- Keep incident observations and authoritative statistical datasets visibly separate; record the source and collection period for every external dataset.
+
+### Coverage labels
+Until city/neighbourhood source coverage and denominators have been measured, use only:
+- **No data available:** no eligible records for the selected place/time.
+- **Limited information:** some eligible records exist, but recency, source diversity, or geographic completeness is insufficient.
+- **Coverage not assessed:** SafePath has not yet measured the relevant source and geographic coverage.
+
+Do not use a positive label such as "well covered" until a documented coverage audit supports it. Never infer coverage from map tile availability or user activity alone.
+
+### Public display requirements
+Every future public indicator must disclose:
+- event/data time window and last-updated timestamp;
+- what sources are included and excluded;
+- geographic unit and known coverage limitations;
+- whether it represents community reports, official statistics, or another source;
+- the confidence/verification meaning in plain language;
+- a clear warning that it is informational and cannot guarantee personal safety.
+
+### Implementation decision
+For the current release, all reports remain private to their owners and authorized moderators. The existing 30-day approval expiry remains an internal review checkpoint. No area score, crime rate, "safe/unsafe" label, or public incident layer is enabled by this policy.
+
+- [x] Document report confidence, freshness, and coverage rules.
+- [ ] Implement explicit expiry handling and audited renewal/re-review.
+- [ ] Implement duplicate detection and privacy-safe geographic aggregation.
+- [ ] Build a coverage assessment before presenting area-level information.
+- [ ] Publish a methodology and limitations page before any public indicator.
