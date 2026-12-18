@@ -1,33 +1,40 @@
 # SafePath Implementation Plan
 
-> Working rule: the existing Figma file **SafeRoute Pakistan — Frontend Design** is the source of truth for the product UI. Implement it faithfully in code. Do not edit, replace, or redesign the Figma file.
+> Working rule: the existing Figma file **SafeRoute Pakistan — Frontend Design** is the source of truth for the product UI. Preserve existing screens; add or adjust only targeted frames needed by implementation.
 
-## Principles
+## Current production roadmap — updated 18 December 2026
 
-- Keep the codebase small, readable, typed, and fast.
-- Prefer existing dependencies and native platform features over adding packages.
-- Build only what is needed for the current step.
-- Keep secrets server-side; never commit credentials.
-- Treat safety data as uncertain, time-sensitive information—not a guarantee.
-- Protect SOS and precise location data with strict access controls.
-- Run lint and production build checks before each implementation push.
-
-## Delivery steps
-
-| Step | Scope | Completion criteria | Status |
+| Production | Scope | Status | Remaining work |
 |---|---|---|---|
-| 1. Foundation audit | Inspect the repository, identify temporary scaffolding, record architecture and implementation guardrails. | Baseline documented; no existing work or Figma screens overwritten. | **Complete** |
-| 2. Figma-to-code map | Inspect the Figma pages, screens, components, tokens, and interactions; map each to implementation tasks. | Screen/component inventory and implementation order documented. | **Complete** |
-| 3. Frontend foundation | Implement the first approved Figma screen in Next.js; establish only the reusable components and styles it needs. | Desktop map workspace structure implemented; responsive behavior checked. | **In progress** |
-| 4. Supabase foundation | Add typed client setup, environment validation, schema migrations, and Row Level Security. | No privileged keys in the browser; policies tested. | **Complete** |
-| 5. Map foundation | Complete Mapbox integration and real map interactions for the approved desktop design. | Map loads with safe handling for missing configuration and location permission. | **In progress** |
-| 6. Accounts and profiles | Implement the authentication and profile flows shown in Figma. | Sign-in, sign-out, and profile access work securely. | **In progress** |
-| 7. Community reports | Add report submission, evidence handling, review states, and moderation. | Unreviewed reports do not affect public safety indicators. | **Complete (browser smoke deferred)** |
-| 8. Safety information | Add transparent area indicators, methodology, coverage, confidence, and freshness. | No-data is never presented as safe; indicators are explainable. | **Planned** |
-| 9. Route planning | Add route search and comparison using Mapbox and available safety context. | Routes show limitations and never promise safety. | **Planned** |
-| 10. SOS and trusted contacts | Implement emergency flows and carefully scoped location sharing. | Access is restricted and emergency behavior is tested before release. | **Planned** |
-| 11. Admin and operations | Add moderation/admin tools, audit trails, monitoring, and operational safeguards. | Privileged actions are authorized and auditable. | **Planned** |
-| 12. Release readiness | Test accessibility, performance, security, backups, and deployment. | Production checks pass; known limitations are documented. | **Planned** |
+| 1. Foundation | Repository cleanup, Next.js/TypeScript, styling, core architecture, GitHub/Vercel setup | **Complete** | No known foundation blocker |
+| 2. Community reporting | Report submission, private evidence, review states and moderation foundation | **Implemented; final checks pending** | Integration and browser smoke tests |
+| 3. Moderation and verification | Structured checklist, evidence access, audit trail, serious-case escalation, recusal, expiry/re-review, private audit RLS | **Implemented and security-hardened; not closed** | Real moderator and ordinary-user end-to-end authorization tests |
+| 4. Route planner | Pakistan place search, driving/walking/cycling alternatives, map display, route selection | **Implemented; production deployment READY** | Verify live provider responses and browser workflows |
+| 5. SOS and trusted contacts | Emergency activation, trusted contacts, scoped location sharing and privacy controls | **Not started** | Design and implement the complete emergency workflow |
+| 6. Remaining frontend | User-facing screens, admin overview, Scoring Lab integration and desktop layouts | **Pending** | Complete Figma-aligned screens; mobile layouts follow desktop |
+| 7. Backend completion | Remaining APIs, data integration, operational safeguards and security review | **Pending** | Complete integrations and backend verification |
+| 8. Integration and release | End-to-end testing, accessibility, performance, security and release checks | **Pending** | Browser tests, resolve blockers and document release readiness |
+
+**Data policy:** The Pakistan city-level crime intelligence dataset is deliberately deferred until the core frontend and backend are complete. Do not fabricate incidents, crime rates, live locations, safety scores, or imply that missing data means an area is safe.
+
+## Current verified position
+
+- The latest route API correction is committed as `f1eea63f1fd93e350d748020723e900cf36b0a27`.
+- The corresponding Vercel **production** deployment is **READY**. Production alias: [safepath-2024csf056-7681.vercel.app](https://safepath-2024csf056-7681.vercel.app).
+- The route API now uses the OpenStreetMap community routing service paths for car, foot and bike. Mapbox is retained for map display, not Directions.
+- Deployment readiness confirms the Vercel build completed; it does **not** prove that live third-party route responses or browser interactions have passed.
+- The three private moderation audit tables have RLS enabled with no client policies or direct client grants. This is intentional deny-by-default access; privileged operations use private SECURITY DEFINER implementations through restricted RPC wrappers.
+- There is no assigned moderator account yet. Do not invent or assign a moderator identity.
+
+## Immediate next actions
+
+1. Run production checks against the deployed route API for driving, walking and cycling, if the environment permits external requests; record provider limitations accurately.
+2. Browser-test place search, route calculation, route switching, map drawing, swap and provider-error states. Do not mark these complete until actually tested.
+3. When a trusted moderator account is designated, test moderator, ordinary-user and recused-moderator access, including evidence links, checklist decisions, escalation and audit records.
+4. Start Production 5 — SOS and trusted contacts — after the outstanding Production 3/4 verification is either completed or explicitly recorded as blocked.
+5. Continue the remaining Figma-aligned frontend and backend work. Build the city crime dataset only after these core tracks are complete.
+
+---
 
 ## Step 1 — Foundation audit
 
