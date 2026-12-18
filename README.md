@@ -1,58 +1,34 @@
-# SaferPath Pakistan
+# SafePath Pakistan
 
-**Synthetic Demo Data. Not real FIR data.**
+SafePath is a safety-focused platform for Pakistan. It is intended to help people understand area-level safety information, make more informed travel decisions, submit community reports, and access emergency support.
 
-SafeRoute Pakistan is a neighborhood safety visualization tool for Pakistani cities (Islamabad, Multan, Muzaffargarh). It renders safety scores on a Mapbox map, lets you search neighborhoods, drill into a SafetyIndex + category breakdown via a side drawer, toggle school locations, surface emergency contacts (15, 1122, 16), and documents its scoring methodology. All data is synthetic demo data generated at fixed Seed 42 — intended for demonstration and development only, not for real safety decisions.
+## Project status
 
-## Stack
+This repository has been reset to a clean project foundation. Application code, sample datasets, and previous prototype assets have been removed from the current branch. Product implementation will be added in deliberate, reviewed stages.
 
-- Next.js 14 (App Router) + TypeScript
-- Tailwind CSS
-- Mapbox GL JS
-- Supabase / PostGIS (RLS-secured, read-only public API)
-- TanStack Query (client data fetching)
-- Vitest + Playwright (tests)
-- Python (ETL + synthetic data generation)
+## Planned foundation
 
-## Regenerate synthetic data (Seed 42)
+- **Web app:** Next.js, TypeScript, accessible responsive UI.
+- **Backend:** Supabase (Postgres, Auth, Storage, Realtime).
+- **Maps and routing:** Mapbox.
+- **Security:** Row Level Security, least-privilege access, input validation, and audit trails.
 
-```
-python apps/etl/generate_synthetic.py  # Seed 42, deterministic
-python apps/etl/load_supabase.py       # Loads into Supabase via SERVICE_KEY
-```
+## Local setup
 
-## Run locally
+1. Install the current LTS version of Node.js.
+2. Add the required public environment values to `.env.local` using `.env.example` as a guide.
+3. Install dependencies after the web application scaffold is added.
 
-```
-npm install
-cp .env.example .env.local
-# Fill in NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, NEXT_PUBLIC_MAPBOX_TOKEN
-npm run dev
-```
+## Environment and secrets
 
-Open http://localhost:3000 and navigate to /multan, /islamabad, or /muzaffargarh.
+Never commit `.env.local`, service-role keys, database passwords, or other secrets. Only public client-side keys belong in browser-exposed configuration, and those must be appropriately restricted.
 
-## Environment variables
+## Product principles
 
-`.env.local` (frontend, committed-safe public keys only):
+- Treat safety scores as estimates, not guarantees.
+- Show data freshness, methodology, and uncertainty.
+- Do not expose precise SOS locations to the public.
+- Protect reporters and people named in reports.
+- Require moderation and abuse controls for community submissions.
 
-- `NEXT_PUBLIC_SUPABASE_URL` — Supabase project URL
-- `NEXT_PUBLIC_SUPABASE_ANON_KEY` — Supabase anon / publishable key
-- `NEXT_PUBLIC_MAPBOX_TOKEN` — Mapbox access token
-
-`apps/etl/.env` (ETL only, never commit):
-
-- `SUPABASE_URL` — Supabase project URL
-- `SUPABASE_SERVICE_KEY` — service_role key for ETL writes. **Never commit this key and never expose it to the browser.**
-
-## Tests
-
-```
-npm run test   # Vitest unit tests (9 tests, safety utilities)
-```
-
-E2E smoke tests live in `apps/web/e2e/smoke.spec.ts` and run under Playwright.
-
-## Demo
-
-See [`DEMO.md`](DEMO.md) for the 5-minute professor demo script.
+See [Project foundation](docs/PROJECT_FOUNDATION.md) for the initial architecture and delivery plan.

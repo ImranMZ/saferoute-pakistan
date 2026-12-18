@@ -1,7 +1,13 @@
 # Supabase
 
-This directory holds the local configuration for your Supabase project, along with the migrations, functions, and seed data you add over time. Commit it to version control, but leave out local CLI state such as `.temp/` and any file with secrets, like `functions/.env`.
+This directory will contain versioned SQL migrations and Supabase configuration.
 
-Run `supabase --help` to see what the CLI can do, or read the [local development guide](https://supabase.com/docs/guides/local-development).
+Before applying migrations:
 
-[Supabase](https://supabase.com) is an open source Postgres development platform.
+1. Confirm the target Supabase project.
+2. Review each migration and its rollback implications.
+3. Enable RLS for all tables exposed to clients.
+4. Keep service-role credentials out of the repository and browser.
+5. Test authorization with separate user roles.
+
+Do not add production secrets or real personal/emergency location data to this repository.
