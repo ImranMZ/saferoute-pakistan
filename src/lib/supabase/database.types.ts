@@ -32,6 +32,42 @@ export type Database = {
           updated_at?: string;
         };
         Relationships: [];
+      community_reports: {
+        Row: {
+          category: string;
+          created_at: string;
+          description: string;
+          id: string;
+          latitude: number;
+          longitude: number;
+          occurred_at: string | null;
+          reporter_id: string;
+          status: string;
+        };
+        Insert: {
+          category: string;
+          created_at?: string;
+          description: string;
+          id?: string;
+          latitude: number;
+          longitude: number;
+          occurred_at?: string | null;
+          reporter_id: string;
+          status?: string;
+        };
+        Update: {
+          category?: string;
+          created_at?: string;
+          description?: string;
+          id?: string;
+          latitude?: number;
+          longitude?: number;
+          occurred_at?: string | null;
+          reporter_id?: string;
+          status?: string;
+        };
+        Relationships: [];
+      };
       };
     };
     Views: { [_ in never]: never };
