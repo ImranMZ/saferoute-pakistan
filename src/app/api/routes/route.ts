@@ -1,11 +1,15 @@
 import { NextResponse } from "next/server";
 import type { RouteMode } from "@/lib/routes/types";
 
-const profiles: Record<RouteMode, string> = {
-  driving: "driving",
-  walking: "walking",
-  cycling: "cycling",
+export const runtime = "nodejs";
+
+const profiles: Record<RouteMode, { host: string; profile: string }> = {
+  driving: { host: "routed-car", profile: "driving" },
+  walking: { host: "routed-foot", profile: "driving" },
+  cycling: { host: "routed-bike", profile: "driving" },
 };
+
+const requestTimes = new Map<string, number[]>();
 
 export async function POST(request: Request) {
   let body: { origin?: unknown; destination?: unknown; mode?: unknown };
@@ -20,59 +24,98 @@ export async function POST(request: Request) {
     Array.isArray(value) &&
     value.length === 2 &&
     value.every((part) => typeof part === "number" && Number.isFinite(part)) &&
-    value[0] >= -180 && value[0] <= 180 &&
-    value[1] >= -90 && value[1] <= 90;
+    value[0] >= 60 && value[0] <= 78 &&
+    value[1] >= 23 && value[1] <= 38;
 
   if (!isCoordinate(body.origin) || !isCoordinate(body.destination)) {
-    return NextResponse.json({ error: "Choose valid start and destination locations." }, { status: 400 });
+    return NextResponse.json({ error: "Choose valid start and destination locations in Pakistan." }, { status: 400 });
   }
 
   if (body.mode !== "driving" && body.mode !== "walking" && body.mode !== "cycling") {
     return NextResponse.json({ error: "Choose a supported travel mode." }, { status: 400 });
   }
 
-  const token = process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN;
-  if (!token) {
-    return NextResponse.json({ error: "Route directions are not configured yet." }, { status: 503 });
+  const forwardedFor = request.headers.get("x-forwarded-for");
+  const clientKey = forwardedFor?.split(",")[0]?.trim() || "unknown";
+  const now = Date.now();
+  const recent = (requestTimes.get(clientKey) ?? []).filter((time) => now - time < 60_000);
+  if (recent.length >= 8) {
+    return NextResponse.json(
+      { error: "Too many route requests. Please wait a minute and try again." },
+      { status: 429, headers: { "Retry-After": "60" } },
+    );
+  }
+  recent.push(now);
+  requestTimes.set(clientKey, recent);
+  if (requestTimes.size > 2000) {
+    for (const [key, times] of requestTimes) {
+      if (!times.length || now - times[times.length - 1] > 60_000) requestTimes.delete(key);
+    }
   }
 
   const [fromLng, fromLat] = body.origin;
   const [toLng, toLat] = body.destination;
   const coordinates = `${fromLng},${fromLat};${toLng},${toLat}`;
-  const url = new URL(`https://api.mapbox.com/directions/v5/mapbox/${profiles[body.mode as RouteMode]}/${coordinates}`);
+  const provider = profiles[body.mode as RouteMode];
+  const url = new URL(`https://${provider.host}.routing.openstreetmap.de/route/v1/${provider.profile}/${coordinates}`);
   url.search = new URLSearchParams({
     alternatives: "true",
     geometries: "geojson",
     overview: "full",
     steps: "false",
-    access_token: token,
   }).toString();
 
   try {
-    const response = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(12000) });
-    const data = await response.json();
+    const response = await fetch(url, {
+      cache: "no-store",
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(15000),
+    });
+    const data: unknown = await response.json();
 
-    if (!response.ok || data.code !== "Ok") {
+    if (!response.ok || !data || typeof data !== "object" || !("code" in data) || data.code !== "Ok") {
       return NextResponse.json(
-        { error: data.message || "The directions service could not calculate this route." },
-        { status: response.status === 401 || response.status === 403 ? 503 : 502 },
+        { error: "The free community routing service could not calculate this route. Please try again shortly." },
+        { status: response.status === 429 ? 429 : 502 },
       );
     }
 
-    const routes = Array.isArray(data.routes)
-      ? data.routes.slice(0, 3).map((route: {
-          distance: number;
-          duration: number;
-          geometry: { type: "LineString"; coordinates: [number, number][] };
-        }) => ({
-          distance: route.distance,
-          duration: route.duration,
-          geometry: route.geometry,
-        }))
-      : [];
+    const rawRoutes = "routes" in data && Array.isArray(data.routes) ? data.routes : [];
+    const routes = rawRoutes.slice(0, 3).flatMap((route) => {
+      if (!route || typeof route !== "object") return [];
+      const item = route as {
+        distance?: unknown;
+        duration?: unknown;
+        geometry?: { type?: unknown; coordinates?: unknown };
+      };
+      if (
+        typeof item.distance !== "number" ||
+        !Number.isFinite(item.distance) ||
+        typeof item.duration !== "number" ||
+        !Number.isFinite(item.duration) ||
+        item.geometry?.type !== "LineString" ||
+        !Array.isArray(item.geometry.coordinates) ||
+        !item.geometry.coordinates.every((point) =>
+          Array.isArray(point) &&
+          point.length === 2 &&
+          point.every((part) => typeof part === "number" && Number.isFinite(part)),
+        )
+      ) return [];
+      return [{
+        distance: item.distance,
+        duration: item.duration,
+        geometry: {
+          type: "LineString" as const,
+          coordinates: item.geometry.coordinates as [number, number][],
+        },
+      }];
+    });
 
-    return NextResponse.json({ routes });
+    return NextResponse.json(
+      { routes },
+      { headers: { "Cache-Control": "no-store" } },
+    );
   } catch {
-    return NextResponse.json({ error: "The directions service timed out. Please try again." }, { status: 504 });
+    return NextResponse.json({ error: "The routing service timed out. Please try again." }, { status: 504 });
   }
 }
