@@ -5,6 +5,8 @@ import Link from "next/link";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 type Status = "pending" | "under_review" | "needs_information" | "approved" | "rejected";
+type Checklist = { first_hand_basis: "first_hand" | "direct_witness" | "third_party" | "unknown"; time_checked: boolean; time_verified: boolean; location_checked: boolean; location_verified: boolean; corroboration: "independent" | "single_source" | "conflicting" | "none"; privacy_reviewed: boolean; evidence_reviewed: boolean; rationale: string };
+const emptyChecklist: Checklist = { first_hand_basis: "unknown", time_checked: false, time_verified: false, location_checked: false, location_verified: false, corroboration: "none", privacy_reviewed: false, evidence_reviewed: false, rationale: "" };
 type Report = {
   id: string;
   category: string;
@@ -17,8 +19,9 @@ type Report = {
   reviewed_at: string | null;
   review_note: string | null;
   expires_at: string | null;
+  review_checklist: Checklist;
 };
-type Review = { id: string; action: string; note: string | null; created_at: string; reviewer_id: string };
+type Review = { id: string; action: string; note: string | null; created_at: string; reviewer_id: string; checklist: Checklist };
 type Evidence = { id: string; content_type: string; byte_size: number; created_at: string };
 
 const statuses: { value: Status | "all"; label: string }[] = [
@@ -46,6 +49,7 @@ export default function ModerationQueuePage() {
   const [filter, setFilter] = useState<Status | "all">("all");
   const [note, setNote] = useState("");
   const [decision, setDecision] = useState<Status>("under_review");
+  const [checklist, setChecklist] = useState<Checklist>(emptyChecklist);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [evidence, setEvidence] = useState<Evidence[]>([]);
   const [busy, setBusy] = useState(false);
@@ -66,7 +70,7 @@ export default function ModerationQueuePage() {
       setAllowed(true);
       const { data, error: reportError } = await supabase
         .from("community_reports")
-        .select("id,category,description,latitude,longitude,occurred_at,created_at,status,reviewed_at,review_note,expires_at")
+        .select("id,category,description,latitude,longitude,occurred_at,created_at,status,reviewed_at,review_note,expires_at,review_checklist")
         .order("created_at", { ascending: true });
       if (reportError) throw reportError;
       const rows = (data ?? []) as Report[];
@@ -86,7 +90,7 @@ export default function ModerationQueuePage() {
     let active = true;
     const supabase = createSupabaseBrowserClient();
     Promise.all([
-      supabase.from("community_report_reviews").select("id,action,note,created_at,reviewer_id").eq("report_id", selected.id).order("created_at", { ascending: false }),
+      supabase.from("community_report_reviews").select("id,action,note,created_at,reviewer_id,checklist").eq("report_id", selected.id).order("created_at", { ascending: false }),
       supabase.from("community_report_evidence").select("id,content_type,byte_size,created_at").eq("report_id", selected.id).order("created_at", { ascending: true }),
     ]).then(([reviewResult, evidenceResult]) => {
       if (!active) return;
@@ -96,6 +100,7 @@ export default function ModerationQueuePage() {
       else setEvidence((evidenceResult.data ?? []) as Evidence[]);
       setNote(selected.review_note ?? "");
       setDecision(selected.status === "approved" || selected.status === "rejected" ? "under_review" : selected.status);
+      setChecklist({ ...emptyChecklist, ...(selected.review_checklist ?? {}) });
     });
     return () => { active = false; };
   }, [selected, allowed]);
@@ -112,6 +117,7 @@ export default function ModerationQueuePage() {
         status: decision,
         review_note: note.trim() || null,
         expires_at: decision === "approved" ? new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString() : null,
+        review_checklist: checklist,
       }).eq("id", selected.id).select("id").single();
       if (updateError) throw updateError;
       if (!data) throw new Error("The report was not updated. Refresh your access and try again.");
@@ -173,12 +179,31 @@ export default function ModerationQueuePage() {
                 <select id="review-decision" value={decision} onChange={(event) => setDecision(event.target.value as Status)}>
                   {actions.map((action) => <option key={action.value} value={action.value}>{action.label}</option>)}
                 </select>
-                <label htmlFor="review-note">Internal review note <span>(optional, max 1,000 characters)</span></label>
+                <fieldset className="admin-subsection" style={{ border: 0, padding: 0, margin: "16px 0" }}>
+                  <legend><h3>Verification checklist</h3></legend>
+                  <label htmlFor="first-hand-basis">Source basis</label>
+                  <select id="first-hand-basis" value={checklist.first_hand_basis} onChange={(event) => setChecklist((current) => ({ ...current, first_hand_basis: event.target.value as Checklist["first_hand_basis"] }))}>
+                    <option value="unknown">Unknown / not established</option><option value="first_hand">First-hand observation</option><option value="direct_witness">Direct witness</option><option value="third_party">Third-party account</option>
+                  </select>
+                  <label><input type="checkbox" checked={checklist.time_checked} onChange={(event) => setChecklist((current) => ({ ...current, time_checked: event.target.checked }))} /> Time information checked</label>
+                  <label><input type="checkbox" checked={checklist.time_verified} onChange={(event) => setChecklist((current) => ({ ...current, time_verified: event.target.checked }))} /> Time independently verified</label>
+                  <label><input type="checkbox" checked={checklist.location_checked} onChange={(event) => setChecklist((current) => ({ ...current, location_checked: event.target.checked }))} /> Location information checked</label>
+                  <label><input type="checkbox" checked={checklist.location_verified} onChange={(event) => setChecklist((current) => ({ ...current, location_verified: event.target.checked }))} /> Location independently verified</label>
+                  <label htmlFor="corroboration">Corroboration</label>
+                  <select id="corroboration" value={checklist.corroboration} onChange={(event) => setChecklist((current) => ({ ...current, corroboration: event.target.value as Checklist["corroboration"] }))}>
+                    <option value="none">None</option><option value="single_source">Single source</option><option value="independent">Independent corroboration</option><option value="conflicting">Conflicting accounts</option>
+                  </select>
+                  <label><input type="checkbox" checked={checklist.privacy_reviewed} onChange={(event) => setChecklist((current) => ({ ...current, privacy_reviewed: event.target.checked }))} /> Privacy and identifying details reviewed</label>
+                  <label><input type="checkbox" checked={checklist.evidence_reviewed} onChange={(event) => setChecklist((current) => ({ ...current, evidence_reviewed: event.target.checked }))} /> Submitted evidence reviewed (or confirmed absent)</label>
+                  <label htmlFor="verification-rationale">Moderator rationale <span>(required for approve/reject, 20–2,000 characters)</span></label>
+                  <textarea id="verification-rationale" rows={3} maxLength={2000} value={checklist.rationale} onChange={(event) => setChecklist((current) => ({ ...current, rationale: event.target.value }))} placeholder="Explain what was checked, what remains uncertain, and why this decision is appropriate." />
+                </fieldset>
+                <label htmlFor="review-note">Additional internal note <span>(optional, max 1,000 characters)</span></label>
                 <textarea id="review-note" rows={3} maxLength={1000} value={note} onChange={(event) => setNote(event.target.value)} placeholder="Record the reason for this decision. Avoid unnecessary personal information." />
                 {decision === "approved" && <p className="admin-note">Approval is time-limited to 30 days by default. It does not automatically publish a public safety indicator.</p>}
                 <button className="admin-button" type="submit" disabled={busy}>{busy ? "Saving…" : "Save review decision"}</button>
               </form>
-              <div className="admin-subsection"><h3>Review history</h3>{reviews.length ? reviews.map((review) => <div className="admin-history-item" key={review.id}><strong>{label(review.action)}</strong><small>{date(review.created_at)} · Reviewer {review.reviewer_id.slice(0, 8)}…</small>{review.note && <p>{review.note}</p>}</div>) : <p>No review actions recorded yet.</p>}</div>
+              <div className="admin-subsection"><h3>Review history</h3>{reviews.length ? reviews.map((review) => <div className="admin-history-item" key={review.id}><strong>{label(review.action)}</strong><small>{date(review.created_at)} · Reviewer {review.reviewer_id.slice(0, 8)}…</small>{review.note && <p>{review.note}</p>}{review.checklist?.rationale && <p><strong>Verification:</strong> {review.checklist.rationale}</p>}<small>Source: {label(review.checklist?.first_hand_basis ?? "unknown")} · Corroboration: {label(review.checklist?.corroboration ?? "none")}</small></div>) : <p>No review actions recorded yet.</p>}</div>
             </> : <div className="admin-empty detail-empty"><strong>Select a report</strong><p>Choose a report from the queue to inspect its details and review history.</p></div>}
           </section>
         </div>
