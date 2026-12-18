@@ -108,8 +108,10 @@ The supplied ZIP contains PNG screenshot references, not SVG source assets. Figm
 - [x] Confirm screenshot reference and desktop-first scope.
 - [x] Remove the temporary marketing homepage from the implementation target.
 - [x] Align the workspace palette with the Figma cream-and-teal theme and switch the basemap to Mapbox Light.
+- [x] Add Figma-aligned 24-hour clock, safety-factor rows, and nearby-area panel with honest no-data states.
 - [ ] Complete local lint/build and visual comparison.
 - [ ] Verify Mapbox configuration in a local browser.
+- [ ] Verify responsive side-panel behavior and compare the live screen against Figma node `7:2`.
 
 **Next action:** finish Mapbox setup and validate the desktop map workspace against the Figma reference.
 
