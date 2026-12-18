@@ -660,21 +660,31 @@ A future publication implementation must use a separate derived/publication tabl
 - [x] Rechecked moderation schema: report, evidence, and review tables in `public` have RLS enabled.
 - [x] Rechecked append-only audit posture: authenticated clients have no direct INSERT/UPDATE/DELETE privileges on review audit rows.
 - [x] Rechecked private-schema access: `anon` has no USAGE on `private`; `anon` and `authenticated` have no direct table privileges on the three private conflict/escalation/evidence-access audit tables. Their privileged operations are reached through authenticated RPC wrappers and private SECURITY DEFINER implementations.
-- [ ] Three private tables still have RLS disabled. Supabase table inventory raises a critical RLS-disabled advisory. Do not enable RLS without deliberately defining and testing the required policies; the current grant checks show no direct anon/authenticated table privileges, but RLS is still required as defense in depth.
+- [x] Enabled RLS on `private.community_report_evidence_access`, `private.community_report_conflicts`, and `private.community_report_escalations` via migration `enable_rls_on_private_moderation_audit_tables`. Verified all three flags are enabled, no client policies exist, and `anon`/`authenticated` have no direct table grants. The tables are owned by `postgres`; the private SECURITY DEFINER implementations are also owned by `postgres`, which has `BYPASSRLS`, and `FORCE ROW LEVEL SECURITY` remains off. This preserves the privileged RPC path while denying direct client access.
 - [ ] Real moderator end-to-end verification is blocked: the project currently has zero Auth users and zero assigned moderator/admin roles. No user has been invented or assigned.
 - [ ] Test signed evidence access, recusal, escalation audit, checklist decision validation, and expiry/re-review with a trusted moderator and ordinary account.
-- [x] Supabase security advisor returned no lints in its current run; this does not override the table-inventory RLS-disabled advisory.
+- [x] Re-ran Supabase security advisor after enabling RLS. It now reports only three INFO-level `rls_enabled_no_policy` notices for the private audit tables; no client policies are intentionally defined because client roles have no grants and access is mediated by private SECURITY DEFINER implementations.
 
 ### Production 4 — route planning
 - [x] Desktop route planner and Figma frame implemented.
 - [x] Pakistan-scoped place search now goes through a server route with a SafePath User-Agent, one-day response caching, input validation, and a best-effort per-instance request throttle. The public Nominatim service remains a low-volume dependency; per-instance throttling is not a global distributed rate limiter.
 - [x] Route map marker rendering now waits for the map style to load.
 - [x] Verified that the connected Mapbox directions service can return driving, walking, and cycling route geometries for a Lahore sample. This validates the provider profiles, not the production app's credential.
-- [ ] The only Mapbox public token currently configured has scopes `styles:tiles`, `styles:read`, `fonts:read`, `datasets:read`, `vision:read`, and `datasources:read`; it has no Directions scope. The deployed `/api/routes` call therefore remains unverified and cannot be marked complete until an eligible token or approved routing provider is configured.
+- [x] Replaced the Mapbox Directions dependency with free OpenStreetMap community routing endpoints for driving, walking, and cycling; Mapbox remains responsible only for map display. The route API validates Pakistan-bounded coordinates, applies a best-effort per-instance request throttle, times out requests, validates provider responses, and returns alternatives. Community routing has no production SLA and remains subject to fair-use limits. Live response verification is still pending.
 - [ ] Browser-test place selection, route calculation, route switching, map drawing, swap, and provider failure states.
 - [ ] Re-run CI and inspect the newest production deployment after the latest search proxy and map-load fixes.
 
 ### Explicit closeout blockers
-1. Approve and apply a reviewed RLS policy migration for the three private tables (the current grants are already denied to client roles; policies must preserve privileged RPC behavior).
+1. Live-test the three private moderation RPC workflows after RLS enablement using an authorized moderator account.
 2. Create/sign in the trusted moderator account and assign its moderator role, then run the real moderator and non-moderator tests.
 3. Provide/enable a Mapbox Directions-capable public token for the deployed SafePath domain, or approve a different production routing provider.
+
+
+## Production 3 security follow-up — private audit-table RLS — 18 December 2026
+
+- [x] Applied Supabase migration `enable_rls_on_private_moderation_audit_tables` to enable RLS on the three private moderation audit tables.
+- [x] Verified all three tables report `relrowsecurity = true` and `relforcerowsecurity = false`.
+- [x] Verified no RLS policies exist on these private tables and no direct `anon` or `authenticated` table grants exist. This is intentional: client access remains denied; privileged access is performed only by the private SECURITY DEFINER implementations.
+- [x] Verified the private SECURITY DEFINER functions and their tables are owned by `postgres`, with `BYPASSRLS` enabled for that role. Public RPC wrappers remain SECURITY INVOKER.
+- [x] Re-ran Supabase security advisor. The prior RLS-disabled findings are resolved; remaining findings are INFO-level `rls_enabled_no_policy` notices on these private tables, consistent with the deny-by-default design.
+- [ ] Test RPC success and denial paths with a real authorized moderator and an ordinary authenticated account. No moderator account is currently assigned, so end-to-end authorization testing remains blocked.
