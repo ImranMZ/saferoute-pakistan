@@ -402,3 +402,11 @@ The next releases are ordered by dependency and risk. Each production is a small
 - [x] Supabase security advisor returned no findings.
 - [ ] Test authorization and review actions through a real signed-in browser session once the first trusted moderator account is confirmed.
 - [ ] Continue with Step 1.2: exercise every moderation decision and verify the resulting audit records.
+
+
+### Production 3 — moderation decision workflow database tests — 18 December 2026
+- [x] Ran a rolled-back transaction with a temporary moderator, reporter, and four temporary reports.
+- [x] Exercised all four dashboard status decisions against the live database policies: `under_review`, `needs_information`, `approved`, and `rejected`.
+- [x] Confirmed the database audit trigger created exactly one corresponding audit entry for each status transition.
+- [x] The test transaction was rolled back; no test users, role assignments, reports, or audit rows were retained.
+- [ ] Still required: real-browser testing of the dashboard interactions and audit display using the first trusted moderator account.
