@@ -44,7 +44,7 @@ export default function AdminAuditPage() {
         .order("created_at", { ascending: false })
         .limit(100);
       if (queryError) throw queryError;
-      setEntries((data ?? []) as AuditEntry[]);
+      setEntries((data ?? []) as unknown as AuditEntry[]);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Could not load the moderation audit history.");
       setEntries([]);
