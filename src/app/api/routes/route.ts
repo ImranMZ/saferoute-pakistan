@@ -3,10 +3,10 @@ import type { RouteMode } from "@/lib/routes/types";
 
 export const runtime = "nodejs";
 
-const profiles: Record<RouteMode, { host: string; profile: string }> = {
-  driving: { host: "routed-car", profile: "driving" },
-  walking: { host: "routed-foot", profile: "driving" },
-  cycling: { host: "routed-bike", profile: "driving" },
+const profiles: Record<RouteMode, { service: string; profile: string }> = {
+  driving: { service: "routed-car", profile: "driving" },
+  walking: { service: "routed-foot", profile: "driving" },
+  cycling: { service: "routed-bike", profile: "driving" },
 };
 
 const requestTimes = new Map<string, number[]>();
@@ -57,7 +57,7 @@ export async function POST(request: Request) {
   const [toLng, toLat] = body.destination;
   const coordinates = `${fromLng},${fromLat};${toLng},${toLat}`;
   const provider = profiles[body.mode as RouteMode];
-  const url = new URL(`https://${provider.host}.routing.openstreetmap.de/route/v1/${provider.profile}/${coordinates}`);
+  const url = new URL(`https://routing.openstreetmap.de/${provider.service}/route/v1/${provider.profile}/${coordinates}`);
   url.search = new URLSearchParams({
     alternatives: "true",
     geometries: "geojson",
@@ -68,7 +68,10 @@ export async function POST(request: Request) {
   try {
     const response = await fetch(url, {
       cache: "no-store",
-      headers: { Accept: "application/json" },
+      headers: {
+        Accept: "application/json",
+        "User-Agent": "SafePath/1.0 (https://safepath-2024csf056-7681.vercel.app/routes)",
+      },
       signal: AbortSignal.timeout(15000),
     });
     const data: unknown = await response.json();
