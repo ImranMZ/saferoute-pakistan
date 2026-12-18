@@ -2,7 +2,7 @@ create or replace function public.has_moderator_access()
 returns boolean
 language sql
 stable
-security definer
+security invoker
 set search_path = ''
 as $$
   select auth.uid() is not null and private.is_moderator();
