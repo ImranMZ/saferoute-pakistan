@@ -629,3 +629,25 @@ A future publication implementation must use a separate derived/publication tabl
 - Moved privileged write implementations for escalation, recusal, and evidence-access auditing into the non-exposed `private` schema. Public RPC endpoints are SECURITY INVOKER wrappers with explicit authenticated grants.
 - Supabase security advisor now reports no findings for the new moderation controls.
 - Recused moderators are also denied report details and review-history reads through report-specific RLS policies, not merely blocked from making decisions or opening evidence.
+
+
+## Production 4 — Route planning foundation
+
+**Status: implementation committed; live directions capability and browser interaction still need verification.**
+
+- Added a desktop-first `/routes` workspace with start/destination search, swap, and driving/walking/cycling modes.
+- Place search uses explicit-submit OpenStreetMap Nominatim queries restricted to Pakistan; selected places are required before route calculation.
+- Added a server-side `/api/routes` endpoint that validates coordinates and travel mode, then requests real alternative directions from the Mapbox Directions API.
+- Added a Mapbox route map that draws returned route geometry and lets users switch the highlighted option.
+- Route cards show only provider-returned travel duration and distance. No safety score, risk band, crime data, or fabricated route ranking is shown.
+- Route requests are not stored in Supabase. Precise origin/destination coordinates are sent to Mapbox only when the user explicitly requests route calculation.
+- The Figma route-planner reference currently exists on the Mobile page; the Desktop & Admin page has no route-planner screen. The implementation follows the existing desktop map workspace shell and adapts the route-planning interaction, without copying prototype safety scores or changing Figma.
+
+### Verification still required
+- [ ] Confirm the configured Mapbox public token has Directions API permission; the current account token was previously noted as lacking geocoding scope, but Directions permission has not yet been confirmed.
+- [ ] Verify real route requests for driving, walking, and cycling in production.
+- [ ] Browser-test place search, route selection, map drawing, swap, and error states.
+- [ ] Compare the route workspace with the existing Figma visual language and decide whether to add a dedicated desktop route-planner frame.
+- [ ] Re-run GitHub lint and production build; inspect the Vercel deployment.
+
+**Next action:** verify CI and Vercel build, then resolve any integration errors before marking route planning complete.
