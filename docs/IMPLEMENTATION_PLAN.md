@@ -641,7 +641,8 @@ A future publication implementation must use a separate derived/publication tabl
 - Added a Mapbox route map that draws returned route geometry and lets users switch the highlighted option.
 - Route cards show only provider-returned travel duration and distance. No safety score, risk band, crime data, or fabricated route ranking is shown.
 - Route requests are not stored in Supabase. Precise origin/destination coordinates are sent to Mapbox only when the user explicitly requests route calculation.
-- The Figma route-planner reference currently exists on the Mobile page; the Desktop & Admin page has no route-planner screen. The implementation follows the existing desktop map workspace shell and adapts the route-planning interaction, without copying prototype safety scores or changing Figma.
+- Added a new editable 1440×900 desktop route-planner frame, `20 · Desktop route planner`, to the existing Desktop & Admin Figma page. It follows the cream-and-teal map workspace shell, 72px navigation rail, 400px route panel, route inputs/modes/results, map canvas and explicit no-safety-ranking notice. Existing map-home and mobile frames remain untouched.
+- Aligned the implementation's desktop grid to the Figma 72px rail + 400px panel proportions.
 
 ### Verification still required
 - [ ] Confirm the configured Mapbox public token has Directions API permission; the current account token was previously noted as lacking geocoding scope, but Directions permission has not yet been confirmed.
