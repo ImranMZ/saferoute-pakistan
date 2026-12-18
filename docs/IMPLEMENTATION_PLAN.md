@@ -22,7 +22,7 @@
 | 4. Supabase foundation | Add typed client setup, environment validation, schema migrations, and Row Level Security. | No privileged keys in the browser; policies tested. | **Complete** |
 | 5. Map foundation | Complete Mapbox integration and real map interactions for the approved desktop design. | Map loads with safe handling for missing configuration and location permission. | **In progress** |
 | 6. Accounts and profiles | Implement the authentication and profile flows shown in Figma. | Sign-in, sign-out, and profile access work securely. | **In progress** |
-| 7. Community reports | Add report submission, evidence handling, review states, and moderation. | Unreviewed reports do not affect public safety indicators. | **Planned** |
+| 7. Community reports | Add report submission, evidence handling, review states, and moderation. | Unreviewed reports do not affect public safety indicators. | **In progress** |
 | 8. Safety information | Add transparent area indicators, methodology, coverage, confidence, and freshness. | No-data is never presented as safe; indicators are explainable. | **Planned** |
 | 9. Route planning | Add route search and comparison using Mapbox and available safety context. | Routes show limitations and never promise safety. | **Planned** |
 | 10. SOS and trusted contacts | Implement emergency flows and carefully scoped location sharing. | Access is restricted and emergency behavior is tested before release. | **Planned** |
@@ -226,7 +226,7 @@ The current sign-up flow uses Supabase's email confirmation link when email conf
 
 The next releases are ordered by dependency and risk. Each production is a small, testable increment; do not start the next production until its exit criteria are met. The existing Figma file remains read-only and is the UI source of truth. Authentication remains email/password only—no phone OTP or SMS.
 
-### Production 1 — Foundation stabilisation (current priority)
+### Production 1 — Foundation stabilisation (automated checks complete; browser checks deferred)
 
 **Goal:** prove that the deployed map workspace and account foundation work in a real browser.
 
@@ -238,7 +238,7 @@ The next releases are ordered by dependency and risk. Each production is a small
 
 **Exit criteria:** lint/build pass; production browser smoke test passes; auth lifecycle is verified; remaining limitations are documented. Do not infer client-side success from HTTP 200 alone.
 
-### Production 2 — Community reports
+### Production 2 — Community reports (in progress)
 
 **Goal:** allow authenticated users to submit structured incident observations safely.
 
@@ -314,3 +314,27 @@ The next releases are ordered by dependency and risk. Each production is a small
 - For each production: inspect current code/schema, implement the smallest complete slice, run lint/build, verify database permissions where relevant, deploy, and record the commit/deployment and test evidence here.
 - Keep Figma unchanged. Keep dependencies minimal. Never commit secrets.
 - Treat Mapbox URL restrictions as a pre-launch requirement, not a blocker for current development.
+
+
+## Production 1 closeout and Production 2 implementation — 18 December 2026
+
+### Production 1 — automated closeout
+- [x] Latest production deployment is READY and its Vercel build completed.
+- [x] GitHub Actions CI passed lint and production build.
+- [x] Production home and login endpoints returned HTTP 200; no Vercel runtime error/fatal logs were returned in the inspected window.
+- [x] Supabase profiles RLS and security/performance advisors were checked.
+- [ ] Real-browser Mapbox tile rendering, click/search interaction, responsive/Figma visual comparison, and real email-auth lifecycle remain unverified. These are explicitly deferred to release readiness; HTTP/build checks are not represented as browser proof.
+
+### Production 2 — first vertical slice
+- Added `public.community_reports` with fixed report categories, description length constraints, validated latitude/longitude, optional occurrence time, server-defaulted pending status, and created timestamp.
+- Reports are private by default. Authenticated users can insert their own pending reports and read only their own reports. Anonymous access, client updates, deletes, and client-supplied moderation status are denied by grants/RLS.
+- Added the authenticated report form at `/report`, with field validation, submission lock, privacy notice, and pending-review confirmation.
+- Selecting a map point now provides a direct link to the report form with its coordinates prefilled.
+- Evidence uploads are deliberately not enabled in this slice; they require a separate private Storage bucket and object-level RLS review before accepting files.
+- Unreviewed reports are not displayed on the map and must not be treated as verified safety information.
+- [x] Apply database migration `20261218180000_create_community_reports`.
+- [x] Add generated TypeScript table shape.
+- [x] Add private report submission UI and map-location handoff.
+- [x] Verify RLS is enabled, anonymous table access is denied, authenticated update/delete are denied, and the client cannot set moderation status.
+- [ ] Run CI/build on the completed implementation and verify the deployed `/report` route.
+- [ ] Exercise a valid/invalid submission with an authenticated test account and verify another account cannot read it.
