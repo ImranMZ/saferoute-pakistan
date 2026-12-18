@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import Link from "next/link";
 import MapCanvas from "@/components/map-canvas";
 import AccountStatus from "@/components/account-status";
 import type { MapPoint } from "@/lib/mapbox/types";
@@ -111,6 +112,9 @@ export default function Home() {
               <p className="coordinate-value">
                 {selectedPoint.coordinates[1].toFixed(5)}, {selectedPoint.coordinates[0].toFixed(5)}
               </p>
+              <Link className="report-location-link" href={`/report?lat=${selectedPoint.coordinates[1]}&lng=${selectedPoint.coordinates[0]}`}>
+                Report an observation at this location
+              </Link>
               <div className="data-status">
                 <span className="status-dot" />
                 Location selected · Safety data unavailable
