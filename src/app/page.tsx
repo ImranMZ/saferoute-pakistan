@@ -5,8 +5,13 @@ import MapCanvas from "@/components/map-canvas";
 
 const timeOptions = ["Dawn", "Day", "Dusk", "Night"] as const;
 
+type SelectedPoint = {
+  coordinates: [number, number];
+};
+
 export default function Home() {
   const [time, setTime] = useState<(typeof timeOptions)[number]>("Night");
+  const [selectedPoint, setSelectedPoint] = useState<SelectedPoint | null>(null);
 
   return (
     <main className="workspace" data-theme="night">
@@ -24,7 +29,12 @@ export default function Home() {
       <aside className="area-panel">
         <label className="search-box">
           <span aria-hidden="true">⌕</span>
-          <input aria-label="Search area or address" placeholder="Search area or address" />
+          <input
+            aria-label="Search area or address"
+            placeholder="Address search not enabled"
+            disabled
+            title="Address search needs additional permission on the Mapbox public token."
+          />
         </label>
 
         <div className="city-heading">
@@ -32,14 +42,29 @@ export default function Home() {
           <span className="theme-chip">Night</span>
         </div>
 
-        <section className="area-card">
+        <section className="area-card" aria-live="polite">
           <div className="section-kicker">Selected area</div>
-          <h2>No area selected</h2>
-          <p>Choose a location on the map to view available area information.</p>
-          <div className="data-status">
-            <span className="status-dot" />
-            Safety data not connected
-          </div>
+          {selectedPoint ? (
+            <>
+              <h2>Selected map point</h2>
+              <p className="coordinate-value">
+                {selectedPoint.coordinates[1].toFixed(5)}, {selectedPoint.coordinates[0].toFixed(5)}
+              </p>
+              <div className="data-status">
+                <span className="status-dot" />
+                Location selected · Safety data unavailable
+              </div>
+            </>
+          ) : (
+            <>
+              <h2>No area selected</h2>
+              <p>Choose a point on the map to view available area information.</p>
+              <div className="data-status">
+                <span className="status-dot" />
+                Safety data not connected
+              </div>
+            </>
+          )}
         </section>
 
         <section className="panel-section">
@@ -52,7 +77,7 @@ export default function Home() {
 
         <section className="panel-section nearby-section">
           <div className="section-heading"><h3>Nearby areas</h3></div>
-          <p className="empty-copy">Select an area on the map to explore nearby locations.</p>
+          <p className="empty-copy">Nearby area information will appear when verified geographic data is connected.</p>
         </section>
 
         <div className="panel-footer">
@@ -62,11 +87,11 @@ export default function Home() {
       </aside>
 
       <section className="map-workspace" aria-label="Lahore map workspace">
-        <MapCanvas />
+        <MapCanvas onLocationSelect={setSelectedPoint} selectedPoint={selectedPoint} />
         <div className="map-topbar">
           <div className="map-context">
             <span className="live-dot" />
-            <span>Lahore, Pakistan</span>
+            <span>{selectedPoint ? "Selected point · Lahore, Pakistan" : "Lahore, Pakistan"}</span>
           </div>
           <div className="map-actions">
             <button type="button" className="map-action" disabled>Filters</button>

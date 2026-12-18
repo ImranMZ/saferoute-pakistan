@@ -4,8 +4,19 @@ import { useEffect, useRef, useState } from "react";
 import mapboxgl from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
 
-export default function MapCanvas() {
+type SelectedPoint = {
+  coordinates: [number, number];
+};
+
+type MapCanvasProps = {
+  onLocationSelect: (point: SelectedPoint) => void;
+  selectedPoint: SelectedPoint | null;
+};
+
+export default function MapCanvas({ onLocationSelect, selectedPoint }: MapCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<mapboxgl.Map | null>(null);
+  const markerRef = useRef<mapboxgl.Marker | null>(null);
   const [mapError, setMapError] = useState("");
 
   useEffect(() => {
@@ -21,21 +32,55 @@ export default function MapCanvas() {
       attributionControl: true,
     });
 
+    mapRef.current = map;
     map.addControl(new mapboxgl.NavigationControl({ showCompass: false }), "bottom-right");
-    map.on("error", () => setMapError("Map tiles could not be loaded. Check the Mapbox token and network connection."));
-    return () => map.remove();
-  }, []);
+    map.on("error", () => {
+      setMapError("Map tiles could not be loaded. Check the Mapbox token and network connection.");
+    });
+    map.on("click", (event) => {
+      onLocationSelect({
+        coordinates: [event.lngLat.lng, event.lngLat.lat],
+      });
+    });
+
+    return () => {
+      markerRef.current?.remove();
+      markerRef.current = null;
+      mapRef.current = null;
+      map.remove();
+    };
+  }, [onLocationSelect]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !selectedPoint) return;
+
+    map.flyTo({
+      center: selectedPoint.coordinates,
+      zoom: Math.max(map.getZoom(), 14),
+      essential: true,
+    });
+
+    markerRef.current?.remove();
+    markerRef.current = new mapboxgl.Marker({ color: "#7c6cff" })
+      .setLngLat(selectedPoint.coordinates)
+      .addTo(map);
+  }, [selectedPoint]);
 
   const hasToken = Boolean(process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN);
 
   return (
     <div className="map-canvas">
-      <div ref={containerRef} className="mapbox-container" aria-label="Map of Lahore" />
+      <div
+        ref={containerRef}
+        className="mapbox-container"
+        aria-label="Interactive map of Lahore. Select a point to inspect its coordinates."
+      />
       {!hasToken && (
         <div className="map-setup-state">
           <div className="map-setup-icon">⌖</div>
           <strong>Mapbox is not configured</strong>
-          <p>Add NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN to your local environment to load the Lahore basemap.</p>
+          <p>Add NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN to the deployment environment to load the Lahore basemap.</p>
         </div>
       )}
       {mapError && <div className="map-error" role="status">{mapError}</div>}

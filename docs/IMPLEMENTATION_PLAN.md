@@ -120,11 +120,11 @@ The supplied ZIP contains PNG screenshot references, not SVG source assets. Figm
 - Public environment variables are configured in Vercel for production, preview, and development: `NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN`, `NEXT_PUBLIC_SUPABASE_URL`, and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
 - `.env.example` lists the public variables only. No credentials or service-role keys are committed.
 - Supabase project `SafePath` is healthy in `ap-south-1` (Mumbai), PostgreSQL 17. A read-only connection check succeeded.
-- No application tables, auth flows, or RLS policies have been created yet. These must be designed and tested before connecting user data to the UI.
+- The minimal private `profiles` table and owner-only RLS policies are live. Authentication UI and provider configuration remain pending.
 - The current Mapbox public token has no URL restrictions. Restrict it to the SafePath Vercel hostnames (and any approved custom domain) before public launch.
-- The first production deployment succeeded. A new production build was triggered after configuring the environment variables and adding `.env.example`.
+- Production deployment is connected to the `master` branch. The latest deployment is building the Supabase foundation commit; the previous application build completed successfully.
 
-**Next action:** verify the latest Vercel build and live Mapbox basemap; then implement a typed Supabase client and a minimal profile schema with tested RLS.
+**Next action:** complete Mapbox point-selection and token-permission checks; then implement the authentication flow shown in Figma once its provider settings are confirmed.
 
 
 ## Step 4 — Supabase foundation
@@ -150,3 +150,22 @@ The supplied ZIP contains PNG screenshot references, not SVG source assets. Figm
 - [ ] Verify the deployed application after the new build completes.
 
 **Next action:** finish CI verification, then implement the sign-in/sign-up experience against the existing Figma screens.
+
+## Step 5 — Map foundation (desktop interaction)
+
+- The desktop map now accepts a deliberate map click and places a marker at the selected coordinate.
+- The selected point and its latitude/longitude are reflected in the area panel; no device geolocation is requested or collected.
+- The map camera moves to the selected point. The basemap remains the only geographic layer; no safety overlay or score is fabricated.
+- Address search is visibly disabled for now because the configured public Mapbox token does not currently include a search/geocoding scope. Add a least-privilege search scope to a URL-restricted token before enabling address search.
+- The map remains centered on Lahore initially. The selection interaction does not transmit the clicked coordinate to Supabase.
+
+### Checklist
+
+- [x] Configure the public Mapbox token in Vercel.
+- [x] Add deliberate map-click selection and a selected-point marker.
+- [x] Display selected coordinates without implying verified safety data.
+- [ ] Restrict the Mapbox public token to the production and preview hostnames.
+- [ ] Add a least-privilege search/geocoding scope and implement address search.
+- [ ] Verify map click behavior in the live browser and complete Figma visual comparison.
+
+**Next action:** complete token restriction and deployed interaction checks, then continue with the Figma-aligned authentication flow.
