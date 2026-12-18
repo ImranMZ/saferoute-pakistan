@@ -577,3 +577,26 @@ A future publication implementation must use a separate derived/publication tabl
 - [ ] Verify deployed moderator checklist interaction in a real browser.
 
 **Next action:** finish database and CI verification, then proceed to secure, audited moderator evidence access.
+
+
+## Production 3 — Step 2: secure moderator evidence access
+
+- The evidence bucket remains private; no public bucket or public object policy was added.
+- Added moderator-only SELECT access to evidence metadata and storage objects, while preserving reporter-owned access.
+- Added a private append-only evidence-access audit table recording evidence, report, moderator, and timestamp. Client roles cannot read or write the audit table directly.
+- Added a narrowly scoped authenticated RPC that records a successful moderator access after verifying the caller's moderator role and evidence record.
+- Added a server route that re-checks the signed-in user and moderator role, verifies the evidence belongs to the selected report, creates a 60-second signed URL, records the access audit, and only then redirects to the file.
+- The moderator UI now exposes an explicit secure-open link. The short-lived URL is not stored in the database or exposed in the public report UI.
+- No service-role key or privileged credential was added to the application.
+
+### Verification
+
+- [x] Apply storage and evidence-metadata moderator policies.
+- [x] Add private evidence-access audit table and restricted audit RPC.
+- [x] Verify anonymous execution of the audit RPC is denied.
+- [x] Verify authenticated clients cannot read or insert audit rows directly.
+- [x] Add 60-second server-issued signed URL route and moderator UI link.
+- [ ] Run GitHub lint and production build.
+- [ ] Verify non-moderator denial, moderator file access, audit row creation, and expired-link behavior in a real signed-in browser session. No real moderator is currently assigned, so the end-to-end moderator test remains blocked until the trusted account is identified.
+
+**Next action:** verify CI and production deployment, then implement serious-case escalation, conflict-of-interest controls, and expiry/re-review workflow.
