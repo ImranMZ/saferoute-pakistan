@@ -80,8 +80,8 @@ Inspected read-only. No Figma nodes, styles, variables, or components were chang
 | Figma page | Purpose | Top-level frames |
 |---|---|---:|
 | Design System (`0:1`) | Tokens, type, motion, reusable components | 7 |
-| Mobile (`1:2`) | Guest, map, routes, trip, SOS, reporting, and supporting flows | 40 |
-| Desktop & Admin (`1:3`) | Desktop map and operational/admin workflows | 28 |
+| Mobile (`1:2`) | Guest, map, routes, trip, SOS, reporting, and supporting flows | 39 |
+| Desktop & Admin (`1:3`) | Desktop map and operational/admin workflows | 29 |
 
 ### Design system captured
 
