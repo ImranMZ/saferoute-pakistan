@@ -21,9 +21,11 @@ export async function GET(
       return NextResponse.json({ error: "Sign in is required." }, { status: 401 });
     }
 
-    const { data: moderator, error: moderatorError } = await supabase.rpc("has_moderator_access");
-    if (moderatorError || !moderator) {
-      return NextResponse.json({ error: "Moderator access is required." }, { status: 403 });
+    const { data: canReview, error: accessError } = await supabase.rpc("can_review_community_report", {
+      p_report_id: reportId,
+    });
+    if (accessError || !canReview) {
+      return NextResponse.json({ error: "Unconflicted moderator access is required for this report." }, { status: 403 });
     }
 
     const { data: evidence, error: evidenceError } = await supabase
