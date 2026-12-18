@@ -2,6 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import MapCanvas from "@/components/map-canvas";
+import AccountStatus from "@/components/account-status";
 import type { MapPoint } from "@/lib/mapbox/types";
 
 const timeOptions = ["Dawn", "Day", "Dusk", "Night"] as const;
@@ -172,7 +173,7 @@ export default function Home() {
         <div className="panel-footer">
           <span className="status-dot" />
           Map view · Geographic basemap only
-          <a className="account-link" href="/login">Sign in / Create account</a>
+          <AccountStatus />
         </div>
       </aside>
 
