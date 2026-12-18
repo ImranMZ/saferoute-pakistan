@@ -553,3 +553,27 @@ A future publication implementation must use a separate derived/publication tabl
 - [x] Existing report data remains private; no public permissions were loosened.
 - [x] No public publication view was added because the required derived-record and privacy controls do not yet exist.
 - [ ] Implement and test the separate publication workflow only after moderator evidence review and privacy controls are ready.
+
+
+## Production 3 — Step 1: structured verification checklist
+
+- Added a typed moderator checklist to the private moderation queue: source basis, time checked/verified, location checked/verified, corroboration, privacy review, evidence review, and moderator rationale.
+- The current checklist state is stored on the private report row and copied into each status-transition audit record.
+- The review audit table remains read-only to authenticated clients; audit rows are written by the database trigger only.
+- Final approve/reject decisions require the checklist, completed time/location/privacy/evidence review steps, and a rationale of at least 20 characters.
+- Approval has stricter gates: time and location must be verified, source basis must be known, and independent corroboration must be recorded.
+- Checklist changes cannot be made independently of a status transition. Review audit snapshots are immutable through client grants.
+- This checklist does not itself grant evidence-file access or publish any report. Evidence remains private and public safety indicators remain disabled.
+
+### Checklist verification
+
+- [x] Apply the structured checklist schema to Supabase.
+- [x] Add database validation for final moderation decisions.
+- [x] Capture checklist snapshots in the status-transition audit trigger.
+- [x] Add checklist controls to the moderator review UI.
+- [x] Update generated TypeScript database types.
+- [ ] Verify database privilege/trigger posture and negative validation cases.
+- [ ] Confirm GitHub lint and production build.
+- [ ] Verify deployed moderator checklist interaction in a real browser.
+
+**Next action:** finish database and CI verification, then proceed to secure, audited moderator evidence access.
