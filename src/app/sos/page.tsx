@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import AccountStatus from "@/components/account-status";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
@@ -24,7 +24,7 @@ export default function SosPage() {
   const [error, setError] = useState("");
   const [sharing, setSharing] = useState(false);
 
-  async function loadContacts() {
+  const loadContacts = useCallback(async () => {
     setLoading(true);
     setError("");
     try {
@@ -47,9 +47,9 @@ export default function SosPage() {
     } finally {
       setLoading(false);
     }
-  }
+  }, []);
 
-  useEffect(() => { void loadContacts(); }, []);
+  useEffect(() => { void loadContacts(); }, [loadContacts]);
 
   async function addContact(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
