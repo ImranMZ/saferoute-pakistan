@@ -29,7 +29,7 @@ type Report = {
 type Review = { id: string; action: string; note: string | null; created_at: string; reviewer_id: string; checklist: Checklist };
 type Evidence = { id: string; content_type: string; byte_size: number; created_at: string };
 
-const statuses: { value: Status | "all"; label: string }[] = [
+const statuses: { value: QueueFilter; label: string }[] = [
   { value: "all", label: "All waiting" },
   { value: "review_due", label: "Expired · re-review" },
   { value: "pending", label: "Pending" },
@@ -80,7 +80,7 @@ export default function ModerationQueuePage() {
       const { data, error: reportError } = await supabase
         .from("community_reports")
         .select("id,category,description,latitude,longitude,occurred_at,created_at,status,reviewed_at,review_note,expires_at,review_checklist,serious_case,escalation_status,escalation_reason,escalated_at")
-        .order("created_at", { ascending: true });
+        .order("serious_case", { ascending: false }).order("created_at", { ascending: true });
       if (reportError) throw reportError;
       const rows = (data ?? []) as Report[];
       setReports(rows);
