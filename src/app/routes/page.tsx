@@ -133,7 +133,7 @@ export default function RoutesPage() {
         <Link className="rail-item active" href="/routes" aria-label="Routes" title="Routes">↗</Link>
         <button className="rail-item" aria-label="Saved places" title="Saved places" disabled>☆</button>
         <div className="rail-spacer" />
-        <button className="rail-sos" aria-label="SOS" disabled>SOS</button>
+        <Link className="rail-sos" href="/sos" aria-label="SOS">SOS</Link>
         <button className="rail-item" aria-label="More" title="More" disabled>···</button>
       </aside>
 
