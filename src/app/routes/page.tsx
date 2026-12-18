@@ -58,18 +58,10 @@ export default function RoutesPage() {
     setPlaceResults([]);
     setStatus("");
     try {
-      const params = new URLSearchParams({
-        q: query,
-        format: "jsonv2",
-        addressdetails: "1",
-        limit: "5",
-        countrycodes: "pk",
-      });
-      const response = await fetch("https://nominatim.openstreetmap.org/search?" + params, {
-        headers: { Accept: "application/json" },
-      });
-      if (!response.ok) throw new Error("Search unavailable");
-      const results = (await response.json()) as PlaceResult[];
+      const response = await fetch("/api/places?q=" + encodeURIComponent(query), { cache: "force-cache" });
+      const data = (await response.json()) as { results?: PlaceResult[]; error?: string };
+      if (!response.ok) throw new Error(data.error || "Place search is unavailable.");
+      const results = data.results ?? [];
       setPlaceResults(results);
       if (!results.length) setStatus("No matching places found in Pakistan.");
     } catch {
@@ -236,7 +228,7 @@ export default function RoutesPage() {
         <RouteMap routes={routes} selectedRoute={selectedRoute} origin={origin} destination={destination} />
         <div className="route-map-topbar">
           <Link href="/" className="route-back-link">← Map workspace</Link>
-          <span>Lahore, Pakistan · Pakistan place search</span>
+          <span>Pakistan · Directions preview</span>
         </div>
         {routes.length === 0 && (
           <div className="route-map-empty">
