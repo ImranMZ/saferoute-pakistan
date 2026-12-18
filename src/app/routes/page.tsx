@@ -219,7 +219,7 @@ export default function RoutesPage() {
         </div>
 
         <footer className="route-footer">
-          <span className="status-dot" /> OpenStreetMap search · Mapbox directions
+          <span className="status-dot" /> OpenStreetMap search & community routing
           <AccountStatus />
         </footer>
       </aside>
