@@ -69,6 +69,36 @@ export type Database = {
         };
         Relationships: [];
       };
+      community_report_evidence: {
+        Row: {
+          byte_size: number;
+          content_type: string;
+          created_at: string;
+          id: string;
+          object_path: string;
+          report_id: string;
+          reporter_id: string;
+        };
+        Insert: {
+          byte_size: number;
+          content_type: string;
+          created_at?: string;
+          id?: string;
+          object_path: string;
+          report_id: string;
+          reporter_id: string;
+        };
+        Update: {
+          byte_size?: number;
+          content_type?: string;
+          created_at?: string;
+          id?: string;
+          object_path?: string;
+          report_id?: string;
+          reporter_id?: string;
+        };
+        Relationships: [];
+      };
     };
     Views: { [_ in never]: never };
     Functions: { [_ in never]: never };
