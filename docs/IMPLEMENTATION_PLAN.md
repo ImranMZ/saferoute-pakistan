@@ -22,7 +22,7 @@
 | 4. Supabase foundation | Add typed client setup, environment validation, schema migrations, and Row Level Security. | No privileged keys in the browser; policies tested. | **Complete** |
 | 5. Map foundation | Complete Mapbox integration and real map interactions for the approved desktop design. | Map loads with safe handling for missing configuration and location permission. | **In progress** |
 | 6. Accounts and profiles | Implement the authentication and profile flows shown in Figma. | Sign-in, sign-out, and profile access work securely. | **In progress** |
-| 7. Community reports | Add report submission, evidence handling, review states, and moderation. | Unreviewed reports do not affect public safety indicators. | **In progress** |
+| 7. Community reports | Add report submission, evidence handling, review states, and moderation. | Unreviewed reports do not affect public safety indicators. | **Complete (browser smoke deferred)** |
 | 8. Safety information | Add transparent area indicators, methodology, coverage, confidence, and freshness. | No-data is never presented as safe; indicators are explainable. | **Planned** |
 | 9. Route planning | Add route search and comparison using Mapbox and available safety context. | Routes show limitations and never promise safety. | **Planned** |
 | 10. SOS and trusted contacts | Implement emergency flows and carefully scoped location sharing. | Access is restricted and emergency behavior is tested before release. | **Planned** |
@@ -238,7 +238,7 @@ The next releases are ordered by dependency and risk. Each production is a small
 
 **Exit criteria:** lint/build pass; production browser smoke test passes; auth lifecycle is verified; remaining limitations are documented. Do not infer client-side success from HTTP 200 alone.
 
-### Production 2 — Community reports (in progress)
+### Production 2 — Community reports (implementation complete; browser smoke deferred)
 
 **Goal:** allow authenticated users to submit structured incident observations safely.
 
@@ -250,7 +250,7 @@ The next releases are ordered by dependency and risk. Each production is a small
 
 **Exit criteria:** schema migration and RLS checks pass; valid and invalid submissions are tested; users cannot read or alter another user's private report; pending reports are not exposed as verified map indicators.
 
-### Production 3 — Moderation and verified safety information
+### Production 3 — Moderation and verified safety information (next priority)
 
 **Goal:** create a trustworthy review pipeline before showing community data publicly.
 
@@ -338,8 +338,9 @@ The next releases are ordered by dependency and risk. Each production is a small
 - [x] Add private evidence metadata table and owner-scoped Storage upload/read/delete policies.
 - [x] Verify RLS is enabled, anonymous table access is denied, authenticated update/delete are denied, and the client cannot set moderation status.
 - [x] Vercel production build completed successfully; `/report` returns HTTP 200 on the production alias.
-- [x] Run a rolled-back database RLS test transaction: authenticated owner insert succeeded and a second authenticated identity could not read the first user's report; no test rows were retained.
-- [ ] Complete browser-level form submission and invalid-input testing; the live account lifecycle remains deferred rather than being claimed as tested.
+- [x] Run rolled-back database RLS tests: owner insert succeeded, invalid category/description were rejected, spoofed reporter identity was blocked, another authenticated identity saw zero rows, and the new report defaulted to pending; no test rows were retained.
+- [x] Private evidence bucket and object policies were checked; anonymous access is denied and evidence metadata is owner-only.
+- [ ] Browser-level map, auth, report-form, and file-upload interaction checks remain deferred to release readiness; no browser behaviour is claimed from HTTP checks.
 
 
 ### Production 2 evidence handling — 18 December 2026
@@ -350,3 +351,16 @@ The next releases are ordered by dependency and risk. Each production is a small
 - Added an index on `reporter_id` after the Supabase performance advisor identified the missing foreign-key index.
 - Security advisor returns no findings. Performance advisor's remaining unused-index notices are expected on newly created indexes before real report traffic.
 - File content is not malware-scanned yet; attachments remain private and must not be treated as verified evidence until moderator review and an operational review process exist.
+
+
+### Production 2 closeout — 18 December 2026
+- [x] Report schema, validation constraints, owner-only RLS, and pending-by-default workflow are live.
+- [x] Authenticated report form is deployed at `/report`; selected map coordinates prefill the form.
+- [x] Private evidence upload and metadata are deployed; object size/type limits and owner/report folder checks are enforced.
+- [x] Automated transaction tests verified valid owner submission, invalid category/description rejection, spoofed owner rejection, cross-account invisibility, and pending status. The transaction was rolled back and retained no test data.
+- [x] Vercel production build is READY, the production alias serves `/report` with HTTP 200, and no runtime error/fatal logs were found in the inspected window.
+- [x] Supabase security advisor returned no findings. Newly created indexes may show as unused until report traffic exists.
+- [ ] Interactive browser tests for the map, email authentication, report form, and evidence upload remain deferred to release readiness. No client-side success is inferred from server/HTTP checks.
+- [x] Figma remains unchanged; no unreviewed report is displayed as verified safety information.
+
+**Next production:** moderator roles, review queue, decision audit trail, and a documented verification/freshness policy. Public safety indicators remain disabled until that methodology and privacy-safe publication path are implemented.
