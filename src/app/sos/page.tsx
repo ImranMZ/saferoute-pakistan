@@ -1,0 +1,203 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState, type FormEvent } from "react";
+import AccountStatus from "@/components/account-status";
+import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+
+type TrustedContact = {
+  id: string;
+  name: string;
+  phone: string;
+  relationship: string | null;
+};
+
+export default function SosPage() {
+  const [contacts, setContacts] = useState<TrustedContact[]>([]);
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [relationship, setRelationship] = useState("");
+  const [consent, setConsent] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+  const [sharing, setSharing] = useState(false);
+
+  async function loadContacts() {
+    setLoading(true);
+    setError("");
+    try {
+      const supabase = createSupabaseBrowserClient();
+      const { data: { user }, error: authError } = await supabase.auth.getUser();
+      if (authError) throw authError;
+      if (!user) {
+        setContacts([]);
+        setError("Sign in to manage your trusted contacts.");
+        return;
+      }
+      const { data, error: queryError } = await supabase
+        .from("trusted_contacts")
+        .select("id,name,phone,relationship")
+        .order("created_at", { ascending: true });
+      if (queryError) throw queryError;
+      setContacts(data ?? []);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Could not load trusted contacts.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => { void loadContacts(); }, []);
+
+  async function addContact(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setMessage("");
+    setError("");
+    if (!consent) {
+      setError("Please confirm that this person agreed to be listed as a trusted contact.");
+      return;
+    }
+    setSaving(true);
+    try {
+      const supabase = createSupabaseBrowserClient();
+      const { data: { user }, error: authError } = await supabase.auth.getUser();
+      if (authError) throw authError;
+      if (!user) throw new Error("Sign in before adding a trusted contact.");
+      const { error: insertError } = await supabase.from("trusted_contacts").insert({
+        user_id: user.id,
+        name: name.trim(),
+        phone: phone.trim(),
+        relationship: relationship.trim() || null,
+        consent_confirmed: true,
+      });
+      if (insertError) throw insertError;
+      setName("");
+      setPhone("");
+      setRelationship("");
+      setConsent(false);
+      setMessage("Trusted contact saved privately to your account.");
+      await loadContacts();
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Could not save this contact.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function removeContact(id: string) {
+    setError("");
+    setMessage("");
+    const { error: deleteError } = await createSupabaseBrowserClient()
+      .from("trusted_contacts")
+      .delete()
+      .eq("id", id);
+    if (deleteError) setError(deleteError.message);
+    else {
+      setContacts((current) => current.filter((contact) => contact.id !== id));
+      setMessage("Contact removed.");
+    }
+  }
+
+  function shareLocation() {
+    setError("");
+    setMessage("");
+    setSharing(true);
+    if (!navigator.geolocation) {
+      setError("Location sharing is not supported by this browser.");
+      setSharing(false);
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(async (position) => {
+      const { latitude, longitude } = position.coords;
+      const url = `https://www.google.com/maps?q=${latitude},${longitude}`;
+      const text = `I may need help. My current location: ${url}`;
+      try {
+        if (navigator.share) await navigator.share({ title: "My location", text, url });
+        else {
+          await navigator.clipboard.writeText(text);
+          setMessage("Location link copied. Open your messaging app and send it to someone you trust.");
+        }
+      } catch (cause) {
+        if (cause instanceof Error && cause.name !== "AbortError") {
+          setError("Could not share your location. Check browser permissions and try again.");
+        }
+      } finally {
+        setSharing(false);
+      }
+    }, () => {
+      setError("Location access was denied or unavailable. You can still call a trusted contact below.");
+      setSharing(false);
+    }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 });
+  }
+
+  return (
+    <main className="sos-page" data-theme="cream-teal">
+      <header className="sos-header">
+        <Link className="sos-back" href="/">← SafePath map</Link>
+        <AccountStatus />
+      </header>
+      <div className="sos-content">
+        <section className="sos-intro">
+          <span className="sos-eyebrow">PERSONAL EMERGENCY TOOLS</span>
+          <h1>Get help, stay connected.</h1>
+          <p>Share your current location yourself and keep trusted people one tap away.</p>
+        </section>
+
+        <section className="sos-alert-card" aria-labelledby="sos-share-title">
+          <div className="sos-alert-mark" aria-hidden="true">!</div>
+          <div>
+            <h2 id="sos-share-title">Share my current location</h2>
+            <p>SafePath will ask your browser for your location, then open your device’s share sheet. You choose who receives it.</p>
+            <button className="sos-primary" type="button" onClick={shareLocation} disabled={sharing}>
+              {sharing ? "Getting your location…" : "Share location"}
+            </button>
+          </div>
+        </section>
+
+        <section className="sos-contacts-section">
+          <div className="sos-section-heading">
+            <div><span className="sos-eyebrow">YOUR PRIVATE LIST</span><h2>Trusted contacts</h2></div>
+            <span>{contacts.length} saved</span>
+          </div>
+          {loading ? <p className="sos-muted">Loading your contacts…</p> : contacts.length === 0 ? (
+            <div className="sos-empty"><strong>No trusted contacts yet</strong><p>Add someone you trust. Only your signed-in account can view or manage this list.</p></div>
+          ) : (
+            <div className="sos-contact-list">
+              {contacts.map((contact) => (
+                <article className="sos-contact" key={contact.id}>
+                  <div><strong>{contact.name}</strong><span>{contact.relationship || "Trusted contact"} · {contact.phone}</span></div>
+                  <div className="sos-contact-actions">
+                    <a href={`tel:${contact.phone.replace(/[^+0-9]/g, "")}`}>Call</a>
+                    <button type="button" onClick={() => void removeContact(contact.id)} aria-label={`Remove ${contact.name}`}>Remove</button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          )}
+        </section>
+
+        <form className="sos-add-form" onSubmit={addContact}>
+          <h2>Add a trusted contact</h2>
+          <label htmlFor="contact-name">Name</label>
+          <input id="contact-name" value={name} onChange={(event) => setName(event.target.value)} maxLength={80} required placeholder="Full name" />
+          <label htmlFor="contact-phone">Phone number</label>
+          <input id="contact-phone" type="tel" value={phone} onChange={(event) => setPhone(event.target.value)} maxLength={24} required placeholder="+92…" />
+          <label htmlFor="contact-relationship">Relationship (optional)</label>
+          <input id="contact-relationship" value={relationship} onChange={(event) => setRelationship(event.target.value)} maxLength={40} placeholder="Family, friend…" />
+          <label className="sos-consent"><input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} /> I have permission to save this person’s contact details.</label>
+          <button className="sos-secondary" type="submit" disabled={saving}>{saving ? "Saving…" : "Save contact"}</button>
+        </form>
+
+        {error && <p className="sos-feedback error" role="alert">{error}</p>}
+        {message && <p className="sos-feedback" role="status">{message}</p>}
+
+        <aside className="sos-limits">
+          <strong>Important safety limitation</strong>
+          <p>This first release does not automatically call emergency services, send SMS, or notify trusted contacts. Location is shared only after you press the button and choose a recipient. Do not rely on SafePath as an emergency dispatch service.</p>
+        </aside>
+      </div>
+    </main>
+  );
+}
