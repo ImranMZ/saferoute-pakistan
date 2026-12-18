@@ -1,34 +1,66 @@
 # SafePath Pakistan
 
-SafePath is a safety-focused platform for Pakistan. It is intended to help people understand area-level safety information, make more informed travel decisions, submit community reports, and access emergency support.
+A safety-information and route-awareness platform for Pakistan. SafePath helps people explore area-level context, compare travel options, submit moderated community observations, and stay connected to trusted contacts.
 
-## Project status
+> Safety indicators are estimates based on available information. They are not guarantees that an area or route is safe.
 
-This repository has been reset to a clean project foundation. Application code, sample datasets, and previous prototype assets have been removed from the current branch. Product implementation will be added in deliberate, reviewed stages.
+## Tech stack
 
-## Planned foundation
+- Next.js 15 App Router and React 19
+- TypeScript
+- Tailwind CSS
+- Supabase (planned: Auth, PostgreSQL, PostGIS, Storage, Realtime)
+- Mapbox (planned: maps, geocoding, directions)
 
-- **Web app:** Next.js, TypeScript, accessible responsive UI.
-- **Backend:** Supabase (Postgres, Auth, Storage, Realtime).
-- **Maps and routing:** Mapbox.
-- **Security:** Row Level Security, least-privilege access, input validation, and audit trails.
+## Getting started
 
-## Local setup
+Requirements: Node.js 20.9+ and npm.
 
-1. Install the current LTS version of Node.js.
-2. Add the required public environment values to `.env.local` using `.env.example` as a guide.
-3. Install dependencies after the web application scaffold is added.
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
 
-## Environment and secrets
+Open [http://localhost:3000](http://localhost:3000).
 
-Never commit `.env.local`, service-role keys, database passwords, or other secrets. Only public client-side keys belong in browser-exposed configuration, and those must be appropriately restricted.
+The current homepage is a static product foundation. Map artwork and route panel are illustrative placeholders; no live location, safety, or route data is shown yet.
 
-## Product principles
+## Environment variables
 
-- Treat safety scores as estimates, not guarantees.
-- Show data freshness, methodology, and uncertainty.
-- Do not expose precise SOS locations to the public.
-- Protect reporters and people named in reports.
-- Require moderation and abuse controls for community submissions.
+- `NEXT_PUBLIC_SUPABASE_URL` — Supabase project URL.
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` — Supabase publishable client key.
+- `NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN` — Mapbox public token; restrict allowed URLs before deployment.
 
-See [Project foundation](docs/PROJECT_FOUNDATION.md) for the initial architecture and delivery plan.
+Never expose Supabase secret/service-role keys in browser code or commit them to Git.
+
+## Scripts
+
+- `npm run dev` — local development server
+- `npm run build` — production build
+- `npm run start` — serve production build
+- `npm run lint` — ESLint
+
+## Project structure
+
+```text
+src/
+  app/
+    globals.css
+    layout.tsx
+    page.tsx
+supabase/
+  README.md
+docs/
+  PROJECT_FOUNDATION.md
+```
+
+## Security principles
+
+- Enable Row Level Security on every client-accessible table.
+- Keep privileged credentials server-side only.
+- Restrict SOS location access to authorized recipients.
+- Moderate community submissions before they influence public safety indicators.
+- Display methodology, data freshness, coverage, and uncertainty.
+
+See [docs/PROJECT_FOUNDATION.md](docs/PROJECT_FOUNDATION.md) for the architecture and delivery plan.
