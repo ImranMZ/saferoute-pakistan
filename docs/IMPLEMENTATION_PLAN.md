@@ -21,7 +21,7 @@
 | 3. Frontend foundation | Implement the first approved Figma screen in Next.js; establish only the reusable components and styles it needs. | Desktop map workspace structure implemented; responsive behavior checked. | **In progress** |
 | 4. Supabase foundation | Add typed client setup, environment validation, schema migrations, and Row Level Security. | No privileged keys in the browser; policies tested. | **Complete** |
 | 5. Map foundation | Complete Mapbox integration and real map interactions for the approved desktop design. | Map loads with safe handling for missing configuration and location permission. | **In progress** |
-| 6. Accounts and profiles | Implement the authentication and profile flows shown in Figma. | Sign-in, sign-out, and profile access work securely. | **Planned** |
+| 6. Accounts and profiles | Implement the authentication and profile flows shown in Figma. | Sign-in, sign-out, and profile access work securely. | **In progress** |
 | 7. Community reports | Add report submission, evidence handling, review states, and moderation. | Unreviewed reports do not affect public safety indicators. | **Planned** |
 | 8. Safety information | Add transparent area indicators, methodology, coverage, confidence, and freshness. | No-data is never presented as safe; indicators are explainable. | **Planned** |
 | 9. Route planning | Add route search and comparison using Mapbox and available safety context. | Routes show limitations and never promise safety. | **Planned** |
@@ -150,7 +150,7 @@ The supplied ZIP contains PNG screenshot references, not SVG source assets. Figm
 - [x] Enable and verify owner-only Row Level Security and column-level grants.
 - [x] Generate TypeScript database types.
 - [ ] Pass GitHub lint and production build on the new commit.
-- [ ] Verify the deployed application after the new build completes.
+- [x] Verify the deployed application after the new build completes.
 
 **Next action:** finish CI verification, then implement the sign-in/sign-up experience against the existing Figma screens.
 
@@ -189,7 +189,7 @@ The supplied ZIP contains PNG screenshot references, not SVG source assets. Figm
 - [x] Deploy the implementation to Vercel production.
 - [ ] Set the Supabase Auth Site URL and allow-list the production callback URL.
 - [ ] Test a real registration, email confirmation, sign-in, and session persistence.
-- [ ] Add sign-out and profile/session UI after the account flow is verified.
+- [x] Add sign-out and profile/session UI to the workspace.
 
 **Production URL:** https://safepath-2024csf056-7681.vercel.app
 
@@ -198,3 +198,12 @@ The supplied ZIP contains PNG screenshot references, not SVG source assets. Figm
 - Additional Redirect URL: `https://safepath-2024csf056-7681.vercel.app/auth/callback`
 
 The current sign-up flow uses Supabase's email confirmation link when email confirmation is enabled. This is not a phone OTP or SMS flow.
+
+
+## Current continuation checkpoint
+
+- Mapbox URL restriction was deliberately deferred to avoid blocking development. The existing public token remains configured; restrict it before public launch.
+- Added workspace account status that reads the authenticated user from Supabase Auth, displays the signed-in email, and provides sign-out.
+- The account status uses the existing browser Supabase client and auth-state listener; it does not add phone, SMS, or OTP authentication.
+- Remaining account verification: configure the Supabase Auth Site URL and callback allow-list, then test registration, email confirmation, sign-in, session persistence, and sign-out with a real account.
+- Remaining map verification: check live map rendering, map click selection, address search, and responsive/Figma alignment in a browser.
