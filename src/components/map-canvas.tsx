@@ -16,6 +16,7 @@ export default function MapCanvas({ onLocationSelect, selectedPoint, mapStyle = 
   const mapRef = useRef<mapboxgl.Map | null>(null);
   const markerRef = useRef<mapboxgl.Marker | null>(null);
   const currentStyleRef = useRef<"light" | "satellite">(mapStyle);
+  const initialMapStyleRef = useRef<"light" | "satellite">(mapStyle);
   const [mapError, setMapError] = useState("");
   const [mapLoaded, setMapLoaded] = useState(false);
 
@@ -26,7 +27,7 @@ export default function MapCanvas({ onLocationSelect, selectedPoint, mapStyle = 
     mapboxgl.accessToken = token;
     const map = new mapboxgl.Map({
       container: containerRef.current,
-      style: mapStyle === "satellite" ? "mapbox://styles/mapbox/satellite-streets-v12" : "mapbox://styles/mapbox/light-v11",
+      style: initialMapStyleRef.current === "satellite" ? "mapbox://styles/mapbox/satellite-streets-v12" : "mapbox://styles/mapbox/light-v11",
       center: [74.3587, 31.5204],
       zoom: 11,
       attributionControl: true,
