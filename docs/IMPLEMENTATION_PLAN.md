@@ -804,3 +804,12 @@ A future publication implementation must use a separate derived/publication tabl
 - [x] Supabase performance advisor no longer reports the multiple-permissive-policy warning. It reports unused indexes only; the moderation tables currently have no meaningful production workload.
 - [ ] Real-browser smoke testing remains outstanding: sign-in/account lifecycle, report submission/history, Explore/map provider failures, saved item persistence and isolation, route alternatives, SOS permissions, Trip offline reload, and desktop accessibility/keyboard review.
 - [ ] Moderator authorization, recusal and evidence-access tests remain blocked until trusted test accounts and an authorized moderator role exist. No user has been assigned moderator access.
+
+## Desktop continuation checkpoint — 19 December 2026
+
+- [x] GitHub Actions lint and production build passed for Trip storage/navigation fixes (run 50478587557).
+- [x] GitHub Actions lint and production build passed for Account-to-Trip navigation (run 50478590374).
+- [x] GitHub Actions lint and production build passed for the routing-provider documentation correction (run 50478619333).
+- [x] Vercel production deployment for commit 5da72b76941549bb1c0ee175e5a6d53197e629de is READY (deployment dpl_BbWsYB5X13ReLBBw8R5q6w2MQyhP).
+- [ ] Real-browser interaction testing is intentionally deferred; no workflow is marked browser-verified.
+- [ ] Continue the remaining desktop frontend and integration work without waiting on browser testing. Keep moderator-role tests blocked until a trusted moderator account is designated.
