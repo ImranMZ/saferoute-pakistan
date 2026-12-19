@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import WorkspaceNavigation from "@/components/workspace-navigation";
 import { useCallback, useEffect, useState } from "react";
 import { useSyntheticData } from "@/components/synthetic-data-provider";
 
@@ -70,11 +71,7 @@ export default function SettingsPage() {
   const reset = () => setPrefs(defaults);
 
   return <main id="main-content" className="saved-workspace settings-workspace" data-theme="cream-teal">
-    <nav className="nav-rail" aria-label="Main navigation">
-      <Link className="brand-mark" href="/" aria-label="SafePath home">S</Link><div className="rail-divider" />
-      <Link className="rail-item" href="/" aria-label="Map" title="Map">⌖</Link><Link className="rail-item" href="/routes" aria-label="Routes" title="Routes">↗</Link><Link className="rail-item" href="/explore" aria-label="Explore" title="Explore">◎</Link><Link className="rail-item" href="/saved" aria-label="Saved" title="Saved">☆</Link><Link className="rail-item" href="/my-reports" aria-label="My reports" title="My reports">▤</Link>
-      <div className="rail-spacer" /><Link className="rail-sos" href="/sos" aria-label="SOS">SOS</Link>
-    </nav>
+    <WorkspaceNavigation />
     <section className="saved-panel settings-panel">
       <header className="settings-hero"><div><span className="section-kicker">YOUR SAFEPATH</span><h1>Settings & preferences</h1><p>Shape how SafePath looks, keeps you informed and supports your journeys. Preferences are saved in this browser.</p></div><span className="settings-save-state" role="status">{!loaded ? "Loading…" : saved ? "✓ Preferences saved" : "Up to date"}</span></header>
       <nav className="settings-jump-nav" aria-label="Settings sections">
