@@ -109,7 +109,7 @@ export default function MapCanvas({ onLocationSelect, selectedPoint, mapStyle = 
     markerRef.current = new mapboxgl.Marker({ color: "#7c6cff" })
       .setLngLat(selectedPoint.coordinates)
       .addTo(map);
-  }, [selectedPoint]);
+  }, [selectedPoint, mapLoaded]);
 
   const hasToken = Boolean(process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN);
 
