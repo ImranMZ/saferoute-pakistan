@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import AccountStatus from "@/components/account-status";
 import MapCanvas from "@/components/map-canvas";
@@ -17,6 +17,7 @@ export default function ExplorePage() {
   const [results, setResults] = useState<PlaceResult[]>([]);
   const [selectedPoint, setSelectedPoint] = useState<MapPoint | null>(null);
   const [status, setStatus] = useState("");
+  const [syntheticCategory, setSyntheticCategory] = useState("all");
   const [loading, setLoading] = useState(false);
   const lastSearchAt = useRef(0);
 
@@ -30,6 +31,8 @@ export default function ExplorePage() {
   }, []);
 
   const selectPoint = useCallback((point: MapPoint) => setSelectedPoint(point), []);
+  const syntheticCategories = useMemo(() => Array.from(new Set(syntheticRecords.map((record) => record.category))).sort(), [syntheticRecords]);
+  const visibleSyntheticRecords = useMemo(() => syntheticRecords.filter((record) => syntheticCategory === "all" || record.category === syntheticCategory).slice(0, 12), [syntheticRecords, syntheticCategory]);
 
   async function searchPlaces(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -164,6 +167,7 @@ export default function ExplorePage() {
           <dl className="explore-data-details"><div><dt>Coverage</dt><dd>{syntheticEnabled ? "Illustrative Punjab contexts" : "Not available"}</dd></div><div><dt>Confidence</dt><dd>Not assessed</dd></div><div><dt>Freshness</dt><dd>{syntheticEnabled ? "Generated sample dates" : "Not applicable"}</dd></div><div><dt>Methodology</dt><dd>{syntheticEnabled ? "Synthetic test dataset" : "Pending dataset validation"}</dd></div></dl>
         </aside>
 
+        {syntheticEnabled && <section className="explore-results" aria-labelledby="illustrative-records-title"><div className="explore-section-heading"><h2 id="illustrative-records-title">Illustrative observations</h2><span>{visibleSyntheticRecords.length} shown</span></div><label htmlFor="synthetic-category-filter">Filter by category</label><select id="synthetic-category-filter" value={syntheticCategory} onChange={(event) => setSyntheticCategory(event.target.value)}><option value="all">All categories</option>{syntheticCategories.map((category) => <option key={category} value={category}>{category.replaceAll("_", " ")}</option>)}</select><div className="explore-result-list">{visibleSyntheticRecords.map((record) => <article className="explore-empty" key={record.id}><strong>{record.category.replaceAll("_", " ")}</strong><p>{record.scenario}</p><small>{record.city_label} · Generated example, not a verified incident</small></article>)}</div><p className="explore-integrity">These generated examples support product exploration only. They are not verified reports, live incidents, or neighbourhood risk measurements.</p></section>}
         <footer className="explore-footer"><span className="status-dot" /> OpenStreetMap search <AccountStatus /></footer>
       </aside>
 
