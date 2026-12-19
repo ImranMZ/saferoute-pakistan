@@ -41,6 +41,7 @@ export default function AdminSystemHealthPage() {
       setChecks(next);
       setCheckedAt(new Date().toISOString());
     } catch (cause) {
+      setAllowed(false);
       setAccessError(cause instanceof Error ? cause.message : "Health checks could not be completed.");
       setChecks([]);
     } finally { setLoading(false); }
@@ -49,7 +50,7 @@ export default function AdminSystemHealthPage() {
   useEffect(() => { void runChecks(); }, [runChecks]);
 
   if (loading || allowed === null) return <main className="admin-shell"><p className="admin-state" role="status">Checking moderator access…</p></main>;
-  if (!allowed) return <main className="admin-shell"><section className="admin-denied"><h1>Moderator access required</h1><p>System health information is restricted to moderators and administrators.</p><Link className="admin-button secondary" href="/">Return to map</Link></section></main>;
+  if (!allowed) return <main className="admin-shell"><section className="admin-denied"><h1>Moderator access required</h1><p>System health information is restricted to moderators and administrators, or access could not be confirmed.</p>{accessError && <p className="admin-alert error" role="alert">{accessError}</p>}<Link className="admin-button secondary" href="/">Return to map</Link></section></main>;
 
   const icon = (state: Check["state"]) => state === "ok" ? "✓" : state === "error" ? "!" : state === "warn" ? "!" : "—";
   return <main className="admin-shell">
