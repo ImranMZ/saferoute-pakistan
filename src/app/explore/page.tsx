@@ -66,7 +66,7 @@ export default function ExplorePage() {
       const { data: { user }, error: authError } = await supabase.auth.getUser();
       if (authError) throw authError;
       if (!user) throw new Error("Sign in to save places.");
-      const { error } = await supabase.from("saved_items").insert({ user_id: user.id, item_type: "place", title: selectedPoint.label || "Saved map location", payload: { coordinates: selectedPoint.coordinates } });
+      const { error } = await supabase.from("saved_items").insert({ user_id: user.id, item_type: "place", title: (selectedPoint.label || "Saved map location").slice(0, 160), payload: { coordinates: selectedPoint.coordinates } });
       if (error) throw error;
       setStatus("Place saved to your private library.");
     } catch (cause) { setStatus(cause instanceof Error ? cause.message : "Could not save this place."); }
