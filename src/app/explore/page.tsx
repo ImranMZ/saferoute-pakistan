@@ -6,10 +6,12 @@ import AccountStatus from "@/components/account-status";
 import MapCanvas from "@/components/map-canvas";
 import type { MapPoint } from "@/lib/mapbox/types";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { useSyntheticData } from "@/components/synthetic-data-provider";
 
 type PlaceResult = { place_id: number; display_name: string; lat: string; lon: string };
 
 export default function ExplorePage() {
+  const { enabled: syntheticEnabled, records: syntheticRecords, dataLoading: syntheticLoading, dataError: syntheticError } = useSyntheticData();
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<PlaceResult[]>([]);
   const [selectedPoint, setSelectedPoint] = useState<MapPoint | null>(null);
@@ -78,7 +80,7 @@ export default function ExplorePage() {
       label: place.display_name,
     });
     setQuery(place.display_name);
-    setStatus("Location selected. No verified safety assessment is available for this place.");
+    setStatus("Location selected. {syntheticEnabled ? "Illustrative dataset active; no verified safety assessment is available." : "No verified safety assessment is available for this place."}");
   }
 
   return (
@@ -128,7 +130,7 @@ export default function ExplorePage() {
               <p>Choose a search result or click the map to inspect a location.</p>
             </>
           )}
-          <div className="explore-data-state"><span /> Verified area safety data is not connected</div>
+          <div className="explore-data-state"><span /> {syntheticEnabled ? `${syntheticLoading ? "Loading" : syntheticRecords.length} illustrative records available across Punjab` : "Verified area safety data is not connected"}</div>
         </section>
 
         <section className="explore-results" aria-live="polite">
@@ -152,9 +154,9 @@ export default function ExplorePage() {
         </section>
 
         <aside className="explore-integrity">
-          <strong>About area information</strong>
-          <p>SafePath does not yet have a validated city-level safety dataset. Missing reports or measurements must not be interpreted as low risk or as evidence that an area is safe.</p>
-          <dl className="explore-data-details"><div><dt>Coverage</dt><dd>Not available</dd></div><div><dt>Confidence</dt><dd>Not assessed</dd></div><div><dt>Freshness</dt><dd>Not applicable</dd></div><div><dt>Methodology</dt><dd>Pending dataset validation</dd></div></dl>
+          <strong>{syntheticEnabled ? "Illustrative area information" : "About area information"}</strong>
+          <p>{syntheticEnabled ? `${syntheticRecords.length} generated records are available for product walkthroughs. Their city context and map positions are illustrative, not verified incidents or local risk measurements.` : "SafePath does not yet have a validated city-level safety dataset. Missing reports or measurements must not be interpreted as low risk or as evidence that an area is safe."}</p>
+          <dl className="explore-data-details"><div><dt>Coverage</dt><dd>{syntheticEnabled ? "Illustrative Punjab contexts" : "Not available"}</dd></div><div><dt>Confidence</dt><dd>Not assessed</dd></div><div><dt>Freshness</dt><dd>{syntheticEnabled ? "Generated sample dates" : "Not applicable"}</dd></div><div><dt>Methodology</dt><dd>{syntheticEnabled ? "Synthetic test dataset" : "Pending dataset validation"}</dd></div></dl>
         </aside>
 
         <footer className="explore-footer"><span className="status-dot" /> OpenStreetMap search <AccountStatus /></footer>
@@ -166,7 +168,7 @@ export default function ExplorePage() {
           <Link href="/" className="explore-back">← Map workspace</Link>
           <span>Pakistan · Geographic basemap</span>
         </div>
-        <div className="explore-map-note"><strong>Place discovery</strong><p>Map labels show geography only. No live safety overlay is available.</p></div>
+        <div className="explore-map-note"><strong>Place discovery</strong><p>{syntheticEnabled ? "Illustrative report locations are displayed. They are not real incident locations." : "Map labels show geography only. No live safety overlay is available."}</p></div>
       </section>
     </main>
   );
