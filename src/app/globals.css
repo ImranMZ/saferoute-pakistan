@@ -676,3 +676,15 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* Report submission now follows the shared light-first visual system. */
+.report-page { min-height:100vh; padding:32px 18px; background:var(--sp-bg); color:var(--sp-text); }
+.report-card { width:min(100%,680px); margin:0 auto; padding:32px; }
+.report-back { color:var(--sp-accent); font-size:12px; font-weight:700; text-decoration:none; }
+.report-eyebrow { margin:28px 0 8px; color:var(--sp-accent); font-size:10px; font-weight:800; letter-spacing:.14em; }
+.report-card h1 { margin:0; color:var(--sp-text); font:600 32px/1.2 var(--sp-font-display); }
+.report-intro { margin:10px 0 24px; color:var(--sp-text-muted); font-size:13px; line-height:1.6; }
+.report-form label { margin-top:10px; }
+.report-form input,.report-form select,.report-form textarea { min-height:44px; padding:11px 13px; }
+.report-hint { color:var(--sp-text-muted); }
+@media(max-width:560px) { .report-page { padding:18px 12px; } .report-card { padding:24px 18px; } .report-card h1 { font-size:27px; } }
