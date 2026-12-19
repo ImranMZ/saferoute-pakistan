@@ -49,7 +49,7 @@ export default function SavedPage() {
   }
 
   return (
-    <main className="saved-workspace" data-theme="cream-teal">
+    <main id="main-content" className="saved-workspace" data-theme="cream-teal">
       <nav className="nav-rail" aria-label="Main navigation">
         <Link className="brand-mark" href="/" aria-label="SafePath home">S</Link><div className="rail-divider" />
         <Link className="rail-item" href="/" aria-label="Map" title="Map">⌖</Link>
