@@ -151,3 +151,44 @@ Decision per source: accepted, conditional, contextual-only, or rejected, with r
 - A read-only Browser Use audit attempt failed before navigation because the Browser Use project returned `insufficient_credits`. No source websites were inspected in that attempt.
 - No automated scraping, bulk import, physical dataset schema creation, or public incident publication has occurred.
 - Next action: complete the source-by-source evidence audit using an available permitted research route. Do not treat the Browser Use credit blocker as evidence about source suitability.
+
+
+## Alternative research and dataset-generation method
+
+Browser automation is not a prerequisite for Production 6. Use the following evidence tiers, each stored and displayed separately:
+
+1. **Observed media records:** individual events explicitly described in independently published media. Require article-level provenance and human review.
+2. **Research-derived aggregates:** findings from independent academic, NGO, university, and civil-society studies. Preserve study population, sample size, sampling method, geography, field dates, definitions, uncertainty, and limitations. Never convert an aggregate rate into individual incident points.
+3. **Modelled estimates:** optional locality/time-period estimates only after an adequate representative observed dataset and defensible covariates exist. Publish as estimates with confidence/uncertainty intervals, model version, training-data period, validation results, and known bias. Do not label them as recorded crime or confirmed incidents.
+4. **Synthetic test data:** generated fictional records for development, QA, demos, and load testing only. Mark every row `synthetic=true`, use fictional IDs and clearly fictionalized locations, keep it out of production incident tables and all real-world analytics, and visibly label demo environments.
+
+### Research without Browser Use
+
+- Conduct structured literature reviews from known bibliographic metadata, user-provided papers, accessible publisher pages, university repositories, and research indexes where available.
+- Accept source documents supplied by the project team and extract structured facts with page/section citations.
+- Use manual article research when automated retrieval is not permitted.
+- Maintain a source ledger with retrieval route, exact document/article reference, date, geography, methodology, access/reuse assessment, and evidence tier.
+- Where a source cannot be independently inspected, mark it unverified; do not invent citations, article records, source coverage, or data values.
+
+### Prediction guardrails
+
+Do not generate locality crime-risk rankings or safety scores from news counts alone. News coverage is affected by editorial selection, repeat coverage, urban population, access, and reporting bias. Before any modelling:
+- Establish sufficient observed data and documented coverage by locality and month.
+- Separate event counts from reporting volume.
+- Evaluate under-reporting and source selection bias.
+- Use temporal holdouts and out-of-sample validation.
+- Report uncertainty and suppress estimates for sparse localities.
+- Never infer individual incidents, exact locations, or personal risk from an aggregate model.
+- Describe outputs as exploratory estimates, not forecasts or facts.
+
+### Synthetic dataset policy
+
+Synthetic records may be generated now to test schemas, map rendering, filters, moderation queues, and analytics behavior. They must be stored in a dedicated development/test namespace or fixture files, never mixed into production tables. Use conspicuous labels and fictional localities or coarse non-real geometry; do not attach invented events to real homes, streets, victims, or named individuals. Synthetic data must not be used to train or validate a real-world crime prediction model.
+
+### Revised execution path
+
+1. Build the evidence-tier and source-ledger templates.
+2. Prepare a synthetic Lahore-shaped test fixture with fictional events and clear synthetic flags for UI/backend testing only.
+3. In parallel, perform independent research review using accessible papers and manually inspected articles; log every source and evidence limitation.
+4. Once real observations are sufficient, assess whether locality-level descriptive statistics are defensible.
+5. Only later consider a validated model; no crime prediction feature is in scope for the initial pilot.
