@@ -93,13 +93,14 @@ export async function POST(request: Request) {
       },
       signal: AbortSignal.timeout(15000),
     });
-    const data: unknown = await response.json();
+    if (!response.ok) {
+      if (response.status === 429) return NextResponse.json({ error: "The routing provider is rate limited. Please try again shortly." }, { status: 429, headers: { "Retry-After": response.headers.get("Retry-After") || "30" } });
+      return NextResponse.json({ error: "The free community routing service could not calculate this route. Please try again shortly." }, { status: 502 });
+    }
 
-    if (!response.ok || !data || typeof data !== "object" || !("code" in data) || data.code !== "Ok") {
-      return NextResponse.json(
-        { error: "The free community routing service could not calculate this route. Please try again shortly." },
-        { status: response.status === 429 ? 429 : 502 },
-      );
+    const data: unknown = await response.json();
+    if (!data || typeof data !== "object" || !("code" in data) || data.code !== "Ok") {
+      return NextResponse.json({ error: "The routing provider returned an invalid response." }, { status: 502 });
     }
 
     const rawRoutes = "routes" in data && Array.isArray(data.routes) ? data.routes : [];
