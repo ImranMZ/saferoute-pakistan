@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { consumeDurableRateLimit, getClientIp } from "@/lib/server/rate-limit";
 
 export const runtime = "nodejs";
 
@@ -24,11 +25,42 @@ export async function GET(request: Request) {
     return NextResponse.json({ results: cached.results }, { headers: { "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800" } });
   }
 
-  // Best-effort per-instance throttle. Nominatim remains a low-volume search provider,
-  // not an autocomplete or bulk-geocoding service.
-  const wait = Math.max(0, 1100 - (Date.now() - lastRequestAt));
-  if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
-  lastRequestAt = Date.now();
+  // Use an atomic database-backed limit across all serverless instances when the
+  // server-only service-role key is configured. Otherwise retain the conservative
+  // per-instance fallback rather than making place search unavailable.
+  let distributedLimiterAvailable = false;
+  try {
+    const ipLimit = await consumeDurableRateLimit("places-ip", getClientIp(request), 30, 60);
+    if (ipLimit) {
+      distributedLimiterAvailable = true;
+      if (!ipLimit.allowed) {
+        return NextResponse.json(
+          { error: "Too many place searches. Please wait before trying again." },
+          { status: 429, headers: { "Retry-After": String(ipLimit.retryAfterSeconds) } },
+        );
+      }
+    }
+
+    const providerLimit = await consumeDurableRateLimit("nominatim-global", "all-instances", 1, 1);
+    if (providerLimit) {
+      distributedLimiterAvailable = true;
+      if (!providerLimit.allowed) {
+        return NextResponse.json(
+          { error: "Place search is busy. Please try again shortly." },
+          { status: 429, headers: { "Retry-After": String(providerLimit.retryAfterSeconds) } },
+        );
+      }
+    }
+  } catch {
+    return NextResponse.json({ error: "Place search protection is temporarily unavailable." }, { status: 503 });
+  }
+
+  if (!distributedLimiterAvailable) {
+    // Nominatim remains a low-volume search provider, not an autocomplete or bulk-geocoding service.
+    const wait = Math.max(0, 1100 - (Date.now() - lastRequestAt));
+    if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
+    lastRequestAt = Date.now();
+  }
 
   const params = new URLSearchParams({
     q: query,
