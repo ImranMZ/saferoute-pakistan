@@ -67,8 +67,8 @@ if (!response.ok) {
 }
 const mapRows = fixture.records.map((record, index) => ({
   scenario_id: record.id,
-  latitude: Number((31.30 + (((index * 73 + 19) % 390) / 1000)).toFixed(6)),
-  longitude: Number((74.15 + (((index * 97 + 31) % 430) / 1000)).toFixed(6)),
+  latitude: Number((31.44 + (((index * 73 + 19) % 150) / 1000)).toFixed(6)),
+  longitude: Number((74.28 + (((index * 97 + 31) % 170) / 1000)).toFixed(6)),
   demo_zone: record.locality_label,
   time_window: ["morning", "day", "evening", "night"][index % 4],
   synthetic: true,
