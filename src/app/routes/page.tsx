@@ -170,7 +170,7 @@ export default function RoutesPage() {
   }
 
   return (
-    <main className="route-workspace" data-theme="cream-teal">
+    <main id="main-content" className="route-workspace" data-theme="cream-teal">
       <nav className="nav-rail" aria-label="Main navigation">
         <Link className="brand-mark" href="/" aria-label="SafePath home">S</Link>
         <div className="rail-divider" />
