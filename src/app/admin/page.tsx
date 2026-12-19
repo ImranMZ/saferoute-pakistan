@@ -93,7 +93,7 @@ export default function AdminOverviewPage() {
       <aside className="admin-rail">
         <Link href="/" className="admin-brand"><span className="admin-brand-mark">S</span><span><strong>SafeRoute</strong><small>Admin console</small></span></Link>
         <nav aria-label="Admin navigation">
-          <span className="admin-nav-item active">▦ <span>Overview</span></span>
+          <span className="admin-nav-item active" aria-current="page">▦ <span>Overview</span></span>
           <Link href="/admin/reports" className="admin-nav-item">▤ <span>Moderation queue</span></Link>
           <Link href="/admin/scoring" className="admin-nav-item">◈ <span>Scoring Lab</span></Link>
           <Link href="/admin/audit" className="admin-nav-item">≡ <span>Audit log</span></Link>
