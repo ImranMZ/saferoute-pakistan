@@ -21,7 +21,7 @@ export function readActiveTrip(): ActiveTrip | null {
     const value = window.localStorage.getItem(KEY);
     if (!value) return null;
     const trip = JSON.parse(value) as ActiveTrip;
-    if (!trip || !trip.origin?.label || !trip.destination?.label || !Array.isArray(trip.route?.geometry?.coordinates)) return null;
+    if (!trip || !trip.origin?.label || !trip.destination?.label || !Array.isArray(trip.route?.geometry?.coordinates) || trip.route.geometry.coordinates.length > 50000 || !Number.isFinite(trip.route.distance) || !Number.isFinite(trip.route.duration)) return null;
     return trip;
   } catch {
     return null;
