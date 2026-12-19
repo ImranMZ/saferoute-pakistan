@@ -105,14 +105,15 @@ export default function RouteMap({ routes, selectedRoute, origin, destination }:
 
   return (
     <div className="route-map">
-      <div ref={containerRef} className="mapbox-container" aria-label="Map showing calculated route options" />
+      <div ref={containerRef} className="mapbox-container" role="region" aria-label="Map showing calculated route options" />
       {!hasToken && (
-        <div className="map-setup-state">
+        <div className="map-setup-state" role="status" aria-live="polite">
           <strong>Mapbox is not configured</strong>
           <p>Add the public Mapbox token to the deployment environment to view routes.</p>
         </div>
       )}
-      {mapError && <div className="map-error" role="status">{mapError}</div>}
+      {mapError && <div className="map-error" role="alert">{mapError}</div>}
+      {hasToken && !mapLoaded && !mapError && <div className="map-setup-state" role="status" aria-live="polite"><strong>Loading map…</strong><p>Route geometry is being prepared for display.</p></div>}
       {routes.length > 0 && <div className="route-map-label">Directions · Mapbox</div>}
     </div>
   );
