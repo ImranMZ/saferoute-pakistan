@@ -4,7 +4,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 
 const controls = [
-  { title: "Moderator access", state: "Enforced", detail: "The database-backed has_moderator_access check gates the current admin workspaces. The live role set is moderator and admin; both currently share this gate." },
+  { title: "Moderator access", state: "Enforced", detail: "Legacy moderation access remains available through the backward-compatible gate. After the Phase 10 migration, workspace-specific capabilities determine access to Verification, Data, Health, Audit and Settings." },
   { title: "Report-level recusal", state: "Enforced", detail: "A moderator who declares a conflict is blocked from reviewing the affected report and its restricted evidence." },
   { title: "Private evidence access", state: "Enforced", detail: "Evidence is delivered through an authorized server endpoint after a fresh permission check; access is recorded separately." },
   { title: "Moderation decision history", state: "Enforced", detail: "Status transitions create append-only review records with actor, action, timestamp and review note." },
