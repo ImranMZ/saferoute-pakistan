@@ -115,6 +115,8 @@ export default function AdminOverviewPage() {
           <div className="admin-panel-heading"><h2>Workspaces</h2><span>Role-restricted tools</span></div>
           <div className="admin-entry-grid">
             <Link href="/admin/reports" className="admin-entry-card"><span className="admin-entry-icon">▤</span><strong>Moderation queue</strong><p>Review submissions, inspect private evidence, record verification decisions, and manage escalations.</p><span className="admin-entry-link">Open queue →</span></Link>
+            <Link href="/admin/verification" className="admin-entry-card"><span className="admin-entry-icon">✓</span><strong>Verification workspace</strong><p>Track human review outcomes, evidence-checklist metadata and re-review due dates.</p><span className="admin-entry-link">Open verification →</span></Link>
+            <Link href="/admin/team" className="admin-entry-card"><span className="admin-entry-icon">♙</span><strong>Team & permissions</strong><p>Review the existing moderator/admin authorization boundary and governance gaps.</p><span className="admin-entry-link">Open team governance →</span></Link>
             <Link href="/admin/scoring" className="admin-entry-card"><span className="admin-entry-icon">◈</span><strong>Scoring Lab</strong><p>Review candidate evidence dimensions, dataset readiness and publication gates. No safety score is enabled.</p><span className="admin-entry-link">Open methodology workspace →</span></Link>
             <Link href="/admin/audit" className="admin-entry-card"><span className="admin-entry-icon">≡</span><strong>Audit log</strong><p>Inspect immutable moderation status changes and their verification snapshots.</p><span className="admin-entry-link">Open review history →</span></Link>
           </div>
