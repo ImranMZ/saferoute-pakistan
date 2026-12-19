@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { readStartPreferences } from "@/lib/start-preferences";
 
 type Role = "user" | "official";
 type Destination = "route" | "map";
@@ -19,6 +20,10 @@ export default function StartWizardPage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
+    const saved = readStartPreferences();
+    if (saved.city && cities.includes(saved.city)) setCity(saved.city);
+    if (saved.role) setRole(saved.role);
+    if (saved.destination) setDestination(saved.destination);
     let active = true;
     async function verifyEntry() {
       try {
