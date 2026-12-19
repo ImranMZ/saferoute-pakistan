@@ -76,7 +76,7 @@ export function writeSyntheticWorkspace(workspace: SyntheticWorkspace): void {
 
 export function createSimulatedReport(input: Omit<SimulatedReport, "id" | "created_at" | "status" | "review_note">): SimulatedReport {
   const workspace = readSyntheticWorkspace();
-  const report: SimulatedReport = { ...input, id: crypto.randomUUID(), created_at: new Date().toISOString(), status: "pending", review_note: null };
+  const report: SimulatedReport = { ...input, id: crypto.randomUUID(), created_at: new Date().toISOString(), status: "pending", evidence_reviewed: false, review_note: null };
   workspace.reports.unshift(report);
   workspace.notifications.unshift({ id: crypto.randomUUID(), title: "Observation submitted", message: "Your illustrative observation is in the simulated review queue.", created_at: report.created_at, read: false });
   writeSyntheticWorkspace(workspace);
@@ -100,6 +100,17 @@ export function updateSimulatedReport(id: string, status: SimulatedReport["statu
   const created_at = new Date().toISOString();
   workspace.audit.unshift({ id: crypto.randomUUID(), report_id: id, action: status, note: review_note, created_at, reviewer_label: "Illustrative moderator (simulation)" });
   workspace.notifications.unshift({ id: crypto.randomUUID(), title: "Review status updated", message: `Your illustrative observation is now marked “${status.replaceAll("_", " ")}”.`, created_at, read: false });
+  writeSyntheticWorkspace(workspace);
+}
+
+export function markSimulatedEvidenceReviewed(id: string): void {
+  const workspace = readSyntheticWorkspace();
+  const report = workspace.reports.find((item) => item.id === id);
+  if (!report || !report.evidence_name) throw new Error("No simulated evidence label is attached to this observation.");
+  report.evidence_reviewed = true;
+  const created_at = new Date().toISOString();
+  workspace.audit.unshift({ id: crypto.randomUUID(), report_id: id, action: "evidence_reviewed", note: "Illustrative attachment metadata reviewed; no file content was stored.", created_at, reviewer_label: "Illustrative moderator (simulation)" });
+  workspace.notifications.unshift({ id: crypto.randomUUID(), title: "Illustrative evidence reviewed", message: "The attachment label was marked reviewed in the local simulation.", created_at, read: false });
   writeSyntheticWorkspace(workspace);
 }
 
