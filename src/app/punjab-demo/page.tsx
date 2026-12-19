@@ -5,6 +5,7 @@ import Link from "next/link";
 import MapCanvas from "@/components/map-canvas";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import type { MapPoint } from "@/lib/mapbox/types";
+import "../demo/demo.css";
 import "./punjab-demo.css";
 
 const PUNJAB_CENTER: [number, number] = [72.6, 31.7];
@@ -86,10 +87,10 @@ export default function PunjabDemoPage() {
     const haystack = [record.id, record.city_label, record.district_label, record.locality_label, record.category, record.scenario].join(" ").toLowerCase();
     return cityMatch && categoryMatch && haystack.includes(query.trim().toLowerCase());
   }), [records, city, category, query]);
-  const selectNothing = useCallback((_point: MapPoint) => {}, []);
+  const selectNothing = useCallback(() => undefined, []);
 
   return (
-    <main className="demo-page punjab-demo-page">
+    <main id="main-content" className="demo-page punjab-demo-page">
       <header className="demo-nav">
         <Link href="/" className="demo-brand"><span>S</span> SafePath</Link>
         <nav aria-label="Demo navigation"><Link href="/demo">Lahore demo</Link><Link href="/data-methodology">Methodology</Link><Link href="/">Map workspace</Link></nav>
