@@ -711,9 +711,9 @@ A future publication implementation must use a separate derived/publication tabl
 - [x] Added plain-language explanations for pending, under-review, needs-information, approved, and rejected states. Approval is explicitly not presented as a public safety warning or guarantee.
 - [x] Added an entry from the map navigation rail and a link to submit another observation.
 - [x] Kept the page read-only; it does not expose reviewer notes, reviewer identities, evidence object paths, or other users' reports.
-- [ ] Confirm GitHub lint and production build for the three latest commits.
+- [x] GitHub CI passed for the report-history page and styling commits (runs 50476642776 and 50476654960).
 - [ ] Browser-test signed-out, empty-history, and populated-history states with test accounts.
-- [ ] Deploy after Vercel Hobby deployment quota resets; no paid upgrade is planned.
+- [x] Latest desktop frontend commits are deployed on Vercel production; browser smoke testing remains outstanding.
 
 **Next action:** complete CI validation, then continue the remaining Figma-aligned desktop user workflows before the mobile pass.
 
@@ -725,9 +725,9 @@ A future publication implementation must use a separate derived/publication tabl
 - [x] Added map-click location selection and a direct hand-off to the existing community observation form.
 - [x] Added Explore navigation from the map and route workspaces.
 - [x] Kept all safety scores, risk bands, neighbourhood rankings, report-density claims, and sample timestamps out of the live UI. The page clearly communicates that validated safety data is not yet connected.
-- [ ] Confirm GitHub lint and production build for the Explore commits.
+- [x] GitHub CI passed for the Explore page, styling, and navigation commits (runs 50477086320, 50477126575, 50477129193, 50477132595 and 50477142382).
 - [ ] Browser-test place search, selection from results, map click, report hand-off, and map/provider failure states.
-- [ ] Deploy after the Vercel Hobby deployment quota resets.
+- [x] Latest Explore and desktop frontend commits are included in the current Vercel production deployment.
 
 **Next action:** continue with the desktop Saved places and routes workflow, first checking whether a secure persistence model already exists before adding one.
 
@@ -741,9 +741,9 @@ A future publication implementation must use a separate derived/publication tabl
 - [x] Added a private Saved places & routes library with loading, signed-out, empty, populated and remove states.
 - [x] Added Save place to Explore and Save selected route to the route planner.
 - [x] Added Saved navigation entry points from the map, Explore and route workspaces.
-- [ ] Verify GitHub lint/build and signed-in persistence across browser sessions.
+- [x] GitHub CI passed after correcting the generated `saved_items` database type placement (run 50477533307); subsequent Trip and Account CI also passed.
 - [ ] Browser-test saved item deletion and owner isolation with two real accounts.
-- [ ] Confirm the saved-item links restore selected coordinates/route inputs rather than only opening the relevant workspace.
+- [x] Saved-item deep links restore Explore selection and route-planner inputs.
 
 **Next action:** continue the Trip mode desktop workflow after CI and saved-library verification.
 
@@ -757,9 +757,9 @@ A future publication implementation must use a separate derived/publication tabl
 - [x] Kept location tracking, deviation detection, automatic rerouting, and emergency dispatch out of scope; the UI explains these limits.
 - [x] Saved places/routes deep links restore Explore selection and route planner inputs.
 - [x] GitHub CI passed for saved-items database types and the full lint + production build (c7e9939).
-- [ ] Confirm GitHub lint/build for the trip-mode commits.
+- [x] GitHub lint and production build passed for Trip mode (run 50477694020) and subsequent Trip/offline refinements (run 50478323260).
 - [ ] Browser-test trip start, reload persistence, offline transition, completion, and clearing local data.
-- [ ] Add Figma desktop Trip mode frame and review visual consistency.
+- [x] Added and reviewed the editable desktop Trip mode frame; final frame structure validated.
 
 - [x] GitHub CI passed for trip mode (run 50477694020): lint and production build both succeeded.
 - [x] Added editable desktop Trip mode frame (node 39:566) to the existing Desktop & Admin Figma page; all prior frames were preserved. The map area is deliberately neutral and does not imply fabricated route geometry.
@@ -772,9 +772,9 @@ A future publication implementation must use a separate derived/publication tabl
 - [x] Added explicit Explore data-readiness fields for coverage, confidence, freshness, and methodology. Each is transparently marked unavailable/not assessed until a validated dataset exists.
 - [x] Added editable desktop Figma frames for Trip mode (39:566) and Account settings (40:566), preserving existing frames.
 - [x] Initial account page CI passed (run 50477816030).
-- [ ] Confirm CI for the complete account + Explore updates (runs 50477823126, 50477833180, 50477876644, 50477884673).
+- [x] GitHub lint and production build passed for account settings, account navigation, and Explore data transparency (runs 50477816030, 50477823126, 50477833180, 50477876644 and 50477884673).
 - [ ] Browser-test sign-in, sign-up/email confirmation, profile update, password update, sign-out, and owner data isolation with real test accounts.
-- [ ] Verify production deployments for these latest changes and complete browser-level smoke tests.
+- [x] Latest desktop frontend commits are deployed to Vercel production; browser-level smoke tests remain outstanding.
 
 
 ## Production 6 — moderation database performance follow-up — 19 December 2026
@@ -784,7 +784,7 @@ A future publication implementation must use a separate derived/publication tabl
 - [x] Applied migration to the connected Supabase project and verified the two tables now each have exactly one combined SELECT policy.
 - [x] Re-ran Supabase security advisor: no WARN/ERROR security findings; only three INFO-level deny-by-default notices remain on private audit tables.
 - [x] Re-ran performance advisor: the multiple-permissive-policies WARN is resolved. Newly added indexes are currently unused because the project has no meaningful moderation workload yet; this is expected until production data and traffic exist.
-- [ ] Verify the migration file and latest repository CI run.
+- [x] Migration file committed and GitHub CI passed (runs 50478013776 and 50478027230).
 - [ ] Exercise owner/moderator/recused moderator read paths with real accounts before production moderation use.
 
 - [x] Added Trip mode shortcuts to the map, Explore, Saved and route-planner navigation rails; guarded local trip persistence against browser storage failures and malformed/oversized cached route geometry.
@@ -793,4 +793,14 @@ A future publication implementation must use a separate derived/publication tabl
 - [x] Updated the editable Figma Trip mode frame with the manual-progress and route-refresh states; corrected spacing and validated the final frame structure.
 
 - [x] Added a narrowly scoped service-worker cache for the Trip mode app shell and its Next.js static assets. Only the Trip page shell/static assets are cached; per-user route details remain in localStorage, and live map tiles/routing still require connectivity.
-- [ ] Verify service-worker installation and offline reload behavior in a real browser; this cannot be confirmed by lint/build alone.
+- [ ] Verify service-worker installation and offline reload behavior in a real browser; this cannot be confirmed by lint/build alone. The corrected service-worker implementation passed CI (run 50478323260) and is included in the latest READY production deployment.
+
+
+## Production verification snapshot — 19 December 2026
+
+- [x] Latest GitHub Actions run for commit `696e3ac43b34f825de83dc0256fd9afecb367a74` completed successfully; lint and production build passed.
+- [x] Vercel production deployment `dpl_9axRoPQcPP8ADtAGjQgGSNi5rEKs` is READY and assigned the stable production alias `safepath-2024csf056-7681.vercel.app`.
+- [x] Supabase security advisor reports no WARN/ERROR findings. Three INFO notices remain for private moderation audit tables that intentionally have RLS enabled with no client policies and no direct client grants.
+- [x] Supabase performance advisor no longer reports the multiple-permissive-policy warning. It reports unused indexes only; the moderation tables currently have no meaningful production workload.
+- [ ] Real-browser smoke testing remains outstanding: sign-in/account lifecycle, report submission/history, Explore/map provider failures, saved item persistence and isolation, route alternatives, SOS permissions, Trip offline reload, and desktop accessibility/keyboard review.
+- [ ] Moderator authorization, recusal and evidence-access tests remain blocked until trusted test accounts and an authorized moderator role exist. No user has been assigned moderator access.
