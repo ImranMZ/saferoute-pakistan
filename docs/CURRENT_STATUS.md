@@ -338,3 +338,12 @@ The site-wide Illustrative dataset mode now has a browser-local workspace layer 
 - Refined Saved place/route rows and empty states; Trip connectivity, route stops, self-reported progress, metrics and offline disclaimers; report status cards and notices; account form controls; and the eight-section settings centre with sticky section navigation and accessible custom switches.
 - Existing Supabase account/profile operations, browser-local trip storage, saved-item removal, report loading, settings persistence and Synthetic Mode boundaries were not intentionally changed.
 - Source/style pass only. Per the user's standing instruction, no tests, CI or browser visual checks were run. Rendered layout and runtime behaviour remain unverified; no merge or deployment was performed.
+
+
+### Voyager supporting workflows — report submission and SOS (2026-12-20)
+- Added a desktop-first two-column composition for the report submission form, including coordinated category/description, coordinate, date and private evidence controls, clear validation feedback and privacy guidance.
+- Refined the personal SOS workspace with a wide editorial introduction, location-sharing panel, trusted-contact list and contact form, plus clear action hierarchy and limitation notice.
+- Notification cards continue to use the shared Voyager saved-workspace/card language; moderator overview and queue retain the existing role-restricted admin design layer.
+- Preserved existing report submission, private evidence handling, trusted-contact CRUD, consent confirmation and user-initiated location sharing logic. No automatic emergency dispatch, SMS or notification delivery was added.
+- Source/style commit: `e0a96791c2ee5b20022dd386eb42568f1aae4364`.
+- Per the user's standing instruction, no tests, CI or browser visual checks were run. Rendered layout and runtime behaviour remain unverified. No merge or deployment was performed.
