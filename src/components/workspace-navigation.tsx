@@ -8,6 +8,7 @@ const primaryItems = [
   { href: "/", label: "Dashboard", symbol: "⌂", exact: true },
   { href: "/explore", label: "Explore", symbol: "◎" },
   { href: "/nearby", label: "Nearby facilities", symbol: "✚" },
+  { href: "/request-assistance", label: "Request help", symbol: "＋" },
   { href: "/routes", label: "Plan Journey", symbol: "↗" },
   { href: "/saved", label: "Saved", symbol: "☆" },
   { href: "/trip", label: "My Trips", symbol: "◷" },
@@ -15,6 +16,7 @@ const primaryItems = [
 ];
 
 const moreItems = [
+  { href: "/my-assistance", label: "My assistance requests", symbol: "↗" },
   { href: "/account", label: "Account", symbol: "◉" },
   { href: "/settings", label: "Settings", symbol: "⚙" },
   { href: "/notifications", label: "Notifications", symbol: "♧" },
@@ -36,7 +38,7 @@ export default function WorkspaceNavigation() {
             <span className="nav-link-symbol" aria-hidden="true">{item.symbol}</span><span className="nav-link-label">{item.label}</span>
           </Link>
         ))}
-        <details className="nav-more" open={pathname === "/help"}>
+        <details className="nav-more" open={pathname === "/help" || pathname === "/my-assistance"}>
           <summary className="rail-item nav-link" aria-label="More navigation options" title="More">
             <span className="nav-link-symbol" aria-hidden="true">···</span><span className="nav-link-label">More</span><span className="nav-more-chevron" aria-hidden="true">⌄</span>
           </summary>
