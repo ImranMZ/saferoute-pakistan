@@ -76,7 +76,7 @@ export default function AdminAuditPage() {
         <Link href="/admin" className="admin-nav-item">▦ <span>Overview</span></Link>
         <Link href="/admin/reports" className="admin-nav-item">▤ <span>Moderation queue</span></Link>
         <Link href="/admin/scoring" className="admin-nav-item">◈ <span>Scoring Lab</span></Link>
-        <span className="admin-nav-item active">≡ <span>Audit log</span></span>
+        <span className="admin-nav-item active" aria-current="page">≡ <span>Audit log</span></span>
         <Link href="/" className="admin-nav-item">⌂ <span>Map workspace</span></Link>
       </nav>
       <div className="admin-rail-footer"><span className="admin-status-dot" /> Private moderator workspace</div>
