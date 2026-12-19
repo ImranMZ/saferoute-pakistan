@@ -1,7 +1,8 @@
 # Production 6 — Closeout and acceptance status
 
 **Review date:** 2026-12-19  
-**Pilot:** Lahore, Pakistan  
+**Real-data pilot:** Lahore, Pakistan  
+**Presentation dataset:** 12 Punjab city/district contexts  
 **Decision:** Synthetic-data and transparency implementation is complete. Real-world dataset acquisition is explicitly not approved for launch because no independent source has yet passed source-level verification.
 
 ## Completed in this production
@@ -15,11 +16,13 @@
 - Added a reproducible generator and CI validator. The validator checks record count, unique IDs, category allocation, synthetic/test-only flags, fictional locality labels, null sources and coordinates, verification status, disclaimers, and the pilot date window.
 - Kept the JSON fixture in the version-controlled source tree and mirrored its 48 scenarios into a dedicated read-only Supabase demo table, separate from community reports and moderation.
 - Added a separate read-only Supabase demo-map-points table with 48 generated Lahore-viewport coordinates. The home map uses these only after the user explicitly enables the synthetic demo overlay; each marker is labelled generated/demo-only. They are not real incident locations.
+- Extended the presentation-only synthetic dataset to Punjab: 144 generated scenarios across 12 city/district contexts and 144 separate illustrative map points. Added separate read-only Supabase tables, recorded schema/seed migrations, deterministic generator, CI validator/reproducibility check, server-side seeder and the Supabase-backed `/punjab-demo` explorer. City labels are context only; localities are fictional `DEMO-AREA-*`; generated points are not incident locations.
+- Live Supabase data checks confirm all 144 Punjab scenarios and map points are present, marked synthetic, and readable by `anon` under SELECT-only grants and RLS. This is a data/schema check, not frontend/browser acceptance.
 - Added explicit statements that missing data means unknown, not safe, and that the fixture must not be used for real-world risk scoring or prediction.
 
 ## Validation evidence
 
-The GitHub Actions CI run for commit `59c8d58f069f3aab17485f7b480d07f0aed46f92` completed successfully on 2026-12-19. The CI workflow runs the synthetic-fixture validator, ESLint, and a Next.js production build.
+The Lahore fixture CI baseline passed on commit `59c8d58f069f3aab17485f7b480d07f0aed46f92`. The Punjab extension adds deterministic regeneration and a dedicated validator to CI; the latest run is tracked in `docs/CURRENT_STATUS.md`.
 
 ## Not completed — real-world evidence gate
 
@@ -45,4 +48,4 @@ Creating or filling a dataset without inspectable source documents would fabrica
 
 ## Release boundary
 
-Production 6's **synthetic fixture, generator, validator, and public methodology disclosure are complete**. Production 6's **real-world Lahore dataset is not complete and must not be represented as available**. Keep safety analytics in an unavailable/unknown state; do not display crime counts, locality scores, risk rankings, or predictive claims from this fixture.
+Production 6's **Lahore and Punjab synthetic presentation fixtures, generators, validators, Supabase demo tables, and public methodology disclosures are implemented**. Production 6's **real-world safety dataset for Lahore or Punjab is not complete and must not be represented as available**. Keep safety analytics in an unavailable/unknown state; do not display crime counts, locality scores, risk rankings, or predictive claims from this fixture.
