@@ -910,3 +910,11 @@ A future publication implementation must use a separate derived/publication tabl
 - [x] Added final audit-log surface refinements in CSS (commit 77737e4ed009d90da36add875336efde365240e3).
 - [ ] Verify CI for the audit-log CSS commit and run browser workflows after Vercel deployment quota/access is restored.
 - [ ] Finish the remaining Scoring Lab and Audit Log detail-state alignment, keyboard/accessibility review and desktop end-to-end verification.
+
+
+## 2026-12-19 — Final Scoring Lab review-state prototype cleanup
+
+- [x] Updated all four remaining Scoring Lab review-state frames (Draft, Awaiting Review, Changes Requested and Approved) to remove synthetic area scores, fabricated percentage impacts, invented weighting configurations, reviewer identities and timestamps.
+- [x] Replaced them with explicit no-live-data, no-reviewer-assigned and scoring-disabled states; the screens no longer imply that draft v14 or its example decisions are real.
+- [x] Captured an updated screenshot of the awaiting-review state.
+- [ ] Review the full desktop Figma page at presentation scale and complete accessibility/keyboard and browser end-to-end verification after authorized deployment access returns.
