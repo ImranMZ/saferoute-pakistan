@@ -312,3 +312,11 @@ The site-wide Illustrative dataset mode now has a browser-local workspace layer 
 - Scope includes the shared application frame, authentication hero, auto-advancing onboarding, map workspaces, supporting workflows and admin/moderation surfaces.
 - Existing product behavior, privacy boundaries, synthetic-data separation, accessibility and role permissions must be preserved.
 - Implementation has not yet been completed. No browser QA, tests or CI were run, in accordance with the user's instruction to skip testing. No merge or deployment was performed.
+
+### Voyager foundation and first reference screens — 2026-12-20
+
+- Added `src/app/voyager-foundation.css` and loaded it after the existing desktop styling layer. It establishes the shared ivory / forest / sage token system, desktop surface and control foundations, focus treatment, and reduced-motion-aware animation rules.
+- Reworked the desktop authentication split-screen styling. The landscape hero, animated route trace, location pins and ambient motion remain present for both sign-in and create-account modes; the mobile form remains available without the desktop hero.
+- Moved onboarding wizard styling out of the page's inline style block into the shared foundation. The three-step visual card layout and existing 280 ms selection-to-next-step behavior remain in the page logic.
+- Existing Supabase email/password auth, guest access, preferences persistence, city choices, destination routing and official-role permission boundary were retained.
+- This is the first foundation/reference-screen pass, not completion of the whole app redesign. No tests, CI or browser QA were run, per user instruction. No merge or deployment was performed.
