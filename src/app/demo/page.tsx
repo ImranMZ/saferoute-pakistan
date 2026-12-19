@@ -80,6 +80,20 @@ export default function DemoPage() {
           <article><strong>0</strong><span>verified locations</span></article>
         </div>
       </section>
+      <section className="demo-content demo-workflows">
+        <div className="demo-section-heading"><div><p className="demo-eyebrow">PRODUCT WALKTHROUGH</p><h2>Explore the working features</h2></div><span className="demo-count">Interactive app workflows</span></div>
+        <div className="demo-workflow-grid">
+          <Link href="/" className="demo-workflow-card"><span>01 · MAP</span><strong>Map & synthetic overlay</strong><p>Search locations, switch basemaps, and enable clearly labelled demo markers with time filters.</p><em>Open map workspace →</em></Link>
+          <Link href="/explore" className="demo-workflow-card"><span>02 · EXPLORE</span><strong>Explore & save places</strong><p>Search for places, select a map point, and save it to your private library after signing in.</p><em>Explore places →</em></Link>
+          <Link href="/routes" className="demo-workflow-card"><span>03 · ROUTES</span><strong>Plan a journey</strong><p>Compare driving, walking and cycling directions, save a route, and start an offline trip summary.</p><em>Plan a route →</em></Link>
+          <Link href="/report" className="demo-workflow-card"><span>04 · REPORT</span><strong>Submit an observation</strong><p>Authenticated users can submit private reports and optional evidence for moderator review.</p><em>Open reporting →</em></Link>
+          <Link href="/sos" className="demo-workflow-card"><span>05 · SOS</span><strong>Trusted contacts</strong><p>Manage consent-confirmed contacts and prepare a location share that you send yourself.</p><em>Open SOS tools →</em></Link>
+          <Link href="/login" className="demo-workflow-card"><span>06 · ACCOUNT</span><strong>Sign in or register</strong><p>Email and password account creation, profile settings, and email password recovery. No SMS OTP.</p><em>Open account access →</em></Link>
+          <Link href="/admin/reports" className="demo-workflow-card"><span>07 · MODERATION</span><strong>Moderator workspace</strong><p>Private review, evidence and audit workflows are available only to genuinely assigned moderators.</p><em>Open moderator console →</em></Link>
+        </div>
+        <p className="demo-workflow-note">Account-dependent features require a real signed-in account. The moderator console is not simulated and does not create demo moderator identities.</p>
+      </section>
+
       <section className="demo-content demo-zone-section">
         <div className="demo-section-heading"><div><p className="demo-eyebrow">SYNTHETIC AREA SUMMARY</p><h2>Fictional zone overview</h2></div><span className="demo-count">Schematic · not geographic</span></div>
         <p className="demo-zone-note">These labelled tiles are abstract dataset groupings, not real neighbourhoods, boundaries, map coordinates or safety rankings.</p>
