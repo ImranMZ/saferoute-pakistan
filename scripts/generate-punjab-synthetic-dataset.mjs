@@ -33,5 +33,5 @@ for (const [code, city, district, latitude, longitude] of cities) {
 }
 const dataset = { dataset_name: "SafePath Punjab Synthetic Demonstration Dataset", dataset_version: "1.0.0", synthetic: true, evidence_tier: "synthetic_test", generated_at: "2026-12-19", generation_seed: seed, record_count: records.length, geographic_scope: "12 Punjab city/district contexts; city labels are context only and map coordinates are generated illustrative points", intended_use: ["development", "quality_assurance", "presentation_with_visible_disclaimer"], prohibited_use: ["live_incident_feed", "real_world_crime_statistics", "safety_scoring", "crime_prediction_training_or_validation"], cities: cities.map(([city_code, city_label, district_label]) => ({ city_code, city_label, district_label })), records };
 await mkdir("src/data", { recursive: true });
-await writeFile("src/data/synthetic-punjab-fixture.json", JSON.stringify(dataset, null, 2) + "\\n");
+await writeFile("src/data/synthetic-punjab-fixture.json", JSON.stringify(dataset, null, 2) + "\n");
 console.log(`Generated ${records.length} synthetic Punjab records across ${cities.length} city contexts.`);
