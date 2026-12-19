@@ -3,8 +3,8 @@ import "../methodology.css";
 
 const principles = [
   ["Not real incidents", "Every row is generated for software testing. No row describes a known or alleged real-world event."],
-  ["Not a crime map", "SafePath does not display generated incident locations or synthetic safety readings in the normal map experience."],
-  ["Never mixed with live data", "Synthetic records are restricted to isolated development and QA datasets. They are not part of live reports, the moderation queue, public safety indicators, or the normal visitor experience."],
+  ["Not a crime map", "When illustrative dataset mode is ON, generated records and map points appear across SafePath map and area views. They remain visibly identified as illustrative and are never treated as verified safety information."],
+  ["Never mixed with live data", "Synthetic records remain stored in isolated read-only datasets. When the global illustrative mode is ON, they appear in map and area views for product walkthroughs. They are never inserted into real community reports, personal report histories, evidence storage, or moderator queues."],
   ["Not for prediction", "Do not train, validate, or publish real-world crime predictions from this artificial dataset."],
 ];
 
@@ -74,7 +74,7 @@ export default function DataMethodologyPage() {
           <li>Fictional zone labels are not actual neighbourhoods. The base scenario records have null coordinates. Separate read-only Lahore and Punjab demo map tables contain generated presentation coordinates; every pin is labelled synthetic and does not identify an actual incident location.</li>
           <li>The JSON fixture remains version controlled and is mirrored into dedicated read-only Supabase demo tables. It is never inserted into the live community-report table or moderation queue.</li>
           <li>Production incident feeds must explicitly exclude synthetic records; a missing source or verification record is not silently accepted.</li>
-          <li>Synthetic test datasets are not shown in the normal map, Explore, reporting, or moderation experience. Any internal test data remains segregated from real user-generated and verified evidence.</li>
+          <li>When the global setting is ON, illustrative records appear across map and area views. They remain segregated from real user-generated reports, evidence, personal report histories, and moderation workflows.</li>
         </ul>
       </section>
 
