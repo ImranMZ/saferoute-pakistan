@@ -6,12 +6,14 @@ import MapCanvas from "@/components/map-canvas";
 import AccountStatus from "@/components/account-status";
 import type { MapPoint } from "@/lib/mapbox/types";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { useSyntheticData } from "@/components/synthetic-data-provider";
 
 const timeOptions = ["Dawn", "Day", "Dusk", "Night"] as const;
 
 type SearchResult = { place_id: number; display_name: string; lat: string; lon: string };
 
 export default function Home() {
+  const { enabled: syntheticEnabled, records: syntheticRecords, dataLoading: syntheticLoading, dataError: syntheticError } = useSyntheticData();
   const [time, setTime] = useState<(typeof timeOptions)[number]>("Night");
   const [mapStyle, setMapStyle] = useState<"light" | "satellite">("light");
   const [selectedPoint, setSelectedPoint] = useState<MapPoint | null>(null);
@@ -121,7 +123,7 @@ export default function Home() {
               </Link>
               <div className="data-status">
                 <span className="status-dot" />
-                Location selected · Safety data unavailable
+                Location selected · {syntheticEnabled ? "Illustrative dataset active · not a verified safety assessment" : "Safety data unavailable"}
               </div>
             </>
           ) : (
@@ -130,7 +132,7 @@ export default function Home() {
               <p>Choose a point on the map or search for an address to inspect its location.</p>
               <div className="data-status">
                 <span className="status-dot" />
-                Safety data not connected
+                {syntheticEnabled ? `${syntheticLoading ? "Loading" : syntheticRecords.length} illustrative reports across Punjab` : "Safety data not connected"}
               </div>
             </>
           )}
@@ -139,23 +141,23 @@ export default function Home() {
         <section className="panel-section clock-section">
           <div className="section-heading">
             <h3>24-hour safety clock</h3>
-            <span className="muted-tag">No data</span>
+            <span className="muted-tag">{syntheticEnabled ? "Illustrative records" : "No data"}</span>
           </div>
           <div className="clock-empty" role="status">
             <div className="clock-track" aria-hidden="true"><span /></div>
             <div className="clock-labels"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>12a</span></div>
-            <p>Time-based safety readings will appear here when verified, time-stamped data is available.</p>
+            <p>{syntheticEnabled ? `${syntheticRecords.length} illustrative reports are available for product walkthroughs. They are not verified incidents or a safety forecast.` : "Time-based safety readings will appear here when verified, time-stamped data is available."}</p>
           </div>
         </section>
 
         <section className="panel-section factors-section">
           <div className="section-heading">
             <h3>What informs safety insights</h3>
-            <span className="muted-tag">Planned</span>
+            <span className="muted-tag">{syntheticEnabled ? "Illustrative dataset" : "Planned"}</span>
           </div>
           <div className="factor-list">
             {["Street lighting", "Pedestrian activity", "Transit access", "Verified community reports"].map((factor) => (
-              <div className="factor-row" key={factor}><span>{factor}</span><span className="factor-unavailable">No data</span></div>
+              <div className="factor-row" key={factor}><span>{factor}</span><span className="factor-unavailable">{syntheticEnabled ? "Not measured" : "No data"}</span></div>
             ))}
           </div>
           <p className="empty-copy">These are planned information categories, not current measurements or scores.</p>
@@ -164,17 +166,17 @@ export default function Home() {
         <section className="panel-section nearby-section">
           <div className="section-heading">
             <h3>Nearby areas</h3>
-            <span className="muted-tag">Not available</span>
+            <span className="muted-tag">{syntheticEnabled ? "Illustrative coverage" : "Not available"}</span>
           </div>
           <div className="nearby-empty">
             <span className="nearby-pin" aria-hidden="true">⌖</span>
-            <div><strong>Nearby comparisons are not ready</strong><p>Area boundaries and verified safety data are needed before comparisons can be shown.</p></div>
+            <div><strong>{syntheticEnabled ? "Illustrative reports are available across Punjab" : "Nearby comparisons are not ready"}</strong><p>{syntheticEnabled ? `${syntheticRecords.length} generated records are loaded for the active dataset. Their map locations are illustrative only and do not represent real incident locations.` : "Area boundaries and verified safety data are needed before comparisons can be shown."}</p></div>
           </div>
         </section>
 
         <div className="panel-footer">
           <span className="status-dot" />
-          Map view · Geographic basemap only
+          {syntheticEnabled ? "Map view · Illustrative records active" : "Map view · Geographic basemap only"}
           <AccountStatus />
         </div>
       </aside>
@@ -193,10 +195,10 @@ export default function Home() {
         </div>
 
         <div className="map-legend">
-          <strong>Map data status</strong>
-          <p>No verified safety readings are currently connected for this area.</p>
-          <div className="legend-empty"><span className="status-dot" /> Geographic basemap only</div>
-          <span className="legend-note">No risk bands or safety score displayed</span>
+          <strong>{syntheticEnabled ? "Illustrative community reports" : "Map data status"}</strong>
+          <p>{syntheticEnabled ? `${syntheticRecords.length} generated records are available across Punjab. Map pins are illustrative, not real incident locations.` : "No verified safety readings are currently connected for this area."}</p>
+          <div className="legend-empty"><span className="status-dot" /> {syntheticEnabled ? "Illustrative locations · not verified" : "Geographic basemap only"}</div>
+          <span className="legend-note">No verified risk score or safety ranking</span>
         </div>
 
         <div className="time-card">
