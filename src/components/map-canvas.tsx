@@ -71,9 +71,19 @@ export default function MapCanvas({ onLocationSelect, selectedPoint, mapStyle = 
     if (!map || !mapLoaded || demoPoints.length === 0) return;
 
     demoMarkersRef.current = demoPoints.map((point) => {
+      const category = point.category.replaceAll("_", " ");
+      const element = document.createElement("button");
+      element.type = "button";
+      element.className = "demo-map-marker";
+      element.setAttribute("aria-label", `Synthetic demo marker: ${category}, ${point.zone}, ${point.timeWindow}. Not a real incident location.`);
+      element.title = `DEMO ONLY · ${category} · ${point.zone}`;
+      Object.assign(element.style, {
+        width: "20px", height: "20px", borderRadius: "50%", border: "3px solid white",
+        background: "#c47b32", boxShadow: "0 2px 8px rgb(0 0 0 / 35%)", cursor: "pointer",
+      });
       const popup = new mapboxgl.Popup({ offset: 22, closeButton: true, maxWidth: "260px" })
-        .setText(`SYNTHETIC DEMO · ${point.category.replaceAll("_", " ")} · ${point.zone} · ${point.timeWindow} · ${point.incidentDate}. ${point.scenario} NOT A REAL INCIDENT OR LOCATION.`);
-      return new mapboxgl.Marker({ color: "#c47b32" })
+        .setText(`SYNTHETIC DEMO · ${category} · ${point.zone} · ${point.timeWindow} · ${point.incidentDate}. ${point.scenario} NOT A REAL INCIDENT OR LOCATION.`);
+      return new mapboxgl.Marker({ element, anchor: "center" })
         .setLngLat(point.coordinates)
         .setPopup(popup)
         .addTo(map);
