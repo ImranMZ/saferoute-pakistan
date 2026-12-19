@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { useSyntheticData } from "@/components/synthetic-data-provider";
+import { readSyntheticWorkspace, syntheticFeed } from "@/lib/synthetic/workspace";
 
 type Report = {
   id: string;
@@ -35,7 +37,7 @@ function formatDate(value: string) {
   return new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(value));
 }
 
-export default function MyReportsPage() {
+export default function MyReportsPage() {\n  const { enabled: syntheticEnabled, records: syntheticRecords } = useSyntheticData();
   const [loading, setLoading] = useState(true);
   const [signedIn, setSignedIn] = useState(false);
   const [reports, setReports] = useState<Report[]>([]);
@@ -66,7 +68,7 @@ export default function MyReportsPage() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [syntheticEnabled, syntheticRecords]);
 
   useEffect(() => { void loadReports(); }, [loadReports]);
 
@@ -76,9 +78,9 @@ export default function MyReportsPage() {
         <Link className="report-back" href="/">← Back to map</Link>
         <p className="report-eyebrow">YOUR CONTRIBUTIONS</p>
         <h1 id="my-reports-title">My reports</h1>
-        <p className="report-intro">Review the submission status of observations you have shared with SafePath.</p>
+        <p className="report-intro">Review the submission status of observations you have shared with SafePath.</p>\n        {syntheticEnabled && <p className="report-notice">Simulation workspace · generated entries and your test submissions are illustrative only.</p>}
 
-        {loading ? <p className="report-notice" role="status">Loading your reports…</p> : !signedIn ? (
+        {loading ? <p className="report-notice" role="status">Loading your reports…</p> : !signedIn && !syntheticEnabled ? (
           <div className="report-notice">
             <p>Sign in to view reports submitted from your account.</p>
             <Link className="report-submit" href="/login">Sign in</Link>
