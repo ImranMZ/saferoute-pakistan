@@ -763,3 +763,15 @@ A future publication implementation must use a separate derived/publication tabl
 
 - [x] GitHub CI passed for trip mode (run 50477694020): lint and production build both succeeded.
 - [x] Added editable desktop Trip mode frame (node 39:566) to the existing Desktop & Admin Figma page; all prior frames were preserved. The map area is deliberately neutral and does not imply fabricated route geometry.
+
+
+## Production 6 — desktop account and Explore data transparency — 19 December 2026
+
+- [x] Added a private account profile/settings screen with account email, editable display name, optional password update, sign-out, signed-out state, and clear authentication limitations.
+- [x] Added a Profile shortcut beside the signed-in account status.
+- [x] Added explicit Explore data-readiness fields for coverage, confidence, freshness, and methodology. Each is transparently marked unavailable/not assessed until a validated dataset exists.
+- [x] Added editable desktop Figma frames for Trip mode (39:566) and Account settings (40:566), preserving existing frames.
+- [x] Initial account page CI passed (run 50477816030).
+- [ ] Confirm CI for the complete account + Explore updates (runs 50477823126, 50477833180, 50477876644, 50477884673).
+- [ ] Browser-test sign-in, sign-up/email confirmation, profile update, password update, sign-out, and owner data isolation with real test accounts.
+- [ ] Verify production deployments for these latest changes and complete browser-level smoke tests.
