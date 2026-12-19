@@ -2,7 +2,7 @@
 
 > Working rule: the existing Figma file **SafeRoute Pakistan — Frontend Design** is the source of truth for the product UI. Preserve existing screens; add or adjust only targeted frames needed by implementation.
 
-## Current production roadmap — updated 18 December 2026
+## Current production roadmap — updated 19 December 2026
 
 | Production | Scope | Status | Remaining work |
 |---|---|---|---|
@@ -918,3 +918,14 @@ A future publication implementation must use a separate derived/publication tabl
 - [x] Replaced them with explicit no-live-data, no-reviewer-assigned and scoring-disabled states; the screens no longer imply that draft v14 or its example decisions are real.
 - [x] Captured an updated screenshot of the awaiting-review state.
 - [ ] Review the full desktop Figma page at presentation scale and complete accessibility/keyboard and browser end-to-end verification after authorized deployment access returns.
+
+
+## Desktop completion and accessibility pass — 19 December 2026
+
+- Added first-pass editable Figma desktop frames for Explore, Saved Library, SOS, Community Reporting and Moderation Audit Log; updated the four Scoring Lab review-state prototypes to remove fabricated scores, weights, reviewer identities and timestamps.
+- GitHub Actions CI passed for both Figma workflow documentation commits: `50483622674` and `50483677685`.
+- Added a global keyboard-visible focus treatment for links, buttons, form controls, summaries and focusable elements, with a forced-colors fallback and scroll margins. Existing reduced-motion support remains in place.
+- Source inspection confirms labels on key search/report forms and status announcements on key asynchronous states. This is a source-level review, not a completed assistive-technology or browser audit.
+- Remaining desktop accessibility QA: keyboard traversal on every route, screen-reader announcements/landmarks, contrast verification for all component states, focus restoration after dialogs/menus, and responsive zoom/reflow checks.
+- Browser E2E remains blocked by deployment protection; Vercel Hobby deployment quota previously returned HTTP 402. Do not mark the latest commits as production-deployed until a READY deployment points at the latest commit.
+- Real moderator/ordinary-user/recused-moderator end-to-end tests remain blocked until an authorized moderator test identity is provided.
