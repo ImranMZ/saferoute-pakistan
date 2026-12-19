@@ -231,14 +231,14 @@ export default function RoutesPage() {
             <div className="route-location-field">
               <span className="route-point-dot origin-dot" aria-hidden="true" />
               <label htmlFor="route-origin">Starting point</label>
-              <input id="route-origin" autoComplete="off" value={originQuery} placeholder="e.g. Clock Tower, Faisalabad" onChange={event => changeQuery("origin", event.target.value)} onKeyDown={event => { if (event.key === "Enter") { event.preventDefault(); void searchPlace("origin"); } }} />
+              <input id="route-origin" type="text" name="origin" autoComplete="street-address" spellCheck={false} value={originQuery} placeholder="e.g. Clock Tower, Faisalabad" onChange={event => changeQuery("origin", event.target.value)} onKeyDown={event => { if (event.key === "Enter") { event.preventDefault(); void searchPlace("origin"); } }} />
               <button type="button" onClick={() => void searchPlace("origin")} disabled={searchingField !== null}>{searchingField === "origin" ? "Searching…" : "Find"}</button>
             </div>
             <button type="button" className="route-swap" onClick={swapPlaces} disabled={!origin && !destination} aria-label="Swap start and destination">⇅</button>
             <div className="route-location-field">
               <span className="route-point-dot destination-dot" aria-hidden="true" />
               <label htmlFor="route-destination">Destination</label>
-              <input id="route-destination" autoComplete="off" value={destinationQuery} placeholder="e.g. Faisalabad Railway Station" onChange={event => changeQuery("destination", event.target.value)} onKeyDown={event => { if (event.key === "Enter") { event.preventDefault(); void searchPlace("destination"); } }} />
+              <input id="route-destination" type="text" name="destination" autoComplete="street-address" spellCheck={false} value={destinationQuery} placeholder="e.g. Faisalabad Railway Station" onChange={event => changeQuery("destination", event.target.value)} onKeyDown={event => { if (event.key === "Enter") { event.preventDefault(); void searchPlace("destination"); } }} />
               <button type="button" onClick={() => void searchPlace("destination")} disabled={searchingField !== null}>{searchingField === "destination" ? "Searching…" : "Find"}</button>
             </div>
           </div>
