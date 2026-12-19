@@ -37,7 +37,7 @@ export default function AdminAuditPage() {
       const supabase = createSupabaseBrowserClient();
       const { data: auth, error: authError } = await supabase.auth.getUser();
       if (authError || !auth.user) { setAllowed(false); return; }
-      const { data: access, error: accessError } = await supabase.rpc("has_moderator_access");
+      const { data: access, error: accessError } = await supabase.rpc("has_permission", { p_permission: "audit.read" });
       if (accessError) throw accessError;
       if (!access) { setAllowed(false); return; }
       accessVerified = true;
