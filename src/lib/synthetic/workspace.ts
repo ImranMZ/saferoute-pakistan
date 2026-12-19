@@ -14,6 +14,9 @@ export type SimulatedReport = {
   created_at: string;
   status: "pending" | "under_review" | "needs_information" | "approved" | "rejected";
   evidence_name: string | null;
+  evidence_type: string | null;
+  evidence_size: number | null;
+  evidence_reviewed: boolean;
   review_note: string | null;
 };
 
@@ -74,7 +77,7 @@ export function writeSyntheticWorkspace(workspace: SyntheticWorkspace): void {
   window.dispatchEvent(new CustomEvent("safepath:synthetic-workspace"));
 }
 
-export function createSimulatedReport(input: Omit<SimulatedReport, "id" | "created_at" | "status" | "review_note">): SimulatedReport {
+export function createSimulatedReport(input: Omit<SimulatedReport, "id" | "created_at" | "status" | "review_note" | "evidence_reviewed">): SimulatedReport {
   const workspace = readSyntheticWorkspace();
   const report: SimulatedReport = { ...input, id: crypto.randomUUID(), created_at: new Date().toISOString(), status: "pending", evidence_reviewed: false, review_note: null };
   workspace.reports.unshift(report);
@@ -137,6 +140,9 @@ export function syntheticFeed(records: SyntheticRecord[]): SimulatedReport[] {
     created_at: record.incident_date,
     status: "approved",
     evidence_name: null,
+    evidence_type: null,
+    evidence_size: null,
+    evidence_reviewed: false,
     review_note: "Pre-generated illustrative dataset entry. This is not a real report or a moderation outcome.",
   }));
 }
