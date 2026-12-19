@@ -54,6 +54,8 @@ export default function ModerationQueuePage() {
   const [reports, setReports] = useState<Report[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [filter, setFilter] = useState<QueueFilter>("all");
+  const [queueSearch, setQueueSearch] = useState("");
+  const [queueSort, setQueueSort] = useState<"oldest" | "newest" | "serious">("serious");
   const [conflictReason, setConflictReason] = useState("");
   const [escalationReason, setEscalationReason] = useState("");
   const [canReviewSelected, setCanReviewSelected] = useState(false);
@@ -156,12 +158,37 @@ export default function ModerationQueuePage() {
     return () => { active = false; };
   }, [selected, allowed]);
 
-  const visibleReports = useMemo(() => reports.filter((report) => {
-    const due = report.status === "approved" && !!report.expires_at && new Date(report.expires_at).getTime() <= Date.now();
-    if (filter === "review_due") return due;
-    if (filter === "all") return report.status === "pending" || report.status === "under_review" || report.status === "needs_information" || due;
-    return report.status === filter;
-  }), [reports, filter]);
+  const queueCounts = useMemo(() => {
+    const isDue = (report: Report) => report.status === "approved" && !!report.expires_at && new Date(report.expires_at).getTime() <= Date.now();
+    return {
+      waiting: reports.filter((report) => ["pending", "under_review", "needs_information"].includes(report.status)).length,
+      pending: reports.filter((report) => report.status === "pending").length,
+      serious: reports.filter((report) => report.serious_case && report.escalation_status !== "resolved").length,
+      reviewDue: reports.filter(isDue).length,
+      escalated: reports.filter((report) => report.escalation_status === "open" || report.escalation_status === "acknowledged").length,
+    };
+  }, [reports]);
+
+  const visibleReports = useMemo(() => {
+    const query = queueSearch.trim().toLowerCase();
+    const filtered = reports.filter((report) => {
+      const due = report.status === "approved" && !!report.expires_at && new Date(report.expires_at).getTime() <= Date.now();
+      const matchesStatus = filter === "review_due" ? due
+        : filter === "all" ? ["pending", "under_review", "needs_information"].includes(report.status) || due
+        : report.status === filter;
+      const searchable = [report.category, report.description, report.id, report.latitude.toFixed(5), report.longitude.toFixed(5)].join(" ").toLowerCase();
+      return matchesStatus && (!query || searchable.includes(query));
+    });
+    return filtered.sort((a, b) => {
+      if (queueSort === "serious") {
+        const priority = Number(b.serious_case && b.escalation_status !== "resolved") - Number(a.serious_case && a.escalation_status !== "resolved");
+        if (priority) return priority;
+      }
+      const aTime = new Date(a.created_at).getTime();
+      const bTime = new Date(b.created_at).getTime();
+      return queueSort === "newest" ? bTime - aTime : aTime - bTime;
+    });
+  }, [reports, filter, queueSearch, queueSort]);
 
   async function declareConflict() {
     if (!selected) return;
@@ -239,15 +266,29 @@ export default function ModerationQueuePage() {
 
         <div className="admin-workspace">
           <section className="admin-panel queue-panel">
-            <div className="admin-panel-heading"><h2>Needs triage</h2><strong>{reports.filter((r) => ["pending","under_review","needs_information"].includes(r.status)).length} waiting</strong></div>
-            <div className="admin-filters" role="group" aria-label="Filter reports">
-              {statuses.map((item) => <button key={item.value} type="button" className={filter === item.value ? "selected" : ""} onClick={() => setFilter(item.value)}>{item.label}</button>)}
+            <div className="admin-panel-heading"><div><p className="admin-kicker">INCOMING REPORTS</p><h2>Review queue</h2></div><strong>{queueCounts.waiting} waiting</strong></div>
+            <div className="admin-queue-summary" aria-label="Queue summary">
+              <div><strong>{queueCounts.pending}</strong><span>Pending</span></div>
+              <div><strong>{queueCounts.serious}</strong><span>Serious open</span></div>
+              <div><strong>{queueCounts.escalated}</strong><span>Escalated</span></div>
+              <div><strong>{queueCounts.reviewDue}</strong><span>Review due</span></div>
             </div>
-            {loading ? <p className="admin-empty" role="status">Loading reports…</p> : visibleReports.length === 0 ? <div className="admin-empty"><strong>No reports in this view</strong><p>New community submissions will appear here after they are received. No sample incidents are shown.</p></div> : (
+            <label className="admin-queue-search"><span>Search reports</span><input type="search" value={queueSearch} onChange={(event) => setQueueSearch(event.target.value)} placeholder="Category, description, report ID or coordinates" /></label>
+            <div className="admin-queue-tools">
+              <div className="admin-filters" role="group" aria-label="Filter reports">
+                {statuses.map((item) => <button key={item.value} type="button" className={filter === item.value ? "selected" : ""} onClick={() => setFilter(item.value)}>{item.label}</button>)}
+              </div>
+              <label className="admin-queue-sort">Sort
+                <select value={queueSort} onChange={(event) => setQueueSort(event.target.value as typeof queueSort)}>
+                  <option value="serious">Priority first</option><option value="oldest">Oldest first</option><option value="newest">Newest first</option>
+                </select>
+              </label>
+            </div>
+            {loading ? <p className="admin-empty" role="status">Loading reports…</p> : visibleReports.length === 0 ? <div className="admin-empty"><strong>{queueSearch ? "No matching reports" : "No reports in this view"}</strong><p>{queueSearch ? "Try a different search phrase or clear the search field." : "New community submissions will appear here after they are received. No sample incidents are shown."}</p>{queueSearch && <button type="button" className="admin-button secondary" onClick={() => setQueueSearch("")}>Clear search</button>}</div> : (
               <div className="admin-report-list">
                 {visibleReports.map((report) => <button type="button" key={report.id} onClick={() => { setSelectedId(report.id); setMessage(""); }} className={selectedId === report.id ? "admin-report selected" : "admin-report"}>
-                  <span className="admin-report-copy"><strong>{label(report.category)}</strong><small>{date(report.occurred_at || report.created_at)}</small><small>{report.latitude.toFixed(4)}, {report.longitude.toFixed(4)}</small></span>
-                  <span className={"admin-status-pill " + report.status}>{report.status === "approved" && report.expires_at && new Date(report.expires_at).getTime() <= Date.now() ? "Review due" : label(report.status)}</span>{report.serious_case && <span className="admin-status-pill rejected">Serious · {label(report.escalation_status)}</span>}
+                  <span className="admin-report-copy"><strong>{label(report.category)}</strong><small>Submitted {date(report.created_at)}</small><small>Observed {date(report.occurred_at)}</small><small>{report.latitude.toFixed(4)}, {report.longitude.toFixed(4)}</small></span>
+                  <span className="admin-report-badges"><span className={"admin-status-pill " + report.status}>{report.status === "approved" && report.expires_at && new Date(report.expires_at).getTime() <= Date.now() ? "Review due" : label(report.status)}</span>{report.serious_case && <span className="admin-status-pill rejected">Serious</span>}{report.escalation_status !== "none" && <span className="admin-status-pill">{label(report.escalation_status)}</span>}</span>
                 </button>)}
               </div>
             )}
@@ -255,7 +296,7 @@ export default function ModerationQueuePage() {
 
           <section className="admin-panel detail-panel">
             {selected ? <>
-              <div className="admin-panel-heading"><div><p className="admin-kicker">REPORT DETAIL</p><h2>{label(selected.category)}</h2></div><span className={"admin-status-pill " + selected.status}>{label(selected.status)}</span></div>
+              <div className="admin-panel-heading"><div><p className="admin-kicker">REPORT DETAIL</p><h2>{label(selected.category)}</h2><p className="admin-detail-id">Reference {selected.id}</p></div><span className={"admin-status-pill " + selected.status}>{label(selected.status)}</span></div>
               <p className="admin-description">{selected.description}</p>
               <div className="admin-detail-grid"><div><small>Observed</small><strong>{date(selected.occurred_at)}</strong></div><div><small>Submitted</small><strong>{date(selected.created_at)}</strong></div><div><small>Coordinates</small><strong>{selected.latitude.toFixed(6)}, {selected.longitude.toFixed(6)}</strong></div><div><small>Expiry</small><strong>{date(selected.expires_at)}</strong></div></div>
               <div className="admin-subsection"><h3>Case controls</h3>
