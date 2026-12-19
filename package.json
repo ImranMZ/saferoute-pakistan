@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "seed:demo": "node scripts/seed-synthetic-demo.mjs"
+    "seed:demo": "node scripts/seed-synthetic-demo.mjs",
+    "seed:punjab-demo": "node scripts/seed-punjab-demo.mjs",
+    "validate:punjab-demo": "node scripts/validate-punjab-synthetic-dataset.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
