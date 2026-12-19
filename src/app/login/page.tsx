@@ -112,6 +112,7 @@ export default function LoginPage() {
           </button>
         </form>
 
+        {mode === "signin" && <Link className="auth-back" href="/forgot-password">Forgot your password?</Link>}
         <p className="auth-privacy">Email and password only. No phone number, SMS, or phone OTP is required.</p>
         <Link className="auth-back" href="/">← Back to map</Link>
       </section>
