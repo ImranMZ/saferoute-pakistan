@@ -37,7 +37,8 @@ function formatDate(value: string) {
   return new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(value));
 }
 
-export default function MyReportsPage() {\n  const { enabled: syntheticEnabled, records: syntheticRecords } = useSyntheticData();
+export default function MyReportsPage() {
+  const { enabled: syntheticEnabled, records: syntheticRecords } = useSyntheticData();
   const [loading, setLoading] = useState(true);
   const [signedIn, setSignedIn] = useState(false);
   const [reports, setReports] = useState<Report[]>([]);
@@ -47,6 +48,11 @@ export default function MyReportsPage() {\n  const { enabled: syntheticEnabled, 
     setLoading(true);
     setError("");
     try {
+      if (syntheticEnabled) {
+        setSignedIn(true);
+        setReports([...readSyntheticWorkspace().reports, ...syntheticFeed(syntheticRecords)]);
+        return;
+      }
       const supabase = createSupabaseBrowserClient();
       const { data: auth, error: authError } = await supabase.auth.getUser();
       if (authError) throw authError;
@@ -78,7 +84,8 @@ export default function MyReportsPage() {\n  const { enabled: syntheticEnabled, 
         <Link className="report-back" href="/">← Back to map</Link>
         <p className="report-eyebrow">YOUR CONTRIBUTIONS</p>
         <h1 id="my-reports-title">My reports</h1>
-        <p className="report-intro">Review the submission status of observations you have shared with SafePath.</p>\n        {syntheticEnabled && <p className="report-notice">Simulation workspace · generated entries and your test submissions are illustrative only.</p>}
+        <p className="report-intro">Review the submission status of observations you have shared with SafePath.</p>
+        {syntheticEnabled && <p className="report-notice">Simulation workspace · generated entries and your test submissions are illustrative only.</p>}
 
         {loading ? <p className="report-notice" role="status">Loading your reports…</p> : !signedIn && !syntheticEnabled ? (
           <div className="report-notice">
