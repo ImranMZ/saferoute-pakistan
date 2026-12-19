@@ -32,6 +32,7 @@ create table if not exists public.patrol_units (
     (current_lat between -90 and 90 and current_lng between -180 and 180))
 );
 create index if not exists patrol_units_officer_idx on public.patrol_units(officer_user_id);
+create unique index if not exists patrol_units_one_unit_per_officer_idx on public.patrol_units(officer_user_id) where officer_user_id is not null;
 create index if not exists patrol_units_status_idx on public.patrol_units(on_duty,status);
 
 create table if not exists public.patrol_location_updates (
@@ -151,6 +152,9 @@ returns void language plpgsql security definer set search_path = '' as $$
 begin
   if auth.uid() is null or not public.has_permission('patrol.manage') then
     raise insufficient_privilege using message='Patrol dispatcher permission is required';
+  end if;
+  if not exists(select 1 from public.assistance_requests where id=p_request_id and service_type in ('police','general') and status in ('pending','reviewing')) then
+    raise check_violation using message='Police patrol units can only be assigned to police or dispatcher-triaged general requests';
   end if;
   if not exists(select 1 from public.patrol_units where id=p_unit_id and on_duty=true and status='available' and last_seen_at > now()-interval '3 minutes') then
     raise check_violation using message='Select an on-duty available unit with a recent location update';
