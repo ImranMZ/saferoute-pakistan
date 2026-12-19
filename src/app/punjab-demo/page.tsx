@@ -9,6 +9,9 @@ import "../demo/demo.css";
 import "./punjab-demo.css";
 
 const PUNJAB_CENTER: [number, number] = [72.6, 31.7];
+
+function categoryLabel(value: string) { return value.replaceAll("_", " ").replace(/\\b\\w/g, (letter) => letter.toUpperCase()); }
+function categorySummary(value: string, city: string) { return `An illustrative community report concerning ${categoryLabel(value).toLowerCase()} in ${city}. This generated example does not describe a real incident.`; }
 const RECORD_DISCLAIMER = "SYNTHETIC PUNJAB DEMONSTRATION — NOT A REAL INCIDENT";
 const MAP_DISCLAIMER = "SYNTHETIC PUNJAB MAP POINT — NOT A REAL INCIDENT LOCATION";
 
@@ -125,7 +128,7 @@ export default function PunjabDemoPage() {
         <div className="demo-section-heading"><div><p className="demo-eyebrow">DATA EXPLORER</p><h2>Search Punjab scenarios</h2></div><span className="demo-count">{loading ? "Loading Supabase data…" : `${visible.length} of ${records.length} records`}</span></div>
         {error && <div className="punjab-error" role="alert">{error}<button type="button" onClick={() => void load()}>Retry</button></div>}
         <div className="demo-controls">
-          <label>Search records<input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search city, category or scenario…" /></label>
+          <label>Search records<input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search city, category or description…" /></label>
           <label>City / district<select value={city} onChange={(event) => setCity(event.target.value)}><option value="all">All Punjab contexts</option>{cities.map(([code, label]) => <option value={code} key={code}>{label}</option>)}</select></label>
           <label>Category<select value={category} onChange={(event) => setCategory(event.target.value)}><option value="all">All categories</option>{categories.map((value) => <option key={value} value={value}>{value.replaceAll("_"," ")}</option>)}</select></label>
         </div>
@@ -136,19 +139,19 @@ export default function PunjabDemoPage() {
           {categories.map((value) => <button type="button" key={value} className={"demo-category" + (category === value ? " active" : "")} aria-pressed={category === value} onClick={() => setCategory(category === value ? "all" : value)}><span>{value.replaceAll("_"," ")}</span><strong>{categoryCounts[value] ?? 0}</strong></button>)}
         </div>
         <div className="demo-record-grid">
-          {loading ? <div className="demo-no-results">Loading Punjab synthetic records…</div> : visible.length ? visible.slice(0, 36).map((record) => (
+          {loading ? <div className="demo-no-results">Loading community observations…</div> : visible.length ? visible.slice(0, 36).map((record) => (
             <article className="demo-record" key={record.id}>
-              <div className="demo-record-top"><span className="demo-record-id">{record.id}</span><span className="demo-synthetic-tag">SYNTHETIC</span></div>
-              <h3>{record.category.replaceAll("_"," ")}</h3>
-              <p>{record.scenario}</p>
+              <div className="demo-record-top"><span className="demo-record-id">Community observation</span><span className="demo-synthetic-tag">Illustrative example</span></div>
+              <h3>{categoryLabel(record.category)} concern</h3>
+              <p>{categorySummary(record.category, record.city_label.replace(" (synthetic demonstration context)", ""))}</p>
               <div className="demo-record-meta"><span>{record.city_label.replace(" (synthetic demonstration context)", "")}</span><span>{record.incident_date}</span></div>
-              <div className="demo-record-disclaimer">{record.disclaimer}</div>
+              <div className="demo-record-disclaimer">Illustrative dataset · Not a verified real-world incident</div>
             </article>
           )) : <div className="demo-no-results">No records match those filters. Adjust the search or filters.</div>}
         </div>
         {visible.length > 36 && <p className="punjab-pagination-note">Showing 36 matching records. Narrow the city, category or search to explore the rest of the dataset.</p>}
       </section>
-      <section className="demo-boundary"><div><p className="demo-eyebrow">DATA INTEGRITY</p><h2>Never mixed with live reports.</h2><p>Punjab synthetic records are stored in dedicated read-only demo tables. They are not available to the community-report feed, moderation queue, safety scoring or prediction systems.</p></div><Link href="/data-methodology">Read the data methodology →</Link></section>
+      <section className="demo-boundary"><div><p className="demo-eyebrow">DATA INTEGRITY</p><h2>Never mixed with live reports.</h2><p>These illustrative records are stored separately from real community reports. They are not used for moderation, verified safety scoring or prediction.</p></div><Link href="/data-methodology">Read the data methodology →</Link></section>
     </main>
   );
 }
