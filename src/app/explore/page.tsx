@@ -153,6 +153,7 @@ export default function ExplorePage() {
         <aside className="explore-integrity">
           <strong>About area information</strong>
           <p>SafePath does not yet have a validated city-level safety dataset. Missing reports or measurements must not be interpreted as low risk or as evidence that an area is safe.</p>
+          <dl className="explore-data-details"><div><dt>Coverage</dt><dd>Not available</dd></div><div><dt>Confidence</dt><dd>Not assessed</dd></div><div><dt>Freshness</dt><dd>Not applicable</dd></div><div><dt>Methodology</dt><dd>Pending dataset validation</dd></div></dl>
         </aside>
 
         <footer className="explore-footer"><span className="status-dot" /> OpenStreetMap search <AccountStatus /></footer>
