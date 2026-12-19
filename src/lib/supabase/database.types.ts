@@ -12,6 +12,12 @@ export type Database = {
   };
   public: {
     Tables: {
+      demo_map_points: {
+        Row: { scenario_id: string; latitude: number; longitude: number; demo_zone: string; time_window: string; synthetic: boolean; disclaimer: string; created_at: string };
+        Insert: { scenario_id: string; latitude: number; longitude: number; demo_zone: string; time_window: string; synthetic?: boolean; disclaimer?: string; created_at?: string };
+        Update: { scenario_id?: string; latitude?: number; longitude?: number; demo_zone?: string; time_window?: string; synthetic?: boolean; disclaimer?: string; created_at?: string };
+        Relationships: [];
+      };
       demo_scenarios: {
         Row: { id: string; synthetic: boolean; evidence_tier: string; publication_status: string; incident_date: string; date_precision: string; city_label: string; locality_label: string; location_precision: string; coordinates: Json | null; category: string; scenario: string; source_reference: string | null; verification_status: string; confidence: number | null; generated_by: string; generation_seed: number; disclaimer: string; dataset_version: string; created_at: string };
         Insert: { id: string; synthetic?: boolean; evidence_tier?: string; publication_status?: string; incident_date: string; date_precision: string; city_label: string; locality_label: string; location_precision: string; coordinates?: Json | null; category: string; scenario: string; source_reference?: string | null; verification_status?: string; confidence?: number | null; generated_by: string; generation_seed: number; disclaimer?: string; dataset_version?: string; created_at?: string };
