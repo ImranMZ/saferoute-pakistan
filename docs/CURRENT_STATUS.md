@@ -258,3 +258,13 @@ The site-wide Illustrative dataset mode now has a browser-local workspace layer 
 - City-centre coordinates are approximate map starting views, not official administrative boundary definitions. Cross-device sync and automatic city detection are not implemented.
 - Source commits: `82c8c1197ffbd8f0d41fa9c60478ad4d97cc8c2e`, `89d4b1db9df9db6d17a6e8df019a7d32900c47c8`, `2955f94b83e138e4e852446fedb36e441ad822f8`, `f0f7a7b2f07b927090aa59d77dfeb5400ab1239e`, `de738934d276d67f4f0b998486502de819f57552`, `5d0ac32bf761a6fd1e3e5ace2bc5773431a36a51`, `4a1ddc3aa1f176edb737b9ca83bf6f820e76d2ca`.
 - GitHub CI, Vercel deployment and browser acceptance remain pending.
+
+
+### Login and registration experience redesign (2026-12-20)
+- Reworked `/login` into a responsive split-screen entry experience: an illustrative night-city map/route hero on desktop and a focused email/password panel.
+- Added subtle animated route tracing and location pulses using inline SVG/CSS; no autoplay video, external wallpaper dependency or live-location/incident implication.
+- Mobile layout prioritizes the account form and hides the large decorative hero to keep sign-in compact.
+- Preserved existing Supabase email/password sign-in, email confirmation, registration, password recovery link, guest continuation and post-authentication `/start` flow. No SMS/OTP added.
+- Added reduced-motion and forced-colors handling plus visible keyboard focus styling.
+- Source commits: `0e88b231401f0d5864e16935afdbb2f3a1a8637c` (login page) and `236c95f201bde3495afa682bf9e7f8946e6f2ccf` (styles).
+- Source implementation only; GitHub CI, browser/device visual checks and deployment are pending.
