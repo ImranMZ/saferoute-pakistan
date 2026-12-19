@@ -20,6 +20,8 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Validate synthetic fixture safeguards
         run: node scripts/validate-synthetic-dataset.mjs
+      - name: Verify deterministic Punjab fixture generation
+        run: node scripts/generate-punjab-synthetic-dataset.mjs && git diff --exit-code -- src/data/synthetic-punjab-fixture.json
       - name: Validate Punjab synthetic dataset safeguards
         run: npm run validate:punjab-demo
       - name: Validate accessibility baseline
