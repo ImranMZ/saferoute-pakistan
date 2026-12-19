@@ -18,6 +18,7 @@ const moreItems = [
   { href: "/settings", label: "Settings", symbol: "⚙" },
   { href: "/notifications", label: "Notifications", symbol: "♧" },
   { href: "/data-methodology", label: "Data methodology", symbol: "ⓘ" },
+  { href: "/help", label: "Help Centre", symbol: "?" },
 ];
 
 export default function WorkspaceNavigation() {
@@ -34,7 +35,7 @@ export default function WorkspaceNavigation() {
             <span className="nav-link-symbol" aria-hidden="true">{item.symbol}</span><span className="nav-link-label">{item.label}</span>
           </Link>
         ))}
-        <details className="nav-more">
+        <details className="nav-more" open={pathname === "/help"}>
           <summary className="rail-item nav-link" aria-label="More navigation options" title="More">
             <span className="nav-link-symbol" aria-hidden="true">···</span><span className="nav-link-label">More</span><span className="nav-more-chevron" aria-hidden="true">⌄</span>
           </summary>
