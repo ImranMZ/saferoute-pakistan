@@ -65,7 +65,7 @@ export default function NearbyFacilitiesPage() {
   return <main id="main-content" className="nearby-workspace" data-theme="cream-teal">
     <WorkspaceNavigation />
     <section className="nearby-panel">
-      <header className="nearby-header"><div><span className="section-kicker">LOCAL SERVICES · PAKISTAN</span><h1>Nearby emergency facilities</h1><p>Find nearby hospitals, police stations, pharmacies and rescue services.</p></div><AccountStatus /></header>
+      <header className="nearby-header"><div><span className="section-kicker">LOCAL SERVICES · PAKISTAN</span><h1>Nearby emergency facilities</h1><p>Find nearby hospitals, police stations, pharmacies and rescue services. Distances are straight-line estimates.</p></div><AccountStatus /></header>
       <div className="nearby-location-row"><div><span>Searching around</span><strong>{locationLabel}</strong></div><button type="button" onClick={useMyLocation} disabled={locating}>{locating ? "Finding you…" : "Use my location"}</button></div>
       <div className="nearby-source-note"><strong>Directory information, not live availability.</strong> Listings are sourced from OpenStreetMap. Opening hours, staffing, services and operational status are not confirmed.</div>
       <div className="nearby-category-filters" aria-label="Filter facilities by category">
