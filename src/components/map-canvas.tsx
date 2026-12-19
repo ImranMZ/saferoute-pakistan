@@ -12,9 +12,12 @@ type MapCanvasProps = {
   selectedPoint: MapPoint | null;
   mapStyle?: "light" | "satellite";
   demoPoints?: DemoMapPoint[];
+  initialCenter?: [number, number];
+  initialZoom?: number;
+  mapLabel?: string;
 };
 
-export default function MapCanvas({ onLocationSelect, selectedPoint, mapStyle = "light", demoPoints = [] }: MapCanvasProps) {
+export default function MapCanvas({ onLocationSelect, selectedPoint, mapStyle = "light", demoPoints = [], initialCenter = [74.3587, 31.5204], initialZoom = 11, mapLabel = "Interactive map of Lahore" }: MapCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<mapboxgl.Map | null>(null);
   const markerRef = useRef<mapboxgl.Marker | null>(null);
@@ -32,8 +35,8 @@ export default function MapCanvas({ onLocationSelect, selectedPoint, mapStyle = 
     const map = new mapboxgl.Map({
       container: containerRef.current,
       style: initialMapStyleRef.current === "satellite" ? "mapbox://styles/mapbox/satellite-streets-v12" : "mapbox://styles/mapbox/light-v11",
-      center: [74.3587, 31.5204],
-      zoom: 11,
+      center: initialCenter,
+      zoom: initialZoom,
       attributionControl: true,
     });
 
@@ -55,7 +58,7 @@ export default function MapCanvas({ onLocationSelect, selectedPoint, mapStyle = 
       mapRef.current = null;
       map.remove();
     };
-  }, [onLocationSelect]);
+  }, [onLocationSelect, initialCenter, initialZoom]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -119,13 +122,13 @@ export default function MapCanvas({ onLocationSelect, selectedPoint, mapStyle = 
         ref={containerRef}
         className="mapbox-container"
         role="region"
-        aria-label="Interactive map of Lahore. Select a point to inspect its coordinates."
+        aria-label={`${mapLabel}. Select a point to inspect its coordinates.`}
       />
       {!hasToken && (
         <div className="map-setup-state" role="status" aria-live="polite">
           <div className="map-setup-icon">⌖</div>
           <strong>Mapbox is not configured</strong>
-          <p>Add NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN to the deployment environment to load the Lahore basemap.</p>
+          <p>Add NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN to the deployment environment to load the map basemap.</p>
         </div>
       )}
       {hasToken && !mapLoaded && !mapError && <div className="map-setup-state" role="status" aria-live="polite"><strong>Loading map…</strong><p>The map will appear when map tiles finish loading.</p></div>}
