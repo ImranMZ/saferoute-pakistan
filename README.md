@@ -26,7 +26,10 @@ See:
 - [Independent source audit](docs/PRODUCTION_6_INDEPENDENT_SOURCE_AUDIT.md)
 - [Synthetic fixture documentation](docs/PRODUCTION_6_SYNTHETIC_DATASET.md)
 
-## Production status
+## Current project status
+
+**Before continuing development, read [docs/CURRENT_STATUS.md](docs/CURRENT_STATUS.md).** It is the canonical checklist of completed work, outstanding acceptance gates and blockers, maintained to prevent duplicate implementation.
+
 
 The latest reviewed application commit has a successful GitHub Actions CI run and a READY Vercel production deployment. However, full authenticated browser acceptance, real moderator role testing, live provider verification, Mapbox token origin restriction and final accessibility/release sign-off remain outstanding. Keep deployment protection enabled until those checks can be performed safely.
 
