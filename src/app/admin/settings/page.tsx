@@ -1,0 +1,60 @@
+import Link from "next/link";
+import AdminNavigation from "@/components/admin-navigation";
+import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { redirect } from "next/navigation";
+
+const controls = [
+  { title: "Moderator access", state: "Enforced", detail: "The database-backed has_moderator_access check gates the current admin workspaces. The live role set is moderator and admin; both currently share this gate." },
+  { title: "Report-level recusal", state: "Enforced", detail: "A moderator who declares a conflict is blocked from reviewing the affected report and its restricted evidence." },
+  { title: "Private evidence access", state: "Enforced", detail: "Evidence is delivered through an authorized server endpoint after a fresh permission check; access is recorded separately." },
+  { title: "Moderation decision history", state: "Enforced", detail: "Status transitions create append-only review records with actor, action, timestamp and review note." },
+  { title: "Escalation workflow", state: "Enforced", detail: "Escalation actions use server/database-side checks and require a reason. This does not create an emergency dispatch service." },
+  { title: "Role-specific permission matrix", state: "Not configured", detail: "There is no separate permission set for team administration, data review, auditing or platform settings." },
+  { title: "Two-person privileged approval", state: "Not configured", detail: "No second-approver workflow exists for role grants, removals or other privileged changes." },
+  { title: "Retention and deletion policy", state: "Not configured", detail: "No admin-editable retention schedule or policy enforcement control has been established." },
+  { title: "Platform configuration registry", state: "Not configured", detail: "Operational values are not managed through a governed admin settings store. Secrets and provider keys are intentionally not displayed here." },
+];
+
+export default async function AdminSettingsPage() {
+  const supabase = await createSupabaseServerClient();
+  const { data: auth, error: authError } = await supabase.auth.getUser();
+  if (authError || !auth.user) redirect("/login");
+  const { data: access, error: accessError } = await supabase.rpc("has_moderator_access");
+  if (accessError || !access) redirect("/admin");
+
+  const enforced = controls.filter((item) => item.state === "Enforced").length;
+  const pending = controls.length - enforced;
+
+  return <main className="admin-shell">
+    <AdminNavigation />
+    <section className="admin-main">
+      <header className="admin-heading">
+        <div><p className="admin-kicker">SAFEPATH GOVERNANCE</p><h1>Settings & governance</h1><p>Visibility into the controls that currently govern the platform, and the safeguards still to be built.</p></div>
+      </header>
+      <aside className="admin-review-boundary" role="note"><strong>Read-only governance register</strong><span>This workspace documents existing controls. It does not change permissions, retention, provider configuration or platform behavior. No editable controls are exposed until their server-side authorization and audit workflows exist.</span></aside>
+      <section className="admin-verification-metrics">
+        <article><span>Controls enforced</span><strong>{enforced}</strong><small>Observed in the current source/database design</small></article>
+        <article><span>Controls not configured</span><strong>{pending}</strong><small>Gaps requiring a separate implementation</small></article>
+      </section>
+      <section className="admin-panel admin-governance-panel">
+        <div className="admin-panel-heading"><h2>Control register</h2><span>Current implementation</span></div>
+        <div className="admin-governance-list">
+          {controls.map((item) => <article key={item.title}>
+            <div><strong>{item.title}</strong><p>{item.detail}</p></div>
+            <span className={item.state === "Enforced" ? "admin-governance-state enforced" : "admin-governance-state pending"}>{item.state}</span>
+          </article>)}
+        </div>
+      </section>
+      <section className="admin-panel admin-governance-panel">
+        <div className="admin-panel-heading"><h2>Operational boundaries</h2><span>Do not configure in the browser</span></div>
+        <ul>
+          <li>Supabase service-role credentials, Mapbox tokens and other secrets must remain in server-side environment configuration.</li>
+          <li>Role assignment and account suspension require a dedicated server-side permission model and attributable audit events.</li>
+          <li>Policy changes affecting evidence, personal data or retention require an approved policy and migration plan before implementation.</li>
+          <li>Moderation approval remains a human publication decision, not independent incident verification.</li>
+        </ul>
+      </section>
+      <footer className="admin-audit-footer"><span>Configuration changes are intentionally disabled in this phase.</span><Link href="/admin/audit">Review moderation history →</Link></footer>
+    </section>
+  </main>;
+}
