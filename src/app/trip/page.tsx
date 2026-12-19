@@ -37,23 +37,35 @@ export default function TripPage() {
   function finishTrip() {
     if (!trip) return;
     const next = { ...trip, status: "completed" as const, progressPercent: 100 };
-    saveActiveTrip(next);
-    setTrip(next);
-    setMessage("Journey marked complete on this device.");
+    try {
+      saveActiveTrip(next);
+      setTrip(next);
+      setMessage("Journey marked complete on this device.");
+    } catch {
+      setMessage("Browser storage is unavailable. The journey could not be marked complete.");
+    }
   }
 
   function updateProgress(value: number) {
     if (!trip || trip.status !== "active") return;
     const progressPercent = Math.min(100, Math.max(0, value));
     const next = { ...trip, progressPercent };
-    saveActiveTrip(next);
-    setTrip(next);
+    try {
+      saveActiveTrip(next);
+      setTrip(next);
+    } catch {
+      setMessage("Browser storage is unavailable. Progress could not be saved.");
+    }
   }
 
   function clearTrip() {
-    clearActiveTrip();
-    setTrip(null);
-    setMessage("Offline trip data cleared from this browser.");
+    try {
+      clearActiveTrip();
+      setTrip(null);
+      setMessage("Offline trip data cleared from this browser.");
+    } catch {
+      setMessage("Browser storage is unavailable. Trip data could not be cleared.");
+    }
   }
 
   return (
@@ -63,6 +75,7 @@ export default function TripPage() {
         <div className="rail-divider" />
         <Link className="rail-item" href="/" aria-label="Map" title="Map">⌖</Link>
         <Link className="rail-item" href="/routes" aria-label="Routes" title="Routes">↗</Link>
+        <Link className="rail-item active" href="/trip" aria-label="Trip mode" title="Trip">◷</Link>
         <Link className="rail-item" href="/explore" aria-label="Explore" title="Explore">◎</Link>
         <Link className="rail-item" href="/saved" aria-label="Saved" title="Saved">☆</Link>
         <Link className="rail-item" href="/my-reports" aria-label="My reports" title="My reports">▤</Link>
