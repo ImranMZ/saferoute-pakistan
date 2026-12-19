@@ -185,6 +185,12 @@ export type Database = {
         Relationships: [];
       };
     };
+      saved_items: {
+        Row: { id: string; user_id: string; item_type: string; title: string; payload: Json; created_at: string };
+        Insert: { id?: string; user_id: string; item_type: string; title: string; payload?: Json; created_at?: string };
+        Update: { id?: string; user_id?: string; item_type?: string; title?: string; payload?: Json; created_at?: string };
+        Relationships: [];
+      };
     Views: { [_ in never]: never };
     Functions: { has_moderator_access: { Args: Record<PropertyKey, never>; Returns: boolean }; can_review_community_report: { Args: { p_report_id: string }; Returns: boolean }; report_community_report_conflict: { Args: { p_report_id: string; p_reason: string }; Returns: undefined }; set_community_report_escalation: { Args: { p_report_id: string; p_action: string; p_reason: string }; Returns: undefined }; log_community_report_evidence_access: { Args: { p_evidence_id: string }; Returns: undefined } };
     Enums: { [_ in never]: never };
