@@ -788,3 +788,6 @@ A future publication implementation must use a separate derived/publication tabl
 - [ ] Exercise owner/moderator/recused moderator read paths with real accounts before production moderation use.
 
 - [x] Added Trip mode shortcuts to the map, Explore, Saved and route-planner navigation rails; guarded local trip persistence against browser storage failures and malformed/oversized cached route geometry.
+
+- [x] Added device-persisted, self-reported trip progress and a route-planner deep link for manual refresh/recalculation; no background GPS or automatic deviation detection is claimed.
+- [x] Updated the editable Figma Trip mode frame with the manual-progress and route-refresh states; corrected spacing and validated the final frame structure.
