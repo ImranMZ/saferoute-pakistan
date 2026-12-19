@@ -31,9 +31,29 @@ for (const [category, count] of Object.entries(expectedCounts)) {
 }
 if (Object.keys(actualCounts).length !== Object.keys(expectedCounts).length) failures.push("Unexpected category present.");
 
+const demoMapPoints = dataset.records.map((record, index) => ({
+  id: record.id,
+  latitude: Number((31.44 + (((index * 73 + 19) % 150) / 1000)).toFixed(6)),
+  longitude: Number((74.28 + (((index * 97 + 31) % 170) / 1000)).toFixed(6)),
+  zone: record.locality_label,
+  timeWindow: ["morning", "day", "evening", "night"][index % 4],
+}));
+const mapPointIds = new Set();
+const mapWindows = {};
+for (const point of demoMapPoints) {
+  if (mapPointIds.has(point.id)) failures.push(`Duplicate synthetic map point: ${point.id}`);
+  mapPointIds.add(point.id);
+  if (point.latitude < 31.44 || point.latitude > 31.589) failures.push(`Map point ${point.id} is outside the generated demo latitude bounds.`);
+  if (point.longitude < 74.28 || point.longitude > 74.449) failures.push(`Map point ${point.id} is outside the generated demo longitude bounds.`);
+  if (!/^DEMO-ZONE-[A-F]$/.test(point.zone)) failures.push(`Map point ${point.id} is not assigned to a fictional demo zone.`);
+  mapWindows[point.timeWindow] = (mapWindows[point.timeWindow] ?? 0) + 1;
+}
+if (demoMapPoints.length !== 48) failures.push("Expected 48 synthetic demo map points.");
+if (Object.keys(mapWindows).length !== 4 || Object.values(mapWindows).some((count) => count !== 12)) failures.push("Expected 12 synthetic map points in each of four time windows.");
+
 if (failures.length) {
   console.error("Synthetic fixture validation failed:");
   for (const failure of failures) console.error(`- ${failure}`);
   process.exit(1);
 }
-console.log("Synthetic fixture validation passed: 48 records, all explicitly synthetic, fictional zones only, no sources or coordinates.");
+console.log("Synthetic fixture validation passed: 48 fictional records and 48 deterministic demo-map points; no real incident coordinates or sources.");
