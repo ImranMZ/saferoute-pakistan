@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useSyntheticData } from "@/components/synthetic-data-provider";
 
 export default function SettingsPage() {
-  const { enabled, ready, setEnabled } = useSyntheticData();
+  const { enabled, ready, setEnabled, records, dataLoading, dataError } = useSyntheticData();
 
   return (
     <main id="main-content" className="saved-workspace" data-theme="cream-teal">
@@ -22,30 +22,30 @@ export default function SettingsPage() {
         <header className="saved-header">
           <span className="section-kicker">PREFERENCES</span>
           <h1>Settings</h1>
-          <p>Normal SafePath use keeps demonstration datasets off. This setting is reserved for an intentional internal walkthrough.</p>
+          <p>Switch between the real-data view and a site-wide illustrative dataset for product walkthroughs.</p>
         </header>
 
         <section className="synthetic-setting-card" aria-labelledby="synthetic-setting-title">
           <div className="synthetic-setting-copy">
             <span className="synthetic-setting-eyebrow">DATA DISPLAY</span>
-            <h2 id="synthetic-setting-title">Internal demonstration datasets</h2>
-            <p>Controls the isolated Lahore and Punjab demonstration explorers. These datasets are not part of the normal map, Explore, reporting, or moderation experience.</p>
-            <p className="synthetic-setting-note">Keep this disabled for normal visitors and exhibitions of the real workflows. When enabled, the separate demonstration pages can be opened intentionally. Records remain isolated in read-only tables and are never converted into real reports or safety indicators.</p>
+            <h2 id="synthetic-setting-title">Illustrative dataset mode</h2>
+            <p>When ON, the Punjab illustrative dataset appears across SafePath maps and relevant area views. When OFF, the site returns to the real-data view.</p>
+            <p className="synthetic-setting-note">Illustrative records are never inserted into real community reports, personal report histories, evidence storage, or moderator queues. They do not create verified safety scores or predictions. A site-wide notice remains visible while this mode is ON.</p>
           </div>
           <div className="synthetic-setting-control">
             <span className={ready && enabled ? "synthetic-status is-enabled" : "synthetic-status"} role="status">{!ready ? "Loading preference…" : enabled ? "Enabled" : "Disabled"}</span>
-            <button type="button" role="switch" aria-checked={enabled} aria-label="Internal demonstration datasets" className={"synthetic-switch" + (enabled ? " is-on" : "")} disabled={!ready} onClick={() => setEnabled(!enabled)}>
+            <button type="button" role="switch" aria-checked={enabled} aria-label="Illustrative dataset mode" className={"synthetic-switch" + (enabled ? " is-on" : "")} disabled={!ready} onClick={() => setEnabled(!enabled)}>
               <span />
             </button>
-            <span className="synthetic-switch-label">{enabled ? "Demonstration data enabled" : "Normal system only"}</span>
+            <span className="synthetic-switch-label">{enabled ? "Illustrative dataset active across SafePath" : "Real-data view"}</span>
           </div>
         </section>
 
         <div className="synthetic-setting-actions">
           <Link className="trip-secondary" href="/">Return to map workspace</Link>
-          {enabled && <Link className="trip-secondary" href="/punjab-demo">Open Punjab demonstration</Link>}
+          {enabled && <Link className="trip-secondary" href="/punjab-demo">Browse illustrative records</Link>}{enabled && <Link className="trip-secondary" href="/demo">Browse Lahore records</Link>}
         </div>
-        <p className="trip-offline-note">This is a browser-level exhibition preference saved on this device. It follows you across SafePath pages and synchronizes to other open SafePath tabs in the same browser. It does not change database contents or permissions.</p>
+        <p className="trip-offline-note">{enabled ? (dataLoading ? "Loading the illustrative dataset…" : dataError ? dataError : `${records.length} illustrative records loaded from the isolated dataset.`) : "This browser-level preference is saved on this device and synchronizes to other open SafePath tabs."} It changes what is displayed, not database contents or permissions.</p>
       </section>
     </main>
   );
