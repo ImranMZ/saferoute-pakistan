@@ -425,3 +425,14 @@ The site-wide Illustrative dataset mode now has a browser-local workspace layer 
 - Scope remains limited to available moderation/security audit sources; it is not a complete platform-wide security log. No role-specific auditor permissions exist yet.
 - Migration must be applied to Supabase before the unified RPC can be used. Source changes are on `fix/design-fixes`.
 - No tests, lint, build, CI or browser checks were run, per the user's instruction. No merge or deployment was performed.
+
+
+## Admin Console Phase 7 — Administrator access boundary (2026-12-20)
+
+- Added an additive database migration defining `private.is_admin()` and authenticated-only `public.has_admin_access()`, based on the existing `admin` role in the private role registry.
+- Preserved the existing `private.is_moderator()` gate and moderator workflows. No moderator is promoted, and no role is assigned or revoked.
+- The new RPC returns only a boolean and does not expose the private role registry or staff identities.
+- Updated the Team & Permissions workspace to document the separate administrator gate and the remaining role-governance gaps.
+- This is an authorization primitive only, not a full role hierarchy or permission matrix. Role mutation, invitations, suspension, account recovery, two-person approval, auditor role and admin-action audit events remain deferred.
+- Apply `supabase/migrations/20261220133000_admin_access_boundary.sql` to Supabase before relying on `public.has_admin_access()`. Migration application and runtime acceptance remain pending.
+- No tests, lint, build, CI or browser checks were run, per the user's standing instruction. No merge or deployment was performed.
