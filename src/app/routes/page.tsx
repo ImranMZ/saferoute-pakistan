@@ -171,7 +171,7 @@ export default function RoutesPage() {
 
   return (
     <main className="route-workspace" data-theme="cream-teal">
-      <aside className="nav-rail" aria-label="Main navigation">
+      <nav className="nav-rail" aria-label="Main navigation">
         <Link className="brand-mark" href="/" aria-label="SafePath home">S</Link>
         <div className="rail-divider" />
         <Link className="rail-item" href="/" aria-label="Map" title="Map">⌖</Link>
@@ -183,7 +183,7 @@ export default function RoutesPage() {
         <div className="rail-spacer" />
         <Link className="rail-sos" href="/sos" aria-label="SOS">SOS</Link>
         <button className="rail-item" aria-label="More" title="More" disabled>···</button>
-      </aside>
+      </nav>
 
       <aside className="route-panel">
         <header className="route-heading">
