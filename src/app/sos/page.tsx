@@ -28,6 +28,7 @@ export default function SosPage() {
   const [error, setError] = useState("");
   const [sharing, setSharing] = useState(false);
   const [sharePayload, setSharePayload] = useState("");
+  const [selectedContactId, setSelectedContactId] = useState("");
 
   const loadContacts = useCallback(async () => {
     setLoading(true);
@@ -164,13 +165,37 @@ export default function SosPage() {
     navigator.geolocation.getCurrentPosition((position) => {
       const { latitude, longitude } = position.coords;
       const url = "https://www.google.com/maps?q=" + latitude + "," + longitude;
-      setSharePayload("I may need help. My current location: " + url);
-      setMessage("Your location is ready on this device. Tap Open share sheet to choose a recipient.");
+      setSharePayload("I may need help. My current location is: " + url + ". Please contact me.");
+      setMessage("Review and edit your message, choose a trusted contact, then select how you want to share it. Nothing has been sent.");
       setSharing(false);
     }, () => {
       setError("Location access was denied or unavailable. You can still call a trusted contact below.");
       setSharing(false);
     }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 });
+  }
+
+  function getSelectedContact() { return contacts.find((contact) => contact.id === selectedContactId) ?? null; }
+
+  function contactWhatsAppNumber(phoneNumber: string) {
+    let digits = phoneNumber.replace(/\\D/g, "");
+    if (digits.startsWith("0")) digits = "92" + digits.slice(1);
+    else if (!digits.startsWith("92")) digits = "92" + digits;
+    return digits;
+  }
+
+  function shareViaWhatsApp() {
+    const contact = getSelectedContact();
+    if (!contact || !sharePayload.trim()) { setError("Choose a trusted contact and review the message first."); return; }
+    window.open("https://wa.me/" + contactWhatsAppNumber(contact.phone) + "?text=" + encodeURIComponent(sharePayload.trim()), "_blank", "noopener,noreferrer");
+    setMessage("WhatsApp opened with your reviewed message. Check the recipient and press Send in WhatsApp.");
+  }
+
+  function shareViaSms() {
+    const contact = getSelectedContact();
+    if (!contact || !sharePayload.trim()) { setError("Choose a trusted contact and review the message first."); return; }
+    const phoneNumber = contact.phone.replace(/[^+0-9]/g, "");
+    window.location.href = "sms:" + phoneNumber + "?body=" + encodeURIComponent(sharePayload.trim());
+    setMessage("Your messaging app should open with the reviewed message. Check the recipient and press Send there.");
   }
 
   async function sharePreparedLocation() {
