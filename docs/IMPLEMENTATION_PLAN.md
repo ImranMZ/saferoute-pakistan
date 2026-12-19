@@ -813,3 +813,9 @@ A future publication implementation must use a separate derived/publication tabl
 - [x] Vercel production deployment for commit 5da72b76941549bb1c0ee175e5a6d53197e629de is READY (deployment dpl_BbWsYB5X13ReLBBw8R5q6w2MQyhP).
 - [ ] Real-browser interaction testing is intentionally deferred; no workflow is marked browser-verified.
 - [ ] Continue the remaining desktop frontend and integration work without waiting on browser testing. Keep moderator-role tests blocked until a trusted moderator account is designated.
+
+## Verification checkpoint — 19 December 2026 (continued)
+
+- [x] SOS trusted-contact removal now catches Supabase/client failures, shows a safe error state, and prevents repeat removal clicks while a delete is pending. CI run 50478991172 passed; Vercel production deployment dpl_DTTxinoLauKYN7UrR1zYXUV9Q1hA is READY.
+- [ ] Interactive browser workflow verification remains blocked: direct requests to the production alias are redirected to Vercel Login / Deployment Protection. No protection setting was weakened and no bypass credential was requested or exposed. An authorized Vercel Trusted Sources browser credential or approved preview access is needed to continue.
+- [ ] Moderator-role allow/deny testing remains blocked until a real, authorized moderator test account is designated. Do not create or promote a user implicitly. Ordinary-user and recusal-path testing must use authorized test identities.
