@@ -874,3 +874,11 @@ A future publication implementation must use a separate derived/publication tabl
 - [x] If private evidence cannot be loaded, the review decision action is disabled until evidence access is restored or absence can be confirmed; the UI explains why.
 - [ ] Verify GitHub CI for the Scoring Lab and moderation evidence-guard commits (runs 50482745333 and 50482757646).
 - [ ] Live role/recusal tests still require an authorized moderator account; browser tests still require authorized access through Vercel Deployment Protection.
+
+
+## 2026-12-19 — Figma Scoring Lab and moderation prototype safety alignment
+
+- [x] Updated existing Figma Scoring Lab frame 9:287 to show unweighted evidence dimensions, no configured weighting, no live dataset and no area-level scores. Removed the old illustrative 61/54/48/56/58 values and band labels.
+- [x] Updated existing Figma moderation review states 15:5161, 15:5231, 15:5301, 15:5371, 15:5441 and 15:5511 to clearly label illustrative-only workflows, remove synthetic safety scores, and avoid invented reviewer identities or event timestamps.
+- [x] Preserved all existing Figma frame identities; only stale content and visual surfaces were updated.
+- [ ] Continue remaining Figma admin-state alignment and audit-log design review.
