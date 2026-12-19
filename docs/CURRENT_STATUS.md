@@ -52,6 +52,8 @@ SafePath has a working application foundation and a protected Vercel production 
 - Added `npm run seed:demo` and `scripts/seed-synthetic-demo.mjs`. The seeder requires the server-only `SUPABASE_SERVICE_ROLE_KEY`, validates every row before upsert, and refuses records with coordinates, source references, confidence values or missing synthetic disclaimers. No service key is exposed or committed.
 - Added email password-recovery request and completion pages (`/forgot-password`, `/reset-password`) using the existing PKCE auth callback; no SMS/OTP flow added. These paths are source-implemented but email delivery and browser acceptance remain pending.
 - Account profile screen now reads and synchronizes display names with the owner-scoped `public.profiles` row as well as Auth user metadata. Browser acceptance remains pending.
+- Added email password-recovery request and completion routes (`/forgot-password`, `/reset-password`) through the existing Auth callback. No SMS/OTP path is used. Email delivery/redirect configuration and browser acceptance remain pending.
+- Demo explorer includes a fictional zone summary grid derived from Supabase records. It is explicitly schematic and does not display geographic boundaries, coordinates or safety rankings.
 
 ### Production 6 — real dataset boundary (not complete)
 - No independent publisher or research source has been inspected and approved.
@@ -66,7 +68,7 @@ SafePath has a working application foundation and a protected Vercel production 
 - Live Supabase inspection confirmed RLS is enabled on inspected public/private application tables.
 - Confirmed report ownership checks, report-bound evidence upload policies, private evidence bucket (5 MB; JPEG/PNG/WebP/PDF), report-specific moderator access checks, recusal-aware evidence/review access, and owner-scoped trusted-contact/saved-item policies.
 - Confirmed moderation audit tables have no direct client policies and no client grants; intentional deny-by-default behavior.
-- Supabase security/performance/health checks returned no warning or critical findings. Informational no-policy notices relate to private audit tables and are intentional.
+- Supabase security checks were re-run after the demo schema change. RLS/read-only demo access is verified; one current Auth warning remains: leaked-password protection is disabled. This is a Supabase Auth dashboard setting and has not been changed. Informational no-policy notices relate to private audit tables and are intentional.
 - **Saved-items privilege fix:** removed excessive authenticated `TRUNCATE`, `REFERENCES`, and `TRIGGER` privileges; only `SELECT`, `INSERT`, `UPDATE`, and `DELETE` remain. Live ACL verified. Migration: `20261219152641_restrict_saved_items_table_privileges.sql`; commit `9477b189eaa35a368582ce2590a31a73a0f1dbdc`.
 - **Migration history reconciled:** renamed the two repository migration files to match the already-applied live ledger versions, preserving SQL contents. Current names: `20261219104004_create_private_saved_places_and_routes.sql` and `20261219104652_optimize_moderation_rls_and_foreign_key_indexes.sql`. Commit: `536682b5f055f0be415e02a553a65c10fbebb212`. No DDL was re-run for those migrations.
 - **Durable rate limiting added to Supabase:** private `api_rate_limits` table with RLS enabled, atomic window counter function, and execution restricted to `service_role`. Anonymous/authenticated roles cannot read the table or execute the function. Live SQL self-test confirmed the first two requests pass and the third is denied; ACL checks passed.
