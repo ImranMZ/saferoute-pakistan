@@ -147,7 +147,7 @@ SafePath has a working application foundation and a protected Vercel production 
 - [x] Source-review responsive CSS breakpoints across home/map, Explore, Routes, Saved, SOS and Admin layouts.
 - [x] Added a working Light / Satellite basemap selector to the main map workspace; both styles remain geographic basemaps and do not imply safety data. Commits: `0cdfc111134f85d9feafd57a6ace0a1ff353991a`, `19411194c8129f0a7aa7050d78b9d872bccadf66`, `04bf567e8440422069b15afb387fd726108c8d19`.
 - [x] Removed inert disabled “More” navigation placeholders from the home and route-planner screens rather than presenting nonfunctional controls. Commits: `5e8043383b3d7889a10f22be2371e4cfef582e23`, `b448d610e49e925fdafa639d188adbcb5e8791b3`.
-- [ ] CI for the current Punjab dataset, new demo page, and source-audit fixes is queued/pending; do not claim those changes passed until the new workflow run completes.
+- [x] GitHub Actions CI run `50513046186` (run 427) passed on commit `e3e3f258d11ff9cfb60bb830a475ac2901d4837b`: Lahore fixture validation, deterministic Punjab fixture regeneration/diff check, Punjab safeguards validator, accessibility baseline, ESLint and Next.js production build. A follow-up run for the tiny filter `aria-pressed` improvement and documentation updates is pending; see latest workflow before release sign-off.
 - [ ] Route-by-route desktop and mobile end-to-end tests at 1440×900, 390×844 and 320 CSS-pixel reflow.
 - [ ] Manual keyboard, focus visibility/clipping, screen-reader, 200% zoom/reflow, touch-target and reduced-motion verification.
 - [ ] Loading, empty, error and upstream-provider failure states.
