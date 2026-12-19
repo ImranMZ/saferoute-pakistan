@@ -31,4 +31,4 @@ Apply `supabase/migrations/20261220170000_patrol_network.sql` after Admin Consol
 - Apply migrations and verify policies/RPC behavior in the target Supabase project before production use.
 
 ## Status
-Source implementation only. No database migration was applied, no police partner was connected, no deployment was performed, and no tests/build/lint/CI/browser QA were run.
+Source implementation committed and database migrations applied to the linked Supabase project, including the patrol RPC hardening follow-up. No administrator role has been assigned, no police partner was connected, no deployment was performed, and no tests/build/lint/CI/browser QA were run.
