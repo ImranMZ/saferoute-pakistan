@@ -81,9 +81,9 @@ export default function DemoPage() {
       </header>
       <section className="demo-hero">
         <div className="demo-warning"><span aria-hidden="true">ⓘ</span> ILLUSTRATIVE DATASET · NOT VERIFIED INCIDENTS</div>
-        <p className="demo-eyebrow">SAFEPATH · INTERACTIVE PRODUCT DEMO</p>
+        <p className="demo-eyebrow">SAFEPATH · COMMUNITY REPORTS · LAHORE</p>
         <h1>Community safety, clearly presented.</h1>
-        <p className="demo-intro">Explore fictional scenarios stored in SafePath&apos;s Supabase database. Search and filter sample records to see how the product organizes information. These are not real incidents and do not describe actual Lahore locations.</p>
+        <p className="demo-intro">Explore illustrative community observations from Lahore. Search and filter these examples to see how SafePath organizes reports. They do not describe real incidents or actual incident locations.</p>
         <div className="demo-stats">
           <article><strong>{loading ? "…" : records.length}</strong><span>illustrative community records</span></article>
           <article><strong>{loading ? "…" : Object.keys(counts).length}</strong><span>categories</span></article>
@@ -113,13 +113,13 @@ export default function DemoPage() {
             <div><span>{zone}</span><strong>{stats.total}</strong></div><p>illustrative records</p>
             <div className="demo-zone-categories">{Object.entries(stats.categories).sort((a,b) => b[1]-a[1]).map(([name,count]) => <span key={name}>{name.replaceAll("_"," ")} · {count}</span>)}</div>
           </article>)}
-          {!loading && zoneStats.length === 0 && <div className="demo-no-results">Zone summaries appear when Supabase records are loaded.</div>}
+          {!loading && zoneStats.length === 0 && <div className="demo-no-results">City summaries appear when the dataset is loaded.</div>}
         </div>
       </section>
 
       <section className="demo-content">
         <div className="demo-section-heading"><div><p className="demo-eyebrow">COMMUNITY OBSERVATIONS</p><h2>Browse community observations</h2></div><span className="demo-count">{loading ? "Loading…" : `${visibleRecords.length} of ${records.length} shown`}</span></div>
-        {error && <div className="demo-no-results" role="alert"><strong>Demo data could not be loaded</strong><p>{error}</p><button type="button" onClick={() => void loadRecords()}>Retry database connection</button></div>}
+        {error && <div className="demo-no-results" role="alert"><strong>Community observations could not be loaded</strong><p>{error}</p><button type="button" onClick={() => void loadRecords()}>Retry database connection</button></div>}
         {!error && <>
           <div className="demo-controls">
             <label>Search community observations<input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search category, description, or city" /></label>
@@ -127,21 +127,21 @@ export default function DemoPage() {
           </div>
           <div className="demo-category-grid">{Object.entries(counts).map(([name, count]) => <button key={name} type="button" className={category === name ? "demo-category active" : "demo-category"} onClick={() => setCategory(category === name ? "all" : name)}><span>{name.replaceAll("_", " ")}</span><strong>{count}</strong></button>)}</div>
           <div className="demo-record-grid">
-            {loading ? <div className="demo-no-results" role="status">Loading synthetic records from Supabase…</div> : visibleRecords.map((record) => <article className="demo-record" key={record.id}>
+            {loading ? <div className="demo-no-results" role="status">Loading community observations…</div> : visibleRecords.map((record) => <article className="demo-record" key={record.id}>
               <div className="demo-record-top"><span className="demo-record-id">Community observation</span><span className="demo-synthetic-tag">Illustrative example</span></div>
               <h3>{categoryLabel(record.category)} concern</h3><p>{categorySummary(record.category, record.city_label)}</p>
               <div className="demo-record-meta"><span>{record.city_label}</span><span>Example date · {record.incident_date}</span></div>
               <div className="demo-record-disclaimer">Illustrative dataset · Not a verified real-world incident</div>
             </article>)}
-            {!loading && visibleRecords.length === 0 && <div className="demo-no-results"><strong>{records.length ? "No matching demo records" : "No demo records found"}</strong><p>{records.length ? "Try another search term or select a different category." : "The synthetic dataset has not been seeded into Supabase yet."}</p><button type="button" onClick={() => { setCategory("all"); setQuery(""); }}>Clear filters</button></div>}
+            {!loading && visibleRecords.length === 0 && <div className="demo-no-results"><strong>{records.length ? "No matching observations" : "No observations found"}</strong><p>{records.length ? "Try another search term or select a different category." : "The illustrative dataset is not available in Supabase."}</p><button type="button" onClick={() => { setCategory("all"); setQuery(""); }}>Clear filters</button></div>}
           </div>
         </>}
       </section>
       <section className="demo-boundary">
-        <div><p className="demo-eyebrow">IMPORTANT DATA BOUNDARY</p><h2>Demo records never become live reports.</h2><p>This dataset is stored in a dedicated read-only Supabase table. It is isolated from community reports, evidence storage and moderation workflows. It contains no real coordinates, source links, reporter identities, verification claims, risk scores, or safety predictions. Real-world safety status remains unknown wherever verified evidence is unavailable.</p></div>
+        <div><p className="demo-eyebrow">IMPORTANT DATA BOUNDARY</p><h2>Illustrative examples remain separate from real reports.</h2><p>This dataset is stored in a dedicated read-only Supabase table. It is isolated from community reports, evidence storage and moderation workflows. It contains no real coordinates, source links, reporter identities, verification claims, risk scores, or safety predictions. Real-world safety status remains unknown wherever verified evidence is unavailable.</p></div>
         <Link href="/data-methodology">Read the full data methodology →</Link>
       </section>
-      <footer className="demo-footer">SafePath · Synthetic presentation environment · Dataset v{version} · Seed {seed} · Supabase-backed</footer>
+      <footer className="demo-footer">SafePath · Illustrative dataset mode · Dataset v{version} · Seed {seed} · Supabase-backed</footer>
     </main>
   );
 }
