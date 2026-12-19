@@ -64,7 +64,7 @@ export default function SavedPage() {
         <header className="saved-header"><span className="section-kicker">YOUR LIBRARY</span><h1>Saved places & routes</h1><p>Private to your account. Save a place from Explore or a route after comparing directions.</p></header>
         <div className="saved-actions"><Link href="/explore">Explore places →</Link><Link href="/routes">Plan a route →</Link></div>
         {error && <p className="saved-message" role="alert">{error}</p>}
-        {loading ? <p className="saved-empty">Loading your saved items…</p> : items.length ? (
+        {loading ? <p className="saved-empty" role="status">Loading your saved items…</p> : items.length ? (
           <div className="saved-list">{items.map((item) => {
             const origin = typeof item.payload.originLabel === "string" ? item.payload.originLabel : "";
             const destination = typeof item.payload.destinationLabel === "string" ? item.payload.destinationLabel : "";
