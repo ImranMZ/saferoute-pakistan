@@ -69,6 +69,7 @@ export default function ModerationQueuePage() {
   const load = useCallback(async () => {
     setLoading(true);
     setError("");
+    let accessVerified = false;
     try {
       const supabase = createSupabaseBrowserClient();
       const { data: userData, error: userError } = await supabase.auth.getUser();
@@ -76,6 +77,7 @@ export default function ModerationQueuePage() {
       const { data: access, error: accessError } = await supabase.rpc("has_moderator_access");
       if (accessError) throw accessError;
       if (!access) { setAllowed(false); return; }
+      accessVerified = true;
       setAllowed(true);
       const { data, error: reportError } = await supabase
         .from("community_reports")
@@ -86,6 +88,7 @@ export default function ModerationQueuePage() {
       setReports(rows);
       setSelectedId((current) => current && rows.some((row) => row.id === current) ? current : rows[0]?.id ?? null);
     } catch (cause) {
+      if (!accessVerified) setAllowed(false);
       setError(cause instanceof Error ? cause.message : "Could not load the moderation queue.");
     } finally {
       setLoading(false);
@@ -182,7 +185,7 @@ export default function ModerationQueuePage() {
   }
 
   if (loading || allowed === null) return <main className="admin-shell"><p className="admin-state">Loading moderator access…</p></main>;
-  if (!allowed) return <main className="admin-shell"><section className="admin-denied"><span className="admin-brand-mark">S</span><p className="admin-kicker">SAFEPATH ADMIN</p><h1>Moderator access required</h1><p>This workspace is restricted to assigned moderators and administrators. Community accounts cannot access private reports or review history.</p><Link href="/" className="admin-button secondary">Return to map</Link></section></main>;
+  if (!allowed) return <main className="admin-shell"><section className="admin-denied"><span className="admin-brand-mark">S</span><p className="admin-kicker">SAFEPATH ADMIN</p><h1>Moderator access required</h1><p>This workspace is restricted to assigned moderators and administrators. Community accounts cannot access private reports or review history.</p>{error && <p className="admin-alert error" role="alert">{error}</p>}<Link href="/" className="admin-button secondary">Return to map</Link></section></main>;
 
   return (
     <main className="admin-shell">
