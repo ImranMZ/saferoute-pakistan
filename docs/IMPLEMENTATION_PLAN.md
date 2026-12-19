@@ -882,3 +882,12 @@ A future publication implementation must use a separate derived/publication tabl
 - [x] Updated existing Figma moderation review states 15:5161, 15:5231, 15:5301, 15:5371, 15:5441 and 15:5511 to clearly label illustrative-only workflows, remove synthetic safety scores, and avoid invented reviewer identities or event timestamps.
 - [x] Preserved all existing Figma frame identities; only stale content and visual surfaces were updated.
 - [ ] Continue remaining Figma admin-state alignment and audit-log design review.
+
+
+## 2026-12-19 — Existing desktop Route, Trip and Account Figma alignment
+
+- [x] Updated existing Figma Route Planner frame 32:566 to SafePath Light surfaces, teal action colors, neutral map canvas, and consistent card/input colors.
+- [x] Updated existing Figma Trip mode frame 39:566 to the same light-first surfaces and semantic connectivity/action colors.
+- [x] Updated existing Figma Account settings frame 40:566 to the shared light palette and clean white form/card surfaces.
+- [x] Captured post-update screenshots for all three existing frames; frame IDs and editable contents were preserved.
+- [ ] Remaining Figma alignment targets include the Scoring Lab/audit details and any desktop workflows that do not yet have an existing desktop frame; add only targeted frames without replacing existing design work.
