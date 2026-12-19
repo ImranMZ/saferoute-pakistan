@@ -230,3 +230,11 @@ The site-wide Illustrative dataset mode now has a browser-local workspace layer 
 - Linked the relevant existing account, trusted-contact, report, saved-items, notifications, methodology and route screens. The existing global illustrative dataset switch remains integrated with the shared provider and retains its safety boundary.
 - Preferences are stored in browser localStorage; cross-device account synchronization, actual push/email/SMS delivery, account export/deletion and server-enforced privacy controls are not implemented by this screen.
 - Source commits: `6882b1c8577c70f524448468179a91f827275091` and `0918f159354f4d1b3fe5c84ea5deef9f95b3663e`. GitHub Actions validation is running; browser acceptance and current Vercel deployment are pending.
+
+
+### Entry screen and guest access — source implementation added, CI/browser acceptance pending
+- The root route now checks for an authenticated Supabase user or a browser-local guest session; visitors without either are directed to `/login` as the first SafePath screen.
+- The existing email/password sign-in and registration tabs remain available. Added **Continue as guest**, which creates a device-local session marker and opens the existing SafePath map without creating an Auth user or requiring phone/SMS/OTP.
+- Account status identifies guest sessions and provides **Sign in / Register** and **Exit guest** actions. Guest mode is not a verified account and is not a security identity; account-owned actions such as trusted contacts and persistent report submissions still require sign-in. Guest session is stored in browser local storage and is device/browser-specific.
+- Source commits: `9b75508b82015c39b4d324db4e6fa6d374eb5bf5`, `0f26db9c28b0cf5bf36cdc7855de80a9c2f4c31d`, `70e4e362806a61bc0d91508cab4961b51c51ce7d`, `23b95959b8662398068220fc6f81a17851829f50`.
+- GitHub Actions runs 544–546 were queued/in progress at the time of this update. Browser acceptance and Vercel deployment are not yet verified.
