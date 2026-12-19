@@ -19,12 +19,12 @@ export default async function AdminTeamPage() {
       <aside className="admin-review-boundary" role="note"><strong>Team roster is intentionally not exposed</strong><span>The role registry lives in the private database schema and denies direct client access. This page does not query or reveal staff identities, email addresses, or account metadata.</span></aside>
       <div className="admin-team-grid">
         <article className="admin-panel"><p className="admin-kicker">EXISTING DATABASE ROLES</p><h2>Moderator</h2><p>Can access the moderation workspaces, subject to report-level recusal and evidence-access checks.</p><span className="admin-team-state">Implemented role</span></article>
-        <article className="admin-panel"><p className="admin-kicker">EXISTING DATABASE ROLES</p><h2>Admin</h2><p>Recognized by the current moderator-access check. A separate administrative permission matrix is not yet implemented.</p><span className="admin-team-state">Implemented role · shared access gate</span></article>
+        <article className="admin-panel"><p className="admin-kicker">EXISTING DATABASE ROLES</p><h2>Admin</h2><p>Recognized by the existing role registry. Phase 7 adds a distinct database-backed admin check, but role-specific actions and a full permission matrix are still not implemented.</p><span className="admin-team-state">Existing role · separate gate migration pending</span></article>
       </div>
       <section className="admin-panel admin-team-governance">
         <div className="admin-panel-heading"><h2>Governance gaps</h2><span>Not enabled</span></div>
         <ul>
-          <li>Separate permissions for role assignment, suspension and account recovery.</li>
+          <li>Separate permissions for role assignment, suspension and account recovery; the new admin-only boolean gate is only a foundation.</li>
           <li>Server-side, append-only audit events for every team and permission change.</li>
           <li>Two-person approval for privileged role grants and removals.</li>
           <li>Named staff roster with verified identities and an accountable owner.</li>
