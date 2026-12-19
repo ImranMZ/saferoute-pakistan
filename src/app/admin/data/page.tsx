@@ -30,13 +30,13 @@ export default function AdminDataCentrePage() {
 
       const [reportResult, lahoreResult, punjabResult] = await Promise.all([
         supabase.from("community_reports").select("id", { count: "exact", head: true }),
-        supabase.from("demo_scenarios").select("id,evidence_tier,publication_status,verification_status,generated_by,dataset_version,synthetic,source_reference").limit(250),
-        supabase.from("punjab_demo_scenarios").select("id,evidence_tier,publication_status,verification_status,generated_by,dataset_version,synthetic,source_reference").limit(500),
+        supabase.from("demo_scenarios").select("id,evidence_tier,publication_status,verification_status,generated_by,dataset_version,synthetic,source_reference", { count: "exact" }).limit(250),
+        supabase.from("punjab_demo_scenarios").select("id,evidence_tier,publication_status,verification_status,generated_by,dataset_version,synthetic,source_reference", { count: "exact" }).limit(500),
       ]);
       if (reportResult.error) setError("Community-report counts are unavailable: " + reportResult.error.message);
       setReports(reportResult.error ? null : reportResult.count ?? 0);
-      setLahore(lahoreResult.error ? { ...blank(), error: lahoreResult.error.message } : { count: (lahoreResult.data ?? []).length, rows: (lahoreResult.data ?? []) as SourceRow[], error: "" });
-      setPunjab(punjabResult.error ? { ...blank(), error: punjabResult.error.message } : { count: (punjabResult.data ?? []).length, rows: (punjabResult.data ?? []) as SourceRow[], error: "" });
+      setLahore(lahoreResult.error ? { ...blank(), error: lahoreResult.error.message } : { count: lahoreResult.count ?? (lahoreResult.data ?? []).length, rows: (lahoreResult.data ?? []) as SourceRow[], error: "" });
+      setPunjab(punjabResult.error ? { ...blank(), error: punjabResult.error.message } : { count: punjabResult.count ?? (punjabResult.data ?? []).length, rows: (punjabResult.data ?? []) as SourceRow[], error: "" });
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Data inventory could not be loaded.");
     } finally { setLoading(false); }
