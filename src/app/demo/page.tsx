@@ -80,13 +80,13 @@ export default function DemoPage() {
         <nav aria-label="Demo navigation"><Link href="/">Map workspace</Link><Link href="/explore">Explore</Link><Link href="/punjab-demo">Punjab dataset</Link><Link href="/settings">Settings</Link><Link href="/data-methodology">Methodology</Link></nav>
       </header>
       <section className="demo-hero">
-        <div className="demo-warning"><span aria-hidden="true">ⓘ</span> DEMONSTRATION ONLY · 100% SYNTHETIC DATA</div>
+        <div className="demo-warning"><span aria-hidden="true">ⓘ</span> ILLUSTRATIVE DATASET · NOT VERIFIED INCIDENTS</div>
         <p className="demo-eyebrow">SAFEPATH · INTERACTIVE PRODUCT DEMO</p>
         <h1>Community safety, clearly presented.</h1>
         <p className="demo-intro">Explore fictional scenarios stored in SafePath&apos;s Supabase database. Search and filter sample records to see how the product organizes information. These are not real incidents and do not describe actual Lahore locations.</p>
         <div className="demo-stats">
-          <article><strong>{loading ? "…" : records.length}</strong><span>fictional scenarios in Supabase</span></article>
-          <article><strong>{loading ? "…" : Object.keys(counts).length}</strong><span>demo categories</span></article>
+          <article><strong>{loading ? "…" : records.length}</strong><span>illustrative community records</span></article>
+          <article><strong>{loading ? "…" : Object.keys(counts).length}</strong><span>categories</span></article>
           <article><strong>0</strong><span>real-world claims</span></article>
           <article><strong>0</strong><span>verified locations</span></article>
         </div>
@@ -94,7 +94,7 @@ export default function DemoPage() {
       <section className="demo-content demo-workflows">
         <div className="demo-section-heading"><div><p className="demo-eyebrow">PRODUCT WALKTHROUGH</p><h2>Explore the working features</h2></div><span className="demo-count">Interactive app workflows</span></div>
         <div className="demo-workflow-grid">
-          <Link href="/" className="demo-workflow-card"><span>01 · MAP</span><strong>Map & synthetic overlay</strong><p>Search locations, switch basemaps, and enable clearly labelled demo markers with time filters.</p><em>Open map workspace →</em></Link>
+          <Link href="/" className="demo-workflow-card"><span>01 · MAP</span><strong>Map & community reports</strong><p>Search locations, switch basemaps, and view illustrative report locations with time filters.</p><em>Open map workspace →</em></Link>
           <Link href="/explore" className="demo-workflow-card"><span>02 · EXPLORE</span><strong>Explore & save places</strong><p>Search for places, select a map point, and save it to your private library after signing in.</p><em>Explore places →</em></Link>
           <Link href="/routes" className="demo-workflow-card"><span>03 · ROUTES</span><strong>Plan a journey</strong><p>Compare driving, walking and cycling directions, save a route, and start an offline trip summary.</p><em>Plan a route →</em></Link>
           <Link href="/report" className="demo-workflow-card"><span>04 · REPORT</span><strong>Submit an observation</strong><p>Authenticated users can submit private reports and optional evidence for moderator review.</p><em>Open reporting →</em></Link>
@@ -110,7 +110,7 @@ export default function DemoPage() {
         <p className="demo-zone-note">These labelled tiles are abstract dataset groupings, not real neighbourhoods, boundaries, map coordinates or safety rankings.</p>
         <div className="demo-zone-grid">
           {zoneStats.map(([zone, stats]) => <article className="demo-zone-card" key={zone}>
-            <div><span>{zone}</span><strong>{stats.total}</strong></div><p>synthetic scenarios</p>
+            <div><span>{zone}</span><strong>{stats.total}</strong></div><p>illustrative records</p>
             <div className="demo-zone-categories">{Object.entries(stats.categories).sort((a,b) => b[1]-a[1]).map(([name,count]) => <span key={name}>{name.replaceAll("_"," ")} · {count}</span>)}</div>
           </article>)}
           {!loading && zoneStats.length === 0 && <div className="demo-no-results">Zone summaries appear when Supabase records are loaded.</div>}
