@@ -897,3 +897,16 @@ A future publication implementation must use a separate derived/publication tabl
 
 - [x] Confirmed the current production deployment is still commit 31f298dab323809d87faadfe6d2e4bc49ee416fb (READY).
 - [ ] A manual production deployment of the latest code commit 249f62857f6dbae1db089c69a8479f4220685749 was rejected by Vercel with HTTP 402: Hobby-team API deployment limit exceeded (more than 100 deployment API calls in 24 hours; retry-after 24 hours). No project settings, plan or deployment protection were changed. Wait for the quota window to reset before retrying; do not upgrade or weaken security as a workaround.
+
+
+## 2026-12-19 — Desktop Figma coverage: audit, Explore, Saved, SOS and reporting
+
+- [x] Created a dedicated editable desktop Moderation Audit Log screen in the existing Desktop & Admin page (frame 50:514), reusing the established admin shell and adding a read-only event workspace, scope notice, search/filter affordances and honest empty state.
+- [x] Created editable desktop Explore screen (frame 50:878) with place search, categories, area-data transparency and no-results state.
+- [x] Created editable desktop Saved Library screen (frame 50:1077) with account-private scope and honest empty state.
+- [x] Created editable desktop SOS screen (frame 50:1272) with explicit location-sharing action, trusted-contact empty state and privacy/no-automatic-alert messaging.
+- [x] Created editable desktop Community Reporting screen (frame 50:1469) with category/location/evidence fields, privacy guidance and review-before-publication messaging.
+- [x] Captured Figma screenshots for all four new workflow screens; all are native editable Figma layers built from the existing map-home shell, not flattened screenshots.
+- [x] Added final audit-log surface refinements in CSS (commit 77737e4ed009d90da36add875336efde365240e3).
+- [ ] Verify CI for the audit-log CSS commit and run browser workflows after Vercel deployment quota/access is restored.
+- [ ] Finish the remaining Scoring Lab and Audit Log detail-state alignment, keyboard/accessibility review and desktop end-to-end verification.
