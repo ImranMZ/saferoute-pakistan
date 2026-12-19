@@ -202,7 +202,7 @@ The site-wide Illustrative dataset mode now has a browser-local workspace layer 
 - Vercel's latest observed production deployment at the time of investigation was `dpl_CKvMsrScwqVygeYHX2A1M9pz9kJj` from commit `f784d7ab9c2f231ca4832f72e608c9c8b993ae44`; it failed for the same three syntax errors. The newline repairs and subsequent follow-up changes were committed after that deployment.
 - Current `master` is `057c488b0ca51f83f03a0746d16948db09be6c84`. The three affected files were checked at current `master` and no literal `\\n` source fragments remain.
 - GitHub Actions runs 528 (`50535605841`) and 529 (`50535641609`) both completed successfully, including ESLint and `npm run build`.
-- Vercel had not yet created a production deployment for current `master` when checked. No manual production deployment was initiated during this investigation; confirm the next Git-integrated deployment before claiming the production site is fixed.
+- A subsequent live Vercel project/deployment check still showed the latest production deployment as `dpl_CKvMsrScwqVygeYHX2A1M9pz9kJj` (commit `f784d7ab9c2f231ca4832f72e608c9c8b993ae44`, state `ERROR`). No production deployment for the repaired commits was visible in the latest deployment list. The Vercel project reported `live: false`. The repaired code passes GitHub CI, but the live production deployment is not yet confirmed fixed; investigate why the Git integration has not produced a deployment for the latest passing commit, then verify a successful Vercel production build.
 
 ## Documentation index
 
