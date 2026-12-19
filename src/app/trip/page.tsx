@@ -16,11 +16,15 @@ function duration(seconds: number) {
 export default function TripPage() {
   const [trip, setTrip] = useState<ActiveTrip | null>(null);
   const [online, setOnline] = useState(true);
+  const [offlineReady, setOfflineReady] = useState(false);
   const [message, setMessage] = useState("");
 
   useEffect(() => {
     setTrip(readActiveTrip());
     setOnline(navigator.onLine);
+    if ("serviceWorker" in navigator) {
+      void navigator.serviceWorker.register("/trip-sw.js").then(() => navigator.serviceWorker.ready).then(() => setOfflineReady(true)).catch(() => setOfflineReady(false));
+    }
     const update = () => setOnline(navigator.onLine);
     window.addEventListener("online", update);
     window.addEventListener("offline", update);
@@ -87,7 +91,7 @@ export default function TripPage() {
               <Link className="trip-recalculate" href={`/routes?originLabel=${encodeURIComponent(trip.origin.label)}&originLng=${trip.origin.coordinates[0]}&originLat=${trip.origin.coordinates[1]}&destinationLabel=${encodeURIComponent(trip.destination.label)}&destinationLng=${trip.destination.coordinates[0]}&destinationLat=${trip.destination.coordinates[1]}&mode=${trip.mode}`}>Refresh directions / recalculate →</Link>
               <button className="trip-secondary" type="button" onClick={clearTrip}>Clear trip from this device</button>
             </article>
-            <p className="trip-offline-note">The route geometry and summary are stored locally in this browser. Keep this page open or return to it later; live map tiles and fresh directions still require internet access.</p>
+            <p className="trip-offline-note">{offlineReady ? "Offline app shell cached on this device. Your route details remain in local storage; live map tiles and fresh directions still require internet access." : "Route details are stored in this browser. Offline app-shell caching is not confirmed yet, so keep this page open while offline. Live map tiles and fresh directions require internet access."}</p>
           </>
         ) : (
           <div className="saved-empty"><strong>No active trip</strong><p>Choose and calculate a route first, then select “Start trip” to store it for this device.</p><Link href="/routes">Plan a route</Link></div>
