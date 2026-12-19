@@ -6,6 +6,7 @@ import { useState } from "react";
 
 const items = [
   { href: "/admin", label: "Overview", symbol: "▦", exact: true },
+  { href: "/admin/patrol", label: "Patrol operations", symbol: "⌖" },
   { href: "/admin/reports", label: "Moderation", symbol: "▤" },
   { href: "/admin/verification", label: "Verification", symbol: "✓" },
   { href: "/admin/team", label: "Team & permissions", symbol: "♙" },
@@ -19,8 +20,7 @@ const items = [
 export default function AdminNavigation() {
   const pathname = usePathname();
   const [expanded, setExpanded] = useState(true);
-  const isActive = (href: string, exact?: boolean) =>
-    exact ? pathname === href : pathname === href || pathname.startsWith(href + "/");
+  const isActive = (href: string, exact?: boolean) => exact ? pathname === href : pathname === href || pathname.startsWith(href + "/");
 
   return (
     <header className={expanded ? "admin-topbar is-expanded" : "admin-topbar is-collapsed"}>
@@ -30,23 +30,15 @@ export default function AdminNavigation() {
       </Link>
       <nav className="admin-topbar-links" aria-label="Admin navigation">
         {items.map((item) => (
-          <Link key={item.href} href={item.href}
-            className={isActive(item.href, item.exact) ? "admin-topbar-link active" : "admin-topbar-link"}
-            aria-current={isActive(item.href, item.exact) ? "page" : undefined}
-            title={item.label}>
-            <span aria-hidden="true">{item.symbol}</span>
-            <span className="admin-topbar-label">{item.label}</span>
+          <Link key={item.href} href={item.href} className={isActive(item.href, item.exact) ? "admin-topbar-link active" : "admin-topbar-link"} aria-current={isActive(item.href, item.exact) ? "page" : undefined} title={item.label}>
+            <span aria-hidden="true">{item.symbol}</span><span className="admin-topbar-label">{item.label}</span>
           </Link>
         ))}
       </nav>
       <div className="admin-topbar-actions">
         <span className="admin-topbar-private"><span className="admin-status-dot" /> Restricted workspace</span>
         <Link href="/" className="admin-topbar-map">Map workspace ↗</Link>
-        <button type="button" className="admin-topbar-toggle" onClick={() => setExpanded((value) => !value)}
-          aria-expanded={expanded} aria-label={expanded ? "Collapse admin navigation" : "Expand admin navigation"}
-          title={expanded ? "Collapse navigation" : "Expand navigation"}>
-          {expanded ? "↖" : "↘"}
-        </button>
+        <button type="button" className="admin-topbar-toggle" onClick={() => setExpanded((value) => !value)} aria-expanded={expanded} aria-label={expanded ? "Collapse admin navigation" : "Expand admin navigation"} title={expanded ? "Collapse navigation" : "Expand navigation"}>{expanded ? "↖" : "↘"}</button>
       </div>
     </header>
   );
