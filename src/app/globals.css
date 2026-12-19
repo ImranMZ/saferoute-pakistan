@@ -888,3 +888,14 @@ button, a { -webkit-tap-highlight-color: transparent; }
     box-shadow: none;
   }
 }
+
+
+/* Production 8 accessibility: consistent keyboard focus visibility. */
+:where(a, button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 3px solid var(--sp-accent) !important;
+  outline-offset: 3px;
+  scroll-margin-block: 5rem;
+}
+:where(input, select, textarea):focus-visible {
+  box-shadow: 0 0 0 2px var(--sp-bg-elevated);
+}
