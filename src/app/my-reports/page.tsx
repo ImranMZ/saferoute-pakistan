@@ -41,7 +41,7 @@ export default function MyReportsPage() {
   const { enabled: syntheticEnabled, records: syntheticRecords } = useSyntheticData();
   const [loading, setLoading] = useState(true);
   const [signedIn, setSignedIn] = useState(false);
-  const [reports, setReports] = useState<Report[]>([]);
+  const [reports, setReports] = useState<Report[]>([]);\n  const [datasetExamples, setDatasetExamples] = useState<Report[]>([]);
   const [error, setError] = useState("");
 
   const loadReports = useCallback(async () => {
@@ -50,7 +50,7 @@ export default function MyReportsPage() {
     try {
       if (syntheticEnabled) {
         setSignedIn(true);
-        setReports([...readSyntheticWorkspace().reports, ...syntheticFeed(syntheticRecords)]);
+        setReports(readSyntheticWorkspace().reports);\n        setDatasetExamples(syntheticFeed(syntheticRecords).slice(0, 12));
         return;
       }
       const supabase = createSupabaseBrowserClient();
@@ -68,7 +68,7 @@ export default function MyReportsPage() {
         .eq("reporter_id", auth.user.id)
         .order("created_at", { ascending: false });
       if (queryError) throw queryError;
-      setReports(data ?? []);
+      setReports(data ?? []);\n      setDatasetExamples([]);
     } catch {
       setError("Your reports could not be loaded. Please try again.");
     } finally {
@@ -115,7 +115,7 @@ export default function MyReportsPage() {
           </div>
         )}
 
-        <p className="report-privacy">Your reports are private to your account and authorized moderators. Approval is a moderation outcome, not a public safety score or guarantee.</p>
+        {syntheticEnabled && datasetExamples.length > 0 && <section className="my-reports-list" aria-labelledby="dataset-examples-title"><h2 id="dataset-examples-title">Illustrative dataset examples</h2><p className="report-notice">These generated examples are not your submissions and have not passed moderation.</p>{datasetExamples.map((example) => <article className="my-report-item" key={example.id}><strong>{categoryLabels[example.category] ?? "Illustrative observation"}</strong><p>{example.description}</p><p className="my-report-meta">Generated example · {formatDate(example.created_at)}</p></article>)}</section>}\n        <p className="report-privacy">Your reports are private to your account and authorized moderators. Approval is a moderation outcome, not a public safety score or guarantee.</p>
         <Link className="report-location-link" href="/report">Submit another observation</Link>
       </section>
     </main>
