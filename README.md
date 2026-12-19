@@ -1,20 +1,40 @@
 # SafePath Pakistan
 
-A safety-information and route-awareness platform for Pakistan. SafePath helps people explore area-level context, compare travel options, submit moderated community observations, and stay connected to trusted contacts.
+A Pakistan-focused safety-information and route-awareness platform. SafePath provides map-based place exploration, route planning, community observations with moderation, saved places/routes, and consent-based trusted-contact tools.
 
-> Safety indicators are estimates based on available information. They are not guarantees that an area or route is safe.
+> **Important:** SafePath is not an emergency-dispatch service and does not guarantee that an area or route is safe. Missing reports mean unknown, not safe. Do not use the current synthetic demo fixture as real crime information.
 
-## Tech stack
+## Current implementation
 
-- Next.js 15 App Router and React 19
-- TypeScript
-- Tailwind CSS
-- Supabase (planned: Auth, PostgreSQL, PostGIS, Storage, Realtime)
-- Mapbox (planned: maps, geocoding, directions)
+- Next.js 15 App Router, React 19 and TypeScript.
+- Supabase Auth and PostgreSQL with row-level security for user profiles, community reports, private evidence, moderation, trusted contacts and saved items.
+- Mapbox map display and OpenStreetMap/Nominatim place lookup; route calculation uses the configured OpenStreetMap routing provider.
+- Community reporting and moderator review workflows with structured verification, recusal/conflict controls, escalation and audit records.
+- SOS/trusted-contact interface supports consent-confirmed contacts and user-initiated location sharing. It does **not** send automatic SMS, dispatch responders or initiate emergency calls.
+- Admin overview, moderation tools, Scoring Lab readiness gates and audit history.
+- Public data-methodology page: [/data-methodology](https://safepath-2024csf056-7681.vercel.app/data-methodology).
 
-## Getting started
+## Data transparency
 
-Requirements: Node.js 20.9+ and npm.
+The current Lahore fixture contains 48 **fictional synthetic test records**. It has no real incident sources or coordinates and must never be treated as observed crime data, production incident records, model training truth or evidence that one locality is safer than another.
+
+No independently verified Lahore historical incident dataset has been imported or published. The project excludes government sources by decision and intends to keep media reports, research aggregates and community submissions as separate evidence streams. No locality safety scores are enabled.
+
+See:
+- [Data methodology page](https://safepath-2024csf056-7681.vercel.app/data-methodology)
+- [Dataset policy](docs/PAKISTAN_SAFETY_DATASET.md)
+- [Independent source audit](docs/PRODUCTION_6_INDEPENDENT_SOURCE_AUDIT.md)
+- [Synthetic fixture documentation](docs/PRODUCTION_6_SYNTHETIC_DATASET.md)
+
+## Production status
+
+The latest reviewed application commit has a successful GitHub Actions CI run and a READY Vercel production deployment. However, full authenticated browser acceptance, real moderator role testing, live provider verification, Mapbox token origin restriction and final accessibility/release sign-off remain outstanding. Keep deployment protection enabled until those checks can be performed safely.
+
+Read the [Final project closeout report](docs/FINAL_CLOSEOUT_REPORT.md) for the verified status and remaining launch gates.
+
+## Local development
+
+Requirements: Node.js 22 (used by CI) and npm.
 
 ```bash
 npm install
@@ -22,45 +42,37 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
-
-The current homepage is a static product foundation. Map artwork and route panel are illustrative placeholders; no live location, safety, or route data is shown yet.
+Open http://localhost:3000.
 
 ## Environment variables
 
 - `NEXT_PUBLIC_SUPABASE_URL` — Supabase project URL.
 - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` — Supabase publishable client key.
-- `NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN` — Mapbox public token; restrict allowed URLs before deployment.
+- `NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN` — Mapbox public browser token.
 
-Never expose Supabase secret/service-role keys in browser code or commit them to Git.
+Never expose Supabase secret/service-role keys in browser code or commit them to Git. Restrict the Mapbox public token to approved SafePath origins before unrestricted public launch.
 
 ## Scripts
 
-- `npm run dev` — local development server
-- `npm run build` — production build
-- `npm run start` — serve production build
-- `npm run lint` — ESLint
+- `npm run dev` — local development server.
+- `npm run build` — production build.
+- `npm run start` — serve the production build.
+- `npm run lint` — ESLint.
+- `node scripts/generate-synthetic-dataset.mjs` — regenerate the deterministic fictional fixture.
+- `node scripts/validate-synthetic-dataset.mjs` — validate synthetic fixture safeguards (also run in CI).
 
-## Project structure
+## Security and safety principles
 
-```text
-src/
-  app/
-    globals.css
-    layout.tsx
-    page.tsx
-supabase/
-  README.md
-docs/
-  PROJECT_FOUNDATION.md
-```
+- Row Level Security is enabled on client-accessible application tables.
+- Privileged credentials remain server-side; never commit secrets.
+- Private evidence and moderation audit data are not public.
+- Community submissions require moderation and must not be silently merged with independent historical data.
+- Synthetic, research-derived, media-reported and community-submitted evidence remain distinct.
+- No-data is not a safety signal. Do not fabricate incidents, locations, scores, corroboration or source coverage.
+- SOS location sharing requires deliberate user action and consent.
 
-## Security principles
+## Project links
 
-- Enable Row Level Security on every client-accessible table.
-- Keep privileged credentials server-side only.
-- Restrict SOS location access to authorized recipients.
-- Moderate community submissions before they influence public safety indicators.
-- Display methodology, data freshness, coverage, and uncertainty.
-
-See [docs/PROJECT_FOUNDATION.md](docs/PROJECT_FOUNDATION.md) for the architecture and delivery plan.
+- Repository: https://github.com/ImranMZ/saferoute-pakistan
+- Production site: https://safepath-2024csf056-7681.vercel.app
+- Final closeout: [docs/FINAL_CLOSEOUT_REPORT.md](docs/FINAL_CLOSEOUT_REPORT.md)
