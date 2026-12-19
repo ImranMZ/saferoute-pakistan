@@ -985,3 +985,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .route-mode-row button { display:grid; gap:3px; }
 .route-mode-row button small { font-size:9px; font-weight:500; opacity:.8; }
 .route-swap:disabled { opacity:.45; cursor:not-allowed; }
+
+
+/* Ensure journey planner location fields remain directly editable above decorations. */
+.route-panel,.route-form,.route-location-fields { pointer-events:auto; }
+.route-location-field { position:relative; z-index:2; }
+.route-location-field input { position:relative; z-index:3; display:block; min-height:34px; pointer-events:auto; user-select:text; -webkit-user-select:text; touch-action:manipulation; cursor:text; }
+.route-swap { z-index:1; pointer-events:auto; }
+.route-location-field input:focus { outline:2px solid var(--sp-accent); outline-offset:3px; border-radius:4px; }
