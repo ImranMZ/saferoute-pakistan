@@ -790,3 +790,66 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media(max-width:1100px){.workspace{grid-template-columns:64px minmax(300px,34vw) minmax(0,1fr)}.area-panel{padding:20px 17px}.map-topbar{right:18px}.map-legend{top:82px}.time-card{left:14px;bottom:14px}}
 @media(max-width:700px){.workspace{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(520px,68vh)}.nav-rail{gap:7px;padding:8px 10px}.rail-item,.rail-sos{width:40px;height:40px}.area-panel{gap:14px;padding:16px}.map-topbar{top:12px;left:12px;right:12px}.map-context,.map-actions{padding:9px 10px;font-size:10px}.map-legend{top:72px;right:12px;min-width:178px}.time-card{left:12px;bottom:12px;gap:8px;padding:12px 14px}.time-copy>strong{font-size:23px}}
 @media(prefers-reduced-motion:no-preference){.rail-item,.rail-sos,.time-option,.search-box button{transition:background 140ms ease,color 140ms ease,border-color 140ms ease,box-shadow 140ms ease}.rail-item:hover,.time-option:hover{transform:translateY(-1px)}}
+
+
+/* Desktop screen-family refinement — consistent hierarchy and surfaces beyond map home. */
+.explore-workspace {grid-template-columns:72px minmax(340px,380px) minmax(0,1fr)}
+.explore-panel {gap:17px;padding:25px 22px 18px}
+.explore-heading h1,.route-heading h1 {font-size:29px;letter-spacing:-.035em}
+.explore-search input {height:43px;border-radius:10px;background:#fbfdfc}
+.explore-search button {min-height:43px;border-radius:10px;background:var(--sp-accent)}
+.explore-selected,.explore-result,.explore-empty,.explore-integrity {border-radius:12px}
+.explore-selected,.explore-result {background:#fff}
+.explore-result {padding:10px;border-color:#e3ece7}
+.explore-result.active {background:#edf5f1;border-color:#77a99b}
+.explore-integrity {border-color:#ead7b2;background:#fff7e9;color:#75520e}
+.explore-integrity p {line-height:1.6}
+.explore-data-details {border-color:#eadfc9}
+.explore-data-details dt,.explore-data-details dd {color:#735b35}
+.explore-map {background:#e8efeb}
+.route-workspace {grid-template-columns:72px minmax(340px,380px) minmax(0,1fr)}
+.route-panel {gap:17px;padding:25px 22px 18px}
+.route-location-fields {padding:14px;border-radius:13px;background:#f3f7f5}
+.route-location-field input {font-size:12px}
+.route-mode-row {gap:6px}
+.route-mode-row button {padding:9px 6px;border-radius:9px;font-size:11px}
+.route-submit {min-height:43px;border-radius:10px}
+.route-card {padding:13px;border-radius:12px}
+.route-card.selected {padding:12px}
+.route-card-top strong {font-size:15px}
+.route-safety-note {border-radius:12px;background:#f3f7f5}
+.route-map-workspace {background:#e8efeb}
+.route-map-topbar {top:18px;left:18px;right:18px}
+.route-map-topbar>* {border-radius:11px;background:rgb(255 255 255 / 95%);box-shadow:0 5px 20px rgb(21 55 47 / 7%)}
+.route-map-legend {border-radius:11px;background:rgb(255 255 255 / 95%);box-shadow:0 5px 20px rgb(21 55 47 / 7%)}
+.saved-panel {padding:44px 48px 30px}
+.saved-header h1 {font-size:34px}
+.saved-actions a,.saved-empty a {border-radius:9px;background:#fff}
+.saved-card {padding:16px;border-radius:13px;background:#fff}
+.saved-card-icon {background:#eaf3ef;color:var(--sp-accent)}
+.saved-empty {border-radius:13px;background:#fff}
+.saved-message {border-radius:10px;background:#f6faf8}
+.explore-save-button,.route-save-button {border-radius:9px;background:#eaf3ef}
+.trip-start-button,.trip-primary {border-color:var(--sp-accent);border-radius:10px;background:var(--sp-accent)}
+.trip-connectivity,.trip-card {border-radius:13px;background:#fff}
+.trip-connectivity.offline {border-color:#ead7b2;background:#fff8ec}
+.trip-connectivity.offline>span {background:#a66d18}
+.trip-card-top strong {background:#eaf3ef;color:#38665a}
+.trip-progress {border-radius:11px;background:#f3f7f5}
+.account-form {padding:22px;border-radius:13px;background:#fff}
+.account-form input {background:#fbfdfc}
+.account-form input[readonly] {background:#f1f5f2}
+.sos-page {background:var(--sp-bg)}
+.sos-header {padding-top:16px;padding-bottom:16px}
+.sos-content {gap:20px;padding-top:46px}
+.sos-alert-card {border-color:#efd3ce;border-radius:15px;background:#fff8f6}
+.sos-alert-mark {background:#b83e43}
+.sos-contacts-section,.sos-add-form {border-radius:14px;background:#fff}
+.sos-contact {border-radius:11px;background:#fbfdfc}
+.sos-limits {border-radius:11px;background:#f1f6f3}
+.sos-primary {background:#b83e43}
+.sos-secondary {border:1px solid #d9e6df;background:#edf4f0;color:#315e52}
+.sos-feedback.error {border-color:#efd0d0;background:#fff4f3;color:#963642}
+@media(max-width:1100px){.explore-workspace,.route-workspace{grid-template-columns:64px minmax(300px,34vw) minmax(0,1fr)}.explore-panel,.route-panel{padding:20px 17px}}
+@media(max-width:760px){.explore-workspace,.route-workspace{grid-template-columns:1fr}.explore-panel,.route-panel{padding:18px 16px}.saved-panel{padding:25px 18px}.sos-content{padding-top:32px}}
+@media(max-width:640px){.saved-panel{padding:22px 14px}.saved-header h1{font-size:29px}.account-form{padding:17px}.sos-alert-card{padding:17px}.sos-contacts-section,.sos-add-form{padding:16px}}
