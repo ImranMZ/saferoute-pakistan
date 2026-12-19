@@ -58,7 +58,7 @@ export default function AccountPage() {
 
   return (
     <main className="saved-workspace" data-theme="cream-teal">
-      <aside className="nav-rail" aria-label="Main navigation">
+      <nav className="nav-rail" aria-label="Main navigation">
         <Link className="brand-mark" href="/" aria-label="SafePath home">S</Link><div className="rail-divider" />
         <Link className="rail-item" href="/" aria-label="Map" title="Map">⌖</Link>
         <Link className="rail-item" href="/routes" aria-label="Routes" title="Routes">↗</Link>
@@ -66,7 +66,7 @@ export default function AccountPage() {
         <Link className="rail-item" href="/saved" aria-label="Saved" title="Saved">☆</Link>
         <Link className="rail-item" href="/my-reports" aria-label="My reports" title="My reports">▤</Link>
         <div className="rail-spacer" /><Link className="rail-sos" href="/sos" aria-label="SOS">SOS</Link>
-      </aside>
+      </nav>
       <section className="saved-panel account-panel">
         <header className="saved-header"><span className="section-kicker">ACCOUNT</span><h1>Profile & settings</h1><p>Manage the profile details attached to your SafePath sign-in.</p></header>
         {loading ? <p className="saved-empty" role="status">Loading account…</p> : error && !email ? <div className="saved-empty"><strong>Sign in required</strong><p>{error}</p><Link href="/login">Sign in</Link></div> : (
