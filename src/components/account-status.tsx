@@ -7,7 +7,7 @@ import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 export default function AccountStatus() {
   const [email, setEmail] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [error, setError] = useState("");\n  const [guest, setGuest] = useState(false);
 
   useEffect(() => {
     const supabase = createSupabaseBrowserClient();
@@ -29,13 +29,13 @@ export default function AccountStatus() {
 
     return () => {
       active = false;
-      listener.subscription.unsubscribe();
+      listener.subscription.unsubscribe();\n      window.removeEventListener("storage", syncGuest);
     };
   }, []);
 
   async function signOut() {
     setError("");
-    const { error: authError } = await createSupabaseBrowserClient().auth.signOut();
+    if (guest) {\n      window.localStorage.removeItem("safepath.guest-session.v1");\n      window.location.assign("/login");\n      return;\n    }\n    const { error: authError } = await createSupabaseBrowserClient().auth.signOut();
     if (authError) {
       setError("Could not sign out. Please try again.");
       return;
@@ -45,7 +45,7 @@ export default function AccountStatus() {
 
   if (loading) return <span className="account-status">Checking account…</span>;
 
-  if (!email) {
+  if (guest) {\n    return <span className="account-status"><span className="account-email">Guest session · this device</span><Link className="account-link" href="/login">Sign in / Register</Link><button className="account-link account-signout" type="button" onClick={signOut}>Exit guest</button></span>;\n  }\n\n  if (!email) {
     return (
       <span className="account-status">
         {error && <span role="status">{error} </span>}
