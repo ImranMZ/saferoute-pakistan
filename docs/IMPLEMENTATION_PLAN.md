@@ -746,3 +746,17 @@ A future publication implementation must use a separate derived/publication tabl
 - [ ] Confirm the saved-item links restore selected coordinates/route inputs rather than only opening the relevant workspace.
 
 **Next action:** continue the Trip mode desktop workflow after CI and saved-library verification.
+
+
+## Production 6 — desktop trip mode and offline route access — 19 December 2026
+
+- [x] Added a desktop Trip mode page that loads a selected route from the route planner.
+- [x] Added explicit Start trip action; route geometry, origin/destination, travel mode, duration and distance are stored locally in the current browser.
+- [x] Added manual journey completion and clear-local-trip actions.
+- [x] Added online/offline state awareness and an offline route summary. Cached route details remain available without a network connection; live map tiles and fresh directions still require connectivity.
+- [x] Kept location tracking, deviation detection, automatic rerouting, and emergency dispatch out of scope; the UI explains these limits.
+- [x] Saved places/routes deep links restore Explore selection and route planner inputs.
+- [x] GitHub CI passed for saved-items database types and the full lint + production build (c7e9939).
+- [ ] Confirm GitHub lint/build for the trip-mode commits.
+- [ ] Browser-test trip start, reload persistence, offline transition, completion, and clearing local data.
+- [ ] Add Figma desktop Trip mode frame and review visual consistency.
