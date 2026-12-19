@@ -1002,3 +1002,16 @@ A future publication implementation must use a separate derived/publication tabl
 - [ ] Complete release sign-off only after the above blockers are resolved and recorded.
 
 **Release status:** source and CI checks are green; deployment freshness and authenticated runtime QA remain outstanding. Production 5 is not complete. Production 6 dataset work remains deferred until Production 5 is closed.
+
+
+## Production 5 — deployment and access follow-up (19 December 2026)
+
+- [x] Confirmed GitHub Actions CI run 50492910752 for commit 85ae21ec4a8bf94c9c442eeb1d48b410d70943f0 completed successfully.
+- [x] Confirmed Vercel production deployment dpl_ADp1qh9SD9L3Zp3Rjj66s6x3Cya4 is READY and is built from that exact latest commit (85ae21ec4a8bf94c9c442eeb1d48b410d70943f0). The prior stale-deployment blocker is resolved.
+- [ ] Authenticated browser QA remains blocked. The shared Browser Use session has no interactive preview in the user's ChatGPT interface and is unauthenticated; it still redirects to Vercel Login. User is already signed in in their own browser, but that session is not shared with the cloud browser. No credentials, cookies, bypass tokens or protection settings were requested or changed.
+- [ ] Verify the new READY deployment through an authorized browser session, including desktop routes, account journeys, keyboard/accessibility and responsive checks.
+- [ ] Confirm Mapbox public-token allowed origins for the actual Vercel deployment domains without exposing the token.
+- [ ] Moderator authorization, recusal and evidence-access tests remain pending a legitimately designated moderator identity.
+- [ ] Final Production 5 sign-off remains open until the runtime and authorization checks above are completed.
+
+**Current release status:** latest source is deployed and CI is green; browser QA, Mapbox origin validation and moderator-role testing remain outstanding. Production 5 is not yet complete. Production 6 dataset design remains deferred.
