@@ -827,3 +827,8 @@
   .admin-governance-list article { grid-template-columns:1fr; gap:8px; }
   .admin-governance-state { justify-self:start; }
 }
+
+
+/* Unified audit timeline */
+.admin-audit-entry .admin-audit-rationale { margin:8px 0 0; color:#718075; font-size:11px; line-height:1.55; }
+.admin-audit-entry .admin-audit-meta { display:flex; flex-wrap:wrap; gap:10px 22px; }
