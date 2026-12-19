@@ -25,7 +25,7 @@ export default function HelpCentrePage() {
             <h1>Help Centre</h1>
             <p>Clear answers about SafePath data, community reports, privacy and the limits of the service.</p>
           </div>
-          <span className="help-static-label">Reviewed help content</span>
+          <span className="help-static-label">Static help content</span>
         </header>
 
         <nav className="help-topic-grid" aria-label="Help topics">
