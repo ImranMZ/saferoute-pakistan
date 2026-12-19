@@ -1,0 +1,86 @@
+import Link from "next/link";
+
+const principles = [
+  ["Not real incidents", "Every row is generated for software testing. No row describes a known or alleged real-world event."],
+  ["Not a crime map", "The fixture contains no real coordinates, verified neighbourhood claims, or locality risk rankings."],
+  ["Never mixed with live data", "Synthetic records belong in development, QA, and clearly labelled demos only. They must not be imported into production incident tables."],
+  ["Not for prediction", "Do not train, validate, or publish real-world crime predictions from this artificial dataset."],
+];
+
+const categories = [
+  ["Theft", "12"],
+  ["Harassment", "10"],
+  ["Assault", "8"],
+  ["Robbery", "6"],
+  ["Road safety", "6"],
+  ["Property damage", "6"],
+];
+
+export const metadata = {
+  title: "Synthetic Data & Methodology | SafePath",
+  description: "How SafePath creates, labels, limits, and separates synthetic test data from real-world safety information.",
+};
+
+export default function DataMethodologyPage() {
+  return (
+    <main className="methodology-page">
+      <header className="methodology-nav">
+        <Link href="/" className="methodology-brand"><span>S</span> SafePath</Link>
+        <nav aria-label="Page navigation">
+          <Link href="/">Map</Link>
+          <Link href="/explore">Explore</Link>
+          <Link href="/data-methodology" aria-current="page">Data methodology</Link>
+        </nav>
+      </header>
+
+      <section className="methodology-hero">
+        <span className="methodology-eyebrow">TRANSPARENCY · DATA INTEGRITY</span>
+        <div className="methodology-alert"><span aria-hidden="true">ⓘ</span><strong>THIS DATA IS 100% SYNTHETIC — NOT REAL CRIME DATA</strong></div>
+        <h1>How SafePath uses synthetic data</h1>
+        <p>We generate fictional records to test product behaviour, interfaces, filtering, moderation workflows, and data pipelines while real-world evidence is being researched and verified.</p>
+        <div className="methodology-meta"><span>Development & QA only</span><span>·</span><span>Lahore-shaped test fixture</span><span>·</span><span>48 fictional records</span></div>
+      </section>
+
+      <section className="methodology-section">
+        <div className="methodology-section-heading"><span>01 / NON-NEGOTIABLES</span><h2>What this dataset is — and is not</h2></div>
+        <div className="methodology-principles">
+          {principles.map(([title, body], index) => <article className="methodology-principle" key={title}><span>0{index + 1}</span><div><h3>{title}</h3><p>{body}</p></div></article>)}
+        </div>
+      </section>
+
+      <section className="methodology-section methodology-dark">
+        <div className="methodology-section-heading"><span>02 / GENERATION APPROACH</span><h2>Controlled, reproducible test scenarios</h2></div>
+        <p className="methodology-section-intro">The current fixture is generated deterministically from a fixed seed. Its dates are artificial test timestamps within the pilot window; its categories and distribution are chosen to exercise product flows, not to represent Lahore crime frequency.</p>
+        <div className="methodology-stats"><div><strong>48</strong><span>fictional test records</span></div><div><strong>6</strong><span>test categories</span></div><div><strong>0</strong><span>real coordinates</span></div><div><strong>0</strong><span>source articles</span></div></div>
+        <div className="methodology-category-list">{categories.map(([name, count]) => <div key={name}><span>{name}</span><strong>{count}</strong></div>)}</div>
+        <p className="methodology-footnote">Category counts are fixture design choices only. They must never be interpreted as incident totals, prevalence, trends, or comparative risk.</p>
+      </section>
+
+      <section className="methodology-section">
+        <div className="methodology-section-heading"><span>03 / EVIDENCE SEPARATION</span><h2>Four distinct evidence tiers</h2></div>
+        <div className="methodology-tiers">
+          <article><span className="tier-number">01</span><div><h3>Observed media reports</h3><p>Real published reports with traceable sources, dates, careful wording, and human review. A report is not automatically a confirmed crime.</p><small>Real-world evidence · provenance required</small></div></article>
+          <article><span className="tier-number">02</span><div><h3>Research-derived aggregates</h3><p>University, NGO, and civil-society findings retained with their sample, method, geography, period, and limitations. Never converted into individual incidents.</p><small>Aggregate research · study context required</small></div></article>
+          <article><span className="tier-number">03</span><div><h3>Modelled estimates</h3><p>Not enabled in the pilot. Any future estimate requires adequate representative observations, independent validation, uncertainty, and transparent bias limitations.</p><small>Future only · not a recorded incident</small></div></article>
+          <article className="tier-synthetic"><span className="tier-number">04</span><div><h3>Synthetic test data</h3><p>Fictional records generated for development and QA. Always labelled, isolated, and excluded from real-world analytics and model training.</p><small>Current fixture · fictional by design</small></div></article>
+        </div>
+      </section>
+
+      <section className="methodology-section methodology-boundary">
+        <div className="methodology-section-heading"><span>04 / DATA BOUNDARY</span><h2>How we prevent accidental misuse</h2></div>
+        <ul>
+          <li>Each generated record carries <code>synthetic: true</code> and <code>evidence_tier: "synthetic_test"</code>.</li>
+          <li>Fictional zone labels are not actual neighbourhoods and no latitude/longitude is generated.</li>
+          <li>The fixture is stored as a version-controlled development asset, not inserted into Supabase production tables.</li>
+          <li>Production incident feeds must explicitly exclude synthetic records; a missing source or verification record is not silently accepted.</li>
+          <li>Any demo using this fixture must display a persistent synthetic-data notice.</li>
+        </ul>
+      </section>
+
+      <footer className="methodology-footer">
+        <div><strong>SafePath data integrity commitment</strong><p>We would rather show “data unavailable” than present invented information as fact. Missing data does not mean an area is safe.</p></div>
+        <Link href="/">Return to SafePath map →</Link>
+      </footer>
+    </main>
+  );
+}
