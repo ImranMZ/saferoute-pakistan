@@ -347,3 +347,12 @@ The site-wide Illustrative dataset mode now has a browser-local workspace layer 
 - Preserved existing report submission, private evidence handling, trusted-contact CRUD, consent confirmation and user-initiated location sharing logic. No automatic emergency dispatch, SMS or notification delivery was added.
 - Source/style commit: `e0a96791c2ee5b20022dd386eb42568f1aae4364`.
 - Per the user's standing instruction, no tests, CI or browser visual checks were run. Rendered layout and runtime behaviour remain unverified. No merge or deployment was performed.
+
+
+### Voyager desktop consistency and stylesheet consolidation pass — 2026-12-20
+- Added a final desktop token layer to align the older desktop stylesheet with the newer Voyager foundation: warm ivory backgrounds, forest-green primary actions, sage selected states, consistent borders and shared card elevation.
+- Normalised secondary/primary button states across navigation, saved items, trip, SOS, reporting, account, settings and admin surfaces while retaining the SOS action's distinct emergency-red emphasis.
+- Refined notifications header wrapping and card hierarchy, added tablet-width desktop layout fallbacks for saved/report/admin/SOS/auth, and reinforced reduced-motion behavior.
+- Changes are deliberately scoped to desktop breakpoints; the existing mobile stylesheet and mobile page layouts were not redesigned in this pass.
+- Source/style commit: `0481b9ca1611780af7f20cad27b13d6e7f96e3a1`.
+- No tests, CI, lint, build or browser checks were run, per the user's instruction. CSS cascade and rendered appearance remain unverified. No merge or deployment was performed.
