@@ -268,3 +268,12 @@ The site-wide Illustrative dataset mode now has a browser-local workspace layer 
 - Added reduced-motion and forced-colors handling plus visible keyboard focus styling.
 - Source commits: `0e88b231401f0d5864e16935afdbb2f3a1a8637c` (login page) and `236c95f201bde3495afa682bf9e7f8946e6f2ccf` (styles).
 - Source implementation only; GitHub CI, browser/device visual checks and deployment are pending.
+
+
+## Voyager-inspired desktop redesign (2026-12-20)
+
+- Added `src/app/voyager-desktop.css` and loaded it after the existing application styles from `src/app/layout.tsx`.
+- Established a desktop-only visual layer at widths above 760px: forest-green / sage / white palette, rounded white navigation and content surfaces, softer form fields, refined cards and map overlays, and a Voyager-inspired photographic split authentication layout.
+- Applied shared styling to the existing dashboard, Explore, journey planner, saved/account/settings, reporting, SOS, and admin page class systems without replacing page logic or data integrations.
+- Responsive/mobile styling is intentionally left unchanged by the new theme; the current mobile breakpoints and component behaviour remain in place.
+- This is a first desktop visual foundation pass, not a completed page-by-page visual acceptance. Browser review, screenshot comparison, contrast checks, and route-by-route regression testing remain outstanding. No deployment was triggered and no PR was merged.
