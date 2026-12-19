@@ -3,6 +3,8 @@
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { useSyntheticData } from "@/components/synthetic-data-provider";
+import { createSimulatedReport } from "@/lib/synthetic/workspace";
 
 const categories = [
   ["harassment", "Harassment"],
@@ -22,7 +24,7 @@ const evidenceExtensions: Record<string, string> = {
 };
 const maxEvidenceBytes = 5 * 1024 * 1024;
 
-export default function ReportPage() {
+export default function ReportPage() {\n  const { enabled: syntheticEnabled } = useSyntheticData();
   const [userId, setUserId] = useState<string | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
   const [category, setCategory] = useState<string>("harassment");
@@ -138,7 +140,7 @@ export default function ReportPage() {
         <Link className="report-back" href="/">← Back to map</Link>
         <p className="report-eyebrow">COMMUNITY CONTRIBUTION</p>
         <h1 id="report-title">Submit an observation</h1>
-        <p className="report-intro">Share a time-stamped, location-based observation to help build a reviewed information base.</p>
+        <p className="report-intro">Share a time-stamped, location-based observation to help build a reviewed information base.</p>\n        {syntheticEnabled && <p className="report-notice" role="status">Illustrative mode is active. Submissions and evidence labels stay in this browser-only simulation and never enter real reports or storage.</p>}
 
         {authLoading ? (
           <p className="report-notice" role="status">Checking your account…</p>
