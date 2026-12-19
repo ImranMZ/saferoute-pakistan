@@ -68,7 +68,12 @@ export default function SavedPage() {
             const origin = typeof item.payload.originLabel === "string" ? item.payload.originLabel : "";
             const destination = typeof item.payload.destinationLabel === "string" ? item.payload.destinationLabel : "";
             const coordinates = Array.isArray(item.payload.coordinates) ? item.payload.coordinates : [];
-            const href = item.item_type === "route" ? "/routes" : typeof coordinates[0] === "number" && typeof coordinates[1] === "number" ? `/explore?lng=${coordinates[0]}&lat=${coordinates[1]}` : "/explore";
+            const originCoordinates = Array.isArray(item.payload.originCoordinates) ? item.payload.originCoordinates : [];
+            const destinationCoordinates = Array.isArray(item.payload.destinationCoordinates) ? item.payload.destinationCoordinates : [];
+            const mode = typeof item.payload.mode === "string" ? item.payload.mode : "driving";
+            const href = item.item_type === "route" && originCoordinates.length === 2 && destinationCoordinates.length === 2
+              ? `/routes?originLabel=${encodeURIComponent(origin)}&originLng=${originCoordinates[0]}&originLat=${originCoordinates[1]}&destinationLabel=${encodeURIComponent(destination)}&destinationLng=${destinationCoordinates[0]}&destinationLat=${destinationCoordinates[1]}&mode=${mode}`
+              : item.item_type === "route" ? "/routes" : typeof coordinates[0] === "number" && typeof coordinates[1] === "number" ? `/explore?lng=${coordinates[0]}&lat=${coordinates[1]}` : "/explore";
             return <article className="saved-card" key={item.id}>
               <div className="saved-card-icon">{item.item_type === "route" ? "↗" : "⌖"}</div>
               <div className="saved-card-content"><span className="section-kicker">{item.item_type === "route" ? "SAVED ROUTE" : "SAVED PLACE"}</span><h2>{item.title}</h2>{item.item_type === "route" && <p>{origin} → {destination}</p>}<time dateTime={item.created_at}>Saved {new Date(item.created_at).toLocaleDateString()}</time></div>
