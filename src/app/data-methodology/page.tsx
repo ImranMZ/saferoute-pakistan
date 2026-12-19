@@ -3,7 +3,7 @@ import "../methodology.css";
 
 const principles = [
   ["Not real incidents", "Every row is generated for software testing. No row describes a known or alleged real-world event."],
-  ["Not a crime map", "The fixture contains no real coordinates, verified neighbourhood claims, or locality risk rankings."],
+  ["Not a crime map", "The base fixture has no incident coordinates. A separate opt-in demo overlay uses generated points solely to demonstrate map controls; no pin represents a real incident or locality claim."],
   ["Never mixed with live data", "Synthetic records belong in development, QA, and clearly labelled demos only. They must not be imported into production incident tables."],
   ["Not for prediction", "Do not train, validate, or publish real-world crime predictions from this artificial dataset."],
 ];
@@ -53,7 +53,7 @@ export default function DataMethodologyPage() {
       <section className="methodology-section methodology-dark">
         <div className="methodology-section-heading"><span>02 / GENERATION APPROACH</span><h2>Controlled, reproducible test scenarios</h2></div>
         <p className="methodology-section-intro">The current fixture is generated deterministically from a fixed seed. Its dates are artificial test timestamps within the pilot window; its categories and distribution are chosen to exercise product flows, not to represent Lahore crime frequency.</p>
-        <div className="methodology-stats"><div><strong>48</strong><span>fictional test records</span></div><div><strong>6</strong><span>test categories</span></div><div><strong>0</strong><span>real coordinates</span></div><div><strong>0</strong><span>source articles</span></div></div>
+        <div className="methodology-stats"><div><strong>48</strong><span>fictional test records</span></div><div><strong>6</strong><span>test categories</span></div><div><strong>0</strong><span>real incident coordinates</span></div><div><strong>0</strong><span>source articles</span></div></div>
         <div className="methodology-category-list">{categories.map(([name, count]) => <div key={name}><span>{name}</span><strong>{count}</strong></div>)}</div>
         <p className="methodology-footnote">Category counts are fixture design choices only. They must never be interpreted as incident totals, prevalence, trends, or comparative risk.</p>
       </section>
@@ -72,10 +72,10 @@ export default function DataMethodologyPage() {
         <div className="methodology-section-heading"><span>04 / DATA BOUNDARY</span><h2>How we prevent accidental misuse</h2></div>
         <ul>
           <li>Each generated record carries <code>synthetic: true</code> and <code>evidence_tier: &quot;synthetic_test&quot;</code>.</li>
-          <li>Fictional zone labels are not actual neighbourhoods and no latitude/longitude is generated.</li>
-          <li>The fixture is stored as a version-controlled development asset, not inserted into Supabase production tables.</li>
+          <li>Fictional zone labels are not actual neighbourhoods. The base scenario records have null coordinates. A separate read-only demo map table contains generated coordinates inside the Lahore map viewport solely for the opt-in presentation overlay; every pin is labelled synthetic and does not identify an actual incident location.</li>
+          <li>The JSON fixture remains version controlled and is mirrored into dedicated read-only Supabase demo tables. It is never inserted into the live community-report table or moderation queue.</li>
           <li>Production incident feeds must explicitly exclude synthetic records; a missing source or verification record is not silently accepted.</li>
-          <li>Any demo using this fixture must display a persistent synthetic-data notice.</li>
+          <li>The home-map demo overlay is off by default. When enabled, a persistent banner, generated-point popup labels and synthetic-only counts remain visible; it cannot produce a real safety score.</li>
         </ul>
       </section>
 
