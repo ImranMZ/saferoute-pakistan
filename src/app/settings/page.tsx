@@ -29,7 +29,7 @@ export default function SettingsPage() {
           <div className="synthetic-setting-copy">
             <span className="synthetic-setting-eyebrow">DATA DISPLAY</span>
             <h2 id="synthetic-setting-title">Illustrative dataset mode</h2>
-            <p>When ON, the Punjab illustrative dataset appears across SafePath maps and relevant area views. When OFF, the site returns to the real-data view.</p>
+            <p>When ON, the Lahore and Punjab illustrative datasets appear across SafePath maps and relevant area views. When OFF, the site returns to the real-data view.</p>
             <p className="synthetic-setting-note">Illustrative records are never inserted into real community reports, personal report histories, evidence storage, or moderator queues. They do not create verified safety scores or predictions. A site-wide notice remains visible while this mode is ON.</p>
           </div>
           <div className="synthetic-setting-control">
