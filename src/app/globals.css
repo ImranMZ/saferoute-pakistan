@@ -177,33 +177,32 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .area-card h2 { overflow-wrap: anywhere; }
 
 
-/* Email/password account access */
-.auth-page { display: grid; place-items: center; min-height: 100vh; padding: 32px 20px; background: radial-gradient(ellipse at 50% 0%, #202b52 0%, #0a0f1f 62%); color: #eef1ff; }
-.auth-card { width: min(100%, 440px); padding: 36px; border: 1px solid rgb(255 255 255 / 11%); border-radius: 24px; background: rgb(17 24 51 / 92%); box-shadow: 0 24px 80px rgb(0 0 0 / 32%); }
-.auth-brand { display: inline-flex; align-items: center; gap: 11px; color: #eef1ff; text-decoration: none; font: 700 18px var(--sp-font-display); }
-.auth-brand small { display: block; margin-top: 2px; color: #9aa3c7; font: 600 9px var(--sp-font-ui); letter-spacing: .16em; }
-.auth-brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; background: #7c6cff; color: white; font: 700 20px var(--sp-font-display); }
-.auth-eyebrow { margin: 36px 0 9px; color: #a99fff; font-size: 10px; font-weight: 700; letter-spacing: .16em; }
-.auth-card h1 { margin: 0; font: 600 30px/1.2 var(--sp-font-display); }
-.auth-description { margin: 10px 0 24px; color: #9aa3c7; font-size: 14px; line-height: 1.6; }
-.auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 22px; padding: 4px; border-radius: 12px; background: #0a0f1f; }
-.auth-tabs button { padding: 10px; border: 0; border-radius: 9px; background: transparent; color: #9aa3c7; font: 600 13px var(--sp-font-ui); cursor: pointer; }
-.auth-tabs button.selected { background: #28335b; color: #fff; }
-.auth-form { display: grid; gap: 9px; }
-.auth-form label { margin-top: 8px; color: #d9def5; font-size: 12px; font-weight: 600; }
-.auth-form input { width: 100%; min-height: 46px; padding: 0 13px; border: 1px solid rgb(255 255 255 / 13%); border-radius: 11px; outline: none; background: #0d1430; color: #eef1ff; font: 400 14px var(--sp-font-ui); }
-.auth-form input:focus { border-color: #8e82ff; box-shadow: 0 0 0 3px rgb(124 108 255 / 16%); }
-.auth-submit { min-height: 48px; margin-top: 12px; border: 0; border-radius: 12px; background: #7c6cff; color: white; font: 700 14px var(--sp-font-ui); cursor: pointer; }
-.auth-submit:disabled { opacity: .65; cursor: wait; }
-.auth-feedback { margin: 6px 0 0; padding: 10px 12px; border-radius: 10px; font-size: 12px; line-height: 1.5; }
-.auth-feedback.error { background: rgb(226 57 156 / 12%); color: #ff9acb; }
-.auth-feedback.success { background: rgb(52 216 160 / 12%); color: #83e8c2; }
-.auth-privacy { margin: 20px 0 0; color: #9aa3c7; font-size: 11px; line-height: 1.5; text-align: center; }
-.auth-back { display: block; margin-top: 22px; color: #c1bbff; font-size: 12px; text-align: center; text-decoration: none; }
-.account-link { margin-left: auto; color: #c1bbff; font-size: 11px; text-decoration: none; white-space: nowrap; }
-.account-link:hover, .auth-back:hover { text-decoration: underline; }
-@media (max-width: 520px) { .auth-card { padding: 26px 22px; } }
-
+/* Shared account access structure. Visual treatment lives in the current theme layers. */
+.auth-page { display:grid; place-items:center; min-height:100vh; padding:32px 20px; color:var(--sp-text); background:var(--sp-bg); }
+.auth-card { width:min(100%,440px); padding:36px; border:1px solid var(--sp-hairline); border-radius:24px; background:var(--sp-bg-elevated); color:var(--sp-text); box-shadow:0 18px 50px rgb(20 45 39 / 8%); }
+.auth-brand { display:inline-flex; align-items:center; gap:11px; color:var(--sp-text); text-decoration:none; font:700 18px var(--sp-font-display); }
+.auth-brand small { display:block; margin-top:2px; color:var(--sp-text-muted); font:600 9px var(--sp-font-ui); letter-spacing:.16em; }
+.auth-brand-mark { display:grid; place-items:center; width:36px; height:36px; border-radius:12px; background:var(--sp-accent); color:#fff; font:700 20px var(--sp-font-display); }
+.auth-eyebrow { margin:36px 0 9px; color:var(--sp-accent); font-size:10px; font-weight:700; letter-spacing:.16em; }
+.auth-card h1 { margin:0; font:600 30px/1.2 var(--sp-font-display); }
+.auth-description { margin:10px 0 24px; color:var(--sp-text-muted); font-size:14px; line-height:1.6; }
+.auth-tabs { display:grid; grid-template-columns:1fr 1fr; gap:4px; margin-bottom:22px; padding:4px; border-radius:12px; background:var(--sp-surface); }
+.auth-tabs button { padding:10px; border:0; border-radius:9px; background:transparent; color:var(--sp-text-muted); font:600 13px var(--sp-font-ui); cursor:pointer; }
+.auth-tabs button.selected { background:var(--sp-bg-elevated); color:var(--sp-text); }
+.auth-form { display:grid; gap:9px; }
+.auth-form label { margin-top:8px; color:var(--sp-text); font-size:12px; font-weight:600; }
+.auth-form input { width:100%; min-height:46px; padding:0 13px; border:1px solid var(--sp-hairline); border-radius:11px; outline:none; background:var(--sp-bg-elevated); color:var(--sp-text); font:400 14px var(--sp-font-ui); }
+.auth-form input:focus { border-color:var(--sp-accent); box-shadow:0 0 0 3px color-mix(in srgb,var(--sp-accent) 16%,transparent); }
+.auth-submit { min-height:48px; margin-top:12px; border:0; border-radius:12px; background:var(--sp-accent); color:#fff; font:700 14px var(--sp-font-ui); cursor:pointer; }
+.auth-submit:disabled { opacity:.65; cursor:wait; }
+.auth-feedback { margin:6px 0 0; padding:10px 12px; border-radius:10px; font-size:12px; line-height:1.5; }
+.auth-feedback.error { background:var(--sp-danger-bg,#fbeaec); color:var(--sp-danger-text,#963642); }
+.auth-feedback.success { background:var(--sp-ok-bg,#e7f4eb); color:var(--sp-ok-text,#246b43); }
+.auth-privacy { margin:20px 0 0; color:var(--sp-text-muted); font-size:11px; line-height:1.5; text-align:center; }
+.auth-back { display:block; margin-top:22px; color:var(--sp-accent); font-size:12px; text-align:center; text-decoration:none; }
+.account-link { margin-left:auto; color:var(--sp-accent); font-size:11px; text-decoration:none; white-space:nowrap; }
+.account-link:hover,.auth-back:hover { text-decoration:underline; }
+@media(max-width:520px) { .auth-card { padding:26px 22px; } }
 
 /* Figma desktop map side-panel details — neutral until verified data exists */
 .clock-empty { padding: 13px 12px 12px; border: 1px solid var(--sp-hairline); border-radius: 16px; background: var(--sp-bg-elevated); }
