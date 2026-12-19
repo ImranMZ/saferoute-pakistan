@@ -775,3 +775,14 @@ A future publication implementation must use a separate derived/publication tabl
 - [ ] Confirm CI for the complete account + Explore updates (runs 50477823126, 50477833180, 50477876644, 50477884673).
 - [ ] Browser-test sign-in, sign-up/email confirmation, profile update, password update, sign-out, and owner data isolation with real test accounts.
 - [ ] Verify production deployments for these latest changes and complete browser-level smoke tests.
+
+
+## Production 6 — moderation database performance follow-up — 19 December 2026
+
+- [x] Consolidated owner and eligible-moderator SELECT policies on community reports and evidence into one policy per table. The moderator predicate still calls private.can_review_community_report, preserving recusal denial.
+- [x] Added indexes for nine moderation audit foreign-key columns flagged by the Supabase performance advisor.
+- [x] Applied migration to the connected Supabase project and verified the two tables now each have exactly one combined SELECT policy.
+- [x] Re-ran Supabase security advisor: no WARN/ERROR security findings; only three INFO-level deny-by-default notices remain on private audit tables.
+- [x] Re-ran performance advisor: the multiple-permissive-policies WARN is resolved. Newly added indexes are currently unused because the project has no meaningful moderation workload yet; this is expected until production data and traffic exist.
+- [ ] Verify the migration file and latest repository CI run.
+- [ ] Exercise owner/moderator/recused moderator read paths with real accounts before production moderation use.
