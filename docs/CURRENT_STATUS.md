@@ -193,7 +193,7 @@ The site-wide Illustrative dataset mode now has a browser-local workspace layer 
 - The settings declaration now describes the supported simulation workflows and links to the simulated moderation and notification screens.
 - All simulation workspace records remain in browser local storage, separate from genuine Supabase reports, saved items, profiles, trusted contacts, evidence storage and moderator audit tables. Switching the mode OFF causes the app to return to the normal real-data/account-backed paths; it does not copy or merge local simulation records into real data.
 - Synthetic report evidence remains metadata-only, not a file upload or full evidence-review artifact. SOS location sharing remains a user-initiated device geolocation/share-sheet action; it is not emergency dispatch, SMS or automatic contact notification.
-- CI runs 50535150132, 50535195836 and 50535331744 failed lint on intermediate syntax defects, which were subsequently repaired. A new CI run is active for the latest synthetic evidence implementation; verify its lint and production-build conclusion before calling this batch validated. Browser acceptance remains outstanding.
+- CI runs 50535150132, 50535195836 and 50535331744 failed lint on intermediate syntax defects, which were subsequently repaired. Run 50535417520 passed lint but failed the production build because TypeScript did not narrow the optional reporter ID after the synthetic-mode branch; an explicit real-mode guard was added in commit d3ce11fd01c67ab69d7f77e069ebadd7d1dab26d. Run 50535504228 is the follow-up CI run; verify its lint and production-build conclusion before calling this batch validated. Browser acceptance remains outstanding.
 
 ## Documentation index
 
