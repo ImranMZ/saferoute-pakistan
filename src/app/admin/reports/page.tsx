@@ -61,6 +61,7 @@ export default function ModerationQueuePage() {
   const [checklist, setChecklist] = useState<Checklist>(emptyChecklist);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [evidence, setEvidence] = useState<Evidence[]>([]);
+  const [evidenceLoadFailed, setEvidenceLoadFailed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
@@ -101,6 +102,8 @@ export default function ModerationQueuePage() {
     if (!selected || !allowed) { setReviews([]); setEvidence([]); return; }
     let active = true;
     setCanReviewSelected(false);
+    setEvidenceLoadFailed(false);
+    setMessage("");
     const supabase = createSupabaseBrowserClient();
     void (async () => {
       try {
@@ -110,6 +113,7 @@ export default function ModerationQueuePage() {
           setError("Could not verify permission for this report. Private evidence and review history remain hidden.");
           setReviews([]);
           setEvidence([]);
+          setEvidenceLoadFailed(false);
           return;
         }
         const permitted = Boolean(permission);
@@ -117,6 +121,7 @@ export default function ModerationQueuePage() {
         if (!permitted) {
           setReviews([]);
           setEvidence([]);
+          setEvidenceLoadFailed(false);
           setMessage("You are recused from this report or do not have permission to review it. Private evidence and review history are hidden.");
           return;
         }
@@ -127,8 +132,14 @@ export default function ModerationQueuePage() {
         if (!active) return;
         if (reviewResult.error) setError("Review history could not be loaded. Other report details remain available.");
         else setReviews((reviewResult.data ?? []) as Review[]);
-        if (evidenceResult.error) setError("Private evidence could not be loaded. Do not make a decision until evidence access is restored or its absence is confirmed.");
-        else setEvidence((evidenceResult.data ?? []) as Evidence[]);
+        if (evidenceResult.error) {
+          setEvidenceLoadFailed(true);
+          setError("Private evidence could not be loaded. Review decisions are disabled until evidence access is restored or its absence is confirmed.");
+          setEvidence([]);
+        } else {
+          setEvidenceLoadFailed(false);
+          setEvidence((evidenceResult.data ?? []) as Evidence[]);
+        }
         setNote(selected.review_note ?? "");
         setDecision(selected.status === "approved" || selected.status === "rejected" ? "under_review" : selected.status);
         setChecklist({ ...emptyChecklist, ...(selected.review_checklist ?? {}) });
@@ -137,6 +148,7 @@ export default function ModerationQueuePage() {
         setCanReviewSelected(false);
         setReviews([]);
         setEvidence([]);
+        setEvidenceLoadFailed(false);
         setError("Could not verify report permissions. Private evidence and review history remain hidden.");
       }
     })();
@@ -186,6 +198,10 @@ export default function ModerationQueuePage() {
   async function submitDecision(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!selected) return;
+    if (evidenceLoadFailed) {
+      setError("Review decision is unavailable until private evidence can be checked.");
+      return;
+    }
     setBusy(true); setError(""); setMessage("");
     try {
       const supabase = createSupabaseBrowserClient();
@@ -290,7 +306,7 @@ export default function ModerationQueuePage() {
                 <label htmlFor="review-note">Additional internal note <span>(optional, max 1,000 characters)</span></label>
                 <textarea id="review-note" rows={3} maxLength={1000} value={note} onChange={(event) => setNote(event.target.value)} placeholder="Record the reason for this decision. Avoid unnecessary personal information." />
                 {decision === "approved" && <p className="admin-note">Approval is time-limited to 30 days by default. It does not automatically publish a public safety indicator.</p>}
-                <button className="admin-button" type="submit" disabled={busy}>{busy ? "Saving…" : "Save review decision"}</button>
+                <button className="admin-button" type="submit" disabled={busy || evidenceLoadFailed}>{busy ? "Saving…" : evidenceLoadFailed ? "Evidence unavailable" : "Save review decision"}</button>
               </form>}
               <div className="admin-subsection"><h3>Review history</h3>{reviews.length ? reviews.map((review) => <div className="admin-history-item" key={review.id}><strong>{label(review.action)}</strong><small>{date(review.created_at)} · Reviewer {review.reviewer_id.slice(0, 8)}…</small>{review.note && <p>{review.note}</p>}{review.checklist?.rationale && <p><strong>Verification:</strong> {review.checklist.rationale}</p>}<small>Source: {label(review.checklist?.first_hand_basis ?? "unknown")} · Corroboration: {label(review.checklist?.corroboration ?? "none")}</small></div>) : <p>No review actions recorded yet.</p>}</div>
             </> : <div className="admin-empty detail-empty"><strong>Select a report</strong><p>Choose a report from the queue to inspect its details and review history.</p></div>}
