@@ -9,8 +9,8 @@ const controls = [
   { title: "Private evidence access", state: "Enforced", detail: "Evidence is delivered through an authorized server endpoint after a fresh permission check; access is recorded separately." },
   { title: "Moderation decision history", state: "Enforced", detail: "Status transitions create append-only review records with actor, action, timestamp and review note." },
   { title: "Escalation workflow", state: "Enforced", detail: "Escalation actions use server/database-side checks and require a reason. This does not create an emergency dispatch service." },
-  { title: "Role-specific permission matrix", state: "Not configured", detail: "There is no separate permission set for team administration, data review, auditing or platform settings." },
-  { title: "Two-person privileged role approval", state: "Migration pending", detail: "The Phase 8 request/decision workflow is implemented for moderator/admin grants and revocations. Apply the Phase 7 and Phase 8 migrations in order before it is available in this environment." },
+  { title: "Six-role capability matrix", state: "Migration pending", detail: "Phase 10 defines the six roles and private capability matrix. Apply the Phase 10 migration after Phases 7 and 8; workspace gates are being migrated to their named capabilities." },
+  { title: "Two-person privileged role approval", state: "Migration pending", detail: "The Phase 8 request/decision workflow is extended in Phase 10 to the six-role model. Super Admin changes require a separate existing Super Admin approver." },
   { title: "Retention and deletion policy", state: "Not configured", detail: "No admin-editable retention schedule or policy enforcement control has been established." },
   { title: "Platform configuration registry", state: "Not configured", detail: "Operational values are not managed through a governed admin settings store. Secrets and provider keys are intentionally not displayed here." },
 ];
@@ -19,7 +19,7 @@ export default async function AdminSettingsPage() {
   const supabase = await createSupabaseServerClient();
   const { data: auth, error: authError } = await supabase.auth.getUser();
   if (authError || !auth.user) redirect("/login");
-  const { data: access, error: accessError } = await supabase.rpc("has_moderator_access");
+  const { data: access, error: accessError } = await (supabase as any).rpc("has_permission", { p_permission: "settings.read" });
   if (accessError || !access) redirect("/admin");
 
   const enforced = controls.filter((item) => item.state === "Enforced").length;
