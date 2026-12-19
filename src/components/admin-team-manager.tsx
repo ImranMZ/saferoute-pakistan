@@ -3,10 +3,12 @@
 import { useCallback, useEffect, useState } from "react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
+type Role = "super_admin" | "admin" | "senior_moderator" | "moderator" | "data_reviewer" | "read_only_auditor";
+
 type RoleRequest = {
   request_id: string;
   target_user_id: string;
-  requested_role: "super_admin" | "admin" | "senior_moderator" | "moderator" | "data_reviewer" | "read_only_auditor";
+  requested_role: Role;
   operation: "grant" | "revoke";
   requested_by: string;
   reason: string;
@@ -17,7 +19,7 @@ type RoleRequest = {
   decided_at: string | null;
 };
 
-const emptyForm = { target: "", role: "moderator" as const, operation: "grant" as const, reason: "" };
+const emptyForm: { target: string; role: Role; operation: "grant" | "revoke"; reason: string } = { target: "", role: "moderator", operation: "grant", reason: "" };
 
 function explainError(error: unknown) {
   const message = error instanceof Error ? error.message : String((error as { message?: string })?.message ?? "The request could not be completed.");
@@ -114,7 +116,7 @@ export default function AdminTeamManager() {
               <p className="admin-note">Use the target account's Supabase Auth UUID. This tool does not search for or expose staff email addresses.</p>
               <label>Target Auth user ID<input required value={form.target} onChange={(event) => setForm({ ...form, target: event.target.value })} placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" /></label>
               <div className="admin-team-fields">
-                <label>Role<select value={form.role} onChange={(event) => setForm({ ...form, role: event.target.value as typeof form.role })}>
+                <label>Role<select value={form.role} onChange={(event) => setForm({ ...form, role: event.target.value as Role })}>
                   <option value="super_admin">Super Admin (super-admin approval required)</option>
                   <option value="admin">Admin</option><option value="senior_moderator">Senior Moderator</option>
                   <option value="moderator">Moderator</option><option value="data_reviewer">Data Reviewer</option>
