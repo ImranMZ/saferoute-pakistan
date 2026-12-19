@@ -7,14 +7,14 @@
 
 ## Executive status
 
-SafePath has a working application foundation and a protected Vercel production deployment. The project is **not yet approved for unrestricted public-safety launch**. Full authenticated browser acceptance, designated moderator authorization tests, provider behavior, Mapbox origin restrictions, accessibility and final release sign-off remain open.
+SafePath has a working application foundation and a protected Vercel production deployment. The project is **not yet approved for unrestricted public-safety launch**. Authenticated browser acceptance, real moderator authorization tests, provider behavior, server-side rate-limit configuration, Mapbox origin restrictions, accessibility and final release sign-off remain open.
 
 ## Completed implementation — do not rebuild
 
 ### Production 1 — foundation
 - Next.js 15 / React 19 / TypeScript application, GitHub repository, GitHub Actions CI and Vercel integration.
 - Supabase project provisioned and application clients/session handling integrated.
-- Public browser environment variables documented; no service-role key committed.
+- Public environment variables documented; no service-role key committed.
 - Deployment protection remains enabled.
 
 ### Production 2 — community reporting
@@ -25,7 +25,7 @@ SafePath has a working application foundation and a protected Vercel production 
 ### Production 3 — moderation and verification
 - Moderator roles, review checklists, evidence access controls, recusal/conflict handling, escalation and audit foundations implemented.
 - Private moderation audit tables use RLS with no client policies/direct client access (deny by default).
-- Real moderator identity has not been designated; role-based acceptance tests remain pending.
+- No designated real moderator identity is available; role-based acceptance tests remain pending.
 
 ### Production 4 — route planner
 - Place search and route planner integrated with the configured OpenStreetMap routing provider for car, foot and bike.
@@ -54,16 +54,21 @@ SafePath has a working application foundation and a protected Vercel production 
 - Government/police sources are excluded by project decision.
 - Do not fabricate source references, incidents, coverage, coordinates or crime statistics. No locality scores or prediction from synthetic data/news counts.
 
-### Production 7 — backend source and live-database audit (in progress)
-- Reviewed the implemented API routes for place search, route calculation and privileged moderator evidence access; reviewed report, my-reports, trusted-contact and moderation UI data flows.
-- Live Supabase inspection confirmed RLS is enabled on all inspected public/private application tables.
+### Production 7 — backend audit and hardening (partially complete)
+- Reviewed place-search, route-calculation and privileged moderator-evidence API routes, plus report, my-reports, trusted-contact and moderation UI data flows.
+- Live Supabase inspection confirmed RLS is enabled on inspected public/private application tables.
 - Confirmed report ownership checks, report-bound evidence upload policies, private evidence bucket (5 MB; JPEG/PNG/WebP/PDF), report-specific moderator access checks, recusal-aware evidence/review access, and owner-scoped trusted-contact/saved-item policies.
-- Confirmed moderation audit tables have no direct client policies and no client grants; this is intentional deny-by-default behavior.
-- Supabase security/performance/health checks returned no warning or critical findings. Three informational no-policy findings relate to private audit tables and are intentional. Unused-index notices are informational.
-- **Security fix applied and verified:** `public.saved_items` had excess authenticated privileges (`TRUNCATE`, `REFERENCES`, `TRIGGER`) in its live ACL. Revoked all table privileges from `anon` and `authenticated`, then re-granted only `SELECT`, `INSERT`, `UPDATE`, and `DELETE` to authenticated. Re-query confirmed the three excess privileges are now false. Matching migration: `supabase/migrations/20261219152641_restrict_saved_items_table_privileges.sql`. GitHub commit: `9477b189eaa35a368582ce2590a31a73a0f1dbdc`.
-- **Migration-history mismatch found:** live Supabase migration versions for `create_private_saved_places_and_routes` and `optimize_moderation_rls_and_foreign_key_indexes` are `20261219104004` and `20261219104652`, while the repository filenames use `20261219110000` and `20261219115000`. Names correspond, but version identifiers differ. Reconcile before any future migration push; do not blindly reapply these migrations.
-- Place-search and route throttles are in-memory/per-instance only. They are best-effort controls, not a durable distributed rate limit. Provider behavior and abuse limits have not been live-tested.
-- No real user or moderator permission tests have been performed. Live application tables currently contain no user/report/contact records. Do not create fake moderator identities or test data in production.
+- Confirmed moderation audit tables have no direct client policies and no client grants; intentional deny-by-default behavior.
+- Supabase security/performance/health checks returned no warning or critical findings. Informational no-policy notices relate to private audit tables and are intentional.
+- **Saved-items privilege fix:** removed excessive authenticated `TRUNCATE`, `REFERENCES`, and `TRIGGER` privileges; only `SELECT`, `INSERT`, `UPDATE`, and `DELETE` remain. Live ACL verified. Migration: `20261219152641_restrict_saved_items_table_privileges.sql`; commit `9477b189eaa35a368582ce2590a31a73a0f1dbdc`.
+- **Migration history reconciled:** renamed the two repository migration files to match the already-applied live ledger versions, preserving SQL contents. Current names: `20261219104004_create_private_saved_places_and_routes.sql` and `20261219104652_optimize_moderation_rls_and_foreign_key_indexes.sql`. Commit: `536682b5f055f0be415e02a553a65c10fbebb212`. No DDL was re-run for those migrations.
+- **Durable rate limiting added to Supabase:** private `api_rate_limits` table with RLS enabled, atomic window counter function, and execution restricted to `service_role`. Anonymous/authenticated roles cannot read the table or execute the function. Live SQL self-test confirmed the first two requests pass and the third is denied; ACL checks passed.
+- Rate-limit migrations: `20261219153300_add_durable_api_rate_limits.sql`, `20261219153314_fix_durable_api_rate_limit_returning.sql`, `20261219153414_enable_rls_on_api_rate_limits.sql`.
+- Server-side rate-limit helper uses an HMAC of the client key and service-role RPC. Place search uses a 30/minute per-IP limit plus a global 1/second Nominatim limit; route API uses 8/minute per-IP. Database errors fail closed with HTTP 503. If `SUPABASE_SERVICE_ROLE_KEY` is absent, the code retains the old conservative per-instance fallback.
+- `SUPABASE_SERVICE_ROLE_KEY` is documented as a server-only deployment variable in README and `.env.example`; it must never be prefixed `NEXT_PUBLIC_` or committed. Deployment environment configuration has not been verified, so distributed limiting is not yet confirmed active in production.
+- API source already maps provider timeout to 504, malformed place responses and upstream errors to 502, upstream rate limiting to 429/502 as appropriate. These are source-reviewed only; live provider timeout, malformed-response and 429/5xx acceptance has not been run.
+- **Real-account tests not possible yet:** live Supabase currently has zero Auth users. No real reporter, trusted-contact owner or designated moderator exists to run authenticated ownership/recusal tests. No test identities were fabricated or created.
+- GitHub Actions CI for latest code commit `a259cf2fb9e98d2f0de17832b1ed98d2b721e10c` was still in progress at the last check. Do not treat it as passed until the run reports success.
 
 ### Documentation added/updated
 - `docs/PRODUCTION_6_CLOSEOUT.md` — Production 6 implementation and real-data acceptance boundary.
@@ -91,14 +96,16 @@ SafePath has a working application foundation and a protected Vercel production 
 ### Production 7 backend acceptance
 - [x] Source-level review of current API routes, key UI data flows, live schema relationships, RLS policies, table grants and evidence bucket configuration.
 - [x] Remove and verify excess `saved_items` table privileges; migration recorded in GitHub.
-- [ ] Reconcile the two migration filename/version mismatches before any future migration push.
+- [x] Reconcile migration filenames with the live Supabase migration ledger.
+- [x] Add and live-test the database-backed atomic rate-limit function, table RLS and service-role-only execution.
+- [x] Integrate distributed rate-limit checks into place-search and route APIs, with a conservative fallback when the server-only key is absent.
+- [ ] Configure and verify `SUPABASE_SERVICE_ROLE_KEY` in the production server environment; verify the distributed limiter is active after deployment.
 - [ ] Test report submission, evidence upload/download privacy and ownership with authorized real user accounts.
 - [ ] Test moderator, ordinary-user and recused-moderator permissions with an authorized real moderator account.
 - [ ] Test trusted-contact ownership and CRUD with real signed-in accounts.
-- [ ] Test provider timeout, malformed response, upstream 429/5xx and actual rate-limit behavior.
-- [ ] Replace or supplement per-instance in-memory provider throttles if production abuse protection is required.
+- [ ] Run provider timeout, malformed response, upstream 429/5xx and live rate-limit tests.
+- [ ] Confirm the latest GitHub Actions CI run succeeds.
 - [ ] Complete authenticated browser acceptance; no such tests have been claimed as complete.
-- [ ] Supabase currently has no deployed Edge Functions; add none unless a concrete server-side requirement is established.
 
 ### Production 8 release acceptance
 - [ ] Route-by-route desktop and mobile end-to-end tests.
@@ -111,18 +118,21 @@ SafePath has a working application foundation and a protected Vercel production 
 ## Current blockers and operating constraints
 
 - Connected browser acceptance has been blocked by Vercel Deployment Protection. Keep protection enabled; do not bypass it or request credentials/cookies.
+- Live Supabase has zero Auth users; real ownership/moderator tests require legitimate authorized accounts.
 - Previous Browser Use source research attempt failed with `insufficient_credits`; no publisher websites were inspected.
 - Vercel Hobby deployment/API quota is constrained. Use GitHub source review and CI first; batch changes and deploy only at meaningful release checkpoints.
-- Never invent a moderator account or claim unperformed browser tests.
+- Never invent a moderator account or claim unperformed browser/provider tests.
 - No-data means unknown, not safe. SafePath is not emergency dispatch and does not guarantee safe routes.
 
 ## Efficient execution order
 
-1. Reconcile migration version filenames against the live Supabase migration ledger without rerunning already-applied DDL.
-2. Continue Production 7 source-level review and close only verified backend gaps; use GitHub CI and read-only database checks.
-3. Complete Production 5/7/8 acceptance when authorized browser access and real test identities are available.
-4. Continue real-data source audit only when an accessible, permitted research route is available.
-5. Batch final documentation and code changes; deploy once at a deliberate release checkpoint.
+1. Confirm latest GitHub CI result.
+2. Configure server-only Supabase service-role key in deployment settings, then verify distributed rate limiting in the deployed API without exposing the secret.
+3. Run authenticated report/evidence/contact/role acceptance with legitimate accounts, including a designated moderator and a recused moderator.
+4. Test upstream provider timeout, malformed response and rate-limit behavior.
+5. Complete Production 5/8 acceptance and final release review.
+6. Continue real-data source audit only when an accessible, permitted research route is available.
+7. Update this file at each handoff; deploy only at deliberate release checkpoints.
 
 ## Documentation index
 
