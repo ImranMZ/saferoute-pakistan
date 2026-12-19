@@ -66,7 +66,7 @@ export default function DemoPage() {
     <main className="demo-page">
       <header className="demo-nav">
         <Link href="/" className="demo-brand"><span>S</span> SafePath</Link>
-        <nav aria-label="Demo navigation"><Link href="/">Map workspace</Link><Link href="/explore">Explore</Link><Link href="/data-methodology">Methodology</Link></nav>
+        <nav aria-label="Demo navigation"><Link href="/">Map workspace</Link><Link href="/explore">Explore</Link><Link href="/punjab-demo">Punjab dataset</Link><Link href="/data-methodology">Methodology</Link></nav>
       </header>
       <section className="demo-hero">
         <div className="demo-warning"><span aria-hidden="true">ⓘ</span> DEMONSTRATION ONLY · 100% SYNTHETIC DATA</div>
