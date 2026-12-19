@@ -77,7 +77,8 @@ export default function AccountPage() {
         <Link className="rail-item" href="/routes" aria-label="Routes" title="Routes">↗</Link>
         <Link className="rail-item" href="/explore" aria-label="Explore" title="Explore">◎</Link>
         <Link className="rail-item" href="/saved" aria-label="Saved" title="Saved">☆</Link>
-        <Link className="rail-item" href="/my-reports" aria-label="My reports" title="My reports">▤</Link>\n        <Link className="rail-item" href="/settings" aria-label="Settings" title="Settings">⚙</Link>
+        <Link className="rail-item" href="/my-reports" aria-label="My reports" title="My reports">▤</Link>
+        <Link className="rail-item" href="/settings" aria-label="Settings" title="Settings">⚙</Link>
         <div className="rail-spacer" /><Link className="rail-sos" href="/sos" aria-label="SOS">SOS</Link>
       </nav>
       <section className="saved-panel account-panel">
