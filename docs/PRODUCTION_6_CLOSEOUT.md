@@ -13,7 +13,8 @@
 - Published the public transparency page at `/data-methodology`, linked from the main navigation.
 - Generated a deterministic 48-record Lahore-context test fixture using seed `6202619`.
 - Added a reproducible generator and CI validator. The validator checks record count, unique IDs, category allocation, synthetic/test-only flags, fictional locality labels, null sources and coordinates, verification status, disclaimers, and the pilot date window.
-- Kept the fixture in the version-controlled source tree. It is not imported into Supabase and is not connected to a public real-incident feed.
+- Kept the JSON fixture in the version-controlled source tree and mirrored its 48 scenarios into a dedicated read-only Supabase demo table, separate from community reports and moderation.
+- Added a separate read-only Supabase demo-map-points table with 48 generated Lahore-viewport coordinates. The home map uses these only after the user explicitly enables the synthetic demo overlay; each marker is labelled generated/demo-only. They are not real incident locations.
 - Added explicit statements that missing data means unknown, not safe, and that the fixture must not be used for real-world risk scoring or prediction.
 
 ## Validation evidence
