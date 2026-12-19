@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import AccountStatus from "@/components/account-status";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { useSyntheticData } from "@/components/synthetic-data-provider";
 
 type TrustedContact = {
   id: string;
@@ -13,6 +14,7 @@ type TrustedContact = {
 };
 
 export default function SosPage() {
+  const { enabled: syntheticEnabled } = useSyntheticData();
   const [contacts, setContacts] = useState<TrustedContact[]>([]);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -31,6 +33,10 @@ export default function SosPage() {
     setLoading(true);
     setError("");
     try {
+      if (syntheticEnabled) {
+        const stored = JSON.parse(window.localStorage.getItem("safepath.synthetic-contacts.v1") || "[]") as TrustedContact[];
+        setContacts(stored); setError(""); return;
+      }
       const supabase = createSupabaseBrowserClient();
       const { data: { user }, error: authError } = await supabase.auth.getUser();
       if (authError) throw authError;
@@ -50,7 +56,7 @@ export default function SosPage() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [syntheticEnabled]);
 
   useEffect(() => { void loadContacts(); }, [loadContacts]);
 
@@ -64,6 +70,15 @@ export default function SosPage() {
     }
     setSaving(true);
     try {
+      if (syntheticEnabled) {
+        const current = JSON.parse(window.localStorage.getItem("safepath.synthetic-contacts.v1") || "[]") as TrustedContact[];
+        const item: TrustedContact = { id: editingId || crypto.randomUUID(), name: name.trim(), phone: phone.trim(), relationship: relationship.trim() || null };
+        const next = editingId ? current.map(contact => contact.id === editingId ? item : contact) : [...current, item];
+        window.localStorage.setItem("safepath.synthetic-contacts.v1", JSON.stringify(next));
+        setContacts(next); setName(""); setPhone(""); setRelationship(""); setConsent(false); setEditingId(null);
+        setMessage(editingId ? "Illustrative contact updated locally." : "Illustrative contact saved in this browser only.");
+        return;
+      }
       const supabase = createSupabaseBrowserClient();
       const { data: { user }, error: authError } = await supabase.auth.getUser();
       if (authError) throw authError;
@@ -116,6 +131,11 @@ export default function SosPage() {
     setMessage("");
     setRemovingId(id);
     try {
+      if (syntheticEnabled) {
+        const next = contacts.filter(contact => contact.id !== id);
+        window.localStorage.setItem("safepath.synthetic-contacts.v1", JSON.stringify(next));
+        setContacts(next); if (editingId === id) cancelEdit(); setMessage("Illustrative contact removed from this browser."); return;
+      }
       const { error: deleteError } = await createSupabaseBrowserClient()
         .from("trusted_contacts")
         .delete()
@@ -184,7 +204,7 @@ export default function SosPage() {
           <div className="sos-alert-mark" aria-hidden="true">!</div>
           <div>
             <h2 id="sos-share-title">Share my current location</h2>
-            <p>SafePath will ask your browser for your location, then open your device’s share sheet. You choose who receives it.</p>
+            <p>SafePath asks your browser for your location, then opens your device’s share sheet. You choose who receives it; no automatic emergency dispatch or SMS is sent.</p>
             <button className="sos-primary" type="button" onClick={shareLocation} disabled={sharing}>
               {sharing ? "Getting your location…" : "Get current location"}
             </button>
@@ -198,7 +218,7 @@ export default function SosPage() {
             <span aria-live="polite">{contacts.length} saved</span>
           </div>
           {loading ? <p className="sos-muted" role="status">Loading your contacts…</p> : contacts.length === 0 ? (
-            <div className="sos-empty"><strong>No trusted contacts yet</strong><p>Add someone you trust. Only your signed-in account can view or manage this list.</p></div>
+            <div className="sos-empty"><strong>No trusted contacts yet</strong><p>Add someone you trust. {syntheticEnabled ? "This illustrative contact list is stored only in this browser." : "Only your signed-in account can view or manage this list."}</p></div>
           ) : (
             <div className="sos-contact-list">
               {contacts.map((contact) => (
