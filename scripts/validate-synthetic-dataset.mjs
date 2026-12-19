@@ -23,7 +23,7 @@ for (const record of dataset.records) {
   if (record.city_label !== "Lahore (test context only)") failures.push(`Record ${record.id} has unexpected city context.`);
   if (record.verification_status !== "not_applicable_synthetic") failures.push(`Record ${record.id} has invalid verification status.`);
   if (!record.disclaimer?.includes("NOT A REAL INCIDENT")) failures.push(`Record ${record.id} is missing its disclaimer.`);
-  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(record.incident_date) || record.incident_date < "2024-12-19" || record.incident_date > "2026-12-19") failures.push(`Record ${record.id} falls outside the pilot window.`);
+  if (typeof record.incident_date !== "string" || record.incident_date.length !== 10 || record.incident_date[4] !== "-" || record.incident_date[7] !== "-" || record.incident_date < "2024-12-19" || record.incident_date > "2026-12-19") failures.push(`Record ${record.id} falls outside the pilot window.`);
   actualCounts[record.category] = (actualCounts[record.category] ?? 0) + 1;
 }
 for (const [category, count] of Object.entries(expectedCounts)) {
