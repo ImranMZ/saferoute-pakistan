@@ -1,6 +1,12 @@
 # SafePath Implementation Plan
 
-> Working rule: the existing Figma file **SafeRoute Pakistan — Frontend Design** is the source of truth for the product UI. Preserve existing screens; add or adjust only targeted frames needed by implementation.
+> **Status source:** See [CURRENT_STATUS.md](CURRENT_STATUS.md) first. It is the canonical, up-to-date record of completed work, outstanding acceptance gates and current blockers. This implementation plan contains historical execution notes; older status statements below may be superseded by the canonical status file.
+>
+> **Working rule:** the existing Figma file **SafeRoute Pakistan — Frontend Design** is the source of truth for the product UI. Preserve existing screens; add or adjust only targeted frames needed by implementation.
+
+## Historical roadmap snapshot
+
+The roadmap and execution notes below are retained as project history. For current completion status and next actions, use [the canonical status file](CURRENT_STATUS.md).
 
 ## Current production roadmap — updated 19 December 2026
 
