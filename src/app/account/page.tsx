@@ -69,7 +69,7 @@ export default function AccountPage() {
       </aside>
       <section className="saved-panel account-panel">
         <header className="saved-header"><span className="section-kicker">ACCOUNT</span><h1>Profile & settings</h1><p>Manage the profile details attached to your SafePath sign-in.</p></header>
-        {loading ? <p className="saved-empty">Loading account…</p> : error && !email ? <div className="saved-empty"><strong>Sign in required</strong><p>{error}</p><Link href="/login">Sign in</Link></div> : (
+        {loading ? <p className="saved-empty" role="status">Loading account…</p> : error && !email ? <div className="saved-empty"><strong>Sign in required</strong><p>{error}</p><Link href="/login">Sign in</Link></div> : (
           <form className="account-form" onSubmit={saveProfile}>
             <label htmlFor="account-email">Email address</label>
             <input id="account-email" type="email" value={email} readOnly />
