@@ -144,7 +144,7 @@ export default function ReportPage() {\n  const { enabled: syntheticEnabled } = 
 
         {authLoading ? (
           <p className="report-notice" role="status">Checking your account…</p>
-        ) : !userId ? (
+        ) : !userId && !syntheticEnabled ? (
           <div className="report-notice">
             <p>Sign in with your email and password to submit a report.</p>
             <Link className="report-submit" href="/login">Sign in</Link>
