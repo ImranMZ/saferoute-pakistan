@@ -20,7 +20,7 @@ type MapCanvasProps = {
   mapLabel?: string;
 };
 
-export default function MapCanvas({ onLocationSelect, selectedPoint, mapStyle = "light", demoPoints = [], initialCenter = DEFAULT_MAP_CENTER, initialZoom = 11, mapLabel = "Interactive map of Lahore" }: MapCanvasProps) {
+export default function MapCanvas({ onLocationSelect, selectedPoint, mapStyle = "light", initialCenter = DEFAULT_MAP_CENTER, initialZoom = 11, mapLabel = "Interactive map of Lahore" }: MapCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<mapboxgl.Map | null>(null);
   const markerRef = useRef<mapboxgl.Marker | null>(null);
@@ -28,7 +28,7 @@ export default function MapCanvas({ onLocationSelect, selectedPoint, mapStyle = 
   const currentStyleRef = useRef<"light" | "satellite">(mapStyle);
   const initialMapStyleRef = useRef<"light" | "satellite">(mapStyle);
   const { enabled: syntheticEnabled, mapPoints: sharedSyntheticPoints } = useSyntheticData();
-  const activeDemoPoints = demoPoints.length > 0 ? demoPoints : sharedSyntheticPoints;
+  const activeDemoPoints = sharedSyntheticPoints;
   const visibleSyntheticPoints = syntheticEnabled ? activeDemoPoints : [];
   const [mapError, setMapError] = useState("");
   const [mapLoaded, setMapLoaded] = useState(false);
@@ -93,7 +93,7 @@ export default function MapCanvas({ onLocationSelect, selectedPoint, mapStyle = 
         background: "#c47b32", boxShadow: "0 2px 8px rgb(0 0 0 / 35%)", cursor: "pointer",
       });
       const popup = new mapboxgl.Popup({ offset: 22, closeButton: true, maxWidth: "260px" })
-        .setText(`${category} · ${point.zone} · ${point.timeWindow} · ${point.incidentDate}. ${point.scenario} Illustrative dataset record; not a verified real-world incident or location.`);
+        .setText(`Illustrative ${category} report · ${point.zone} · ${point.timeWindow} · ${point.incidentDate}. Generated example only; not a verified incident or actual incident location.`);
       return new mapboxgl.Marker({ element, anchor: "center" })
         .setLngLat(point.coordinates)
         .setPopup(popup)
