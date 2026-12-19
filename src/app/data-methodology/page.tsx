@@ -30,6 +30,7 @@ export default function DataMethodologyPage() {
         <nav aria-label="Page navigation">
           <Link href="/">Map</Link>
           <Link href="/explore">Explore</Link>
+          <Link href="/demo">Interactive demo</Link>
           <Link href="/data-methodology" aria-current="page">Data methodology</Link>
         </nav>
       </header>
