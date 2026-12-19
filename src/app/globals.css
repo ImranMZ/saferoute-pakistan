@@ -923,7 +923,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 760px) {
   .map-topbar { top: 12px; left: 12px; right: 12px; flex-wrap: wrap; gap: 8px; }
   .map-actions { flex-wrap: wrap; gap: 8px; padding: 9px 11px; }
-  .map-legend { right: 12px; bottom: 12px; min-width: 170px; max-width: min(230px, calc(100% - 24px)); }
+  .map-legend { right: 12px; bottom: 132px; min-width: 170px; max-width: min(230px, calc(100% - 24px)); }
   .time-card { left: 12px; bottom: 12px; max-width: calc(100% - 24px); }
   .demo-map-banner { top: 92px; left: 12px; max-width: calc(100% - 24px); }
   .demo-map-error { top: 92px; right: 12px; max-width: calc(100% - 24px); }
