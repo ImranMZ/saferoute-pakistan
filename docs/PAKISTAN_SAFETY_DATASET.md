@@ -192,3 +192,14 @@ Synthetic records may be generated now to test schemas, map rendering, filters, 
 3. In parallel, perform independent research review using accessible papers and manually inspected articles; log every source and evidence limitation.
 4. Once real observations are sufficient, assess whether locality-level descriptive statistics are defensible.
 5. Only later consider a validated model; no crime prediction feature is in scope for the initial pilot.
+
+
+## Synthetic fixture execution — 2026-12-19
+
+- Added public transparency page: `/data-methodology`, linked from the main map navigation.
+- Added reproducible deterministic generator: `scripts/generate-synthetic-dataset.mjs`.
+- Generated 48 Lahore-context QA records at `src/data/synthetic-lahore-fixture.json`.
+- All records are marked `synthetic: true`, `evidence_tier: synthetic_test`, and `publication_status: test_only`; source and coordinates are null and locality labels are fictional DEMO-ZONE values.
+- Fixture is a version-controlled development asset only. It has not been imported into Supabase or connected to the public incident feed.
+- The category allocation and date distribution are artificial test-design choices, not observed counts, prevalence, locality claims, or a crime model.
+- Build/CI verification is pending; no real-world incident collection or source verification is implied by this fixture.
