@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { useSyntheticData } from "@/components/synthetic-data-provider";
-import { readSyntheticWorkspace, updateSimulatedReport, type SimulatedReport, type SyntheticAuditEntry } from "@/lib/synthetic/workspace";
+import { markSimulatedEvidenceReviewed, readSyntheticWorkspace, updateSimulatedReport, type SimulatedReport, type SyntheticAuditEntry } from "@/lib/synthetic/workspace";
 
 const statuses: SimulatedReport["status"][] = ["under_review", "needs_information", "approved", "rejected"];
 
@@ -100,7 +100,7 @@ export default function SimulationModerationPage() {
                 <p>{current.description}</p>
                 <p>Category: {current.category.replaceAll("_", " ")} · Submitted {new Date(current.created_at).toLocaleString()}</p>
                 <p>Location: {current.latitude.toFixed(5)}, {current.longitude.toFixed(5)}</p>
-                <p>Evidence label: {current.evidence_name ?? "No attachment"}. No file is uploaded or stored.</p>
+                <p>Evidence label: {current.evidence_name ?? "No attachment"}. {current.evidence_type ? `${current.evidence_type} · ${Math.round((current.evidence_size ?? 0) / 1024)} KB` : ""} No file content is uploaded or stored.</p>{current.evidence_name && <p>Attachment metadata review: {current.evidence_reviewed ? "Marked reviewed" : "Not reviewed"} <button type="button" className="admin-button secondary" disabled={current.evidence_reviewed} onClick={() => { markSimulatedEvidenceReviewed(current.id); refresh(); }}>Mark attachment label reviewed</button></p>}
                 <form className="admin-review-form" onSubmit={saveReview}>
                   <label htmlFor="simulation-decision">Review outcome</label>
                   <select id="simulation-decision" value={status} onChange={(event) => setStatus(event.target.value as SimulatedReport["status"])}>
