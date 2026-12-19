@@ -977,3 +977,6 @@ A future publication implementation must use a separate derived/publication tabl
 
 - Follow-up Figma alignment: Admin Overview KPI labels now match Pending, Under review, Needs information and Review due; Moderation Queue now shows all seven implemented status filters (All waiting, Review due, Pending, Under review, Needs info, Approved, Rejected), with chip sizing corrected to avoid clipping.
 - CI follow-up: all latest accessibility/light-theme changes and semantic navigation landmark changes passed GitHub Actions. Successful runs include 50487522818, 50487518734, 50487515024, 50487510914, 50487507601, 50487503487, 50487499439, 50487495402, 50487491795, 50487597472, 50487591643, 50487586468, 50487581674, 50487576327, 50487570154 and 50487633813.
+
+- Archived (hidden, not deleted) 25 legacy Figma frames containing synthetic incident feeds, fabricated area scores, sample locations, or unimplemented review flows. The 12 current desktop/admin frames remain visible as the canonical design set; the archived frames are retained for reversible design history only.
+- Final source-level status refinements: the Account sign-in-required state is announced as an alert, and the SOS trusted-contact count announces updates politely.
