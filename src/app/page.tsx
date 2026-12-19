@@ -196,7 +196,7 @@ export default function Home() {
         <div className="map-topbar">
           <div className="map-context">
             <span className="live-dot" />
-            <span>{selectedPoint ? "Selected point · {city}, Pakistan" : "Lahore, Pakistan"}</span>
+            <span>{selectedPoint ? `Selected point · ${city}, Pakistan` : `${city}, Pakistan`}</span>
           </div>
           <div className="map-actions">
             <button type="button" className="map-action" aria-pressed={mapStyle === "light"} onClick={() => setMapStyle("light")}>Light map</button>
