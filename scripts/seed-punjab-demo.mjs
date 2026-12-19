@@ -8,7 +8,9 @@ if (!url || !serviceKey) throw new Error("Set NEXT_PUBLIC_SUPABASE_URL and serve
 const dataset = JSON.parse(await readFile(resolve(process.cwd(), "src/data/synthetic-punjab-fixture.json"), "utf8"));
 if (dataset.synthetic !== true || dataset.evidence_tier !== "synthetic_test" || dataset.records.length !== 144) throw new Error("Refusing to seed an invalid Punjab synthetic fixture.");
 const scenarios = dataset.records.map((record) => {
-  if (record.synthetic !== true || record.publication_status !== "test_only" || record.source_reference !== null || record.confidence !== null || record.disclaimer !== "SYNTHETIC PUNJAB DEMONSTRATION — NOT A REAL INCIDENT" || !record.demo_map_point?.disclaimer?.includes("NOT A REAL INCIDENT LOCATION")) throw new Error("Unsafe record refused: " + record.id);
+  if (record.synthetic !== true || record.evidence_tier !== "synthetic_test" || record.publication_status !== "test_only" || record.source_reference !== null || record.confidence !== null || record.verification_status !== "not_applicable_synthetic" || record.disclaimer !== "SYNTHETIC PUNJAB DEMONSTRATION — NOT A REAL INCIDENT" || !/^SYN-PB-[A-Z]{3}-[0-9]{3}$/.test(record.id) || !/^DEMO-AREA-[0-9]{2}$/.test(record.locality_label)) throw new Error("Unsafe record refused: " + record.id);
+  const point = record.demo_map_point;
+  if (!point || point.latitude < 27 || point.latitude > 34.5 || point.longitude < 69 || point.longitude > 76 || !["morning", "day", "evening", "night"].includes(point.time_window) || point.disclaimer !== "SYNTHETIC PUNJAB MAP POINT — NOT A REAL INCIDENT LOCATION") throw new Error("Unsafe map point refused: " + record.id);
   const { demo_map_point, ...row } = record;
   return row;
 });
