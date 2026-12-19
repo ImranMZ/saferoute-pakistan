@@ -9,12 +9,12 @@ const principles = [
 ];
 
 const categories = [
-  ["Theft", "12"],
-  ["Harassment", "10"],
-  ["Assault", "8"],
-  ["Robbery", "6"],
-  ["Road safety", "6"],
-  ["Property damage", "6"],
+  ["Theft", "24"],
+  ["Harassment", "24"],
+  ["Assault", "24"],
+  ["Robbery", "24"],
+  ["Road safety", "24"],
+  ["Property damage", "24"],
 ];
 
 export const metadata = {
@@ -53,8 +53,8 @@ export default function DataMethodologyPage() {
 
       <section className="methodology-section methodology-dark">
         <div className="methodology-section-heading"><span>02 / GENERATION APPROACH</span><h2>Controlled, reproducible test scenarios</h2></div>
-        <p className="methodology-section-intro">The current fixture is generated deterministically from a fixed seed. Its dates are artificial test timestamps within the pilot window; its categories and distribution are chosen to exercise product flows, not to represent Lahore crime frequency.</p>
-        <div className="methodology-stats"><div><strong>48</strong><span>fictional test records</span></div><div><strong>6</strong><span>test categories</span></div><div><strong>0</strong><span>real incident coordinates</span></div><div><strong>0</strong><span>source articles</span></div></div>
+        <p className="methodology-section-intro">The Punjab fixture is generated deterministically from a fixed seed across 12 city/district contexts. Its dates and map points are artificial; its even category distribution is chosen to exercise product flows, not to represent incident frequency anywhere in Punjab.</p>
+        <div className="methodology-stats"><div><strong>144</strong><span>fictional Punjab test records</span></div><div><strong>12</strong><span>city / district contexts</span></div><div><strong>144</strong><span>generated demo coordinates</span></div><div><strong>0</strong><span>source articles</span></div></div>
         <div className="methodology-category-list">{categories.map(([name, count]) => <div key={name}><span>{name}</span><strong>{count}</strong></div>)}</div>
         <p className="methodology-footnote">Category counts are fixture design choices only. They must never be interpreted as incident totals, prevalence, trends, or comparative risk.</p>
       </section>
@@ -73,7 +73,7 @@ export default function DataMethodologyPage() {
         <div className="methodology-section-heading"><span>04 / DATA BOUNDARY</span><h2>How we prevent accidental misuse</h2></div>
         <ul>
           <li>Each generated record carries <code>synthetic: true</code> and <code>evidence_tier: &quot;synthetic_test&quot;</code>.</li>
-          <li>Fictional zone labels are not actual neighbourhoods. The base scenario records have null coordinates. A separate read-only demo map table contains generated coordinates inside the Lahore map viewport solely for the opt-in presentation overlay; every pin is labelled synthetic and does not identify an actual incident location.</li>
+          <li>Fictional zone labels are not actual neighbourhoods. The base scenario records have null coordinates. Separate read-only Lahore and Punjab demo map tables contain generated presentation coordinates; every pin is labelled synthetic and does not identify an actual incident location.</li>
           <li>The JSON fixture remains version controlled and is mirrored into dedicated read-only Supabase demo tables. It is never inserted into the live community-report table or moderation queue.</li>
           <li>Production incident feeds must explicitly exclude synthetic records; a missing source or verification record is not silently accepted.</li>
           <li>The home-map demo overlay is off by default. When enabled, a persistent banner, generated-point popup labels and synthetic-only counts remain visible; it cannot produce a real safety score.</li>
