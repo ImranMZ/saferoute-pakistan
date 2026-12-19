@@ -280,3 +280,5 @@ The site-wide Illustrative dataset mode now has a browser-local workspace layer 
 
 - Follow-up desktop refinement added explicit page composition for the map dashboard, onboarding wizard, report/notification surfaces, SOS and moderator workspace, plus wider desktop grid sizing. Commit: `aef7c1c597cf6bedb46cad1ae656cbcd1786e4ab`.
 - Corrected desktop wizard styling selectors to match the actual `.start-wizard-card.is-selected` component markup; no onboarding behaviour changed.
+
+- Desktop visual QA checkpoint: GitHub Actions completed successfully for the latest theme/status commits (`5e9dfd9`, `a828f25`) and preceding Voyager desktop commits. The latest available Vercel preview lookup is stale at `8c233c8`; no preview deployment was found for current commit `a828f25862bd16e6fdcf4132166e2cf2b9732a4f`. Browser-based 1440×900 rendering review could not be performed because Browser Use returned an insufficient-credits error. Actual visual acceptance remains pending; CI success does not prove rendered layout correctness.
