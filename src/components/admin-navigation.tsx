@@ -7,6 +7,8 @@ import { useState } from "react";
 const items = [
   { href: "/admin", label: "Overview", symbol: "▦", exact: true },
   { href: "/admin/reports", label: "Moderation", symbol: "▤" },
+  { href: "/admin/verification", label: "Verification", symbol: "✓" },
+  { href: "/admin/team", label: "Team & permissions", symbol: "♙" },
   { href: "/admin/scoring", label: "Data & methodology", symbol: "◈" },
   { href: "/admin/audit", label: "Audit logs", symbol: "≡" },
 ];
