@@ -1015,3 +1015,19 @@ A future publication implementation must use a separate derived/publication tabl
 - [ ] Final Production 5 sign-off remains open until the runtime and authorization checks above are completed.
 
 **Current release status:** latest source is deployed and CI is green; browser QA, Mapbox origin validation and moderator-role testing remain outstanding. Production 5 is not yet complete. Production 6 dataset design remains deferred.
+
+
+## Production 6 — Pakistan Safety Dataset kickoff (19 December 2026)
+
+- [x] Started Production 6 after the Production 5 deployment-freshness blocker was resolved; Production 5's authenticated browser QA, Mapbox-origin validation, and moderator-role checks remain open and are tracked separately.
+- [x] Inspected the live Supabase schema read-only: existing tables cover community reports/moderation, profiles, saved items and trusted contacts; no dedicated safety dataset tables currently exist.
+- [x] Confirmed community reports are private user-submitted observations and must not be merged with official/historical dataset records.
+- [x] Added `docs/PAKISTAN_SAFETY_DATASET.md` defining the source registry, incident-vs-aggregate separation, provenance, coverage, private staging, publication gates, category proposal, privacy rules, and Lahore pilot exit criteria.
+- [x] Reviewed current Supabase guidance and changelog. New public tables require deliberate grants; grants and RLS are separate controls. Keep staging and import audit records private, grant only necessary public SELECT, and never expose service-role credentials. Official references: https://supabase.com/docs/guides/api/securing-your-api ; https://supabase.com/docs/guides/database/postgres/row-level-security ; https://supabase.com/docs/guides/deployment/database-migrations ; https://supabase.com/changelog/45329-breaking-change-tables-not-exposed-to-data-and-graphql-api-automatically
+- [ ] Complete source-by-source verification for Punjab Police, Lahore Police, Punjab Bureau of Statistics, Pakistan Bureau of Statistics, Punjab open-data/catalogue resources, and credible institutional sources. Record exact documents, availability, formats, terms, time span, and geography; discovery targets are not yet approved sources.
+- [ ] Finalize the data contract and normalized taxonomy against actual source fields.
+- [ ] Create versioned schema only after source/data-contract review; include private candidate staging, separate aggregate statistics, public published-only read paths, RLS/grants, and tests.
+- [ ] Run a reproducible Lahore pilot import only from an accepted source; no synthetic or placeholder incidents.
+- [ ] Produce a coverage/quality report and approve any city expansion only after review.
+
+**Production 6 status:** architecture and governance documented; source audit in progress. No dataset tables or incident records have been created, imported, or published. Lahore is the proposed pilot, not a claim that a usable Lahore incident-level source has already been found.
