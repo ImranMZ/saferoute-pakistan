@@ -382,3 +382,14 @@ The site-wide Illustrative dataset mode now has a browser-local workspace layer 
 - Applied the desktop Voyager treatment: white elevated navigation surface, warm green/sage accents, restrained borders and sticky placement. Existing page content, report queries, review actions, audit reads and the `has_moderator_access` checks were retained.
 - This phase does not add new roles, permissions, admin routes, database tables or RLS policies. The existing database role model still consists of `moderator` and `admin`; the broader hierarchical role design remains a later, separately gated backend phase. Navigation visibility is not an authorization boundary.
 - Source changes committed on `fix/design-fixes`. No tests, lint, build, CI or browser checks were run, per the user's instruction. Rendered layout and runtime behavior remain unverified. No merge or deployment was performed.
+
+
+### SafePath Admin Console — Phase 2 moderation workspace (2026-12-20)
+
+- Enhanced the existing moderation queue with searchable report content/category/reference/coordinates, configurable priority/oldest/newest sorting, and compact live queue summaries for pending, serious open, escalated and review-due reports.
+- Improved report cards with separate submitted/observed timestamps, clearer status/serious/escalation labels and a visible report reference in the detail panel.
+- Refined desktop and mobile queue/detail styling, including a bounded scrolling queue, responsive summary metrics, clearer review form hierarchy and search/filter controls.
+- Added an explicit in-context safety boundary: moderator approval is a human review decision, not independent incident verification and not an automatic public safety publication.
+- Preserved the existing human review checklist and decision flow, report-level permission check, conflict declaration/recusal, escalation RPCs, restricted evidence access and review history. No assignment workflow was added because the current inspected report model does not expose an established assignment field or service; assignment/reassignment remains deferred pending a backend design and authorization path.
+- No new role, permission, table, RLS policy or automated decision was introduced. Existing report access remains gated by `has_moderator_access` and `can_review_community_report`.
+- Source changes committed on `fix/design-fixes`. No tests, lint, build, CI or browser checks were run, per the user's instruction. Runtime and rendered layout remain unverified. No merge or deployment was performed.
