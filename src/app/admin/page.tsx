@@ -68,7 +68,7 @@ export default function AdminOverviewPage() {
 
   useEffect(() => { void load(); }, [load]);
 
-  if (loading || allowed === null) return <main className="admin-shell"><p className="admin-state">Checking moderator access…</p></main>;
+  if (loading || allowed === null) return <main className="admin-shell"><p className="admin-state" role="status">Checking moderator access…</p></main>;
   if (!allowed) return (
     <main className="admin-shell">
       <section className="admin-denied">
