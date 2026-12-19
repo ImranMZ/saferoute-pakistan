@@ -34,7 +34,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "A valid latitude and longitude are required." }, { status: 400 });
   }
 
-  const query = `[out:json][timeout:20];(node(around:${radius},${lat},${lon})[amenity~"^(hospital|clinic|police|pharmacy|fire_station)$"];way(around:${radius},${lat},${lon})[amenity~"^(hospital|clinic|police|pharmacy|fire_station)$"];relation(around:${radius},${lat},${lon})[amenity~"^(hospital|clinic|police|pharmacy|fire_station)$"];node(around:${radius},${lat},${lon})[emergency~"^(ambulance_station|rescue_station)$"];way(around:${radius},${lat},${lon})[emergency~"^(ambulance_station|rescue_station)$"];relation(around:${radius},${lat},${lon})[emergency~"^(ambulance_station|rescue_station)$"];);out center tags;`;
+  const query = `[out:json][timeout:20];(node(around:${radius},${lat},${lon})[amenity~"^(hospital|clinic|police|pharmacy|fire_station)$"];way(around:${radius},${lat},${lon})[amenity~"^(hospital|clinic|police|pharmacy|fire_station)$"];relation(around:${radius},${lat},${lon})[amenity~"^(hospital|clinic|police|pharmacy|fire_station)$"];node(around:${radius},${lat},${lon})[healthcare~"^(hospital|clinic|pharmacy)$"];way(around:${radius},${lat},${lon})[healthcare~"^(hospital|clinic|pharmacy)$"];relation(around:${radius},${lat},${lon})[healthcare~"^(hospital|clinic|pharmacy)$"];node(around:${radius},${lat},${lon})[emergency~"^(ambulance_station|rescue_station)$"];way(around:${radius},${lat},${lon})[emergency~"^(ambulance_station|rescue_station)$"];relation(around:${radius},${lat},${lon})[emergency~"^(ambulance_station|rescue_station)$"];);out center tags;`;
 
   let lastError = "Emergency facility data is temporarily unavailable.";
   for (const endpoint of OVERPASS_ENDPOINTS) {
