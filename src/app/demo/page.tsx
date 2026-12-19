@@ -6,6 +6,9 @@ import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { useSyntheticData } from "@/components/synthetic-data-provider";
 import "./demo.css";
 
+function categoryLabel(value: string) { return value.replaceAll("_", " ").replace(/\\b\\w/g, (letter) => letter.toUpperCase()); }
+function categorySummary(value: string, city: string) { return `An illustrative community report concerning ${categoryLabel(value).toLowerCase()} in ${city}. This generated example does not describe a real incident.`; }
+
 type DemoRecord = {
   id: string; synthetic: boolean; evidence_tier: string; publication_status: string;
   incident_date: string; city_label: string; locality_label: string; category: string;
@@ -103,7 +106,7 @@ export default function DemoPage() {
       </section>
 
       <section className="demo-content demo-zone-section">
-        <div className="demo-section-heading"><div><p className="demo-eyebrow">SYNTHETIC AREA SUMMARY</p><h2>Fictional zone overview</h2></div><span className="demo-count">Schematic · not geographic</span></div>
+        <div className="demo-section-heading"><div><p className="demo-eyebrow">AREA SUMMARY</p><h2>Area summaries</h2></div><span className="demo-count">Schematic · not geographic</span></div>
         <p className="demo-zone-note">These labelled tiles are abstract dataset groupings, not real neighbourhoods, boundaries, map coordinates or safety rankings.</p>
         <div className="demo-zone-grid">
           {zoneStats.map(([zone, stats]) => <article className="demo-zone-card" key={zone}>
@@ -115,20 +118,20 @@ export default function DemoPage() {
       </section>
 
       <section className="demo-content">
-        <div className="demo-section-heading"><div><p className="demo-eyebrow">LIVE SUPABASE DATA</p><h2>Browse fictional reports</h2></div><span className="demo-count">{loading ? "Loading…" : `${visibleRecords.length} of ${records.length} shown`}</span></div>
+        <div className="demo-section-heading"><div><p className="demo-eyebrow">COMMUNITY OBSERVATIONS</p><h2>Browse community observations</h2></div><span className="demo-count">{loading ? "Loading…" : `${visibleRecords.length} of ${records.length} shown`}</span></div>
         {error && <div className="demo-no-results" role="alert"><strong>Demo data could not be loaded</strong><p>{error}</p><button type="button" onClick={() => void loadRecords()}>Retry database connection</button></div>}
         {!error && <>
           <div className="demo-controls">
-            <label>Search demo records<input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search category, scenario, or demo zone" /></label>
+            <label>Search community observations<input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search category, description, or city" /></label>
             <label>Category<select value={category} onChange={(event) => setCategory(event.target.value)}>{categories.map((value) => <option key={value} value={value}>{value === "all" ? "All categories" : value.replaceAll("_", " ")}</option>)}</select></label>
           </div>
           <div className="demo-category-grid">{Object.entries(counts).map(([name, count]) => <button key={name} type="button" className={category === name ? "demo-category active" : "demo-category"} onClick={() => setCategory(category === name ? "all" : name)}><span>{name.replaceAll("_", " ")}</span><strong>{count}</strong></button>)}</div>
           <div className="demo-record-grid">
             {loading ? <div className="demo-no-results" role="status">Loading synthetic records from Supabase…</div> : visibleRecords.map((record) => <article className="demo-record" key={record.id}>
-              <div className="demo-record-top"><span className="demo-record-id">{record.id}</span><span className="demo-synthetic-tag">SYNTHETIC</span></div>
-              <h3>{record.category.replaceAll("_", " ")}</h3><p>{record.scenario}</p>
-              <div className="demo-record-meta"><span>{record.locality_label}</span><span>Fictional date · {record.incident_date}</span></div>
-              <div className="demo-record-disclaimer">{record.disclaimer}</div>
+              <div className="demo-record-top"><span className="demo-record-id">Community observation</span><span className="demo-synthetic-tag">Illustrative example</span></div>
+              <h3>{categoryLabel(record.category)} concern</h3><p>{categorySummary(record.category, record.city_label)}</p>
+              <div className="demo-record-meta"><span>{record.city_label}</span><span>Example date · {record.incident_date}</span></div>
+              <div className="demo-record-disclaimer">Illustrative dataset · Not a verified real-world incident</div>
             </article>)}
             {!loading && visibleRecords.length === 0 && <div className="demo-no-results"><strong>{records.length ? "No matching demo records" : "No demo records found"}</strong><p>{records.length ? "Try another search term or select a different category." : "The synthetic dataset has not been seeded into Supabase yet."}</p><button type="button" onClick={() => { setCategory("all"); setQuery(""); }}>Clear filters</button></div>}
           </div>
