@@ -853,3 +853,18 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media(max-width:1100px){.explore-workspace,.route-workspace{grid-template-columns:64px minmax(300px,34vw) minmax(0,1fr)}.explore-panel,.route-panel{padding:20px 17px}}
 @media(max-width:760px){.explore-workspace,.route-workspace{grid-template-columns:1fr}.explore-panel,.route-panel{padding:18px 16px}.saved-panel{padding:25px 18px}.sos-content{padding-top:32px}}
 @media(max-width:640px){.saved-panel{padding:22px 14px}.saved-header h1{font-size:29px}.account-form{padding:17px}.sos-alert-card{padding:17px}.sos-contacts-section,.sos-add-form{padding:16px}}
+
+
+/* Audit log desktop refinement: quiet governance surfaces and readable event hierarchy. */
+.admin-audit-notice { border-color:#e6d5b2; background:#fff8ec; color:#73520f; }
+.admin-audit-panel { border-color:var(--sp-hairline); border-radius:16px; background:#fff; box-shadow:0 10px 28px rgb(24 59 53 / 4%); }
+.admin-audit-toolbar { grid-template-columns:minmax(260px,1fr) 220px; gap:14px; }
+.admin-audit-search input,.admin-audit-filter select { min-height:44px; border-radius:10px; background:#fbfdfc; }
+.admin-audit-entry { padding:19px 5px; }
+.admin-audit-entry-head { align-items:flex-start; }
+.admin-audit-meta { gap:24px; }
+.admin-audit-details summary { padding:9px 0; }
+.admin-audit-details dl>div { padding:11px 12px; border-radius:10px; background:#fbfdfc; }
+.admin-audit-footer { line-height:1.5; }
+.admin-audit-empty,.admin-audit-list-empty { border:1px dashed var(--sp-hairline); border-radius:13px; background:#fbfdfc; }
+@media(max-width:760px){.admin-audit-toolbar{grid-template-columns:1fr}.admin-audit-details dl{grid-template-columns:1fr}.admin-audit-footer{flex-direction:column}}
