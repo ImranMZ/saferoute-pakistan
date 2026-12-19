@@ -33,10 +33,20 @@ export type SimulatedNotification = {
   read: boolean;
 };
 
+export type SyntheticAuditEntry = {
+  id: string;
+  report_id: string;
+  action: string;
+  note: string | null;
+  created_at: string;
+  reviewer_label: string;
+};
+
 export type SyntheticWorkspace = {
   reports: SimulatedReport[];
   savedItems: SimulatedSavedItem[];
   notifications: SimulatedNotification[];
+  audit: SyntheticAuditEntry[];
 };
 
 const emptyWorkspace = (): SyntheticWorkspace => ({ reports: [], savedItems: [], notifications: [], audit: [] });
@@ -50,7 +60,8 @@ export function readSyntheticWorkspace(): SyntheticWorkspace {
     return {
       reports: Array.isArray(value.reports) ? value.reports : [],
       savedItems: Array.isArray(value.savedItems) ? value.savedItems : [],
-      notifications: Array.isArray(value.notifications) ? value.notifications : [],\n      audit: Array.isArray(value.audit) ? value.audit : [],
+      notifications: Array.isArray(value.notifications) ? value.notifications : [],
+      audit: Array.isArray(value.audit) ? value.audit : [],
     };
   } catch {
     return emptyWorkspace();
@@ -65,21 +76,9 @@ export function writeSyntheticWorkspace(workspace: SyntheticWorkspace): void {
 
 export function createSimulatedReport(input: Omit<SimulatedReport, "id" | "created_at" | "status" | "review_note">): SimulatedReport {
   const workspace = readSyntheticWorkspace();
-  const report: SimulatedReport = {
-    ...input,
-    id: crypto.randomUUID(),
-    created_at: new Date().toISOString(),
-    status: "pending",
-    review_note: null,
-  };
+  const report: SimulatedReport = { ...input, id: crypto.randomUUID(), created_at: new Date().toISOString(), status: "pending", review_note: null };
   workspace.reports.unshift(report);
-  workspace.notifications.unshift({
-    id: crypto.randomUUID(),
-    title: "Observation submitted",
-    message: "Your illustrative observation is in the simulated review queue.",
-    created_at: report.created_at,
-    read: false,
-  });
+  workspace.notifications.unshift({ id: crypto.randomUUID(), title: "Observation submitted", message: "Your illustrative observation is in the simulated review queue.", created_at: report.created_at, read: false });
   writeSyntheticWorkspace(workspace);
   return report;
 }
@@ -98,19 +97,21 @@ export function updateSimulatedReport(id: string, status: SimulatedReport["statu
   if (!report) throw new Error("The simulated report could not be found.");
   report.status = status;
   report.review_note = review_note;
-  workspace.notifications.unshift({
-    id: crypto.randomUUID(),
-    title: "Review status updated",
-    message: `Your illustrative observation is now marked “${status.replaceAll("_", " ")}”.`,
-    created_at: new Date().toISOString(),
-    read: false,
-  });
+  const created_at = new Date().toISOString();
+  workspace.audit.unshift({ id: crypto.randomUUID(), report_id: id, action: status, note: review_note, created_at, reviewer_label: "Illustrative moderator (simulation)" });
+  workspace.notifications.unshift({ id: crypto.randomUUID(), title: "Review status updated", message: `Your illustrative observation is now marked “${status.replaceAll("_", " ")}”.`, created_at, read: false });
   writeSyntheticWorkspace(workspace);
 }
 
 export function removeSimulatedSavedItem(id: string): void {
   const workspace = readSyntheticWorkspace();
   workspace.savedItems = workspace.savedItems.filter((item) => item.id !== id);
+  writeSyntheticWorkspace(workspace);
+}
+
+export function markSyntheticNotificationRead(id: string): void {
+  const workspace = readSyntheticWorkspace();
+  workspace.notifications = workspace.notifications.map((item) => item.id === id ? { ...item, read: true } : item);
   writeSyntheticWorkspace(workspace);
 }
 
