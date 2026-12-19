@@ -28,7 +28,9 @@ Run each route at desktop (1440×900) and mobile (390×844), then repeat at 200%
 | SOS | Trusted-contact list, explicit location-sharing consent, revoke/stop flow | Location denied/unavailable, no contacts, permission/session error |
 | Login / account | Keyboard form completion, validation, sign-in/out and session expiry | Invalid credentials, network failure, expired session |
 | My Reports / Saved | Owner-scoped list/detail and empty states | Signed-out state, no records, read/delete failure |
-| Admin / moderation | Authorized role access, review workflow and audit visibility | Ordinary-user denial, recusal denial, no pending reports |\n| Lahore / Punjab demo | Supabase data load, visible synthetic disclaimers, map markers, city/category filters and search | Empty dataset, Supabase read failure, missing/invalid synthetic labels, map token failure |\n| Global synthetic-data setting | Default OFF, toggle ON/OFF, preference persists across reloads/tabs, all demo routes/overlays hidden when OFF, regular app flows remain available | Storage unavailable, stale open tabs, route entered directly while disabled |
+| Admin / moderation | Authorized role access, review workflow and audit visibility | Ordinary-user denial, recusal denial, no pending reports |
+| Lahore / Punjab demo | Supabase data load, visible synthetic disclaimers, map markers, city/category filters and search | Empty dataset, Supabase read failure, missing/invalid synthetic labels, map token failure |
+| Global synthetic-data setting | Default OFF, toggle ON/OFF, preference persists across reloads/tabs, all demo routes/overlays hidden when OFF, regular app flows remain available | Storage unavailable, stale open tabs, route entered directly while disabled |
 
 ## Accessibility acceptance
 
