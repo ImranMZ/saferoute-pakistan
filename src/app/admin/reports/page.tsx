@@ -229,7 +229,7 @@ export default function ModerationQueuePage() {
         <Link href="/" className="admin-brand"><span className="admin-brand-mark">S</span><span><strong>SafeRoute</strong><small>Admin console</small></span></Link>
         <nav aria-label="Admin navigation">
           <Link href="/admin" className="admin-nav-item">▦ <span>Overview</span></Link>
-          <span className="admin-nav-item active">▤ <span>Moderation queue</span></span>
+          <span className="admin-nav-item active" aria-current="page">▤ <span>Moderation queue</span></span>
           <Link href="/admin/scoring" className="admin-nav-item">◈ <span>Scoring Lab</span></Link>
           <Link href="/admin/audit" className="admin-nav-item">≡ <span>Audit log</span></Link>
           <Link href="/" className="admin-nav-item">⌂ <span>Map workspace</span></Link>
