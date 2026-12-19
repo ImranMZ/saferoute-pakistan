@@ -80,8 +80,8 @@ export default function NearbyFacilitiesPage() {
         </article>)}</div>
       )}
       {error && facilities.length > 0 && <p className="nearby-inline-error" role="status">{error}</p>}
-      <footer className="nearby-footer"><span>Source: OpenStreetMap contributors</span><span>{retrievedAt ? `Retrieved ${new Date(retrievedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}` : "Not yet refreshed"}</span></footer>
+      <footer className="nearby-footer"><span>© OpenStreetMap contributors</span><span>{retrievedAt ? `Retrieved ${new Date(retrievedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}` : "Not yet refreshed"}</span></footer>
     </section>
-    <section className="nearby-map-panel"><div className="nearby-map-heading"><strong>{selected ? selected.name : "Facility map"}</strong><span>{selected ? formatDistance(selected.distanceMeters) + " away" : "Select a facility to inspect"}</span></div><EmergencyFacilitiesMap center={center} facilities={facilities} selectedId={selectedId} onSelect={selectFacility} /></section>
+    <section className="nearby-map-panel"><div className="nearby-map-heading"><strong>{selected ? selected.name : "Facility map"}</strong><span>{selected ? formatDistance(selected.distanceMeters) + " away" : "Select a facility to inspect"}</span></div><EmergencyFacilitiesMap center={center} facilities={filtered} selectedId={selectedId} onSelect={selectFacility} /></section>
   </main>;
 }
