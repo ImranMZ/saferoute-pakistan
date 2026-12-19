@@ -131,7 +131,8 @@ export default function RoutesPage() {
         <div className="rail-divider" />
         <Link className="rail-item" href="/" aria-label="Map" title="Map">⌖</Link>
         <Link className="rail-item active" href="/routes" aria-label="Routes" title="Routes">↗</Link>
-        <button className="rail-item" aria-label="Saved places" title="Saved places" disabled>☆</button>
+        <Link className="rail-item" href="/explore" aria-label="Explore" title="Explore">◎</Link>
+        <Link className="rail-item" href="/my-reports" aria-label="My reports" title="My reports">▤</Link>
         <div className="rail-spacer" />
         <Link className="rail-sos" href="/sos" aria-label="SOS">SOS</Link>
         <button className="rail-item" aria-label="More" title="More" disabled>···</button>
