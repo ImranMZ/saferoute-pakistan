@@ -8,7 +8,7 @@ import { markSimulatedEvidenceReviewed, readSyntheticWorkspace, updateSimulatedR
 const statuses: SimulatedReport["status"][] = ["under_review", "needs_information", "approved", "rejected"];
 
 export default function SimulationModerationPage() {
-  const { enabled } = useSyntheticData();
+  const { enabled, records: datasetRecords, dataLoading } = useSyntheticData();
   const [reports, setReports] = useState<SimulatedReport[]>([]);
   const [audit, setAudit] = useState<SyntheticAuditEntry[]>([]);
   const [selected, setSelected] = useState("");
