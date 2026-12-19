@@ -292,3 +292,9 @@ The site-wide Illustrative dataset mode now has a browser-local workspace layer 
 - Kept the synthetic dataset inspection routes, fixtures, migrations and seed/validation scripts because they are still used by the Synthetic Mode/data-transparency workflow. No database migrations, API handlers, auth flows, or user data paths were deleted.
 - Did not delete files solely because their names contain “demo” or “synthetic”; those files still support the explicit Synthetic Mode feature. Unused-code and dependency removal would require reference/build analysis, which was intentionally not claimed here.
 - Testing skipped at the user's direction. No merge or deployment performed.
+
+
+## Authentication hero and onboarding interaction follow-up — 2026-12-20
+- Replaced the desktop authentication panel's suppressed route-art treatment with an animated hero: slow landscape drift, animated route trace, breathing location orbits, floating pins and pulsing location indicators. The existing reduced-motion preference disables these effects. The animation is CSS-based and does not depend on autoplay video or third-party streaming.
+- The onboarding source already contained a 280ms selection-feedback timer for role and city cards and automatic navigation for the destination cards. This source-level presence is not proof of runtime behaviour; no browser acceptance test was run, in line with the user's instruction to skip testing. The wizard's automatic progression therefore remains **unverified**, not marked complete.
+- No test, merge or deployment was performed.
