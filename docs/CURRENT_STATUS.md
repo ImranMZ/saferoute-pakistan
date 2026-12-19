@@ -109,12 +109,13 @@ SafePath has a working application foundation and a protected Vercel production 
 - [ ] Confirm GitHub Actions run for `25c83343b68ff7d38a485c8ba5ee01db3354c974` succeeds after the generated RPC type fix.
 - [ ] Complete authenticated browser acceptance; no such tests have been claimed as complete.
 
-### Production 8 release acceptance (in progress)
+### Production 8 implementation and release acceptance (implementation in progress; acceptance deferred)
 - [x] Create a route-by-route desktop/mobile, accessibility, failure-state, security, performance and release-decision acceptance matrix in `docs/PRODUCTION_8_RELEASE_ACCEPTANCE.md`.
 - [x] Add consistent keyboard `:focus-visible` outlines, forced-colors treatment and a global skip-to-main-content link with targets on all primary routes.
 - [x] Add accessible map regions plus polite loading/setup and alert error announcements in map and route-map components.
 - [x] Add `scripts/validate-accessibility-basics.mjs` and run it in CI to guard source-level focus, skip-link, reduced-motion, forced-colors and map announcement semantics.
 - [x] Source-review responsive CSS breakpoints across home/map, Explore, Routes, Saved, SOS and Admin layouts.
+- [x] Added a working Light / Satellite basemap selector to the main map workspace; both styles remain geographic basemaps and do not imply safety data. Commits: `0cdfc111134f85d9feafd57a6ace0a1ff353991a`, `19411194c8129f0a7aa7050d78b9d872bccadf66`, `04bf567e8440422069b15afb387fd726108c8d19`. CI for these new commits is pending.
 - [ ] Route-by-route desktop and mobile end-to-end tests at 1440×900, 390×844 and 320 CSS-pixel reflow.
 - [ ] Manual keyboard, focus visibility/clipping, screen-reader, 200% zoom/reflow, touch-target and reduced-motion verification.
 - [ ] Loading, empty, error and upstream-provider failure states.
