@@ -652,7 +652,7 @@ A future publication implementation must use a separate derived/publication tabl
 
 - Added a desktop-first `/routes` workspace with start/destination search, swap, and driving/walking/cycling modes.
 - Place search uses explicit-submit OpenStreetMap Nominatim queries restricted to Pakistan; selected places are required before route calculation.
-- Added a server-side `/api/routes` endpoint that validates coordinates and travel mode, then requests real alternative directions from the Mapbox Directions API.
+- Added a server-side `/api/routes` endpoint that validates Pakistan-bounded coordinates and travel mode, then requests real alternative directions from OpenStreetMap community OSRM endpoints (driving, walking and cycling). Mapbox is used for map display only.
 - Added a Mapbox route map that draws returned route geometry and lets users switch the highlighted option.
 - Route cards show only provider-returned travel duration and distance. No safety score, risk band, crime data, or fabricated route ranking is shown.
 - Route requests are not stored in Supabase. Precise origin/destination coordinates are sent to Mapbox only when the user explicitly requests route calculation.
@@ -660,8 +660,8 @@ A future publication implementation must use a separate derived/publication tabl
 - Aligned the implementation's desktop grid to the Figma 72px rail + 400px panel proportions.
 
 ### Verification still required
-- [ ] Confirm the configured Mapbox public token has Directions API permission; the current account token was previously noted as lacking geocoding scope, but Directions permission has not yet been confirmed.
-- [ ] Verify real route requests for driving, walking, and cycling in production.
+- [x] Removed the Mapbox Directions dependency; a Directions-scoped Mapbox token is no longer required. Mapbox is used only for map rendering.
+- [ ] Verify live route requests for driving, walking, and cycling from the deployed app; the community routing provider has no SLA and may apply fair-use limits.
 - [ ] Browser-test place search, route selection, map drawing, swap, and error states.
 - [ ] Compare the route workspace with the existing Figma visual language and decide whether to add a dedicated desktop route-planner frame.
 - [ ] Re-run GitHub lint and production build; inspect the Vercel deployment.
@@ -692,7 +692,7 @@ A future publication implementation must use a separate derived/publication tabl
 ### Explicit closeout blockers
 1. Live-test the three private moderation RPC workflows after RLS enablement using an authorized moderator account.
 2. Create/sign in the trusted moderator account and assign its moderator role, then run the real moderator and non-moderator tests.
-3. Provide/enable a Mapbox Directions-capable public token for the deployed SafePath domain, or approve a different production routing provider.
+3. Verify the deployed OpenStreetMap community routing provider responses and its fair-use behavior; no paid Mapbox Directions token is required.
 
 
 ## Production 3 security follow-up — private audit-table RLS — 18 December 2026
