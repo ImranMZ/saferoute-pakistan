@@ -124,29 +124,6 @@ export default function StartWizardPage() {
 
   return (
     <main className="start-page" id="main-content">
-      <style>{`
-        @keyframes start-step-enter { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: translateX(0); } }
-        .start-wizard-progress { height: 5px; overflow: hidden; border-radius: 99px; background: var(--sp-surface); margin: 0 0 30px; }
-        .start-wizard-progress > span { display:block; height:100%; border-radius:inherit; background:var(--sp-accent); transition:width 240ms ease; }
-        .start-wizard-stage { animation:start-step-enter 260ms ease both; }
-        .start-wizard-back { display:inline-flex; align-items:center; gap:8px; min-height:42px; margin:0 0 18px; padding:8px 12px; border:1px solid var(--sp-hairline); border-radius:10px; background:transparent; color:var(--sp-text); font:600 12px var(--sp-font-ui); cursor:pointer; }
-        .start-wizard-back:focus-visible,.start-wizard-card:focus-visible { outline:3px solid var(--sp-accent); outline-offset:3px; }
-        .start-wizard-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; }
-        .start-wizard-card { position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:9px; min-height:158px; padding:19px; border:1px solid var(--sp-hairline); border-radius:17px; background:var(--sp-bg-elevated); color:var(--sp-text); text-align:left; cursor:pointer; transition:border-color 180ms ease,background 180ms ease,transform 180ms ease,box-shadow 180ms ease; }
-        .start-wizard-card:hover { border-color:var(--sp-accent); transform:translateY(-2px); }
-        .start-wizard-card.is-selected { border:2px solid var(--sp-accent); padding:18px; background:color-mix(in srgb,var(--sp-accent) 8%,var(--sp-bg-elevated)); box-shadow:0 0 0 3px color-mix(in srgb,var(--sp-accent) 12%,transparent); transform:scale(.985); }
-        .start-wizard-card strong { font-size:16px; }
-        .start-wizard-card small { color:var(--sp-text-muted); font-size:12px; line-height:1.5; }
-        .start-wizard-symbol { display:grid; place-items:center; width:40px; height:40px; border-radius:13px; background:var(--sp-surface); color:var(--sp-accent); font-size:22px; }
-        .start-wizard-card em { margin-top:auto; color:var(--sp-accent); font-size:10px; font-style:normal; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
-        .start-wizard-check { position:absolute; top:13px; right:14px; color:var(--sp-accent); font-size:18px; font-weight:800; }
-        .start-wizard-city { min-height:126px; }
-        .start-wizard-city .start-wizard-symbol { width:34px; height:34px; font-size:18px; }
-        .start-wizard-note { margin:15px 0 0; padding:12px 14px; border-left:3px solid #b17b27; border-radius:0 10px 10px 0; background:rgba(177,123,39,.08); color:var(--sp-text-muted); font-size:12px; line-height:1.55; }
-        .start-wizard-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:24px; color:var(--sp-text-muted); font-size:11px; }
-        @media(max-width:620px) { .start-wizard-grid { grid-template-columns:1fr; } .start-wizard-card { min-height:132px; } .start-wizard-city { min-height:112px; } .start-wizard-foot { align-items:flex-start; flex-direction:column; } }
-        @media(prefers-reduced-motion:reduce) { .start-wizard-stage,.start-wizard-progress>span { animation:none; transition:none; } }
-      `}</style>
       <header className="start-header">
         <Link href="/" className="start-brand"><span className="start-brand-mark">S</span><span>SafePath <small>PAKISTAN</small></span></Link>
         <span className="start-step">PERSONALISE YOUR START</span>
