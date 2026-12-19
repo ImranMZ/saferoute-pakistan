@@ -3,8 +3,8 @@ import "../methodology.css";
 
 const principles = [
   ["Not real incidents", "Every row is generated for software testing. No row describes a known or alleged real-world event."],
-  ["Not a crime map", "The base fixture has no incident coordinates. A separate opt-in demo overlay uses generated points solely to demonstrate map controls; no pin represents a real incident or locality claim."],
-  ["Never mixed with live data", "Synthetic records belong in development, QA, and clearly labelled demos only. They must not be imported into production incident tables."],
+  ["Not a crime map", "SafePath does not display generated incident locations or synthetic safety readings in the normal map experience."],
+  ["Never mixed with live data", "Synthetic records are restricted to isolated development and QA datasets. They are not part of live reports, the moderation queue, public safety indicators, or the normal visitor experience."],
   ["Not for prediction", "Do not train, validate, or publish real-world crime predictions from this artificial dataset."],
 ];
 
@@ -30,8 +30,6 @@ export default function DataMethodologyPage() {
         <nav aria-label="Page navigation">
           <Link href="/">Map</Link>
           <Link href="/explore">Explore</Link>
-          <Link href="/demo">Lahore demo</Link>
-          <Link href="/punjab-demo">Punjab demo</Link>
           <Link href="/data-methodology" aria-current="page">Data methodology</Link>
         </nav>
       </header>
@@ -39,8 +37,8 @@ export default function DataMethodologyPage() {
       <section className="methodology-hero">
         <span className="methodology-eyebrow">TRANSPARENCY · DATA INTEGRITY</span>
         <div className="methodology-alert"><span aria-hidden="true">ⓘ</span><strong>THIS DATA IS 100% SYNTHETIC — NOT REAL CRIME DATA</strong></div>
-        <h1>How SafePath uses synthetic data</h1>
-        <p>We generate fictional records to test product behaviour, interfaces, filtering, moderation workflows, and data pipelines while real-world evidence is being researched and verified.</p>
+        <h1>SafePath data declaration</h1>
+        <p>SafePath may use fictional records internally to test software behaviour. They are stored separately and are not presented as real incidents, community reports, or measured safety conditions. The public-facing system uses real user-submitted reports and verified evidence only; where verified evidence is unavailable, the interface states that data is unavailable.</p>
         <div className="methodology-meta"><span>Development & QA only</span><span>·</span><span>Punjab-wide synthetic fixture</span><span>·</span><span>144 Punjab scenarios across 12 city contexts</span></div>
       </section>
 
@@ -53,7 +51,7 @@ export default function DataMethodologyPage() {
 
       <section className="methodology-section methodology-dark">
         <div className="methodology-section-heading"><span>02 / GENERATION APPROACH</span><h2>Controlled, reproducible test scenarios</h2></div>
-        <p className="methodology-section-intro">The Punjab fixture is generated deterministically from a fixed seed across 12 city/district contexts. Its dates and map points are artificial; its even category distribution is chosen to exercise product flows, not to represent incident frequency anywhere in Punjab.</p>
+        <p className="methodology-section-intro">Synthetic test fixtures are generated deterministically for software validation. Their dates, labels, coordinates and category distributions are artificial and must never be interpreted as incident frequency or geographic risk.</p>
         <div className="methodology-stats"><div><strong>144</strong><span>fictional Punjab test records</span></div><div><strong>12</strong><span>city / district contexts</span></div><div><strong>144</strong><span>generated demo coordinates</span></div><div><strong>0</strong><span>source articles</span></div></div>
         <div className="methodology-category-list">{categories.map(([name, count]) => <div key={name}><span>{name}</span><strong>{count}</strong></div>)}</div>
         <p className="methodology-footnote">Category counts are fixture design choices only. They must never be interpreted as incident totals, prevalence, trends, or comparative risk.</p>
@@ -76,7 +74,7 @@ export default function DataMethodologyPage() {
           <li>Fictional zone labels are not actual neighbourhoods. The base scenario records have null coordinates. Separate read-only Lahore and Punjab demo map tables contain generated presentation coordinates; every pin is labelled synthetic and does not identify an actual incident location.</li>
           <li>The JSON fixture remains version controlled and is mirrored into dedicated read-only Supabase demo tables. It is never inserted into the live community-report table or moderation queue.</li>
           <li>Production incident feeds must explicitly exclude synthetic records; a missing source or verification record is not silently accepted.</li>
-          <li>The home-map demo overlay is off by default. When enabled, a persistent banner, generated-point popup labels and synthetic-only counts remain visible; it cannot produce a real safety score.</li>
+          <li>Synthetic test datasets are not shown in the normal map, Explore, reporting, or moderation experience. Any internal test data remains segregated from real user-generated and verified evidence.</li>
         </ul>
       </section>
 
