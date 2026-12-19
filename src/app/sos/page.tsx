@@ -122,6 +122,7 @@ export default function SosPage() {
         .eq("id", id);
       if (deleteError) throw deleteError;
       setContacts((current) => current.filter((contact) => contact.id !== id));
+      if (editingId === id) cancelEdit();
       setMessage("Contact removed.");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Could not remove this contact. Try again.");
