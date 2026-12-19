@@ -34,7 +34,7 @@ export default function SettingsPage() {
           </div>
           <div className="synthetic-setting-control">
             <span className={ready && enabled ? "synthetic-status is-enabled" : "synthetic-status"} role="status">{!ready ? "Loading preference…" : enabled ? "Enabled" : "Disabled"}</span>
-            <button type="button" role="switch" aria-checked={enabled} aria-label="Enable synthetic demonstration data" className={"synthetic-switch" + (enabled ? " is-on" : "")} disabled={!ready} onClick={() => setEnabled(!enabled)}>
+            <button type="button" role="switch" aria-checked={enabled} aria-label="Synthetic demonstration data" className={"synthetic-switch" + (enabled ? " is-on" : "")} disabled={!ready} onClick={() => setEnabled(!enabled)}>
               <span />
             </button>
             <span className="synthetic-switch-label">{enabled ? "Synthetic data visible" : "Real workflows only"}</span>
