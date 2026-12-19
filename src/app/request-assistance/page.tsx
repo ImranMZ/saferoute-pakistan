@@ -1,0 +1,81 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+
+const serviceOptions = [
+  { value: "police", label: "Police patrol", note: "For immediate safety, threats or public-order concerns" },
+  { value: "security", label: "Security assistance", note: "Only if a participating SafePath security provider is available" },
+  { value: "roadside", label: "Roadside assistance", note: "Only if a participating roadside provider is available" },
+  { value: "general", label: "General emergency", note: "For urgent situations requiring dispatcher assessment" },
+];
+const categories = [
+  ["feeling_unsafe","I feel unsafe / being followed"],["harassment","Harassment or intimidation"],
+  ["disturbance","Public disturbance"],["accident","Road accident"],["vehicle_breakdown","Vehicle breakdown"],
+  ["medical_help","Medical help needed"],["other","Other urgent assistance"],
+] as const;
+
+export default function RequestAssistancePage() {
+  const [service,setService]=useState("police");
+  const [category,setCategory]=useState("feeling_unsafe");
+  const [description,setDescription]=useState("");
+  const [coords,setCoords]=useState<{latitude:number;longitude:number}|null>(null);
+  const [locating,setLocating]=useState(false);
+  const [submitting,setSubmitting]=useState(false);
+  const [error,setError]=useState("");
+  const [success,setSuccess]=useState("");
+  const [requestId,setRequestId]=useState("");
+
+  function locate() {
+    setError(""); setSuccess("");
+    if(!navigator.geolocation){setError("Location is not supported by this browser.");return;}
+    setLocating(true);
+    navigator.geolocation.getCurrentPosition(p=>{setCoords({latitude:p.coords.latitude,longitude:p.coords.longitude});setLocating(false);},
+      ()=>{setError("Location permission was denied or unavailable. Allow location access and try again.");setLocating(false);},
+      {enableHighAccuracy:true,timeout:15000,maximumAge:0});
+  }
+
+  async function submit(event:React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();setError("");setSuccess("");
+    if(!coords){setError("Confirm your current location before submitting.");return;}
+    setSubmitting(true);
+    try {
+      const supabase=createSupabaseBrowserClient();
+      const {data:{user},error:authError}=await supabase.auth.getUser();
+      if(authError) throw authError;
+      if(!user) throw new Error("Sign in to request assistance.");
+      const {data,error:insertError}=await supabase.from("assistance_requests").insert({
+        requester_id:user.id,service_type:service,category,description:description.trim(),
+        latitude:coords.latitude,longitude:coords.longitude,status:"pending"
+      }).select("id").single();
+      if(insertError) throw insertError;
+      setRequestId(data.id);
+      setSuccess("Your request has been submitted for human dispatcher review. No unit has been dispatched yet.");
+      setDescription("");
+    } catch(cause) {setError(cause instanceof Error?cause.message:"Could not submit the assistance request.");}
+    finally {setSubmitting(false);}
+  }
+
+  return <main id="main-content" className="patrol-page">
+    <header className="patrol-page-header"><Link href="/">← SafePath</Link><span>ASSISTANCE NETWORK</span><Link href="/my-assistance">My requests →</Link></header>
+    <section className="patrol-hero"><p className="patrol-eyebrow">REQUEST HUMAN ASSISTANCE</p><h1>Help is a request away.</h1><p>Share your location and tell the operations team what kind of help you need. A dispatcher reviews every request before assigning an available service.</p></section>
+    {success ? <section className="patrol-confirmation" role="status"><span className="patrol-check">✓</span><h2>Request received</h2><p>{success}</p><strong>Reference: {requestId.slice(0,8).toUpperCase()}</strong><p><Link href="/my-assistance">Track your request →</Link></p><button className="patrol-button secondary" onClick={()=>{setSuccess("");setRequestId("");setCoords(null);}}>Make another request</button></section> :
+    <form className="patrol-form" onSubmit={submit}>
+      <section className="patrol-form-section"><span className="patrol-step">01</span><div><h2>What service do you need?</h2><p>Choose the service type. Availability depends on formal provider participation.</p></div>
+        <div className="patrol-service-grid">{serviceOptions.map(o=><button type="button" key={o.value} onClick={()=>setService(o.value)} className={service===o.value?"patrol-service selected":"patrol-service"}><strong>{o.label}</strong><small>{o.note}</small></button>)}</div>
+      </section>
+      <section className="patrol-form-section"><span className="patrol-step">02</span><div><h2>Describe the situation</h2><p>Select the closest category and add any details that may help the dispatcher.</p></div>
+        <label className="patrol-field">Situation category<select value={category} onChange={e=>setCategory(e.target.value)}>{categories.map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></label>
+        <label className="patrol-field">Additional details (optional)<textarea value={description} onChange={e=>setDescription(e.target.value)} maxLength={1200} rows={4} placeholder="Describe what is happening, landmarks or any important safety information…"/></label>
+      </section>
+      <section className="patrol-form-section"><span className="patrol-step">03</span><div><h2>Confirm your location</h2><p>Your coordinates are shared with the authorized operations team only when you submit this request.</p></div>
+        <button type="button" className="patrol-button secondary" onClick={locate} disabled={locating}>{locating?"Finding your location…":coords?"Refresh current location":"Use my current location"}</button>
+        {coords&&<p className="patrol-location-confirmed">Location ready · {coords.latitude.toFixed(5)}, {coords.longitude.toFixed(5)}</p>}
+      </section>
+      {error&&<p className="patrol-error" role="alert">{error}</p>}
+      <button className="patrol-button primary" type="submit" disabled={submitting||!coords}>{submitting?"Submitting request…":"Submit assistance request"}</button>
+      <p className="patrol-disclaimer">This is not an emergency dispatch guarantee. SafePath is not a police service. For immediate danger, contact the official emergency services directly. Do not wait for an in-app response.</p>
+    </form>}
+  </main>;
+}
