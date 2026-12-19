@@ -71,7 +71,7 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="auth-page" data-theme="night">
+    <main className="auth-page" data-theme="cream-teal">
       <section className="auth-card" aria-labelledby="auth-title">
         <Link className="auth-brand" href="/" aria-label="SafePath home">
           <span className="auth-brand-mark">S</span>
@@ -86,10 +86,10 @@ export default function LoginPage() {
         </p>
 
         <div className="auth-tabs" role="group" aria-label="Account action">
-          <button type="button" className={mode === "signin" ? "selected" : ""} onClick={() => { setMode("signin"); setError(""); setMessage(""); }}>
+          <button type="button" className={mode === "signin" ? "selected" : ""} aria-pressed={mode === "signin"} onClick={() => { setMode("signin"); setError(""); setMessage(""); }}>
             Sign in
           </button>
-          <button type="button" className={mode === "signup" ? "selected" : ""} onClick={() => { setMode("signup"); setError(""); setMessage(""); }}>
+          <button type="button" className={mode === "signup" ? "selected" : ""} aria-pressed={mode === "signup"} onClick={() => { setMode("signup"); setError(""); setMessage(""); }}>
             Create account
           </button>
         </div>
