@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
+import WorkspaceNavigation from "@/components/workspace-navigation";
 import { useRouter } from "next/navigation";
 import MapCanvas from "@/components/map-canvas";
 import AccountStatus from "@/components/account-status";
@@ -69,20 +70,7 @@ export default function Home() {
 
   return (
     <main id="main-content" className="workspace">
-      <nav className="nav-rail" aria-label="Main navigation">
-        <div className="brand-mark" aria-label="SafePath">S</div>
-        <div className="rail-divider" />
-        <button className="rail-item active" aria-current="page" aria-label="Map" title="Map">⌖</button>
-        <Link className="rail-item" href="/routes" aria-label="Routes" title="Routes">↗</Link>
-        <Link className="rail-item" href="/trip" aria-label="Trip mode" title="Trip">◷</Link>
-        <Link className="rail-item" href="/explore" aria-label="Explore" title="Explore">◎</Link>
-                <Link className="rail-item" href="/saved" aria-label="Saved places and routes" title="Saved">☆</Link>
-        <Link className="rail-item" href="/settings" aria-label="Settings" title="Settings">⚙</Link>
-        <Link className="rail-item" href="/data-methodology" aria-label="Data methodology" title="Data methodology">ⓘ</Link>
-        <Link className="rail-item" href="/my-reports" aria-label="My reports" title="My reports">▤</Link>
-        <div className="rail-spacer" />
-        <Link className="rail-sos" href="/sos" aria-label="SOS">SOS</Link>
-      </nav>
+      <WorkspaceNavigation />
 
       <aside className="area-panel">
         <div className="search-area">
