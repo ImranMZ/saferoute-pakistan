@@ -294,22 +294,21 @@
 .start-eyebrow { color: #47745c; letter-spacing: .16em; }
 .start-step-heading { color: #151a17; letter-spacing: -.04em; }
 .start-wizard-progress { overflow: hidden; border-radius: 999px; background: #edf1ed; }
-.start-wizard-progress > span { border-radius: inherit; background: #47775d; }
+.start-wizard-progress > span, .start-wizard-progress > div { border-radius: inherit; background: #47775d; }
 .start-wizard-grid { gap: 14px; }
-.start-wizard-grid > button, .start-wizard-grid > a, .start-wizard-grid > div {
+.start-wizard-card {
   border: 1px solid #e6ebe6;
   border-radius: 21px;
   background: #fafbf9;
   box-shadow: none;
   transition: border-color .18s, background .18s, transform .18s, box-shadow .18s;
 }
-.start-wizard-grid > button:hover, .start-wizard-grid > a:hover {
+.start-wizard-card:hover {
   transform: translateY(-2px);
   border-color: #b9d0bf;
   background: #f3f7f2;
 }
-.start-wizard-grid > button[aria-pressed="true"], .start-wizard-grid > button.selected,
-.start-wizard-grid > a[aria-current="step"] {
+.start-wizard-card.is-selected {
   border-color: #7da68a;
   background: #edf4ed;
   box-shadow: inset 0 0 0 1px #7da68a;
