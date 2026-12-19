@@ -89,6 +89,9 @@ SafePath has a working application foundation and a protected Vercel production 
 - The `/demo` center now includes a feature walkthrough linking the map/demo overlay, Explore/save, route/trip, report submission, SOS/trusted contacts, account recovery and role-restricted moderation console. It explicitly explains which flows require a real account and that no demo moderator identity is created.
 - Public methodology and dataset documentation now disclose that the base scenario table has null coordinates while a separate, opt-in read-only map table contains generated presentation coordinates; this corrects the prior ambiguity about the map overlay.
 
+- In synthetic map mode, the home dashboard switches its time-window, category and fictional-zone panels to Supabase-backed demo counts. Outside that explicit mode, the real-world safety panels continue to show unavailable/unknown rather than inventing measurements.
+- The CI fixture validator now also reproduces and checks the 48 generated map points, their bounded Lahore-viewport coordinates, fictional zone labels, and balanced four-window allocation. This validates demo generation without treating the points as real incident coordinates.
+
 ### Documentation added/updated
 - `docs/PRODUCTION_8_RELEASE_ACCEPTANCE.md` — route-by-route desktop/mobile, accessibility, reliability, security, performance and release decision matrix, updated with source-audit results.
 - `scripts/validate-accessibility-basics.mjs` — CI guard for baseline accessibility semantics.
