@@ -12,7 +12,7 @@ A Pakistan-focused safety-information and route-awareness platform. SafePath pro
 - Community reporting and moderator review workflows with structured verification, recusal/conflict controls, escalation and audit records.
 - SOS/trusted-contact interface supports consent-confirmed contacts and user-initiated location sharing. It does **not** send automatic SMS, dispatch responders or initiate emergency calls.
 - Admin overview, moderation tools, Scoring Lab readiness gates and audit history.
-- Interactive Supabase-backed synthetic presentation explorers at [/demo](https://safepath-2024csf056-7681.vercel.app/demo) and [/punjab-demo](https://safepath-2024csf056-7681.vercel.app/punjab-demo). A global browser-persisted exhibition switch at `/settings` (default OFF) hides all synthetic demo screens and overlays while leaving ordinary app workflows available. This is a UI preference, not a change to Supabase table permissions. The Punjab view contains 144 generated scenarios across 12 city/district contexts plus separate illustrative map points; both are labelled demo-only and isolated from live reports. The home map has an opt-in synthetic marker overlay with time-window filtering; it is off by default and never feeds the real community-report layer.
+- A global Synthetic Mode switch in `/settings` controls the illustrative dataset experience. Synthetic records and map points remain clearly identified as fictional, isolated from real community reports and excluded from real safety claims. The Punjab fixture contains 144 generated scenarios across 12 city/district contexts; the Lahore fixture contains 48 records. The switch is a user-interface preference and does not alter database permissions.
 - Public data-methodology page: [/data-methodology](https://safepath-2024csf056-7681.vercel.app/data-methodology).
 
 ## Data transparency
@@ -33,7 +33,7 @@ See:
 **Before continuing development, read [docs/CURRENT_STATUS.md](docs/CURRENT_STATUS.md).** It is the canonical checklist of completed work, outstanding acceptance gates and blockers, maintained to prevent duplicate implementation.
 
 
-The latest reviewed application commit has a successful GitHub Actions CI run and a READY Vercel production deployment. However, full authenticated browser acceptance, real moderator role testing, live provider verification, Mapbox token origin restriction and final accessibility/release sign-off remain outstanding. Keep deployment protection enabled until those checks can be performed safely.
+Development is ongoing on the `fix/design-fixes` branch. The Voyager-inspired desktop redesign and cleanup changes are source changes only; do not assume they are deployed. Full authenticated browser acceptance, real moderator role testing, live provider verification, Mapbox token origin restriction and final accessibility/release sign-off remain outstanding.
 
 Read the [Final project closeout report](docs/FINAL_CLOSEOUT_REPORT.md) for the verified status and remaining launch gates.
 
