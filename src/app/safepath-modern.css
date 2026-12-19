@@ -226,3 +226,20 @@ body { font-family: var(--sp-font-ui); }
 @media (prefers-reduced-motion: reduce) {
   .sp-nav-link { transition: none; }
 }
+
+/* Layout-specific refinements after the shared shell is mounted. */
+.workspace.dashboard-overview-page { grid-template-columns: 252px minmax(0,1fr) !important; }
+.route-workspace { grid-template-columns: 252px minmax(320px,390px) minmax(0,1fr) !important; }
+.explore-workspace { grid-template-columns: 252px minmax(320px,390px) minmax(0,1fr) !important; }
+.workspace:has(>.sp-sidebar.is-collapsed) { grid-template-columns: 76px minmax(330px,380px) minmax(0,1fr) !important; }
+.route-workspace:has(>.sp-sidebar.is-collapsed), .safety-map-workspace:has(>.sp-sidebar.is-collapsed) { grid-template-columns: 76px minmax(320px,390px) minmax(0,1fr) !important; }
+.settings-workspace:has(>.sp-sidebar.is-collapsed), .saved-workspace:has(>.sp-sidebar.is-collapsed) { grid-template-columns: 76px minmax(0,1fr) !important; }
+.admin-shell:has(>.sp-admin-sidebar.is-collapsed) { grid-template-columns: 76px minmax(0,1fr) !important; }
+.sp-admin-mobile-return { display: none; }
+@media (max-width: 760px) {
+  .workspace.dashboard-overview-page, .route-workspace, .explore-workspace { grid-template-columns: minmax(0,1fr) !important; }
+  .sp-admin-sidebar .sp-mobile-nav { justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
+  .sp-admin-sidebar .sp-mobile-nav::-webkit-scrollbar { display: none; }
+  .sp-admin-sidebar .sp-mobile-nav .sp-nav-link { flex: 0 0 68px; }
+  .sp-admin-mobile-return { display: grid; flex: 0 0 62px; place-items: center; min-height: 48px; border-radius: 10px; background: rgb(255 255 255 / 7%); color: #d9e7f2; font-size: 8px; text-decoration: none; }
+}
