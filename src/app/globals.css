@@ -558,3 +558,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .account-form input[readonly]{background:#f0eee6;color:var(--sp-text-muted)}
 .account-form .trip-primary{margin-top:8px}
 .account-form .saved-message{margin:4px 0}
+
+
+.explore-data-details{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0;padding-top:11px;border-top:1px solid #684b2825}
+.explore-data-details>div{display:grid;gap:4px}
+.explore-data-details dt{color:#80694e;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.explore-data-details dd{margin:0;color:#684b28;font-size:10px;font-weight:700}
