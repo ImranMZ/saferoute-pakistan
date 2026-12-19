@@ -15,6 +15,7 @@ export default function MapCanvas({ onLocationSelect, selectedPoint }: MapCanvas
   const mapRef = useRef<mapboxgl.Map | null>(null);
   const markerRef = useRef<mapboxgl.Marker | null>(null);
   const [mapError, setMapError] = useState("");
+  const [mapLoaded, setMapLoaded] = useState(false);
 
   useEffect(() => {
     const token = process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN;
@@ -30,6 +31,7 @@ export default function MapCanvas({ onLocationSelect, selectedPoint }: MapCanvas
     });
 
     mapRef.current = map;
+    map.on("load", () => setMapLoaded(true));
     map.addControl(new mapboxgl.NavigationControl({ showCompass: false }), "bottom-right");
     map.on("error", () => {
       setMapError("Map tiles could not be loaded. Check the Mapbox token and network connection.");
@@ -71,16 +73,18 @@ export default function MapCanvas({ onLocationSelect, selectedPoint }: MapCanvas
       <div
         ref={containerRef}
         className="mapbox-container"
+        role="region"
         aria-label="Interactive map of Lahore. Select a point to inspect its coordinates."
       />
       {!hasToken && (
-        <div className="map-setup-state">
+        <div className="map-setup-state" role="status" aria-live="polite">
           <div className="map-setup-icon">⌖</div>
           <strong>Mapbox is not configured</strong>
           <p>Add NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN to the deployment environment to load the Lahore basemap.</p>
         </div>
       )}
-      {mapError && <div className="map-error" role="status">{mapError}</div>}
+      {hasToken && !mapLoaded && !mapError && <div className="map-setup-state" role="status" aria-live="polite"><strong>Loading map…</strong><p>The map will appear when map tiles finish loading.</p></div>}
+      {mapError && <div className="map-error" role="alert">{mapError}</div>}
     </div>
   );
 }
