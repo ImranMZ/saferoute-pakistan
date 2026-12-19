@@ -5,6 +5,8 @@ import mapboxgl from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
 import type { MapPoint } from "@/lib/mapbox/types";
 
+const DEFAULT_MAP_CENTER: [number, number] = [74.3587, 31.5204];
+
 type DemoMapPoint = { coordinates: [number, number]; category: string; scenario: string; incidentDate: string; zone: string; timeWindow: string };
 
 type MapCanvasProps = {
@@ -17,7 +19,7 @@ type MapCanvasProps = {
   mapLabel?: string;
 };
 
-export default function MapCanvas({ onLocationSelect, selectedPoint, mapStyle = "light", demoPoints = [], initialCenter = [74.3587, 31.5204], initialZoom = 11, mapLabel = "Interactive map of Lahore" }: MapCanvasProps) {
+export default function MapCanvas({ onLocationSelect, selectedPoint, mapStyle = "light", demoPoints = [], initialCenter = DEFAULT_MAP_CENTER, initialZoom = 11, mapLabel = "Interactive map of Lahore" }: MapCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<mapboxgl.Map | null>(null);
   const markerRef = useRef<mapboxgl.Marker | null>(null);
