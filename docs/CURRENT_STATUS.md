@@ -284,3 +284,11 @@ The site-wide Illustrative dataset mode now has a browser-local workspace layer 
 - Desktop visual QA checkpoint: GitHub Actions completed successfully for the latest theme/status commits (`5e9dfd9`, `a828f25`) and preceding Voyager desktop commits. The latest available Vercel preview lookup is stale at `8c233c8`; no preview deployment was found for current commit `a828f25862bd16e6fdcf4132166e2cf2b9732a4f`. Browser-based 1440×900 rendering review could not be performed because Browser Use returned an insufficient-credits error. Actual visual acceptance remains pending; CI success does not prove rendered layout correctness.
 
 - Continued Voyager desktop redesign without browser testing at the user's direction. Added desktop styling for saved places, notifications, account, trip details, My Reports, moderation review queues/details, data methodology, and password recovery pages. Commit: `22a9f270bfa8fabdf4487734a5eb7829f1961983`. Testing and rendered visual QA intentionally skipped; no deployment or merge performed.
+
+
+## Code cleanup checkpoint (2026-12-20)
+- Removed the obsolete navy/purple authentication CSS block from `globals.css` and replaced it with shared SafePath theme-token styling. This removes conflicting legacy colours while preserving the existing auth class hooks and responsive structure.
+- Updated README implementation notes to describe Synthetic Mode accurately and removed stale claims that the latest source is already deployed/production-ready.
+- Kept the synthetic dataset inspection routes, fixtures, migrations and seed/validation scripts because they are still used by the Synthetic Mode/data-transparency workflow. No database migrations, API handlers, auth flows, or user data paths were deleted.
+- Did not delete files solely because their names contain “demo” or “synthetic”; those files still support the explicit Synthetic Mode feature. Unused-code and dependency removal would require reference/build analysis, which was intentionally not claimed here.
+- Testing skipped at the user's direction. No merge or deployment performed.
