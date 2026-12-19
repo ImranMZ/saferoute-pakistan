@@ -68,7 +68,7 @@ SafePath has a working application foundation and a protected Vercel production 
 - `SUPABASE_SERVICE_ROLE_KEY` is documented as a server-only deployment variable in README and `.env.example`; it must never be prefixed `NEXT_PUBLIC_` or committed. Deployment environment configuration has not been verified, so distributed limiting is not yet confirmed active in production.
 - API source already maps provider timeout to 504, malformed place responses and upstream errors to 502, upstream rate limiting to 429/502 as appropriate. These are source-reviewed only; live provider timeout, malformed-response and 429/5xx acceptance has not been run.
 - **Real-account tests not possible yet:** live Supabase currently has zero Auth users. No real reporter, trusted-contact owner or designated moderator exists to run authenticated ownership/recusal tests. No test identities were fabricated or created.
-- GitHub Actions CI for latest code commit `a259cf2fb9e98d2f0de17832b1ed98d2b721e10c` was still in progress at the last check. Do not treat it as passed until the run reports success.
+- GitHub Actions run for `a259cf2fb9e98d2f0de17832b1ed98d2b721e10c` failed at TypeScript checking because the generated database types did not yet declare the new RPC. Added the `consume_api_rate_limit` function signature to `database.types.ts` and re-triggered CI on `25c83343b68ff7d38a485c8ba5ee01db3354c974`; that run was still in progress at the last check. Fixture validation and ESLint passed on the failed run; production build failed only at the missing RPC type. Do not treat the corrected run as passed until it reports success.
 
 ### Documentation added/updated
 - `docs/PRODUCTION_6_CLOSEOUT.md` — Production 6 implementation and real-data acceptance boundary.
@@ -104,7 +104,7 @@ SafePath has a working application foundation and a protected Vercel production 
 - [ ] Test moderator, ordinary-user and recused-moderator permissions with an authorized real moderator account.
 - [ ] Test trusted-contact ownership and CRUD with real signed-in accounts.
 - [ ] Run provider timeout, malformed response, upstream 429/5xx and live rate-limit tests.
-- [ ] Confirm the latest GitHub Actions CI run succeeds.
+- [ ] Confirm GitHub Actions run for `25c83343b68ff7d38a485c8ba5ee01db3354c974` succeeds after the generated RPC type fix.
 - [ ] Complete authenticated browser acceptance; no such tests have been claimed as complete.
 
 ### Production 8 release acceptance
