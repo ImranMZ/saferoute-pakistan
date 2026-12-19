@@ -372,3 +372,13 @@ The site-wide Illustrative dataset mode now has a browser-local workspace layer 
 - The specification defines the full-scope Admin Console, hierarchical role and permission model, human-led moderation, page/route structure, screen-level requirements, logical data domains, service boundaries, security/privacy constraints, notifications, phased delivery and acceptance criteria.
 - This is a documentation/architecture deliverable only. No application code, database schema, RLS policy, role assignment or deployment was changed.
 - The next engineering step is a read-only reconciliation of the existing admin routes, Supabase migrations, generated types, role functions and RLS before implementing Phase 1. No tests, CI or browser QA were run; no merge or deployment was performed.
+
+
+### SafePath Admin Console — Phase 1 foundation and navigation (2026-12-20)
+
+- Added `src/components/admin-navigation.tsx` as the shared Admin Console navigation component.
+- Replaced the duplicated vertical admin rails on Overview, Moderation, Scoring Lab and Audit Logs with one expandable horizontal command bar.
+- Added active-route indication, readable labels, accessible expand/collapse control, a restricted-workspace indicator and a direct return link to the main map workspace.
+- Applied the desktop Voyager treatment: white elevated navigation surface, warm green/sage accents, restrained borders and sticky placement. Existing page content, report queries, review actions, audit reads and the `has_moderator_access` checks were retained.
+- This phase does not add new roles, permissions, admin routes, database tables or RLS policies. The existing database role model still consists of `moderator` and `admin`; the broader hierarchical role design remains a later, separately gated backend phase. Navigation visibility is not an authorization boundary.
+- Source changes committed on `fix/design-fixes`. No tests, lint, build, CI or browser checks were run, per the user's instruction. Rendered layout and runtime behavior remain unverified. No merge or deployment was performed.
