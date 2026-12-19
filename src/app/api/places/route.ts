@@ -81,6 +81,7 @@ export async function GET(request: Request) {
       signal: AbortSignal.timeout(8000),
     });
     if (!response.ok) {
+      if (response.status === 429) return NextResponse.json({ error: "The place-search provider is rate limited. Please try again shortly." }, { status: 429, headers: { "Retry-After": response.headers.get("Retry-After") || "30" } });
       return NextResponse.json({ error: "Place search is temporarily unavailable." }, { status: 502 });
     }
 
@@ -113,7 +114,11 @@ export async function GET(request: Request) {
       { results },
       { headers: { "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800" } },
     );
-  } catch {
-    return NextResponse.json({ error: "Place search timed out. Please try again." }, { status: 504 });
+  } catch (cause) {
+    const timedOut = cause instanceof Error && (cause.name === "TimeoutError" || cause.name === "AbortError");
+    return NextResponse.json(
+      { error: timedOut ? "Place search timed out. Please try again." : "Place search provider returned an invalid response." },
+      { status: timedOut ? 504 : 502 },
+    );
   }
 }
