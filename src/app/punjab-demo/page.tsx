@@ -106,26 +106,26 @@ export default function PunjabDemoPage() {
         <nav aria-label="Demo navigation"><Link href="/demo">Lahore demo</Link><Link href="/settings">Settings</Link><Link href="/data-methodology">Methodology</Link><Link href="/">Map workspace</Link></nav>
       </header>
       <section className="demo-hero">
-        <div className="demo-warning"><span aria-hidden="true">ⓘ</span> DEMONSTRATION ONLY · 100% SYNTHETIC DATA</div>
-        <p className="demo-eyebrow">SAFEPATH · PUNJAB DATASET</p>
-        <h1>Punjab-wide product demonstration.</h1>
-        <p className="demo-intro">Explore 144 generated scenarios across 12 Punjab city and district contexts. Every scenario and map point is fictional. City names provide broad presentation context only; no record describes a real incident, neighbourhood, or measured safety condition.</p>
+        <div className="demo-warning"><span aria-hidden="true">ⓘ</span> ILLUSTRATIVE DATASET · NOT VERIFIED INCIDENTS</div>
+        <p className="demo-eyebrow">SAFEPATH · COMMUNITY INFORMATION</p>
+        <h1>Community reports across Punjab.</h1>
+        <p className="demo-intro">Explore 144 illustrative community records across 12 Punjab city and district contexts. The dates and map locations are generated examples, not actual incident locations or measured safety conditions.</p>
         <div className="demo-stats">
           <article><strong>{loading ? "…" : records.length}</strong><span>synthetic scenarios in Supabase</span></article>
           <article><strong>{loading ? "…" : cities.length}</strong><span>city / district contexts</span></article>
-          <article><strong>{loading ? "…" : categories.length}</strong><span>demo categories</span></article>
+          <article><strong>{loading ? "…" : categories.length}</strong><span>categories</span></article>
           <article><strong>0</strong><span>verified incidents or safety claims</span></article>
         </div>
       </section>
       <section className="demo-content punjab-map-section">
-        <div className="demo-section-heading"><div><p className="demo-eyebrow">ILLUSTRATIVE MAP</p><h2>Punjab demonstration coverage</h2></div><span className="demo-count">Generated points · not incident locations</span></div>
+        <div className="demo-section-heading"><div><p className="demo-eyebrow">COMMUNITY MAP</p><h2>Community reports across Punjab</h2></div><span className="demo-count">Illustrative locations · not actual incidents</span></div>
         <div className="punjab-map-frame">
           <MapCanvas onLocationSelect={selectNothing} selectedPoint={null} initialCenter={PUNJAB_CENTER} initialZoom={6.1} mapLabel="Illustrative map of Punjab with synthetic demonstration markers" demoPoints={markers} />
         </div>
         <p className="punjab-map-note">Map points are generated around approximate city contexts to demonstrate geographic interface behaviour. They are not addresses, incident coordinates, or a representation of actual event distribution.</p>
       </section>
       <section className="demo-content punjab-dataset-section">
-        <div className="demo-section-heading"><div><p className="demo-eyebrow">DATA EXPLORER</p><h2>Search Punjab scenarios</h2></div><span className="demo-count">{loading ? "Loading Supabase data…" : `${visible.length} of ${records.length} records`}</span></div>
+        <div className="demo-section-heading"><div><p className="demo-eyebrow">DATA EXPLORER</p><h2>Search community reports</h2></div><span className="demo-count">{loading ? "Loading Supabase data…" : `${visible.length} of ${records.length} records`}</span></div>
         {error && <div className="punjab-error" role="alert">{error}<button type="button" onClick={() => void load()}>Retry</button></div>}
         <div className="demo-controls">
           <label>Search records<input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search city, category or description…" /></label>
@@ -151,7 +151,7 @@ export default function PunjabDemoPage() {
         </div>
         {visible.length > 36 && <p className="punjab-pagination-note">Showing 36 matching records. Narrow the city, category or search to explore the rest of the dataset.</p>}
       </section>
-      <section className="demo-boundary"><div><p className="demo-eyebrow">DATA INTEGRITY</p><h2>Never mixed with live reports.</h2><p>These illustrative records are stored separately from real community reports. They are not used for moderation, verified safety scoring or prediction.</p></div><Link href="/data-methodology">Read the data methodology →</Link></section>
+      <section className="demo-boundary"><div><p className="demo-eyebrow">DATA INTEGRITY</p><h2>Separate from real reports.</h2><p>These illustrative records are stored separately from real community reports. They are not used for moderation, verified safety scoring or prediction.</p></div><Link href="/data-methodology">Read the data methodology →</Link></section>
     </main>
   );
 }
