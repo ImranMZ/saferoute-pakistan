@@ -70,7 +70,7 @@ export default function TripPage() {
 
   return (
     <main className="saved-workspace trip-workspace" data-theme="cream-teal">
-      <aside className="nav-rail" aria-label="Main navigation">
+      <nav className="nav-rail" aria-label="Main navigation">
         <Link className="brand-mark" href="/" aria-label="SafePath home">S</Link>
         <div className="rail-divider" />
         <Link className="rail-item" href="/" aria-label="Map" title="Map">⌖</Link>
@@ -81,7 +81,7 @@ export default function TripPage() {
         <Link className="rail-item" href="/my-reports" aria-label="My reports" title="My reports">▤</Link>
         <div className="rail-spacer" />
         <Link className="rail-sos" href="/sos" aria-label="SOS">SOS</Link>
-      </aside>
+      </nav>
       <section className="saved-panel">
         <header className="saved-header">
           <div className="section-kicker">ACTIVE JOURNEY</div>
