@@ -38,6 +38,7 @@ export default function AdminDataCentrePage() {
       setLahore(lahoreResult.error ? { ...blank(), error: lahoreResult.error.message } : { count: lahoreResult.count ?? (lahoreResult.data ?? []).length, rows: (lahoreResult.data ?? []) as SourceRow[], error: "" });
       setPunjab(punjabResult.error ? { ...blank(), error: punjabResult.error.message } : { count: punjabResult.count ?? (punjabResult.data ?? []).length, rows: (punjabResult.data ?? []) as SourceRow[], error: "" });
     } catch (cause) {
+      setAllowed(false);
       setError(cause instanceof Error ? cause.message : "Data inventory could not be loaded.");
     } finally { setLoading(false); }
   }, []);
@@ -45,7 +46,7 @@ export default function AdminDataCentrePage() {
   useEffect(() => { void load(); }, [load]);
 
   if (loading || allowed === null) return <main className="admin-shell"><p className="admin-state" role="status">Checking moderator access…</p></main>;
-  if (!allowed) return <main className="admin-shell"><section className="admin-denied"><h1>Moderator access required</h1><p>This data inventory is restricted to moderators and administrators.</p><Link className="admin-button secondary" href="/">Return to map</Link></section></main>;
+  if (!allowed) return <main className="admin-shell"><section className="admin-denied"><h1>Moderator access required</h1><p>This data inventory is restricted to moderators and administrators, or access could not be confirmed.</p>{error && <p className="admin-alert error" role="alert">{error}</p>}<Link className="admin-button secondary" href="/">Return to map</Link></section></main>;
 
   const renderDataset = (title: string, detail: string, snapshot: Snapshot) => <section className="admin-panel admin-dataset-panel">
     <div className="admin-panel-heading"><div><h2>{title}</h2><p>{detail}</p></div><strong>{snapshot.count === null ? "Unavailable" : snapshot.count + " records"}</strong></div>
