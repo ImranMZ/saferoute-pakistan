@@ -9,12 +9,12 @@ const principles = [
 ];
 
 const categories = [
-  ["Theft", "24"],
-  ["Harassment", "24"],
-  ["Assault", "24"],
-  ["Robbery", "24"],
-  ["Road safety", "24"],
-  ["Property damage", "24"],
+  ["Theft", "32"],
+  ["Harassment", "32"],
+  ["Assault", "32"],
+  ["Robbery", "32"],
+  ["Road safety", "32"],
+  ["Property damage", "32"],
 ];
 
 export const metadata = {
@@ -39,7 +39,7 @@ export default function DataMethodologyPage() {
         <div className="methodology-alert"><span aria-hidden="true">ⓘ</span><strong>THIS DATA IS 100% SYNTHETIC — NOT REAL CRIME DATA</strong></div>
         <h1>SafePath data declaration</h1>
         <p>SafePath provides an optional illustrative dataset mode. When enabled in Settings, generated records appear across maps and relevant area views so visitors can experience the interface with populated examples. These examples are not real incidents, community submissions, or measured safety conditions. They remain stored separately from real user-submitted reports and verified evidence; where verified evidence is unavailable, the interface does not claim an area is safe.</p>
-        <div className="methodology-meta"><span>Optional illustrative mode</span><span>·</span><span>Punjab-wide synthetic fixture</span><span>·</span><span>144 Punjab scenarios across 12 city contexts</span></div>
+        <div className="methodology-meta"><span>Optional illustrative mode</span><span>·</span><span>Lahore and Punjab illustrative datasets</span><span>·</span><span>192 illustrative records across 12 Punjab city contexts</span></div>
       </section>
 
       <section className="methodology-section">
@@ -52,9 +52,9 @@ export default function DataMethodologyPage() {
       <section className="methodology-section methodology-dark">
         <div className="methodology-section-heading"><span>02 / GENERATION APPROACH</span><h2>Controlled, reproducible test scenarios</h2></div>
         <p className="methodology-section-intro">Synthetic test fixtures are generated deterministically for software validation. Their dates, labels, coordinates and category distributions are artificial and must never be interpreted as incident frequency or geographic risk.</p>
-        <div className="methodology-stats"><div><strong>144</strong><span>illustrative Punjab records</span></div><div><strong>12</strong><span>city / district contexts</span></div><div><strong>144</strong><span>illustrative map points</span></div><div><strong>0</strong><span>source articles</span></div></div>
+        <div className="methodology-stats"><div><strong>192</strong><span>illustrative records across Lahore and Punjab</span></div><div><strong>12</strong><span>city / district contexts</span></div><div><strong>192</strong><span>illustrative map points</span></div><div><strong>0</strong><span>source articles</span></div></div>
         <div className="methodology-category-list">{categories.map(([name, count]) => <div key={name}><span>{name}</span><strong>{count}</strong></div>)}</div>
-        <p className="methodology-footnote">Category counts are fixture design choices only. They must never be interpreted as incident totals, prevalence, trends, or comparative risk.</p>
+        <p className="methodology-footnote">Category counts combine the Lahore and Punjab illustrative fixtures. They are design choices only and must never be interpreted as incident totals, prevalence, trends, or comparative risk.</p>
       </section>
 
       <section className="methodology-section">
