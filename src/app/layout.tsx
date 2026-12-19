@@ -4,8 +4,10 @@ import "./safepath-fixes.css";
 import "./voyager-desktop.css";
 import "./voyager-foundation.css";
 import "./help-centre.css";
+import "./emergency-features.css";
 import { SyntheticDataProvider } from "@/components/synthetic-data-provider";
 import SyntheticModeBanner from "@/components/synthetic-mode-banner";
+import QuickSosAccess from "@/components/quick-sos-access";
 
 export const metadata: Metadata = {
   title: "SafePath Pakistan — Make informed journeys",
@@ -13,5 +15,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><a className="skip-link" href="#main-content">Skip to main content</a><SyntheticDataProvider><SyntheticModeBanner />{children}</SyntheticDataProvider></body></html>;
+  return <html lang="en"><body><a className="skip-link" href="#main-content">Skip to main content</a><SyntheticDataProvider><SyntheticModeBanner />{children}<QuickSosAccess /></SyntheticDataProvider></body></html>;
 }
