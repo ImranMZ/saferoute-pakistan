@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./safepath-fixes.css";
+import "./voyager-desktop.css";
 import { SyntheticDataProvider } from "@/components/synthetic-data-provider";
 import SyntheticModeBanner from "@/components/synthetic-mode-banner";
 
