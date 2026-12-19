@@ -144,7 +144,7 @@ export default function RoutesPage() {
       const { data: { user }, error: authError } = await supabase.auth.getUser();
       if (authError) throw authError;
       if (!user) throw new Error("Sign in to save routes.");
-      const title = `${origin.label} → ${destination.label}`;
+      const title = `${origin.label} → ${destination.label}`.slice(0, 160);
       const { error } = await supabase.from("saved_items").insert({ user_id: user.id, item_type: "route", title, payload: { originLabel: origin.label, destinationLabel: destination.label, originCoordinates: origin.coordinates, destinationCoordinates: destination.coordinates, mode, distance: routes[selectedRoute].distance, duration: routes[selectedRoute].duration } });
       if (error) throw error;
       setStatus("Route saved to your private library.");
