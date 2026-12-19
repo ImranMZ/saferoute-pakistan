@@ -109,9 +109,9 @@ export default function AccountPage() {
             <button className="trip-primary" type="submit" disabled={saving}>{saving ? "Saving…" : "Save account details"}</button>
           </form>
         )}
-        {!syntheticEnabled && {!syntheticEnabled && <button className="trip-secondary" type="button" onClick={() => void signOut()}>Sign out</button>}}
+        {!syntheticEnabled && <button className="trip-secondary" type="button" onClick={() => void signOut()}>Sign out</button>}
         <p className="trip-offline-note">SafePath uses email and password authentication. Phone OTP and SMS are not used. Account deletion is not available in this screen.</p>
-        <footer className="saved-footer"><span className="status-dot" /> <AccountStatus /></footer>
+        <footer className="saved-footer"><span className="status-dot" /> {syntheticEnabled ? "Local simulation profile" : <AccountStatus />}</footer>
       </section>
     </main>
   );
