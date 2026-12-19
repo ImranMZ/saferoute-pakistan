@@ -32,10 +32,18 @@ export default function TripPage() {
 
   function finishTrip() {
     if (!trip) return;
-    const next = { ...trip, status: "completed" as const };
+    const next = { ...trip, status: "completed" as const, progressPercent: 100 };
     saveActiveTrip(next);
     setTrip(next);
     setMessage("Journey marked complete on this device.");
+  }
+
+  function updateProgress(value: number) {
+    if (!trip || trip.status !== "active") return;
+    const progressPercent = Math.min(100, Math.max(0, value));
+    const next = { ...trip, progressPercent };
+    saveActiveTrip(next);
+    setTrip(next);
   }
 
   function clearTrip() {
@@ -72,9 +80,11 @@ export default function TripPage() {
             <article className="trip-card">
               <div className="trip-card-top"><span>{trip.status === "active" ? "Journey in progress" : "Journey completed"}</span><strong>{trip.mode}</strong></div>
               <div className="trip-stops"><div><i /> <span><small>FROM</small><strong>{trip.origin.label}</strong></span></div><div><i /> <span><small>TO</small><strong>{trip.destination.label}</strong></span></div></div>
+              <div className="trip-progress"><div><strong>Journey progress</strong><span>{trip.progressPercent ?? 0}% · self-reported</span></div><input aria-label="Journey progress, self-reported" type="range" min="0" max="100" step="5" value={trip.progressPercent ?? 0} disabled={trip.status !== "active"} onChange={(event) => updateProgress(Number(event.target.value))} /><p>Progress is updated manually. SafePath does not use background location tracking.</p></div>
               <div className="trip-metrics"><div><small>Distance</small><strong>{distance(trip.route.distance)}</strong></div><div><small>Estimated travel time</small><strong>{duration(trip.route.duration)}</strong></div><div><small>Route points stored</small><strong>{trip.route.geometry.coordinates.length.toLocaleString()}</strong></div></div>
               <p className="trip-disclaimer">This is a saved route overview, not live navigation. SafePath does not track your location, detect deviations, or automatically recalculate directions.</p>
               {trip.status === "active" && <button className="trip-primary" type="button" onClick={finishTrip}>Mark journey complete</button>}
+              <Link className="trip-recalculate" href={`/routes?originLabel=${encodeURIComponent(trip.origin.label)}&originLng=${trip.origin.coordinates[0]}&originLat=${trip.origin.coordinates[1]}&destinationLabel=${encodeURIComponent(trip.destination.label)}&destinationLng=${trip.destination.coordinates[0]}&destinationLat=${trip.destination.coordinates[1]}&mode=${trip.mode}`}>Refresh directions / recalculate →</Link>
               <button className="trip-secondary" type="button" onClick={clearTrip}>Clear trip from this device</button>
             </article>
             <p className="trip-offline-note">The route geometry and summary are stored locally in this browser. Keep this page open or return to it later; live map tiles and fresh directions still require internet access.</p>
