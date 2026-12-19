@@ -572,3 +572,107 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .trip-progress input{width:100%;accent-color:var(--sp-accent)}
 .trip-progress p{margin:0;color:var(--sp-text-muted);font-size:10px;line-height:1.5}
 .trip-recalculate{justify-self:start;color:var(--sp-accent);font-size:11px;font-weight:700;text-decoration:none}
+
+
+/* SafePath visual system v2 — one calm, accessible design language across desktop and admin. */
+:root {
+  color-scheme: light;
+  --sp-bg: #f3f7f5;
+  --sp-bg-elevated: #ffffff;
+  --sp-surface: #e9f0ed;
+  --sp-surface-glass: rgb(255 255 255 / 90%);
+  --sp-text: #152e29;
+  --sp-text-muted: #5f746d;
+  --sp-hairline: rgb(21 46 41 / 12%);
+  --sp-accent: #087f70;
+  --sp-on-accent: #ffffff;
+  --sp-safer: #247348;
+  --sp-moderate: #94620e;
+  --sp-elevated: #ad5735;
+  --sp-high: #a43d55;
+  --sp-sos: #c43f4b;
+  --sp-radius-card: 16px;
+  --sp-radius-pill: 999px;
+  --sp-motion-fast: 120ms;
+  --sp-motion-base: 200ms;
+  --sp-motion-slow: 360ms;
+  --sp-motion-hero: 700ms;
+}
+[data-theme="daylight"], [data-theme="cream-teal"] {
+  color-scheme: light;
+  --sp-bg: #f3f7f5;
+  --sp-bg-elevated: #ffffff;
+  --sp-surface: #e9f0ed;
+  --sp-surface-glass: rgb(255 255 255 / 90%);
+  --sp-text: #152e29;
+  --sp-text-muted: #5f746d;
+  --sp-hairline: rgb(21 46 41 / 12%);
+  --sp-accent: #087f70;
+  --sp-on-accent: #ffffff;
+}
+:root { --border-subtle: var(--sp-hairline); }
+.nav-rail, .area-panel { background: var(--sp-bg-elevated); border-color: var(--sp-hairline); }
+.brand-mark, .admin-brand-mark { background: var(--sp-accent); }
+.rail-item.active { background: color-mix(in srgb, var(--sp-accent) 12%, transparent); color: var(--sp-accent); }
+.rail-sos { border-color: color-mix(in srgb, var(--sp-sos) 45%, transparent); background: color-mix(in srgb, var(--sp-sos) 10%, transparent); color: var(--sp-sos); }
+.area-card, .route-location-fields, .route-safety-note { background: var(--sp-surface); border-color: var(--sp-hairline); }
+.map-workspace { background: #17252b; }
+.route-map-workspace, .explore-map { background: #e5ece8; }
+
+/* Account and report flows use the same light surfaces and semantic actions. */
+.auth-page { background: radial-gradient(ellipse at 50% 0%, #dcebe5 0%, var(--sp-bg) 68%); color: var(--sp-text); }
+.auth-card, .report-card { border: 1px solid var(--sp-hairline); border-radius: 20px; background: var(--sp-bg-elevated); color: var(--sp-text); box-shadow: 0 18px 50px rgb(20 45 39 / 8%); }
+.auth-brand { color: var(--sp-text); }
+.auth-brand small, .auth-description, .auth-privacy { color: var(--sp-text-muted); }
+.auth-brand-mark { background: var(--sp-accent); }
+.auth-eyebrow { color: var(--sp-accent); }
+.auth-tabs { background: var(--sp-surface); }
+.auth-tabs button { color: var(--sp-text-muted); }
+.auth-tabs button.selected { background: var(--sp-bg-elevated); color: var(--sp-text); box-shadow: 0 1px 4px rgb(20 45 39 / 10%); }
+.auth-form label, .report-form label { color: var(--sp-text); }
+.auth-form input, .report-form input, .report-form select, .report-form textarea { border: 1px solid var(--sp-hairline); border-radius: 10px; background: #fbfdfc; color: var(--sp-text); }
+.auth-form input:focus, .report-form input:focus, .report-form select:focus, .report-form textarea:focus { border-color: var(--sp-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--sp-accent) 15%, transparent); }
+.auth-submit, .report-submit { border-radius: 11px; background: var(--sp-accent); color: #fff; }
+.auth-back, .account-link { color: var(--sp-accent); }
+.auth-feedback.error, .report-feedback.error { background: #fbeaec; color: #963642; }
+.auth-feedback.success, .report-feedback.success { background: #e7f4eb; color: #246b43; }
+.report-privacy, .report-notice { border-color: var(--sp-hairline); background: var(--sp-surface); color: var(--sp-text-muted); }
+
+/* Admin and moderation workspaces: consistent surfaces, hierarchy and semantic status colors. */
+.admin-shell { background: var(--sp-bg); color: var(--sp-text); }
+.admin-rail { background: var(--sp-bg-elevated); border-color: var(--sp-hairline); }
+.admin-brand small, .admin-kicker, .admin-heading p:not(.admin-kicker), .admin-rail-footer { color: var(--sp-text-muted); }
+.admin-nav-item { color: var(--sp-text-muted); border-radius: 10px; }
+.admin-nav-item.active { background: color-mix(in srgb, var(--sp-accent) 10%, transparent); color: var(--sp-accent); }
+.admin-panel, .admin-metric-card, .admin-entry-card, .admin-policy-note, .admin-denied { border-color: var(--sp-hairline); border-radius: 16px; background: var(--sp-bg-elevated); box-shadow: 0 1px 2px rgb(20 45 39 / 3%); }
+.admin-panel-heading h2 { color: var(--sp-text); }
+.admin-panel-heading > span, .admin-overview-section > .admin-panel-heading > span, .admin-metric-card > span, .admin-metric-card > small, .admin-entry-card p, .admin-policy-note p { color: var(--sp-text-muted); }
+.admin-filters button, .admin-report, .admin-description, .admin-review-form { border-color: var(--sp-hairline); background: var(--sp-surface); color: var(--sp-text); }
+.admin-filters button.selected, .admin-report.selected { border-color: var(--sp-accent); background: color-mix(in srgb, var(--sp-accent) 9%, white); color: var(--sp-accent); }
+.admin-review-form { border: 1px solid var(--sp-hairline); }
+.admin-review-form select, .admin-review-form textarea, .admin-audit-search input, .admin-audit-filter select { border: 1px solid var(--sp-hairline); border-radius: 9px; background: #fbfdfc; color: var(--sp-text); }
+.admin-button { border-radius: 10px; background: var(--sp-accent); }
+.admin-button.secondary { background: var(--sp-surface); color: var(--sp-text); }
+.admin-alert.error { background: #fbeaec; color: #963642; }
+.admin-alert.success { background: #e7f4eb; color: #246b43; }
+.admin-status-pill.approved { background: #e7f4eb; color: #246b43; }
+.admin-status-pill.rejected { background: #fbeaec; color: #963642; }
+.admin-status-pill.under_review, .admin-status-pill.pending { background: #fff3df; color: #80560d; }
+.admin-status-pill.needs_information { background: #eaf0fb; color: #345b91; }
+.scoring-state-pill, .admin-audit-notice { border-color: #e8c98d; background: #fff5e4; color: #76500b; }
+.scoring-alert { border-color: #e8c98d; background: #fff8eb; color: #76500b; }
+.scoring-dimension { border-color: var(--sp-hairline); background: #fbfdfc; }
+.scoring-index { background: var(--sp-surface); color: var(--sp-accent); }
+.scoring-readiness > div strong { color: #80560d; }
+.admin-audit-rationale { background: var(--sp-surface); }
+.admin-audit-details, .admin-audit-footer a, .scoring-footer a { color: var(--sp-accent); }
+.admin-audit-entry, .admin-audit-details dl > div { border-color: var(--sp-hairline); }
+.admin-entry-card:not(.planned):hover { border-color: var(--sp-accent); box-shadow: 0 6px 18px rgb(20 45 39 / 7%); }
+.admin-entry-icon { background: color-mix(in srgb, var(--sp-accent) 10%, transparent); color: var(--sp-accent); }
+.admin-entry-link { color: var(--sp-accent); }
+
+/* Shared focus treatment and motion restraint. */
+:where(a, button, input, select, textarea, summary):focus-visible { outline: 3px solid color-mix(in srgb, var(--sp-accent) 48%, transparent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
