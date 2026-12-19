@@ -9,6 +9,6 @@ export const metadata: Metadata = {
   description: "Explore area-level safety information, compare routes, and stay connected with people you trust.",
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode> }) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="en"><body><a className="skip-link" href="#main-content">Skip to main content</a><SyntheticDataProvider><SyntheticModeBanner />{children}</SyntheticDataProvider></body></html>;
 }
