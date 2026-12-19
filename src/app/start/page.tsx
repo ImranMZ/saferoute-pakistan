@@ -49,7 +49,7 @@ export default function StartWizardPage() {
       return;
     }
     if (role === "official") {
-      router.push("/moderation");
+      setError("Official workspace access is restricted. Selecting this role does not grant admin permissions; use an approved moderator account once your organisation has provisioned access.");
       return;
     }
     router.push(destination === "route" ? "/routes" : "/");
@@ -108,7 +108,7 @@ export default function StartWizardPage() {
 
         {error && <p className="start-error" role="alert">{error}</p>}
         <div className="start-actions">
-          <button type="button" className="start-continue" onClick={continueToWorkspace}>{role === "official" ? "Continue to official workspace" : destination === "route" ? "Open journey planner" : "Open map"} <span aria-hidden="true">→</span></button>
+          <button type="button" className="start-continue" onClick={continueToWorkspace}>{role === "official" ? "Check official access" : destination === "route" ? "Open journey planner" : "Open map"} <span aria-hidden="true">→</span></button>
           <Link href="/settings">More preferences and settings</Link>
         </div>
         <p className="start-footnote">SafePath provides information and planning tools; it does not dispatch emergency services or guarantee that a route is safe.</p>
