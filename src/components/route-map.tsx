@@ -40,7 +40,7 @@ export default function RouteMap({ routes, selectedRoute, origin, destination, i
       mapRef.current = null;
       map.remove();
     };
-  }, []);
+  }, [initialCenter]);
 
   useEffect(() => {
     const map = mapRef.current;
