@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import AdminNavigation from "@/components/admin-navigation";
 import { useCallback, useEffect, useState } from "react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
@@ -90,17 +91,7 @@ export default function AdminOverviewPage() {
 
   return (
     <main id="main-content" className="admin-shell">
-      <aside className="admin-rail">
-        <Link href="/" className="admin-brand"><span className="admin-brand-mark">S</span><span><strong>SafeRoute</strong><small>Admin console</small></span></Link>
-        <nav aria-label="Admin navigation">
-          <span className="admin-nav-item active" aria-current="page">▦ <span>Overview</span></span>
-          <Link href="/admin/reports" className="admin-nav-item">▤ <span>Moderation queue</span></Link>
-          <Link href="/admin/scoring" className="admin-nav-item">◈ <span>Scoring Lab</span></Link>
-          <Link href="/admin/audit" className="admin-nav-item">≡ <span>Audit log</span></Link>
-          <Link href="/" className="admin-nav-item">⌂ <span>Map workspace</span></Link>
-        </nav>
-        <div className="admin-rail-footer"><span className="admin-status-dot" /> Private moderator workspace</div>
-      </aside>
+      <AdminNavigation />
 
       <section className="admin-main">
         <header className="admin-heading">
