@@ -61,9 +61,9 @@ export default function StartWizardPage() {
     };
   }, [router]);
 
-  function savePreferences() {
+  function savePreferences(nextDestination: Destination = destination) {
     try {
-      window.localStorage.setItem("safepath.start-preferences.v1", JSON.stringify({ role, city, destination }));
+      window.localStorage.setItem("safepath.start-preferences.v1", JSON.stringify({ role, city, destination: nextDestination }));
       return true;
     } catch {
       setError("Your browser could not save this selection. Allow site storage and try again.");
@@ -99,7 +99,7 @@ export default function StartWizardPage() {
     setDestination(value);
     timer.current = setTimeout(() => {
       setSelected("");
-      if (savePreferences()) router.push(value === "route" ? "/routes" : "/");
+      if (savePreferences(value)) router.push(value === "route" ? "/routes" : "/");
     }, 280);
   }
 
