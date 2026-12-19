@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import AdminNavigation from "@/components/admin-navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
@@ -70,17 +71,7 @@ export default function AdminAuditPage() {
   if (!allowed) return <main className="admin-shell"><section className="admin-denied"><span className="admin-brand-mark">S</span><p className="admin-kicker">SAFEPATH ADMIN</p><h1>Moderator access required</h1><p>This audit workspace is restricted to assigned moderators and administrators.</p>{error && <p className="admin-alert error" role="alert">{error}</p>}<Link href="/" className="admin-button secondary">Return to map</Link></section></main>;
 
   return <main className="admin-shell">
-    <aside className="admin-rail">
-      <Link href="/" className="admin-brand"><span className="admin-brand-mark">S</span><span><strong>SafeRoute</strong><small>Admin console</small></span></Link>
-      <nav aria-label="Admin navigation">
-        <Link href="/admin" className="admin-nav-item">▦ <span>Overview</span></Link>
-        <Link href="/admin/reports" className="admin-nav-item">▤ <span>Moderation queue</span></Link>
-        <Link href="/admin/scoring" className="admin-nav-item">◈ <span>Scoring Lab</span></Link>
-        <span className="admin-nav-item active" aria-current="page">≡ <span>Audit log</span></span>
-        <Link href="/" className="admin-nav-item">⌂ <span>Map workspace</span></Link>
-      </nav>
-      <div className="admin-rail-footer"><span className="admin-status-dot" /> Private moderator workspace</div>
-    </aside>
+    <AdminNavigation />
     <section className="admin-main">
       <header className="admin-heading">
         <div><p className="admin-kicker">SAFEPATH GOVERNANCE</p><h1>Moderation audit log</h1><p>Immutable status-transition records and their verification snapshots.</p></div>
