@@ -18,6 +18,7 @@ export default function SosPage() {
   const [phone, setPhone] = useState("");
   const [relationship, setRelationship] = useState("");
   const [consent, setConsent] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [removingId, setRemovingId] = useState<string | null>(null);
@@ -67,25 +68,47 @@ export default function SosPage() {
       const { data: { user }, error: authError } = await supabase.auth.getUser();
       if (authError) throw authError;
       if (!user) throw new Error("Sign in before adding a trusted contact.");
-      const { error: insertError } = await supabase.from("trusted_contacts").insert({
+      const contactValues = {
         user_id: user.id,
         name: name.trim(),
         phone: phone.trim(),
         relationship: relationship.trim() || null,
-        consent_confirmed: true,
-      });
-      if (insertError) throw insertError;
-      setName("");
-      setPhone("");
-      setRelationship("");
-      setConsent(false);
-      setMessage("Trusted contact saved privately to your account.");
+        consent_confirmed: true as const,
+      };
+      if (editingId) {
+        const { data, error: updateError } = await supabase.from("trusted_contacts")
+          .update(contactValues).eq("id", editingId).select("id").single();
+        if (updateError) throw updateError;
+        if (!data) throw new Error("The contact could not be updated.");
+        setMessage("Trusted contact updated.");
+      } else {
+        const { error: insertError } = await supabase.from("trusted_contacts").insert(contactValues);
+        if (insertError) throw insertError;
+        setMessage("Trusted contact saved privately to your account.");
+      }
+      setName(""); setPhone(""); setRelationship(""); setConsent(false); setEditingId(null);
       await loadContacts();
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Could not save this contact.");
     } finally {
       setSaving(false);
     }
+  }
+
+  function editContact(contact: TrustedContact) {
+    setEditingId(contact.id);
+    setName(contact.name);
+    setPhone(contact.phone);
+    setRelationship(contact.relationship ?? "");
+    setConsent(true);
+    setError("");
+    setMessage("Edit the contact details below. Consent confirmation remains required.");
+    document.getElementById("contact-name")?.focus();
+  }
+
+  function cancelEdit() {
+    setEditingId(null); setName(""); setPhone(""); setRelationship(""); setConsent(false);
+    setMessage("Contact editing cancelled.");
   }
 
   async function removeContact(id: string) {
@@ -182,6 +205,7 @@ export default function SosPage() {
                   <div><strong>{contact.name}</strong><span>{contact.relationship || "Trusted contact"} · {contact.phone}</span></div>
                   <div className="sos-contact-actions">
                     <a href={`tel:${contact.phone.replace(/[^+0-9]/g, "")}`}>Call</a>
+                    <button type="button" onClick={() => editContact(contact)} disabled={saving || removingId === contact.id}>Edit</button>
                     <button type="button" onClick={() => void removeContact(contact.id)} disabled={removingId === contact.id} aria-label={`Remove ${contact.name}`}>{removingId === contact.id ? "Removing…" : "Remove"}</button>
                   </div>
                 </article>
@@ -191,7 +215,7 @@ export default function SosPage() {
         </section>
 
         <form className="sos-add-form" onSubmit={addContact}>
-          <h2>Add a trusted contact</h2>
+          <h2>{editingId ? "Edit trusted contact" : "Add a trusted contact"}</h2>
           <label htmlFor="contact-name">Name</label>
           <input id="contact-name" value={name} onChange={(event) => setName(event.target.value)} maxLength={80} required placeholder="Full name" />
           <label htmlFor="contact-phone">Phone number</label>
@@ -199,7 +223,8 @@ export default function SosPage() {
           <label htmlFor="contact-relationship">Relationship (optional)</label>
           <input id="contact-relationship" value={relationship} onChange={(event) => setRelationship(event.target.value)} maxLength={40} placeholder="Family, friend…" />
           <label className="sos-consent"><input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} /> I have permission to save this person’s contact details.</label>
-          <button className="sos-secondary" type="submit" disabled={saving}>{saving ? "Saving…" : "Save contact"}</button>
+          <button className="sos-secondary" type="submit" disabled={saving}>{saving ? "Saving…" : editingId ? "Save changes" : "Save contact"}</button>
+          {editingId && <button className="sos-secondary" type="button" onClick={cancelEdit} disabled={saving}>Cancel edit</button>}
         </form>
 
         {error && <p className="sos-feedback error" role="alert">{error}</p>}
