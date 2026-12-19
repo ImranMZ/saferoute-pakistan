@@ -348,7 +348,7 @@ export default function RoutesPage() {
         {routes.length > 0 && <div className="route-action-row"><button type="button" className="route-save-button" onClick={() => void saveSelectedRoute()}>☆ Save route</button><button type="button" className="trip-start-button" onClick={startTrip}>Start trip →</button></div>}
 
         {routes.length > 0 && <section className="route-synthetic-context" aria-live="polite">
-          <div className="route-synthetic-context-heading"><div><span>SYNTHETIC ROUTE CONTEXT</span><h2>Generated scenarios near this route</h2></div><strong>{routeContextLoading ? "Loading…" : selectedRouteHazards.length + " nearby"}</strong></div>
+          <div className="route-synthetic-context-heading"><div><span>SYNTHETIC ROUTE CONTEXT</span><h2>Generated scenarios near this route</h2></div><strong>{routeContextLoading ? "Loading…" : selectedRouteHazards.length + " examples shown"}</strong></div>
           <p className="route-synthetic-disclaimer">Fictional development records within approximately 1.5 km of the selected route. These are not observed hazards, live closures, verified reports or evidence that this route is unsafe. They do not change route recommendations.</p>
           {routeContextError && <p className="route-status route-status-error" role="alert">Synthetic context unavailable: {routeContextError}</p>}
           {!routeContextLoading && !routeContextError && selectedRouteHazards.length === 0 && <p className="route-synthetic-empty">No generated examples fall within the selected route corridor.</p>}
