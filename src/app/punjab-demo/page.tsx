@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import MapCanvas from "@/components/map-canvas";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { useSyntheticData } from "@/components/synthetic-data-provider";
 import "../demo/demo.css";
 import "./punjab-demo.css";
 
@@ -26,6 +27,7 @@ type Marker = {
 };
 
 export default function PunjabDemoPage() {
+  const { enabled: syntheticEnabled, ready: preferenceReady } = useSyntheticData();
   const [records, setRecords] = useState<Scenario[]>([]);
   const [markers, setMarkers] = useState<Marker[]>([]);
   const [city, setCity] = useState("all");
@@ -74,7 +76,10 @@ export default function PunjabDemoPage() {
     } finally { setLoading(false); }
   }, []);
 
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+    if (preferenceReady && syntheticEnabled) void load();
+    else if (preferenceReady) { setRecords([]); setMarkers([]); setLoading(false); }
+  }, [load, preferenceReady, syntheticEnabled]);
 
   const cities = useMemo(() => Array.from(new Map(records.map((record) => [record.city_code, record.city_label.replace(" (synthetic demonstration context)", "")])).entries()).sort((a,b) => a[1].localeCompare(b[1])), [records]);
   const categories = useMemo(() => Array.from(new Set(records.map((record) => record.category))).sort(), [records]);
@@ -88,11 +93,14 @@ export default function PunjabDemoPage() {
   }), [records, city, category, query]);
   const selectNothing = useCallback(() => undefined, []);
 
+
+  if (!preferenceReady) return <main className="demo-page"><p role="status">Loading display preferences…</p></main>;
+  if (!syntheticEnabled) return <main className="demo-page"><header className="demo-nav"><Link href="/" className="demo-brand"><span>S</span> SafePath</Link><nav aria-label="Settings navigation"><Link href="/settings">Settings</Link><Link href="/">Map workspace</Link></nav></header><section className="demo-hero"><div className="demo-warning">SYNTHETIC DATA IS DISABLED</div><h1>Punjab demonstration data is hidden.</h1><p className="demo-intro">The Punjab dataset and its generated map points are disabled across SafePath. Your regular app workflows remain available.</p><Link href="/settings" className="demo-workflow-card">Open Settings to enable synthetic data</Link></section></main>;
   return (
     <main id="main-content" className="demo-page punjab-demo-page">
       <header className="demo-nav">
         <Link href="/" className="demo-brand"><span>S</span> SafePath</Link>
-        <nav aria-label="Demo navigation"><Link href="/demo">Lahore demo</Link><Link href="/data-methodology">Methodology</Link><Link href="/">Map workspace</Link></nav>
+        <nav aria-label="Demo navigation"><Link href="/demo">Lahore demo</Link><Link href="/settings">Settings</Link><Link href="/data-methodology">Methodology</Link><Link href="/">Map workspace</Link></nav>
       </header>
       <section className="demo-hero">
         <div className="demo-warning"><span aria-hidden="true">ⓘ</span> DEMONSTRATION ONLY · 100% SYNTHETIC DATA</div>
