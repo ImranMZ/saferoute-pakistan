@@ -18,16 +18,23 @@ export default function AccountPage() {
 
   useEffect(() => {
     let active = true;
-    createSupabaseBrowserClient().auth.getUser().then(({ data, error: authError }) => {
-      if (!active) return;
-      if (authError || !data.user) {
-        setError("Sign in to manage your account.");
-      } else {
+    void (async () => {
+      try {
+        const supabase = createSupabaseBrowserClient();
+        const { data, error: authError } = await supabase.auth.getUser();
+        if (authError || !data.user) throw new Error("Sign in to manage your account.");
+        const { data: profile, error: profileError } = await supabase
+          .from("profiles").select("display_name").eq("id", data.user.id).maybeSingle();
+        if (profileError) throw profileError;
+        if (!active) return;
         setEmail(data.user.email ?? "");
-        setDisplayName(typeof data.user.user_metadata?.display_name === "string" ? data.user.user_metadata.display_name : "");
+        setDisplayName(profile?.display_name ?? (typeof data.user.user_metadata?.display_name === "string" ? data.user.user_metadata.display_name : ""));
+      } catch (cause) {
+        if (active) setError(cause instanceof Error ? cause.message : "Could not load your profile.");
+      } finally {
+        if (active) setLoading(false);
       }
-      setLoading(false);
-    });
+    })();
     return () => { active = false; };
   }, []);
 
@@ -36,12 +43,18 @@ export default function AccountPage() {
     setSaving(true); setError(""); setMessage("");
     try {
       const supabase = createSupabaseBrowserClient();
+      const { data: auth, error: authError } = await supabase.auth.getUser();
+      if (authError || !auth.user) throw new Error("Your session has expired. Sign in again.");
       const updates: { data?: { display_name: string }; password?: string } = { data: { display_name: displayName.trim() } };
       if (password.trim()) updates.password = password;
       const { error: updateError } = await supabase.auth.updateUser(updates);
       if (updateError) throw updateError;
+      const { data: profile, error: profileError } = await supabase.from("profiles")
+        .update({ display_name: displayName.trim() }).eq("id", auth.user.id).select("id").maybeSingle();
+      if (profileError) throw profileError;
+      if (!profile) throw new Error("Profile record is missing. Your account metadata was updated, but the profile could not be synchronized.");
       setPassword("");
-      setMessage("Account details updated.");
+      setMessage("Account details saved to Supabase Auth and your private profile.");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Could not update account details.");
     } finally {
