@@ -786,3 +786,5 @@ A future publication implementation must use a separate derived/publication tabl
 - [x] Re-ran performance advisor: the multiple-permissive-policies WARN is resolved. Newly added indexes are currently unused because the project has no meaningful moderation workload yet; this is expected until production data and traffic exist.
 - [ ] Verify the migration file and latest repository CI run.
 - [ ] Exercise owner/moderator/recused moderator read paths with real accounts before production moderation use.
+
+- [x] Added Trip mode shortcuts to the map, Explore, Saved and route-planner navigation rails; guarded local trip persistence against browser storage failures and malformed/oversized cached route geometry.
