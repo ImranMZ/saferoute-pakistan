@@ -256,7 +256,7 @@ export default function Home() {
         <div className="map-topbar">
           <div className="map-context">
             <span className="live-dot" />
-            <span>{selectedPoint ? "Selected point · Lahore, Pakistan" : "Lahore, Pakistan"}</span>
+            <span>{demoMode ? "Synthetic demo overlay · Lahore map" : selectedPoint ? "Selected point · Lahore, Pakistan" : "Lahore, Pakistan"}</span>
           </div>
           <div className="map-actions">
             <button type="button" className="map-action" aria-pressed={mapStyle === "light"} onClick={() => setMapStyle("light")}>Light map</button>
@@ -298,7 +298,7 @@ export default function Home() {
               ))}
             </div>
           </div>
-          <p>Time-based safety context will be available when verified data is connected.</p>
+          <p>{demoMode ? "This time filter changes generated demo markers only; it is not a safety forecast." : "Time-based safety context will be available when verified data is connected."}</p>
         </div>
       </section>
     </main>
