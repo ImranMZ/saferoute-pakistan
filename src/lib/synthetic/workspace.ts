@@ -39,7 +39,7 @@ export type SyntheticWorkspace = {
   notifications: SimulatedNotification[];
 };
 
-const emptyWorkspace = (): SyntheticWorkspace => ({ reports: [], savedItems: [], notifications: [] });
+const emptyWorkspace = (): SyntheticWorkspace => ({ reports: [], savedItems: [], notifications: [], audit: [] });
 
 export function readSyntheticWorkspace(): SyntheticWorkspace {
   if (typeof window === "undefined") return emptyWorkspace();
@@ -50,7 +50,7 @@ export function readSyntheticWorkspace(): SyntheticWorkspace {
     return {
       reports: Array.isArray(value.reports) ? value.reports : [],
       savedItems: Array.isArray(value.savedItems) ? value.savedItems : [],
-      notifications: Array.isArray(value.notifications) ? value.notifications : [],
+      notifications: Array.isArray(value.notifications) ? value.notifications : [],\n      audit: Array.isArray(value.audit) ? value.audit : [],
     };
   } catch {
     return emptyWorkspace();
