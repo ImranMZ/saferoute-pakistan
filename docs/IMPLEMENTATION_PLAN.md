@@ -716,3 +716,17 @@ A future publication implementation must use a separate derived/publication tabl
 - [ ] Deploy after Vercel Hobby deployment quota resets; no paid upgrade is planned.
 
 **Next action:** complete CI validation, then continue the remaining Figma-aligned desktop user workflows before the mobile pass.
+
+
+## Production 6 — desktop Explore workflow — 19 December 2026
+
+- [x] Added a desktop-first `/explore` place-discovery workspace using the existing 72px navigation rail, 400px information panel, cream-and-teal theme, and Mapbox geographic basemap.
+- [x] Reused the server-side Pakistan-scoped OpenStreetMap Nominatim search endpoint; users explicitly submit searches and can select a result to focus the map and inspect coordinates.
+- [x] Added map-click location selection and a direct hand-off to the existing community observation form.
+- [x] Added Explore navigation from the map and route workspaces.
+- [x] Kept all safety scores, risk bands, neighbourhood rankings, report-density claims, and sample timestamps out of the live UI. The page clearly communicates that validated safety data is not yet connected.
+- [ ] Confirm GitHub lint and production build for the Explore commits.
+- [ ] Browser-test place search, selection from results, map click, report hand-off, and map/provider failure states.
+- [ ] Deploy after the Vercel Hobby deployment quota resets.
+
+**Next action:** continue with the desktop Saved places and routes workflow, first checking whether a secure persistence model already exists before adding one.
