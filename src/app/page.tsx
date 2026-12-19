@@ -12,6 +12,7 @@ type SearchResult = { place_id: number; display_name: string; lat: string; lon: 
 
 export default function Home() {
   const [time, setTime] = useState<(typeof timeOptions)[number]>("Night");
+  const [mapStyle, setMapStyle] = useState<"light" | "satellite">("light");
   const [selectedPoint, setSelectedPoint] = useState<MapPoint | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState<SearchResult[]>([]);
@@ -184,15 +185,15 @@ export default function Home() {
       </aside>
 
       <section className="map-workspace" aria-label="Lahore map workspace">
-        <MapCanvas onLocationSelect={setSelectedPoint} selectedPoint={selectedPoint} />
+        <MapCanvas onLocationSelect={setSelectedPoint} selectedPoint={selectedPoint} mapStyle={mapStyle} />
         <div className="map-topbar">
           <div className="map-context">
             <span className="live-dot" />
             <span>{selectedPoint ? "Selected point · Lahore, Pakistan" : "Lahore, Pakistan"}</span>
           </div>
           <div className="map-actions">
-            <button type="button" className="map-action" disabled>Filters</button>
-            <button type="button" className="map-action" disabled>Layers</button>
+            <button type="button" className="map-action" aria-pressed={mapStyle === "light"} onClick={() => setMapStyle("light")}>Light map</button>
+            <button type="button" className="map-action" aria-pressed={mapStyle === "satellite"} onClick={() => setMapStyle("satellite")}>Satellite</button>
           </div>
         </div>
 
