@@ -22,6 +22,7 @@ export default function Home() {
   const [searchStatus, setSearchStatus] = useState("");
   const [isSearching, setIsSearching] = useState(false);
   const lastSearchAt = useRef(0);
+  const syntheticCategoryCounts = syntheticRecords.reduce<Record<string, number>>((counts, record) => { counts[record.category] = (counts[record.category] ?? 0) + 1; return counts; }, {});
 
   async function searchAddress(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -152,15 +153,19 @@ export default function Home() {
 
         <section className="panel-section factors-section">
           <div className="section-heading">
-            <h3>What informs safety insights</h3>
+            <h3>{syntheticEnabled ? "Community report categories" : "What informs safety insights"}</h3>
             <span className="muted-tag">{syntheticEnabled ? "Illustrative dataset" : "Planned"}</span>
           </div>
           <div className="factor-list">
-            {["Street lighting", "Pedestrian activity", "Transit access", "Verified community reports"].map((factor) => (
-              <div className="factor-row" key={factor}><span>{factor}</span><span className="factor-unavailable">{syntheticEnabled ? "Not measured" : "No data"}</span></div>
-            ))}
+            {syntheticEnabled
+              ? Object.entries(syntheticCategoryCounts).map(([category, count]) => (
+                  <div className="factor-row" key={category}><span>{category.replaceAll("_", " ")}</span><span className="factor-unavailable">{count} records</span></div>
+                ))
+              : ["Street lighting", "Pedestrian activity", "Transit access", "Verified community reports"].map((factor) => (
+                  <div className="factor-row" key={factor}><span>{factor}</span><span className="factor-unavailable">No data</span></div>
+                ))}
           </div>
-          <p className="empty-copy">These are planned information categories, not current measurements or scores.</p>
+          <p className="empty-copy">{syntheticEnabled ? "Counts describe the illustrative dataset only, not real incident frequency or local risk." : "These are planned information categories, not current measurements or scores."}</p>
         </section>
 
         <section className="panel-section nearby-section">
