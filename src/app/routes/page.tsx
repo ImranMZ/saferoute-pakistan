@@ -5,6 +5,7 @@ import { useRef, useState, type FormEvent } from "react";
 import AccountStatus from "@/components/account-status";
 import RouteMap from "@/components/route-map";
 import type { RouteMode, RouteOption, RoutePlace } from "@/lib/routes/types";
+import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 type PlaceResult = { place_id: number; display_name: string; lat: string; lon: string };
 type Field = "origin" | "destination";
@@ -116,6 +117,20 @@ export default function RoutesPage() {
     }
   }
 
+  async function saveSelectedRoute() {
+    if (!origin || !destination || !routes[selectedRoute]) return;
+    try {
+      const supabase = createSupabaseBrowserClient();
+      const { data: { user }, error: authError } = await supabase.auth.getUser();
+      if (authError) throw authError;
+      if (!user) throw new Error("Sign in to save routes.");
+      const title = `${origin.label} → ${destination.label}`;
+      const { error } = await supabase.from("saved_items").insert({ user_id: user.id, item_type: "route", title, payload: { originLabel: origin.label, destinationLabel: destination.label, originCoordinates: origin.coordinates, destinationCoordinates: destination.coordinates, mode, distance: routes[selectedRoute].distance, duration: routes[selectedRoute].duration } });
+      if (error) throw error;
+      setStatus("Route saved to your private library.");
+    } catch (cause) { setStatus(cause instanceof Error ? cause.message : "Could not save this route."); }
+  }
+
   function swapPlaces() {
     setOrigin(destination);
     setDestination(origin);
@@ -132,6 +147,7 @@ export default function RoutesPage() {
         <Link className="rail-item" href="/" aria-label="Map" title="Map">⌖</Link>
         <Link className="rail-item active" href="/routes" aria-label="Routes" title="Routes">↗</Link>
         <Link className="rail-item" href="/explore" aria-label="Explore" title="Explore">◎</Link>
+        <Link className="rail-item" href="/saved" aria-label="Saved places and routes" title="Saved">☆</Link>
         <Link className="rail-item" href="/my-reports" aria-label="My reports" title="My reports">▤</Link>
         <div className="rail-spacer" />
         <Link className="rail-sos" href="/sos" aria-label="SOS">SOS</Link>
@@ -213,6 +229,8 @@ export default function RoutesPage() {
             </div>
           )}
         </section>
+
+        {routes.length > 0 && <button type="button" className="route-save-button" onClick={() => void saveSelectedRoute()}>☆ Save selected route</button>}
 
         <div className="route-safety-note">
           <strong>Safety information is not available yet</strong>
