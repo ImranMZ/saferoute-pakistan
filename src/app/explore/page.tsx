@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import AccountStatus from "@/components/account-status";
 import MapCanvas from "@/components/map-canvas";
@@ -16,6 +16,15 @@ export default function ExplorePage() {
   const [status, setStatus] = useState("");
   const [loading, setLoading] = useState(false);
   const lastSearchAt = useRef(0);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const lat = Number(params.get("lat"));
+    const lng = Number(params.get("lng"));
+    if (params.has("lat") && params.has("lng") && Number.isFinite(lat) && Number.isFinite(lng) && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) {
+      setSelectedPoint({ coordinates: [lng, lat], label: "Saved place" });
+    }
+  }, []);
 
   const selectPoint = useCallback((point: MapPoint) => setSelectedPoint(point), []);
 
