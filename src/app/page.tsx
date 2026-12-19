@@ -72,7 +72,6 @@ export default function Home() {
         <Link className="rail-item" href="/my-reports" aria-label="My reports" title="My reports">▤</Link>
         <div className="rail-spacer" />
         <Link className="rail-sos" href="/sos" aria-label="SOS">SOS</Link>
-        <button className="rail-item" aria-label="More" title="More" disabled>···</button>
       </nav>
 
       <aside className="area-panel">
