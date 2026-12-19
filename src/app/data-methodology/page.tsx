@@ -1,4 +1,5 @@
 import Link from "next/link";
+import "./methodology.css";
 
 const principles = [
   ["Not real incidents", "Every row is generated for software testing. No row describes a known or alleged real-world event."],
