@@ -84,6 +84,8 @@ SafePath has a working application foundation and a protected Vercel production 
 - **Real-account tests not possible yet:** live Supabase currently has zero Auth users. No real reporter, trusted-contact owner or designated moderator exists to run authenticated ownership/recusal tests. No test identities were fabricated or created.
 - GitHub Actions run `50506049406` confirmed the original build blocker: Supabase RPC client was inferred without the project's generated `Database` generic, so RPC arguments resolved to `undefined`. Fixed `src/lib/server/rate-limit.ts` to use `SupabaseClient<Database>` and `createClient<Database>`. The first accessibility-validator attempt (`50506396996`) failed because the generated script contained literal `\\n` sequences; corrected the file in commit `d6046bfced4075ac1bc6459b67bf028484413438`. CI run `50506460864` is now in progress on the corrected script. Do not claim the RPC type fix or new validator passed until this run completes.
 
+- Regenerated `src/lib/supabase/database.types.ts` directly from the live Supabase public schema after adding both demo tables, including the `demo_map_points` foreign-key relationship. This keeps the frontend's typed client aligned with the deployed schema.
+
 ### Documentation added/updated
 - `docs/PRODUCTION_8_RELEASE_ACCEPTANCE.md` — route-by-route desktop/mobile, accessibility, reliability, security, performance and release decision matrix, updated with source-audit results.
 - `scripts/validate-accessibility-basics.mjs` — CI guard for baseline accessibility semantics.
