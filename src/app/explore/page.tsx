@@ -7,6 +7,7 @@ import MapCanvas from "@/components/map-canvas";
 import type { MapPoint } from "@/lib/mapbox/types";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { useSyntheticData } from "@/components/synthetic-data-provider";
+import { createSimulatedSavedItem } from "@/lib/synthetic/workspace";
 
 type PlaceResult = { place_id: number; display_name: string; lat: string; lon: string };
 
