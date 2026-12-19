@@ -66,7 +66,7 @@ export default function AdminAuditPage() {
     });
   }, [entries, filter, search]);
 
-  if (loading || allowed === null) return <main className="admin-shell"><p className="admin-state">Checking moderator access…</p></main>;
+  if (loading || allowed === null) return <main className="admin-shell"><p className="admin-state" role="status">Checking moderator access…</p></main>;
   if (!allowed) return <main className="admin-shell"><section className="admin-denied"><span className="admin-brand-mark">S</span><p className="admin-kicker">SAFEPATH ADMIN</p><h1>Moderator access required</h1><p>This audit workspace is restricted to assigned moderators and administrators.</p>{error && <p className="admin-alert error" role="alert">{error}</p>}<Link href="/" className="admin-button secondary">Return to map</Link></section></main>;
 
   return <main className="admin-shell">
