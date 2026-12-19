@@ -889,3 +889,26 @@ button, a { -webkit-tap-highlight-color: transparent; }
   }
 }
 
+
+
+/* Keyboard shortcut to bypass repeated navigation. */
+.skip-link {
+  position: fixed;
+  z-index: 10000;
+  top: 12px;
+  left: 12px;
+  padding: 12px 16px;
+  transform: translateY(calc(-100% - 16px));
+  border: 2px solid var(--sp-accent);
+  border-radius: 10px;
+  background: var(--sp-bg-elevated);
+  color: var(--sp-text);
+  font: 600 14px var(--sp-font-ui);
+  text-decoration: none;
+}
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 3px solid var(--sp-accent);
+  outline-offset: 3px;
+}
+#main-content { scroll-margin-top: 5rem; }
