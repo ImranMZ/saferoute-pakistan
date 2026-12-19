@@ -5,16 +5,20 @@ import mapboxgl from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
 import type { MapPoint } from "@/lib/mapbox/types";
 
+type DemoMapPoint = { coordinates: [number, number]; category: string; scenario: string; incidentDate: string; zone: string; timeWindow: string };
+
 type MapCanvasProps = {
   onLocationSelect: (point: MapPoint) => void;
   selectedPoint: MapPoint | null;
   mapStyle?: "light" | "satellite";
+  demoPoints?: DemoMapPoint[];
 };
 
-export default function MapCanvas({ onLocationSelect, selectedPoint, mapStyle = "light" }: MapCanvasProps) {
+export default function MapCanvas({ onLocationSelect, selectedPoint, mapStyle = "light", demoPoints = [] }: MapCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<mapboxgl.Map | null>(null);
   const markerRef = useRef<mapboxgl.Marker | null>(null);
+  const demoMarkersRef = useRef<mapboxgl.Marker[]>([]);
   const currentStyleRef = useRef<"light" | "satellite">(mapStyle);
   const initialMapStyleRef = useRef<"light" | "satellite">(mapStyle);
   const [mapError, setMapError] = useState("");
@@ -59,6 +63,27 @@ export default function MapCanvas({ onLocationSelect, selectedPoint, mapStyle = 
     currentStyleRef.current = mapStyle;
     map.setStyle(mapStyle === "satellite" ? "mapbox://styles/mapbox/satellite-streets-v12" : "mapbox://styles/mapbox/light-v11");
   }, [mapStyle]);
+
+  useEffect(() => {
+    demoMarkersRef.current.forEach((marker) => marker.remove());
+    demoMarkersRef.current = [];
+    const map = mapRef.current;
+    if (!map || !mapLoaded || demoPoints.length === 0) return;
+
+    demoMarkersRef.current = demoPoints.map((point) => {
+      const popup = new mapboxgl.Popup({ offset: 22, closeButton: true, maxWidth: "260px" })
+        .setText(`SYNTHETIC DEMO · ${point.category.replaceAll("_", " ")} · ${point.zone} · ${point.timeWindow} · ${point.incidentDate}. ${point.scenario} NOT A REAL INCIDENT OR LOCATION.`);
+      return new mapboxgl.Marker({ color: "#c47b32" })
+        .setLngLat(point.coordinates)
+        .setPopup(popup)
+        .addTo(map);
+    });
+
+    return () => {
+      demoMarkersRef.current.forEach((marker) => marker.remove());
+      demoMarkersRef.current = [];
+    };
+  }, [demoPoints, mapLoaded]);
 
   useEffect(() => {
     const map = mapRef.current;
