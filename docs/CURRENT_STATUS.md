@@ -212,3 +212,12 @@ The site-wide Illustrative dataset mode now has a browser-local workspace layer 
 - [Independent source audit](PRODUCTION_6_INDEPENDENT_SOURCE_AUDIT.md)
 - [Dataset policy](PAKISTAN_SAFETY_DATASET.md)
 - [Synthetic fixture details](PRODUCTION_6_SYNTHETIC_DATASET.md)
+
+
+## Journey planner place-search repair (2026-12-20)
+
+- User reported that the journey planner's **Find** action did not work.
+- Updated `src/app/api/places/route.ts` to use OpenStreetMap Nominatim as the primary geocoder and Photon as a secondary OpenStreetMap-based geocoder when the primary provider is unavailable or returns no matches. Secondary results are filtered to Pakistan before they are returned.
+- Updated `src/app/routes/page.tsx` to avoid browser-side force-caching of place-search API responses and to surface the API's actual error message instead of replacing it with a generic failure.
+- Commits: `b142c1ccd1afd2d6a80bed942cb798cf1f92152d` (provider fallback) and `d23d44be7f2f2ac8d557863676e78eb66d1d2c3a` (client feedback/cache handling).
+- This is a source-level repair only. GitHub Actions validation, a successful Vercel deployment and live browser search using the deployed version are still pending. Do not mark journey planning as accepted until both origin and destination search and route calculation have been exercised.
