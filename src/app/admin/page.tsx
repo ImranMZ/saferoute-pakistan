@@ -68,9 +68,9 @@ export default function AdminOverviewPage() {
 
   useEffect(() => { void load(); }, [load]);
 
-  if (loading || allowed === null) return <main className="admin-shell"><p className="admin-state" role="status">Checking moderator access…</p></main>;
+  if (loading || allowed === null) return <main id="main-content" className="admin-shell"><p className="admin-state" role="status">Checking moderator access…</p></main>;
   if (!allowed) return (
-    <main className="admin-shell">
+    <main id="main-content" className="admin-shell">
       <section className="admin-denied">
         <span className="admin-brand-mark">S</span>
         <p className="admin-kicker">SAFEPATH ADMIN</p>
@@ -89,7 +89,7 @@ export default function AdminOverviewPage() {
   ];
 
   return (
-    <main className="admin-shell">
+    <main id="main-content" className="admin-shell">
       <aside className="admin-rail">
         <Link href="/" className="admin-brand"><span className="admin-brand-mark">S</span><span><strong>SafeRoute</strong><small>Admin console</small></span></Link>
         <nav aria-label="Admin navigation">
