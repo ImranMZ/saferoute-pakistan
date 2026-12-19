@@ -458,3 +458,16 @@ The site-wide Illustrative dataset mode now has a browser-local workspace layer 
 - Added a clear migration-not-applied message and updated the governance register. The interface is not operational until Phase 7 and Phase 8 migrations are applied in order.
 - No staff directory, email exposure, invitations, suspension, account recovery or additional hierarchy roles were added.
 - Source changes are on `fix/design-fixes`. No tests, lint, build, CI or browser checks were run, per the user's instruction. No Supabase migrations were applied, no role was changed, and no merge or deployment was performed.
+
+
+## Admin Console Phase 10 — Hierarchical roles and capability permissions (2026-12-20)
+
+- Added the six-role model: Super Admin, Admin, Senior Moderator, Moderator, Data Reviewer and Read-only Auditor.
+- Added a private role-to-capability matrix and authenticated capability-check RPCs. Legacy moderator/admin gates remain compatible but now derive from the capability model.
+- Extended the Phase 8 role-change workflow and private audit constraints to the six roles. Super Admin requests/decisions require an existing Super Admin, and the final Super Admin cannot be removed.
+- Updated Team to show the six-role catalogue and role request options. Super Admin request/decision controls are additionally gated in the UI; database checks remain authoritative.
+- Aligned Verification, Data Centre, System Health, Audit and Settings with their named capability checks. The auditor timeline omits moderation notes and checklist details.
+- Added migration `20261220150000_admin_role_hierarchy_and_permissions.sql` and Phase 10 documentation.
+- No role was assigned. The first Super Admin must be bootstrapped by a trusted database operator after identity confirmation. The live migration inventory did not contain Phases 6–10; migrations remain unapplied.
+- This is the permission foundation, not yet a complete platform-wide enforcement audit. Every API, server action, storage operation and RLS policy still needs a role-by-role review before declaring the hierarchy fully enforced.
+- Source changes are on `fix/design-fixes`. No tests, lint, build, CI or browser checks were run, per the user's instruction. No Supabase migration was applied, no role was changed, and no merge or deployment was performed.
