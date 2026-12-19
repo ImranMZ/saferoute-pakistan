@@ -45,6 +45,7 @@ SafePath has a working application foundation and a protected Vercel production 
 - Evidence tiers, source acceptance criteria, privacy/access controls, provenance, human review, duplicate handling and prediction guardrails documented.
 - GitHub Actions run for commit `59c8d58f069f3aab17485f7b480d07f0aed46f92` passed (fixture validator, ESLint, Next.js production build).
 - Production 6 synthetic/transparency implementation is complete.
+- **Presentation demo added:** `/demo` is an interactive, dataset-backed showcase of all 48 synthetic scenarios, with search, category filters, category counts and record-level synthetic disclaimers. It is linked from the home and Explore navigation and the methodology page. The demo intentionally uses fictional DEMO zones and no map coordinates; it is not connected to the live incident feed, Supabase community reports or moderator queue. Commits: `d5c2b16feae6f613bc4165af64dec691d43ab181`, `e9787a89f5684e935f15c9db84956d547a4d4485`, `882dd9d1974315706718195de7ae0425caa74c1e`, `b752030ed56f355df713a583b64b5952273a074e`, `303f7b5e3b9f8507d54aa881835e15ae6a52f0ab`, `b5e61289c2bf882f0adf36a1b4fb088138a5fc19`.
 
 ### Production 6 — real dataset boundary (not complete)
 - No independent publisher or research source has been inspected and approved.
@@ -136,7 +137,7 @@ SafePath has a working application foundation and a protected Vercel production 
 
 ## Efficient execution order
 
-1. Finish any remaining implementation gaps in the existing product scope; do not rebuild completed features.
+1. Finish any remaining implementation gaps in the existing product scope; do not rebuild completed features. The synthetic presentation demo is separate from live reporting and must remain visibly labelled.
 2. Complete non-test build/configuration work that can be done safely through GitHub and existing integrations, without exposing secrets or bypassing deployment protection.
 3. Keep real-user, browser, device, accessibility, provider-failure and release-acceptance testing deferred until the implementation phase is complete.
 4. Configure the server-only Supabase service-role key and restrict the Mapbox public token only when the required dashboard access is available; never request secrets in chat.
