@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
-import Link from "next/link";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import Link from "next/link";\nimport { useRouter } from "next/navigation";
 import MapCanvas from "@/components/map-canvas";
 import AccountStatus from "@/components/account-status";
 import type { MapPoint } from "@/lib/mapbox/types";
