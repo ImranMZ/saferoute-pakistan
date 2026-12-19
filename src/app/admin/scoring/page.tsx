@@ -56,7 +56,7 @@ export default function ScoringLabPage() {
         <nav aria-label="Admin navigation">
           <Link href="/admin" className="admin-nav-item">▦ <span>Overview</span></Link>
           <Link href="/admin/reports" className="admin-nav-item">▤ <span>Moderation queue</span></Link>
-          <span className="admin-nav-item active">◈ <span>Scoring Lab</span></span>
+          <span className="admin-nav-item active" aria-current="page">◈ <span>Scoring Lab</span></span>
           <Link href="/admin/audit" className="admin-nav-item">≡ <span>Audit log</span></Link>
           <Link href="/" className="admin-nav-item">⌂ <span>Map workspace</span></Link>
         </nav>
