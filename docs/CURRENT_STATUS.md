@@ -133,14 +133,13 @@ SafePath has a working application foundation and a protected Vercel production 
 
 ## Efficient execution order
 
-1. Confirm CI run `50506460864` passes the typed Supabase RPC fix and corrected accessibility baseline script; fix any remaining failures.
-2. Complete the Production 8 browser, keyboard/screen-reader, responsive, failure-state and security/performance acceptance matrix; capture real evidence.
-3. Configure server-only Supabase service-role key in deployment settings, then verify distributed rate limiting in the deployed API without exposing the secret.
-4. Run authenticated report/evidence/contact/role acceptance with legitimate accounts, including a designated moderator and a recused moderator.
-5. Test upstream provider timeout, malformed response and rate-limit behavior.
-6. Complete Production 5/8 acceptance and final release review.
-7. Continue real-data source audit only when an accessible, permitted research route is available.
-8. Update this file at each handoff; deploy only at deliberate release checkpoints.
+1. Finish any remaining implementation gaps in the existing product scope; do not rebuild completed features.
+2. Complete non-test build/configuration work that can be done safely through GitHub and existing integrations, without exposing secrets or bypassing deployment protection.
+3. Keep real-user, browser, device, accessibility, provider-failure and release-acceptance testing deferred until the implementation phase is complete.
+4. Configure the server-only Supabase service-role key and restrict the Mapbox public token only when the required dashboard access is available; never request secrets in chat.
+5. After implementation is frozen, complete authenticated acceptance with legitimate users and a designated moderator, then run provider and release checks.
+6. Continue real-data source audit only when an accessible, permitted research route is available.
+7. Update this file at each handoff; deploy only at deliberate release checkpoints.
 
 ## Documentation index
 
