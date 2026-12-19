@@ -7,6 +7,7 @@ import { useState } from "react";
 const primaryItems = [
   { href: "/", label: "Dashboard", symbol: "⌂", exact: true },
   { href: "/explore", label: "Explore", symbol: "◎" },
+  { href: "/nearby", label: "Nearby facilities", symbol: "✚" },
   { href: "/routes", label: "Plan Journey", symbol: "↗" },
   { href: "/saved", label: "Saved", symbol: "☆" },
   { href: "/trip", label: "My Trips", symbol: "◷" },
