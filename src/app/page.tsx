@@ -13,7 +13,7 @@ const timeOptions = ["Dawn", "Day", "Dusk", "Night"] as const;
 type SearchResult = { place_id: number; display_name: string; lat: string; lon: string };
 
 export default function Home() {
-  const { enabled: syntheticEnabled, records: syntheticRecords, dataLoading: syntheticLoading, dataError: syntheticError } = useSyntheticData();
+  const { enabled: syntheticEnabled, records: syntheticRecords, dataLoading: syntheticLoading } = useSyntheticData();
   const [time, setTime] = useState<(typeof timeOptions)[number]>("Night");
   const [mapStyle, setMapStyle] = useState<"light" | "satellite">("light");
   const [selectedPoint, setSelectedPoint] = useState<MapPoint | null>(null);
