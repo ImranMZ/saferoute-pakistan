@@ -849,3 +849,18 @@ A future publication implementation must use a separate derived/publication tabl
 - [ ] Sync the corresponding existing Figma admin overview and moderation queue frames to the refined layout while preserving existing page/frame identities.
 - [ ] Continue screen-by-screen desktop visual refinement beyond admin: map home, Explore, routes, saved, Trip, account, SOS and reporting.
 - [ ] Moderator allow/deny, recusal and evidence tests remain blocked pending an authorized moderator identity; browser tests remain blocked by Vercel Deployment Protection.
+
+
+## 2026-12-19 — Desktop map-home and cross-screen visual refinement
+
+- [x] Removed the obsolete per-page Night theme override from the desktop map home and aligned its surface, typography, search, navigation, selected-area card, map overlays and time controls with SafePath Light.
+- [x] Replaced the map legend's implied risk bands with an explicit Map data status panel stating that no verified safety readings or live safety overlay are connected.
+- [x] Refined Explore, route planner, Saved, Trip, Account and SOS screen families with consistent panel surfaces, inputs, buttons, card radii, semantic warning states and responsive spacing.
+- [x] Updated existing Figma desktop map-home frame 7:2 in place: removed stale synthetic score, report and nearby-area claims, neutralized colored neighborhood overlay fills, and replaced them with honest unavailable-data states.
+- [x] Updated existing Figma admin overview 9:30 and moderation queue 11:106 in place: replaced synthetic KPI values and demo badges, hid sample report rows/evidence, and clarified that no live moderation records are connected in the design preview. Existing frame identities were preserved.
+- [x] Figma screenshots captured after updates for map home, admin overview and moderation queue; original frame IDs remain unchanged.
+- [x] GitHub CI passed for map-home data-state and theme cleanup (run 50482551444) and the map-home visual overhaul (run 50482573298).
+- [ ] Cross-screen CSS refinement commit 3d2cb6ec9ad0dd1be9480453287477af7c57c926 is in GitHub CI run 50482668128; verify lint/build result before marking it build-verified.
+- [ ] Continue screen-by-screen Figma alignment for Explore, Routes, Saved, Trip, Account, SOS, reporting, Scoring Lab and audit log.
+- [ ] Continue admin/moderation permission and error-state review; live role testing still requires an authorized moderator account.
+- [ ] Browser workflow verification remains blocked by Vercel Deployment Protection; do not weaken protection to bypass it.
