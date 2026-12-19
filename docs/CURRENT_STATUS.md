@@ -277,3 +277,5 @@ The site-wide Illustrative dataset mode now has a browser-local workspace layer 
 - Applied shared styling to the existing dashboard, Explore, journey planner, saved/account/settings, reporting, SOS, and admin page class systems without replacing page logic or data integrations.
 - Responsive/mobile styling is intentionally left unchanged by the new theme; the current mobile breakpoints and component behaviour remain in place.
 - This is a first desktop visual foundation pass, not a completed page-by-page visual acceptance. Browser review, screenshot comparison, contrast checks, and route-by-route regression testing remain outstanding. No deployment was triggered and no PR was merged.
+
+- Follow-up desktop refinement added explicit page composition for the map dashboard, onboarding wizard, report/notification surfaces, SOS and moderator workspace, plus wider desktop grid sizing. Commit: `aef7c1c597cf6bedb46cad1ae656cbcd1786e4ab`.
