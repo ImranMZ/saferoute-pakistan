@@ -101,7 +101,7 @@ export function updateSimulatedReport(id: string, status: SimulatedReport["statu
   report.status = status;
   report.review_note = review_note;
   const created_at = new Date().toISOString();
-  workspace.audit.unshift({ id: crypto.randomUUID(), report_id: id, action: status, note: review_note, created_at, reviewer_label: "Illustrative moderator (simulation)" });
+  workspace.audit.unshift({ id: crypto.randomUUID(), report_id: id, action: status, note: review_note, created_at, reviewer_label: "Local simulation workflow" });
   workspace.notifications.unshift({ id: crypto.randomUUID(), title: "Review status updated", message: `Your illustrative observation is now marked “${status.replaceAll("_", " ")}”.`, created_at, read: false });
   writeSyntheticWorkspace(workspace);
 }
@@ -112,7 +112,7 @@ export function markSimulatedEvidenceReviewed(id: string): void {
   if (!report || !report.evidence_name) throw new Error("No simulated evidence label is attached to this observation.");
   report.evidence_reviewed = true;
   const created_at = new Date().toISOString();
-  workspace.audit.unshift({ id: crypto.randomUUID(), report_id: id, action: "evidence_reviewed", note: "Illustrative attachment metadata reviewed; no file content was stored.", created_at, reviewer_label: "Illustrative moderator (simulation)" });
+  workspace.audit.unshift({ id: crypto.randomUUID(), report_id: id, action: "evidence_reviewed", note: "Illustrative attachment metadata reviewed; no file content was stored.", created_at, reviewer_label: "Local simulation workflow" });
   workspace.notifications.unshift({ id: crypto.randomUUID(), title: "Illustrative evidence reviewed", message: "The attachment label was marked reviewed in the local simulation.", created_at, read: false });
   writeSyntheticWorkspace(workspace);
 }
