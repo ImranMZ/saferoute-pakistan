@@ -68,10 +68,11 @@ SafePath has a working application foundation and a protected Vercel production 
 - `SUPABASE_SERVICE_ROLE_KEY` is documented as a server-only deployment variable in README and `.env.example`; it must never be prefixed `NEXT_PUBLIC_` or committed. Deployment environment configuration has not been verified, so distributed limiting is not yet confirmed active in production.
 - API source already maps provider timeout to 504, malformed place responses and upstream errors to 502, upstream rate limiting to 429/502 as appropriate. These are source-reviewed only; live provider timeout, malformed-response and 429/5xx acceptance has not been run.
 - **Real-account tests not possible yet:** live Supabase currently has zero Auth users. No real reporter, trusted-contact owner or designated moderator exists to run authenticated ownership/recusal tests. No test identities were fabricated or created.
-- GitHub Actions run for `a259cf2fb9e98d2f0de17832b1ed98d2b721e10c` failed at TypeScript checking because the generated database types did not yet declare the new RPC. Added the `consume_api_rate_limit` function signature to `database.types.ts` and re-triggered CI on `25c83343b68ff7d38a485c8ba5ee01db3354c974`. The corrected run `50505780190` completed with failure: fixture validation and ESLint passed, but production build still fails at `src/lib/server/rate-limit.ts:49` because the RPC argument type resolves to `undefined`. Do not treat the build as passed.
+- GitHub Actions run `50506049406` confirmed the original build blocker: Supabase RPC client was inferred without the project's generated `Database` generic, so RPC arguments resolved to `undefined`. Fixed `src/lib/server/rate-limit.ts` to use `SupabaseClient<Database>` and `createClient<Database>`. The later run `50506396996` is queued against the updated accessibility/skip-link changes; its result must be checked before claiming the build fix passed. Earlier fixture validation and ESLint passed.
 
 ### Documentation added/updated
-- `docs/PRODUCTION_8_RELEASE_ACCEPTANCE.md` — route-by-route desktop/mobile, accessibility, reliability, security, performance and release decision matrix.
+- `docs/PRODUCTION_8_RELEASE_ACCEPTANCE.md` — route-by-route desktop/mobile, accessibility, reliability, security, performance and release decision matrix, updated with source-audit results.
+- `scripts/validate-accessibility-basics.mjs` — CI guard for baseline accessibility semantics.
 - `docs/PRODUCTION_6_CLOSEOUT.md` — Production 6 implementation and real-data acceptance boundary.
 - `docs/PRODUCTION_6_SYNTHETIC_DATASET.md` — fixture details and handling.
 - `docs/PRODUCTION_6_INDEPENDENT_SOURCE_AUDIT.md` — candidate register and source audit protocol (candidates remain unverified).
@@ -110,9 +111,12 @@ SafePath has a working application foundation and a protected Vercel production 
 
 ### Production 8 release acceptance (in progress)
 - [x] Create a route-by-route desktop/mobile, accessibility, failure-state, security, performance and release-decision acceptance matrix in `docs/PRODUCTION_8_RELEASE_ACCEPTANCE.md`.
-- [x] Add consistent keyboard `:focus-visible` outlines for links, buttons, form controls, summaries and keyboard-focusable elements in the global stylesheet (commit `fe243dc5ea5551ad3c098e34250aa8b317c2f3db`).
-- [ ] Route-by-route desktop and mobile end-to-end tests.
-- [ ] Keyboard, focus, screen-reader, zoom/reflow and reduced-motion checks.
+- [x] Add consistent keyboard `:focus-visible` outlines, forced-colors treatment and a global skip-to-main-content link with targets on all primary routes.
+- [x] Add accessible map regions plus polite loading/setup and alert error announcements in map and route-map components.
+- [x] Add `scripts/validate-accessibility-basics.mjs` and run it in CI to guard source-level focus, skip-link, reduced-motion, forced-colors and map announcement semantics.
+- [x] Source-review responsive CSS breakpoints across home/map, Explore, Routes, Saved, SOS and Admin layouts.
+- [ ] Route-by-route desktop and mobile end-to-end tests at 1440×900, 390×844 and 320 CSS-pixel reflow.
+- [ ] Manual keyboard, focus visibility/clipping, screen-reader, 200% zoom/reflow, touch-target and reduced-motion verification.
 - [ ] Loading, empty, error and upstream-provider failure states.
 - [ ] Security and performance review.
 - [ ] Verify final production deployment corresponds to final reviewed commit.
@@ -129,7 +133,7 @@ SafePath has a working application foundation and a protected Vercel production 
 
 ## Efficient execution order
 
-1. Resolve the outstanding TypeScript build blocker before treating any release validation as green.
+1. Confirm CI run `50506396996` passes the typed Supabase RPC fix and accessibility baseline script; fix any remaining failures.
 2. Complete the Production 8 browser, keyboard/screen-reader, responsive, failure-state and security/performance acceptance matrix; capture real evidence.
 3. Configure server-only Supabase service-role key in deployment settings, then verify distributed rate limiting in the deployed API without exposing the secret.
 4. Run authenticated report/evidence/contact/role acceptance with legitimate accounts, including a designated moderator and a recused moderator.
