@@ -58,7 +58,7 @@ export default function Home() {
   }
 
   return (
-    <main className="workspace">
+    <main id="main-content" className="workspace">
       <nav className="nav-rail" aria-label="Main navigation">
         <div className="brand-mark" aria-label="SafePath">S</div>
         <div className="rail-divider" />
