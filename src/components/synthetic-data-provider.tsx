@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 
-const STORAGE_KEY = "safepath.synthetic-data.enabled";
+const STORAGE_KEY = "safepath.internal-demo.enabled.v2";
 
 type SyntheticDataContextValue = {
   enabled: boolean;
