@@ -30,7 +30,7 @@ export default function SavedPage() {
         .select("id,item_type,title,payload,created_at")
         .order("created_at", { ascending: false });
       if (queryError) throw queryError;
-      setItems((data ?? []) as SavedItem[]);
+      setItems((data ?? []) as unknown as SavedItem[]);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Could not load saved items.");
     } finally {
