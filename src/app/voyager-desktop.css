@@ -744,3 +744,31 @@
 @media (max-width:760px) {
   .admin-review-boundary { padding:12px; border-radius:11px; font-size:11px; }
 }
+
+
+/* Verification and team governance workspaces */
+.admin-verification-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:18px 0; }
+.admin-verification-metrics article { display:grid; gap:7px; padding:19px; border:1px solid #e3eae3; border-radius:17px; background:#fff; }
+.admin-verification-metrics article span,.admin-verification-metrics article small { color:#748076; font-size:11px; }
+.admin-verification-metrics article strong { color:#244c3d; font:600 27px/1 var(--sp-font-display); font-variant-numeric:tabular-nums; }
+.admin-verification-list { display:grid; }
+.admin-verification-list article { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px 16px; padding:16px 0; border-bottom:1px solid #edf0ed; }
+.admin-verification-list article > div:first-child { display:grid; gap:5px; }
+.admin-verification-list small { color:#78847b; font-size:11px; }
+.admin-verification-meta { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:10px 24px; color:#758177; font-size:11px; }
+.admin-verification-meta strong { margin-left:5px; color:#304b39; text-transform:capitalize; }
+.admin-team-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:18px 0; }
+.admin-team-grid article h2 { margin:5px 0 8px; color:#20382a; font:600 23px var(--sp-font-display); }
+.admin-team-grid article p:not(.admin-kicker) { color:#68766c; font-size:13px; line-height:1.6; }
+.admin-team-state { display:inline-flex; margin-top:10px; padding:7px 10px; border-radius:999px; background:#eef4ee; color:#42634b; font-size:10px; font-weight:700; }
+.admin-team-governance ul { display:grid; gap:10px; padding-left:20px; color:#56665a; font-size:12px; line-height:1.55; }
+@media (max-width:900px) {
+  .admin-verification-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:760px) {
+  .admin-verification-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .admin-verification-metrics article { padding:13px; }
+  .admin-verification-metrics article strong { font-size:23px; }
+  .admin-team-grid { grid-template-columns:1fr; }
+  .admin-verification-meta { display:grid; gap:6px; }
+}
