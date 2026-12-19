@@ -18,6 +18,8 @@ jobs:
           node-version: 20
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Validate synthetic fixture safeguards
+        run: node scripts/validate-synthetic-dataset.mjs
       - name: Lint
         run: npm run lint
       - name: Production build
