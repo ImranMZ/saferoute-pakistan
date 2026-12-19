@@ -77,7 +77,7 @@ export default function WorkspaceNavigation() {
     <div className="sp-mobile-nav">
       {primary.slice(0, 4).map(item => <NavLink key={item.href} item={item} active={active(item)}/>)}
       <button type="button" className={secondaryActive || moreOpen ? "sp-mobile-more is-active" : "sp-mobile-more"} onClick={() => setMoreOpen(value => !value)} aria-expanded={moreOpen}><Icon name="settings"/><span>More</span></button>
-      {moreOpen && <div className="sp-mobile-more-menu">{[...personal, ...account].map(item => <NavLink key={item.href} item={item} active={active(item)}/>)}</div>}
+      {moreOpen && <div className="sp-mobile-more-menu">{[...primary.slice(4), ...personal, ...account].map(item => <NavLink key={item.href} item={item} active={active(item)}/>)}</div>}
       <Link href="/sos" className="sp-mobile-sos" aria-label="Emergency SOS">SOS</Link>
     </div>
   </aside>;
