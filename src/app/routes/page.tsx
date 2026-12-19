@@ -12,22 +12,47 @@ import { createSimulatedSavedItem } from "@/lib/synthetic/workspace";
 
 type PlaceResult = { place_id: number; display_name: string; lat: string; lon: string };
 type Field = "origin" | "destination";
-
-const modes: { value: RouteMode; label: string }[] = [
-  { value: "driving", label: "Drive" },
-  { value: "walking", label: "Walk" },
-  { value: "cycling", label: "Cycle" },
+const modes: { value: RouteMode; label: string; detail: string }[] = [
+  { value: "driving", label: "Drive", detail: "By car" },
+  { value: "walking", label: "Walk", detail: "On foot" },
+  { value: "cycling", label: "Cycle", detail: "By bicycle" },
 ];
 
 function formatDuration(seconds: number) {
   const minutes = Math.max(1, Math.round(seconds / 60));
-  if (minutes < 60) return `${minutes} min`;
-  const hours = Math.floor(minutes / 60);
-  return `${hours} hr ${minutes % 60} min`;
+  if (minutes < 60) return minutes + " min";
+  return Math.floor(minutes / 60) + " hr " + (minutes % 60) + " min";
+}
+function formatDistance(meters: number) {
+  return meters >= 1000 ? (meters / 1000).toFixed(1) + " km" : Math.round(meters) + " m";
 }
 
-function formatDistance(meters: number) {
-  return meters >= 1000 ? `${(meters / 1000).toFixed(1)} km` : `${Math.round(meters)} m`;
+async function photonSearch(query: string): Promise<PlaceResult[]> {
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), 9000);
+  try {
+    const params = new URLSearchParams({ q: query, limit: "10", lang: "en" });
+    const response = await fetch("https://photon.komoot.io/api/?" + params.toString(), {
+      cache: "no-store",
+      signal: controller.signal,
+      headers: { Accept: "application/json" },
+    });
+    if (!response.ok) throw new Error("The place search service is temporarily unavailable.");
+    const payload = await response.json() as { features?: Array<{ properties?: Record<string, unknown>; geometry?: { coordinates?: unknown } }> };
+    return (payload.features ?? []).flatMap((feature, index) => {
+      const p = feature.properties;
+      const coordinates = feature.geometry?.coordinates;
+      if (!p || String(p.country ?? "").toLowerCase() !== "pakistan" || !Array.isArray(coordinates)) return [];
+      const lon = coordinates[0], lat = coordinates[1];
+      if (typeof lon !== "number" || typeof lat !== "number" || !Number.isFinite(lon) || !Number.isFinite(lat)) return [];
+      const parts = [p.name, p.street, p.district, p.city, p.state, p.country]
+        .filter((part): part is string => typeof part === "string" && Boolean(part.trim()));
+      const display_name = parts.filter((part, i) => parts.indexOf(part) === i).join(", ");
+      return display_name ? [{ place_id: typeof p.osm_id === "number" ? p.osm_id : index + 1, display_name, lat: String(lat), lon: String(lon) }] : [];
+    }).slice(0, 7);
+  } finally {
+    window.clearTimeout(timeout);
+  }
 }
 
 export default function RoutesPage() {
@@ -44,6 +69,8 @@ export default function RoutesPage() {
   const [selectedRoute, setSelectedRoute] = useState(0);
   const [status, setStatus] = useState("");
   const [loading, setLoading] = useState(false);
+  const [searchError, setSearchError] = useState("");
+  const requestRef = useRef(0);
   const lastSearchAt = useRef(0);
 
   useEffect(() => {
@@ -52,107 +79,108 @@ export default function RoutesPage() {
       const label = params.get(prefix + "Label");
       const lng = Number(params.get(prefix + "Lng"));
       const lat = Number(params.get(prefix + "Lat"));
-      return label && params.has(prefix + "Lng") && params.has(prefix + "Lat") && Number.isFinite(lng) && Number.isFinite(lat) && lng >= -180 && lng <= 180 && lat >= -90 && lat <= 90 ? { label, coordinates: [lng, lat] } : null;
+      return label && params.has(prefix + "Lng") && params.has(prefix + "Lat") &&
+        Number.isFinite(lng) && Number.isFinite(lat) && lng >= -180 && lng <= 180 && lat >= -90 && lat <= 90
+        ? { label, coordinates: [lng, lat] } : null;
     };
-    const savedOrigin = readPoint("origin");
-    const savedDestination = readPoint("destination");
-    if (savedOrigin && savedDestination) {
-      setOrigin(savedOrigin); setDestination(savedDestination);
-      setOriginQuery(savedOrigin.label); setDestinationQuery(savedDestination.label);
+    const a = readPoint("origin"), b = readPoint("destination");
+    if (a && b) {
+      setOrigin(a); setDestination(b); setOriginQuery(a.label); setDestinationQuery(b.label);
       const savedMode = params.get("mode");
       if (savedMode === "driving" || savedMode === "walking" || savedMode === "cycling") setMode(savedMode);
-      setStatus("Saved route loaded. Compare routes to refresh current directions.");
+      setStatus("Saved journey loaded. Compare routes to refresh directions.");
     }
   }, []);
 
   async function searchPlace(field: Field) {
     const query = (field === "origin" ? originQuery : destinationQuery).trim();
-    if (!query) {
-      setStatus("Enter a place or address to search.");
+    if (query.length < 2) {
+      setStatus("Enter at least two characters for the place name.");
       return;
     }
-    if (Date.now() - lastSearchAt.current < 1100) {
-      setStatus("Please wait a moment before searching again.");
+    if (Date.now() - lastSearchAt.current < 800) {
+      setStatus("Please wait a moment, then search again.");
       return;
     }
-
     lastSearchAt.current = Date.now();
+    const requestId = ++requestRef.current;
     setSearchingField(field);
     setActiveField(field);
     setPlaceResults([]);
-    setStatus("");
+    setSearchError("");
+    setStatus("Searching places in Pakistan…");
     try {
-      const response = await fetch("/api/places?q=" + encodeURIComponent(query), { cache: "no-store" });
-      const data = (await response.json()) as { results?: PlaceResult[]; error?: string };
-      if (!response.ok) throw new Error(data.error || "Place search is unavailable.");
-      const results = data.results ?? [];
+      let results: PlaceResult[] = [];
+      let apiMessage = "";
+      try {
+        const response = await fetch("/api/places?q=" + encodeURIComponent(query), { cache: "no-store" });
+        const data = await response.json() as { results?: PlaceResult[]; error?: string };
+        if (response.ok) results = data.results ?? [];
+        else apiMessage = data.error || "The server search could not complete.";
+      } catch {
+        apiMessage = "The server search could not be reached.";
+      }
+      // Independent browser-side fallback keeps Find usable if the app's geocoding
+      // endpoint is unavailable or its upstream provider returns no matches.
+      if (!results.length) {
+        try { results = await photonSearch(query); }
+        catch { if (!apiMessage) apiMessage = "The place search service could not be reached."; }
+      }
+      if (requestId !== requestRef.current) return;
       setPlaceResults(results);
-      if (!results.length) setStatus("No matching places found in Pakistan.");
-    } catch (cause) {
-      setStatus(cause instanceof Error ? cause.message : "Place search is unavailable right now. Try again later.");
+      if (!results.length) {
+        setSearchError(apiMessage || "No matching places were found in Pakistan. Try a nearby landmark, town, or a more specific address.");
+        setStatus("");
+      } else {
+        setStatus(results.length + " matching place" + (results.length === 1 ? "" : "s") + " found. Select the correct result.");
+      }
     } finally {
-      setSearchingField(null);
+      if (requestId === requestRef.current) setSearchingField(null);
     }
   }
 
   function choosePlace(result: PlaceResult) {
-    const place = {
-      label: result.display_name,
-      coordinates: [Number(result.lon), Number(result.lat)] as [number, number],
-    };
-    if (activeField === "origin") {
-      setOrigin(place);
-      setOriginQuery(result.display_name);
-    } else if (activeField === "destination") {
-      setDestination(place);
-      setDestinationQuery(result.display_name);
-    }
-    setPlaceResults([]);
-    setActiveField(null);
-    setRoutes([]);
-    setStatus("");
+    const place = { label: result.display_name, coordinates: [Number(result.lon), Number(result.lat)] as [number, number] };
+    if (activeField === "origin") { setOrigin(place); setOriginQuery(result.display_name); }
+    if (activeField === "destination") { setDestination(place); setDestinationQuery(result.display_name); }
+    setPlaceResults([]); setActiveField(null); setSearchError(""); setRoutes([]); setStatus("Place selected.");
   }
 
   async function calculateRoutes(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!origin || !destination) {
-      setStatus("Search for and select both the starting point and destination.");
+      setStatus("Use Find and select a result for both locations before comparing routes.");
       return;
     }
-    setLoading(true);
-    setRoutes([]);
-    setStatus("");
+    setLoading(true); setRoutes([]); setStatus("");
     try {
       const response = await fetch("/api/routes", {
-        method: "POST",
+        method: "POST", cache: "no-store",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ origin: origin.coordinates, destination: destination.coordinates, mode }),
       });
-      const data = (await response.json()) as { routes?: RouteOption[]; error?: string };
-      if (!response.ok) throw new Error(data.error || "Could not calculate routes.");
-      if (!data.routes?.length) throw new Error("No route options were returned for these locations.");
-      setRoutes(data.routes);
-      setSelectedRoute(0);
-    } catch (error) {
-      setStatus(error instanceof Error ? error.message : "Could not calculate routes.");
-    } finally {
-      setLoading(false);
-    }
+      const data = await response.json() as { routes?: RouteOption[]; error?: string };
+      if (!response.ok) throw new Error(data.error || "Could not calculate directions.");
+      if (!data.routes?.length) throw new Error("No route options were returned for these places.");
+      setRoutes(data.routes); setSelectedRoute(0); setStatus("Directions calculated. Select a route to preview it on the map.");
+    } catch (cause) {
+      setStatus(cause instanceof Error ? cause.message : "Could not calculate directions. Please try again.");
+    } finally { setLoading(false); }
   }
 
   async function saveSelectedRoute() {
     if (!origin || !destination || !routes[selectedRoute]) return;
+    const payload = { originLabel: origin.label, destinationLabel: destination.label, originCoordinates: origin.coordinates, destinationCoordinates: destination.coordinates, mode, distance: routes[selectedRoute].distance, duration: routes[selectedRoute].duration };
     try {
       if (syntheticEnabled) {
-        createSimulatedSavedItem({ item_type: "route", title: `${origin.label} → ${destination.label}`.slice(0, 160), payload: { originLabel: origin.label, destinationLabel: destination.label, originCoordinates: origin.coordinates, destinationCoordinates: destination.coordinates, mode, distance: routes[selectedRoute].distance, duration: routes[selectedRoute].duration } });
+        createSimulatedSavedItem({ item_type: "route", title: (origin.label + " → " + destination.label).slice(0, 160), payload });
         setStatus("Route saved to your illustrative browser library."); return;
       }
       const supabase = createSupabaseBrowserClient();
       const { data: { user }, error: authError } = await supabase.auth.getUser();
       if (authError) throw authError;
       if (!user) throw new Error("Sign in to save routes.");
-      const title = `${origin.label} → ${destination.label}`.slice(0, 160);
-      const { error } = await supabase.from("saved_items").insert({ user_id: user.id, item_type: "route", title, payload: { originLabel: origin.label, destinationLabel: destination.label, originCoordinates: origin.coordinates, destinationCoordinates: destination.coordinates, mode, distance: routes[selectedRoute].distance, duration: routes[selectedRoute].duration } });
+      const { error } = await supabase.from("saved_items").insert({ user_id: user.id, item_type: "route", title: (origin.label + " → " + destination.label).slice(0, 160), payload });
       if (error) throw error;
       setStatus("Route saved to your private library.");
     } catch (cause) { setStatus(cause instanceof Error ? cause.message : "Could not save this route."); }
@@ -163,17 +191,17 @@ export default function RoutesPage() {
     try {
       saveActiveTrip({ id: crypto.randomUUID(), origin, destination, mode, route: routes[selectedRoute], startedAt: new Date().toISOString(), status: "active" });
       window.location.href = "/trip";
-    } catch {
-      setStatus("This browser could not store the trip offline. Check available site storage and try again.");
-    }
+    } catch { setStatus("This browser could not store the trip offline. Check site storage and try again."); }
   }
-
   function swapPlaces() {
-    setOrigin(destination);
-    setDestination(origin);
-    setOriginQuery(destinationQuery);
-    setDestinationQuery(originQuery);
-    setRoutes([]);
+    setOrigin(destination); setDestination(origin);
+    setOriginQuery(destinationQuery); setDestinationQuery(originQuery);
+    setRoutes([]); setPlaceResults([]); setSearchError("");
+  }
+  function changeQuery(field: Field, value: string) {
+    if (field === "origin") { setOriginQuery(value); setOrigin(null); }
+    else { setDestinationQuery(value); setDestination(null); }
+    setRoutes([]); setPlaceResults([]); setSearchError(""); setStatus("");
   }
 
   return (
@@ -193,112 +221,78 @@ export default function RoutesPage() {
 
       <aside className="route-panel">
         <header className="route-heading">
-          <div className="section-kicker">PLAN A JOURNEY</div>
-          <h1>Where to?</h1>
-          <p>Compare real directions by travel time and distance.</p>
+          <div className="section-kicker">JOURNEY PLANNER · PAKISTAN</div>
+          <h1>Plan your journey</h1>
+          <p>Find places, compare available directions, and preview your route.</p>
         </header>
 
         <form className="route-form" onSubmit={calculateRoutes}>
           <div className="route-location-fields">
             <div className="route-location-field">
               <span className="route-point-dot origin-dot" aria-hidden="true" />
-              <label htmlFor="route-origin">From</label>
-              <input id="route-origin" value={originQuery} placeholder="Starting point in Pakistan" onChange={(event) => { setOriginQuery(event.target.value); setOrigin(null); setRoutes([]); }} />
-              <button type="button" onClick={() => searchPlace("origin")} disabled={searchingField === "origin"}>{searchingField === "origin" ? "…" : "Find"}</button>
+              <label htmlFor="route-origin">Starting point</label>
+              <input id="route-origin" autoComplete="off" value={originQuery} placeholder="e.g. Clock Tower, Faisalabad" onChange={event => changeQuery("origin", event.target.value)} onKeyDown={event => { if (event.key === "Enter") { event.preventDefault(); void searchPlace("origin"); } }} />
+              <button type="button" onClick={() => void searchPlace("origin")} disabled={searchingField !== null}>{searchingField === "origin" ? "Searching…" : "Find"}</button>
             </div>
-            <button type="button" className="route-swap" onClick={swapPlaces} aria-label="Swap start and destination">⇅</button>
+            <button type="button" className="route-swap" onClick={swapPlaces} disabled={!origin && !destination} aria-label="Swap start and destination">⇅</button>
             <div className="route-location-field">
               <span className="route-point-dot destination-dot" aria-hidden="true" />
-              <label htmlFor="route-destination">To</label>
-              <input id="route-destination" value={destinationQuery} placeholder="Destination in Pakistan" onChange={(event) => { setDestinationQuery(event.target.value); setDestination(null); setRoutes([]); }} />
-              <button type="button" onClick={() => searchPlace("destination")} disabled={searchingField === "destination"}>{searchingField === "destination" ? "…" : "Find"}</button>
+              <label htmlFor="route-destination">Destination</label>
+              <input id="route-destination" autoComplete="off" value={destinationQuery} placeholder="e.g. Faisalabad Railway Station" onChange={event => changeQuery("destination", event.target.value)} onKeyDown={event => { if (event.key === "Enter") { event.preventDefault(); void searchPlace("destination"); } }} />
+              <button type="button" onClick={() => void searchPlace("destination")} disabled={searchingField !== null}>{searchingField === "destination" ? "Searching…" : "Find"}</button>
             </div>
           </div>
 
           {placeResults.length > 0 && activeField && (
             <div className="route-place-results" role="listbox" aria-label="Place search results">
-              {placeResults.map((result) => (
-                <button type="button" role="option" aria-selected="false" key={result.place_id} onClick={() => choosePlace(result)}>
-                  {result.display_name}
+              {placeResults.map(result => (
+                <button type="button" role="option" aria-selected="false" key={result.place_id + result.display_name} onClick={() => choosePlace(result)}>
+                  <strong>{result.display_name.split(",")[0]}</strong>
+                  <span>{result.display_name}</span>
                 </button>
               ))}
-              <span>Search results © OpenStreetMap contributors</span>
+              <small>Place names © OpenStreetMap contributors · Select a result to set the location.</small>
             </div>
           )}
+          {searchError && <p className="route-status route-status-error" role="alert">{searchError}</p>}
 
           <div className="route-mode-row" aria-label="Travel mode">
-            {modes.map((item) => (
-              <button type="button" key={item.value} className={mode === item.value ? "selected" : ""} aria-pressed={mode === item.value} onClick={() => { setMode(item.value); setRoutes([]); }}>
-                {item.label}
-              </button>
-            ))}
+            {modes.map(item => <button type="button" key={item.value} className={mode === item.value ? "selected" : ""} aria-pressed={mode === item.value} onClick={() => { setMode(item.value); setRoutes([]); }}><strong>{item.label}</strong><small>{item.detail}</small></button>)}
           </div>
-          <button className="route-submit" type="submit" disabled={loading}>
-            {loading ? "Finding routes…" : "Compare routes"}
+          <button className="route-submit" type="submit" disabled={loading || searchingField !== null}>
+            {loading ? "Calculating directions…" : "Compare available routes"}
           </button>
         </form>
 
         {status && <p className="route-status" role="status">{status}</p>}
 
         <section className="route-results" aria-live="polite">
-          <div className="route-results-heading">
-            <h2>{routes.length ? "Route options" : "Your route options"}</h2>
-            {routes.length > 0 && <span>{routes.length} found</span>}
-          </div>
+          <div className="route-results-heading"><h2>{routes.length ? "Available routes" : "Route options" } </h2>{routes.length > 0 && <span>{routes.length} options</span>}</div>
           {routes.length > 0 ? (
             <div className="route-cards">
-              {routes.map((route, index) => (
-                <button type="button" key={index} className={selectedRoute === index ? "route-card selected" : "route-card"} aria-pressed={selectedRoute === index} onClick={() => setSelectedRoute(index)}>
-                  <span className="route-card-top">
-                    <strong>{index === 0 ? "Suggested route" : `Alternative ${index}`}</strong>
-                    <span>{formatDuration(route.duration)}</span>
-                  </span>
-                  <span className="route-card-meta">{formatDistance(route.distance)} · {mode}</span>
-                  <span className="route-card-note">{selectedRoute === index ? "Shown on map" : "Select to view on map"}</span>
-                </button>
-              ))}
+              {routes.map((route, index) => <button type="button" key={index} className={selectedRoute === index ? "route-card selected" : "route-card"} aria-pressed={selectedRoute === index} onClick={() => setSelectedRoute(index)}>
+                <span className="route-card-top"><strong>{index === 0 ? "Suggested route" : "Alternative " + index}</strong><span>{formatDuration(route.duration)}</span></span>
+                <span className="route-card-meta">{formatDistance(route.distance)} · {modes.find(item => item.value === mode)?.label}</span>
+                <span className="route-card-note">{selectedRoute === index ? "Selected · displayed on map" : "Select to preview"}</span>
+              </button>)}
             </div>
-          ) : (
-            <div className="route-empty">
-              <span className="route-empty-icon">↗</span>
-              <strong>Ready when you are</strong>
-              <p>Choose two places, select how you travel, and compare available directions.</p>
-            </div>
-          )}
+          ) : <div className="route-empty"><span className="route-empty-icon">↗</span><strong>Start with two places</strong><p>Search for a starting point and destination, select each result, then compare directions.</p></div>}
         </section>
 
-        {routes.length > 0 && <div className="route-action-row"><button type="button" className="route-save-button" onClick={() => void saveSelectedRoute()}>☆ Save selected route</button><button type="button" className="trip-start-button" onClick={startTrip}>Start trip →</button></div>}
+        {routes.length > 0 && <div className="route-action-row"><button type="button" className="route-save-button" onClick={() => void saveSelectedRoute()}>☆ Save route</button><button type="button" className="trip-start-button" onClick={startTrip}>Start trip →</button></div>}
 
         <div className="route-safety-note">
-          <strong>{syntheticEnabled ? "Illustrative area context — not a route safety assessment" : "Safety information is not available yet"}</strong>
-          <p>{syntheticEnabled ? (syntheticLoading ? "Loading the illustrative dataset. " : `${syntheticRecords.length} generated records are available across Punjab for product walkthroughs. `) + "These records do not measure conditions along this route or rank route safety. Directions are based on travel time and distance only." : "These options use travel time and distance only. SafePath does not currently have verified area data to identify a safer route."}</p>
+          <strong>{syntheticEnabled ? "Illustrative area context" : "Route information and safety limits"}</strong>
+          <p>{syntheticEnabled ? (syntheticLoading ? "Loading the illustrative dataset. " : syntheticRecords.length + " illustrative records are available. ") + "These records do not measure conditions along this route or rank route safety." : "Directions are based on travel time and distance. SafePath does not currently have verified live area data to identify a safer route."}</p>
         </div>
-
-        <footer className="route-footer">
-          <span className="status-dot" /> OpenStreetMap search & community routing
-          <AccountStatus />
-        </footer>
+        <footer className="route-footer"><span className="status-dot" /> OpenStreetMap place search and community routing <AccountStatus /></footer>
       </aside>
 
       <section className="route-map-workspace" aria-label="Route map">
         <RouteMap routes={routes} selectedRoute={selectedRoute} origin={origin} destination={destination} />
-        <div className="route-map-topbar">
-          <Link href="/" className="route-back-link">← Map workspace</Link>
-          <span>Pakistan · Directions preview</span>
-        </div>
-        {routes.length === 0 && (
-          <div className="route-map-empty">
-            <span>↗</span>
-            <strong>Your map will appear here</strong>
-            <p>Choose a start and destination to draw available routes.</p>
-          </div>
-        )}
-        {routes.length > 0 && (
-          <div className="route-map-legend">
-            <span><i className="route-legend-selected" />Selected route</span>
-            <span><i className="route-legend-alt" />Alternative</span>
-          </div>
-        )}
+        <div className="route-map-topbar"><Link href="/" className="route-back-link">← Map workspace</Link><span>Pakistan · Directions preview</span></div>
+        {routes.length === 0 && <div className="route-map-empty"><span>↗</span><strong>Your journey map</strong><p>Selected places and route geometry will appear here.</p></div>}
+        {routes.length > 0 && <div className="route-map-legend"><span><i className="route-legend-selected" />Selected route</span><span><i className="route-legend-alt" />Alternative</span></div>}
       </section>
     </main>
   );
