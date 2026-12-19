@@ -30,7 +30,8 @@ export default function DataMethodologyPage() {
         <nav aria-label="Page navigation">
           <Link href="/">Map</Link>
           <Link href="/explore">Explore</Link>
-          <Link href="/demo">Interactive demo</Link>
+          <Link href="/demo">Lahore demo</Link>
+          <Link href="/punjab-demo">Punjab demo</Link>
           <Link href="/data-methodology" aria-current="page">Data methodology</Link>
         </nav>
       </header>
@@ -40,7 +41,7 @@ export default function DataMethodologyPage() {
         <div className="methodology-alert"><span aria-hidden="true">ⓘ</span><strong>THIS DATA IS 100% SYNTHETIC — NOT REAL CRIME DATA</strong></div>
         <h1>How SafePath uses synthetic data</h1>
         <p>We generate fictional records to test product behaviour, interfaces, filtering, moderation workflows, and data pipelines while real-world evidence is being researched and verified.</p>
-        <div className="methodology-meta"><span>Development & QA only</span><span>·</span><span>Lahore-shaped test fixture</span><span>·</span><span>48 fictional records</span></div>
+        <div className="methodology-meta"><span>Development & QA only</span><span>·</span><span>Punjab-wide synthetic fixture</span><span>·</span><span>144 Punjab scenarios across 12 city contexts</span></div>
       </section>
 
       <section className="methodology-section">
