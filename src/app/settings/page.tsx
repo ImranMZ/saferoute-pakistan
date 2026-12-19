@@ -22,22 +22,22 @@ export default function SettingsPage() {
         <header className="saved-header">
           <span className="section-kicker">PREFERENCES</span>
           <h1>Settings</h1>
-          <p>Choose what SafePath displays during everyday use or a product exhibition.</p>
+          <p>Normal SafePath use keeps demonstration datasets off. This setting is reserved for an intentional internal walkthrough.</p>
         </header>
 
         <section className="synthetic-setting-card" aria-labelledby="synthetic-setting-title">
           <div className="synthetic-setting-copy">
             <span className="synthetic-setting-eyebrow">DATA DISPLAY</span>
-            <h2 id="synthetic-setting-title">Synthetic demonstration data</h2>
-            <p>Controls all synthetic datasets across SafePath, including the Lahore demo overlay, the Lahore dataset explorer and the Punjab dataset explorer.</p>
-            <p className="synthetic-setting-note">When disabled, synthetic records and map markers are hidden and demo pages do not fetch their datasets. Real account, map, search, routing, saved-place, report and trusted-contact workflows remain available. Synthetic records remain stored separately in read-only demo tables and are never converted into real reports.</p>
+            <h2 id="synthetic-setting-title">Internal demonstration datasets</h2>
+            <p>Controls the isolated Lahore and Punjab demonstration explorers. These datasets are not part of the normal map, Explore, reporting, or moderation experience.</p>
+            <p className="synthetic-setting-note">Keep this disabled for normal visitors and exhibitions of the real workflows. When enabled, the separate demonstration pages can be opened intentionally. Records remain isolated in read-only tables and are never converted into real reports or safety indicators.</p>
           </div>
           <div className="synthetic-setting-control">
             <span className={ready && enabled ? "synthetic-status is-enabled" : "synthetic-status"} role="status">{!ready ? "Loading preference…" : enabled ? "Enabled" : "Disabled"}</span>
-            <button type="button" role="switch" aria-checked={enabled} aria-label="Synthetic demonstration data" className={"synthetic-switch" + (enabled ? " is-on" : "")} disabled={!ready} onClick={() => setEnabled(!enabled)}>
+            <button type="button" role="switch" aria-checked={enabled} aria-label="Internal demonstration datasets" className={"synthetic-switch" + (enabled ? " is-on" : "")} disabled={!ready} onClick={() => setEnabled(!enabled)}>
               <span />
             </button>
-            <span className="synthetic-switch-label">{enabled ? "Synthetic data visible" : "Real workflows only"}</span>
+            <span className="synthetic-switch-label">{enabled ? "Demonstration data enabled" : "Normal system only"}</span>
           </div>
         </section>
 
