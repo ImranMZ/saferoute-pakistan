@@ -14,7 +14,7 @@ SafePath has a substantial working foundation and a successful production deploy
 - Vercel production deployment **dpl_HeTgeoLfnHbyd5NPJkPVPH48PZpK** is **READY**, built from the same commit. Production alias: https://safepath-2024csf056-7681.vercel.app
 - Supabase project `SafePath` is `ACTIVE_HEALTHY`, PostgreSQL 17 in `ap-south-1`.
 - Live database migrations include account profiles, community reports, private evidence, moderation roles/checklists/audit, conflict and escalation controls, trusted contacts, saved places/routes, and RLS/index hardening.
-- Supabase issue checks completed for security, performance and health. No critical or warning findings were returned. Three private moderation audit tables have RLS enabled with no client policies; this is intentional deny-by-default protection. INFO notices are not release blockers by themselves.
+- Supabase issue checks completed for security, performance and health. Current security check reports one warning: leaked-password protection is disabled in Supabase Auth. Private moderation audit tables have RLS enabled with no client policies; this is intentional deny-by-default protection. Informational no-policy and unused-index notices are not release blockers by themselves.
 - No Supabase Edge Functions are currently deployed.
 - The synthetic-data validator is part of CI. The separate methodology page and fixture document that the 48-record Lahore fixture is fictional test data only.
 
@@ -34,7 +34,7 @@ SafePath has a substantial working foundation and a successful production deploy
 ## Data readiness — explicit limitations
 
 - The Lahore pilot window is **19 Dec 2024–19 Dec 2026**.
-- The current fixture contains **48 synthetic records**, six categories, fictional demo zones, no coordinates and no source articles. Category counts and dates are generated test parameters, not observed crime frequency.
+- The base fixture contains **48 synthetic records**, six categories, fictional demo zones, null incident coordinates and no source articles. Separate read-only Supabase demo tables contain these scenarios and 48 generated map points for the opt-in, clearly labelled map overlay only. Category counts, generated map coordinates and dates are test parameters, not observed crime frequency or real incident locations.
 - No real Lahore incident dataset has been collected, independently verified, imported or published.
 - Independent media, university research, NGOs/civil society and SafePath community submissions remain separate evidence streams. Government sources are excluded by the project decision.
 - Do not publish locality risk scores, infer that an area is safe from missing reports, or use synthetic/predicted records as observed incidents.
