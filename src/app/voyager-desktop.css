@@ -538,8 +538,18 @@
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background-size: 112% 112%;
-    animation: auth-landscape-drift 24s ease-in-out infinite alternate;
+    background: #10271d;
+  }
+  .auth-visual::before {
+    content: "";
+    position: absolute;
+    z-index: -2;
+    inset: -3%;
+    pointer-events: none;
+    background: url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1800&q=85") center/cover;
+    transform: scale(1.04);
+    animation: auth-landscape-drift 22s ease-in-out infinite alternate;
+    will-change: transform;
   }
   .auth-visual::after {
     content: "";
@@ -572,8 +582,8 @@
   .auth-caption-dot { animation: auth-dot-glow 2s ease-in-out infinite alternate; }
 }
 @keyframes auth-landscape-drift {
-  from { background-position: 48% 48%; background-size: 108% 108%; }
-  to { background-position: 55% 56%; background-size: 116% 116%; }
+  from { transform: scale(1.04) translate3d(-.5%, -.5%, 0); }
+  to { transform: scale(1.15) translate3d(.7%, .6%, 0); }
 }
 @keyframes auth-light-shift { from { opacity: .45; } to { opacity: 1; } }
 @keyframes auth-orbit-breathe { from { transform: scale(.96); opacity: .25; } to { transform: scale(1.04); opacity: .55; } }
@@ -582,7 +592,7 @@
 @keyframes auth-location-pulse { 0% { transform: scale(.55); opacity: .75; } 85%,100% { transform: scale(1.8); opacity: 0; } }
 @keyframes auth-dot-glow { from { box-shadow: 0 0 4px rgba(220,235,221,.45); } to { box-shadow: 0 0 15px rgba(220,235,221,.95); } }
 @media (min-width: 761px) and (prefers-reduced-motion: reduce) {
-  .auth-visual, .auth-visual::after, .auth-map-orbit, .auth-route-line,
+  .auth-visual::before, .auth-visual::after, .auth-map-orbit, .auth-route-line,
   .auth-map-pin, .auth-map-pulse, .auth-caption-dot { animation: none !important; }
   .auth-route-line { stroke-dasharray: none; }
 }
