@@ -133,7 +133,7 @@ export default function ReportPage() {
   }
 
   return (
-    <main className="report-page" data-theme="night">
+    <main className="report-page" data-theme="cream-teal">
       <section className="report-card" aria-labelledby="report-title">
         <Link className="report-back" href="/">← Back to map</Link>
         <p className="report-eyebrow">COMMUNITY CONTRIBUTION</p>
