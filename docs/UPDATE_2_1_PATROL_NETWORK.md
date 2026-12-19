@@ -22,7 +22,7 @@ Implemented on branch `feat/patrol-network` as a source-code feature set.
 - No automatic dispatch, public patrol map, police CAD/radio integration, push notification, SMS dispatch, native background tracking or response guarantee.
 
 ## Setup required
-Apply the migration after Admin Console Phase 10. Provision the admin role/capability, obtain written police partnership approval, register only authorized vehicles, link verified officer auth IDs and publish a precise-location privacy/retention notice. Officer location reporting currently requires the officer portal to remain open in the browser.
+Applied to the linked Supabase project after Admin Console Phases 6–10. No SafePath user role is currently assigned; a trusted operator must bootstrap the first super_admin after the account identity is confirmed. Obtain written police partnership approval, register only authorized vehicles, link verified officer auth IDs and publish a precise-location privacy/retention notice. Officer location reporting currently requires the officer portal to remain open in the browser.
 
 ## Verification status
 GitHub source commits were created. No migration was applied, no partner or live fleet was connected, no tests/build/lint/CI/browser QA were run, and nothing was merged or deployed.
