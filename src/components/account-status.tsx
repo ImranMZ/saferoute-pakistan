@@ -56,6 +56,7 @@ export default function AccountStatus() {
 
   return (
     <span className="account-status">
+      <Link className="account-link" href="/account">Profile</Link>
       <span className="account-email" title={email}>{email}</span>
       <button className="account-link account-signout" type="button" onClick={signOut}>Sign out</button>
       {error && <span role="status">{error}</span>}
