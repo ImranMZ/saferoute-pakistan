@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import Link from "next/link";\nimport { useRouter } from "next/navigation";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import MapCanvas from "@/components/map-canvas";
 import AccountStatus from "@/components/account-status";
 import type { MapPoint } from "@/lib/mapbox/types";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { useSyntheticData } from "@/components/synthetic-data-provider";
+import { getCityCenter, readStartPreferences } from "@/lib/start-preferences";
 
 const timeOptions = ["Dawn", "Day", "Dusk", "Night"] as const;
 
@@ -14,6 +16,8 @@ type SearchResult = { place_id: number; display_name: string; lat: string; lon: 
 
 export default function Home() {
   const { enabled: syntheticEnabled, records: syntheticRecords, dataLoading: syntheticLoading } = useSyntheticData();
+  const [city, setCity] = useState("Faisalabad");
+  const cityCenter = getCityCenter(city);
   const [time, setTime] = useState<(typeof timeOptions)[number]>("Night");
   const [mapStyle, setMapStyle] = useState<"light" | "satellite">("light");
   const [selectedPoint, setSelectedPoint] = useState<MapPoint | null>(null);
@@ -22,6 +26,7 @@ export default function Home() {
   const [searchStatus, setSearchStatus] = useState("");
   const [isSearching, setIsSearching] = useState(false);
   const lastSearchAt = useRef(0);
+  useEffect(() => { const preferences = readStartPreferences(); if (preferences.city) setCity(preferences.city); }, []);
   const syntheticCategoryCounts = syntheticRecords.reduce<Record<string, number>>((counts, record) => { counts[record.category] = (counts[record.category] ?? 0) + 1; return counts; }, {});
 
   async function searchAddress(event: FormEvent<HTMLFormElement>) {
@@ -107,7 +112,7 @@ export default function Home() {
         </div>
 
         <div className="city-heading">
-          <h1>Lahore</h1>
+          <h1>{city}</h1>
           <span className="theme-chip">{time}</span>
         </div>
 
@@ -186,12 +191,12 @@ export default function Home() {
         </div>
       </aside>
 
-      <section className="map-workspace" aria-label="Lahore map workspace">
-        <MapCanvas onLocationSelect={setSelectedPoint} selectedPoint={selectedPoint} mapStyle={mapStyle} />
+      <section className="map-workspace" aria-label={`${city} map workspace`}>
+        <MapCanvas onLocationSelect={setSelectedPoint} selectedPoint={selectedPoint} mapStyle={mapStyle} initialCenter={cityCenter} mapLabel={`Interactive map of ${city}, Pakistan`} />
         <div className="map-topbar">
           <div className="map-context">
             <span className="live-dot" />
-            <span>{selectedPoint ? "Selected point · Lahore, Pakistan" : "Lahore, Pakistan"}</span>
+            <span>{selectedPoint ? "Selected point · {city}, Pakistan" : "Lahore, Pakistan"}</span>
           </div>
           <div className="map-actions">
             <button type="button" className="map-action" aria-pressed={mapStyle === "light"} onClick={() => setMapStyle("light")}>Light map</button>
