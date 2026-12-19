@@ -183,7 +183,7 @@ SafePath has a working application foundation and a protected Vercel production 
 
 The site-wide Illustrative dataset mode now has a browser-local workspace layer for supported user journeys. This is implementation progress, not a release-complete claim.
 
-- Report submission switches to a local simulated report record when the mode is ON. Optional evidence is represented only by its filename label; no file is uploaded to Supabase Storage.
+- Report submission switches to a local simulated report record when the mode is ON. Optional evidence is represented by filename, content type and size metadata only; a simulated reviewer can mark the attachment label reviewed. No file content is uploaded or stored.
 - My Reports shows locally submitted simulated observations separately from clearly labelled generated dataset examples. Dataset examples are not represented as personal submissions or moderation outcomes.
 - Saved places and routes are written to and removed from browser-local storage in simulation mode; the genuine saved-items table is used only when simulation mode is OFF.
 - Added a simulated notification inbox. Submission and simulated review actions create local notifications, which can be marked read.
@@ -193,7 +193,7 @@ The site-wide Illustrative dataset mode now has a browser-local workspace layer 
 - The settings declaration now describes the supported simulation workflows and links to the simulated moderation and notification screens.
 - All simulation workspace records remain in browser local storage, separate from genuine Supabase reports, saved items, profiles, trusted contacts, evidence storage and moderator audit tables. Switching the mode OFF causes the app to return to the normal real-data/account-backed paths; it does not copy or merge local simulation records into real data.
 - Synthetic report evidence remains metadata-only, not a file upload or full evidence-review artifact. SOS location sharing remains a user-initiated device geolocation/share-sheet action; it is not emergency dispatch, SMS or automatic contact notification.
-- Automated CI run 50535239249 (run 512) was triggered for the synthetic moderation JSX repair and was pending at the time of this update. Earlier runs 50535150132 and 50535195836 failed lint on syntax that was subsequently repaired; do not treat those failed runs as passing validation. The latest implementation still requires a successful lint/production build run and browser acceptance.
+- CI runs 50535150132, 50535195836 and 50535331744 failed lint on intermediate syntax defects, which were subsequently repaired. A new CI run is active for the latest synthetic evidence implementation; verify its lint and production-build conclusion before calling this batch validated. Browser acceptance remains outstanding.
 
 ## Documentation index
 
