@@ -13,6 +13,7 @@ const items = [
   { href: "/admin/health", label: "System Health", symbol: "⌁" },
   { href: "/admin/scoring", label: "Data & methodology", symbol: "◈" },
   { href: "/admin/audit", label: "Audit logs", symbol: "≡" },
+  { href: "/admin/settings", label: "Settings", symbol: "⚙" },
 ];
 
 export default function AdminNavigation() {
