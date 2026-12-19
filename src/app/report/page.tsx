@@ -91,6 +91,7 @@ export default function ReportPage() {
         setDescription(""); setOccurredAt(""); setEvidence(null); setFileInputKey((key) => key + 1);
         return;
       }
+      if (!userId) throw new Error("Sign in before submitting a report.");
       const supabase = createSupabaseBrowserClient();
       const { data: report, error: insertError } = await supabase
         .from("community_reports")
