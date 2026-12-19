@@ -891,3 +891,9 @@ A future publication implementation must use a separate derived/publication tabl
 - [x] Updated existing Figma Account settings frame 40:566 to the shared light palette and clean white form/card surfaces.
 - [x] Captured post-update screenshots for all three existing frames; frame IDs and editable contents were preserved.
 - [ ] Remaining Figma alignment targets include the Scoring Lab/audit details and any desktop workflows that do not yet have an existing desktop frame; add only targeted frames without replacing existing design work.
+
+
+## Deployment note — 19 December 2026
+
+- [x] Confirmed the current production deployment is still commit 31f298dab323809d87faadfe6d2e4bc49ee416fb (READY).
+- [ ] A manual production deployment of the latest code commit 249f62857f6dbae1db089c69a8479f4220685749 was rejected by Vercel with HTTP 402: Hobby-team API deployment limit exceeded (more than 100 deployment API calls in 24 hours; retry-after 24 hours). No project settings, plan or deployment protection were changed. Wait for the quota window to reset before retrying; do not upgrade or weaken security as a workaround.
