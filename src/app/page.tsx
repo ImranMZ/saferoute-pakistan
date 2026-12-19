@@ -28,6 +28,14 @@ export default function Home() {
 
   const timeWindow = useMemo(() => ({ Dawn: "morning", Day: "day", Dusk: "evening", Night: "night" })[time], [time]);
   const visibleDemoPoints = useMemo(() => demoPoints.filter((point) => point.timeWindow === timeWindow), [demoPoints, timeWindow]);
+  const demoCategoryCounts = useMemo(() => visibleDemoPoints.reduce<Record<string, number>>((counts, point) => {
+    counts[point.category] = (counts[point.category] ?? 0) + 1;
+    return counts;
+  }, {}), [visibleDemoPoints]);
+  const demoZoneCounts = useMemo(() => visibleDemoPoints.reduce<Record<string, number>>((counts, point) => {
+    counts[point.zone] = (counts[point.zone] ?? 0) + 1;
+    return counts;
+  }, {}), [visibleDemoPoints]);
 
   async function toggleDemoMode() {
     if (demoMode) {
@@ -192,44 +200,48 @@ export default function Home() {
 
         <section className="panel-section clock-section">
           <div className="section-heading">
-            <h3>24-hour safety clock</h3>
-            <span className="muted-tag">No data</span>
+            <h3>{demoMode ? "Synthetic demo time window" : "24-hour safety clock"}</h3>
+            <span className="muted-tag">{demoMode ? "Demo only" : "No data"}</span>
           </div>
-          <div className="clock-empty" role="status">
+          {demoMode ? <div className="clock-empty" role="status">
+            <strong>{visibleDemoPoints.length} generated markers · {time}</strong>
+            <p>These sample counts demonstrate the time filter only. They are not observed incident frequency or safety readings.</p>
+          </div> : <div className="clock-empty" role="status">
             <div className="clock-track" aria-hidden="true"><span /></div>
             <div className="clock-labels"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>12a</span></div>
             <p>Time-based safety readings will appear here when verified, time-stamped data is available.</p>
-          </div>
+          </div>}
         </section>
 
         <section className="panel-section factors-section">
           <div className="section-heading">
-            <h3>What informs safety insights</h3>
-            <span className="muted-tag">Planned</span>
+            <h3>{demoMode ? "Synthetic demo categories" : "What informs safety insights"}</h3>
+            <span className="muted-tag">{demoMode ? "Fictional counts" : "Planned"}</span>
           </div>
           <div className="factor-list">
-            {["Street lighting", "Pedestrian activity", "Transit access", "Verified community reports"].map((factor) => (
-              <div className="factor-row" key={factor}>
-                <span>{factor}</span>
-                <span className="factor-unavailable">No data</span>
-              </div>
+            {demoMode ? Object.entries(demoCategoryCounts).map(([category, count]) => (
+              <div className="factor-row" key={category}><span>{category.replaceAll("_", " ")}</span><strong>{count}</strong></div>
+            )) : ["Street lighting", "Pedestrian activity", "Transit access", "Verified community reports"].map((factor) => (
+              <div className="factor-row" key={factor}><span>{factor}</span><span className="factor-unavailable">No data</span></div>
             ))}
           </div>
-          <p className="empty-copy">These are planned information categories, not current measurements or scores.</p>
+          <p className="empty-copy">{demoMode ? "Counts describe generated demo scenarios only. They are not real-world statistics or safety indicators." : "These are planned information categories, not current measurements or scores."}</p>
         </section>
 
         <section className="panel-section nearby-section">
           <div className="section-heading">
-            <h3>Nearby areas</h3>
-            <span className="muted-tag">Not available</span>
+            <h3>{demoMode ? "Fictional demo zones" : "Nearby areas"}</h3>
+            <span className="muted-tag">{demoMode ? "Schematic only" : "Not available"}</span>
           </div>
-          <div className="nearby-empty">
+          {demoMode ? <div className="factor-list">
+            {Object.entries(demoZoneCounts).sort(([a],[b]) => a.localeCompare(b)).map(([zone, count]) => (
+              <div className="factor-row" key={zone}><span>{zone}</span><strong>{count}</strong></div>
+            ))}
+            <p className="empty-copy">These are fictional data groups, not actual neighbourhoods or geographic safety comparisons.</p>
+          </div> : <div className="nearby-empty">
             <span className="nearby-pin" aria-hidden="true">⌖</span>
-            <div>
-              <strong>Nearby comparisons are not ready</strong>
-              <p>Area boundaries and verified safety data are needed before comparisons can be shown.</p>
-            </div>
-          </div>
+            <div><strong>Nearby comparisons are not ready</strong><p>Area boundaries and verified safety data are needed before comparisons can be shown.</p></div>
+          </div>}
         </section>
 
         <div className="panel-footer">
