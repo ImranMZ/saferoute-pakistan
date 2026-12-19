@@ -67,6 +67,7 @@ export default function Home() {
         <Link className="rail-item" href="/routes" aria-label="Routes" title="Routes">↗</Link>
         <Link className="rail-item" href="/trip" aria-label="Trip mode" title="Trip">◷</Link>
         <Link className="rail-item" href="/explore" aria-label="Explore" title="Explore">◎</Link>
+        <Link className="rail-item" href="/demo" aria-label="Synthetic demo" title="Synthetic demo">D</Link>
         <Link className="rail-item" href="/saved" aria-label="Saved places and routes" title="Saved">☆</Link>
         <Link className="rail-item" href="/data-methodology" aria-label="Synthetic data methodology" title="Data methodology">ⓘ</Link>
         <Link className="rail-item" href="/my-reports" aria-label="My reports" title="My reports">▤</Link>
