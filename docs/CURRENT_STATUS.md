@@ -436,3 +436,15 @@ The site-wide Illustrative dataset mode now has a browser-local workspace layer 
 - This is an authorization primitive only, not a full role hierarchy or permission matrix. Role mutation, invitations, suspension, account recovery, two-person approval, auditor role and admin-action audit events remain deferred.
 - Apply `supabase/migrations/20261220133000_admin_access_boundary.sql` to Supabase before relying on `public.has_admin_access()`. Migration application and runtime acceptance remain pending.
 - No tests, lint, build, CI or browser checks were run, per the user's standing instruction. No merge or deployment was performed.
+
+
+## Admin Console Phase 8 — Privileged role-change workflow (2026-12-20)
+
+- Added a private request/approval workflow for grants and revocations of the existing `moderator` and `admin` roles.
+- Only admins can create, list or decide requests. A distinct second admin must approve/reject; requesters cannot decide their own requests.
+- Approved role mutation and the corresponding private audit insert occur in the same database transaction. The final administrator cannot be removed.
+- Added bounded request listing and private audit storage; no direct browser access to either private table is granted.
+- No role changes or account provisioning are performed by the migration. Requests use Auth UUIDs; no staff directory or email exposure is added.
+- The workflow deliberately does not add Super Admin, Senior Moderator, Data Reviewer or Read-only Auditor roles because current routes and RLS still share a moderator gate. Those roles require a coordinated permission migration across every workspace and data operation.
+- Apply Phase 7 migration `20261220133000_admin_access_boundary.sql` first, then `20261220140000_admin_role_change_workflow.sql`. Neither migration was applied to Supabase from this task.
+- No tests, lint, build, CI or browser checks were run, per the user's standing instruction. No merge or deployment was performed.
