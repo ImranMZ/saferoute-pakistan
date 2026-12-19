@@ -238,3 +238,13 @@ The site-wide Illustrative dataset mode now has a browser-local workspace layer 
 - Account status identifies guest sessions and provides **Sign in / Register** and **Exit guest** actions. Guest mode is not a verified account and is not a security identity; account-owned actions such as trusted contacts and persistent report submissions still require sign-in. Guest session is stored in browser local storage and is device/browser-specific.
 - Source commits: `9b75508b82015c39b4d324db4e6fa6d374eb5bf5`, `0f26db9c28b0cf5bf36cdc7855de80a9c2f4c31d`, `70e4e362806a61bc0d91508cab4961b51c51ce7d`, `23b95959b8662398068220fc6f81a17851829f50`.
 - GitHub Actions runs 544–546 were queued/in progress at the time of this update. Browser acceptance and Vercel deployment are not yet verified.
+
+
+### Guided start wizard — source implementation added, validation pending
+- Added `/start` as the post-login and post-guest entry flow. It guides visitors through three decisions: **Public user or Official / Admin**, **starting city**, and **Plan a route or Explore the map**.
+- The city and role/destination choices are stored in browser-local preferences (`safepath.start-preferences.v1`). The wizard offers Faisalabad, Lahore, Islamabad, Rawalpindi, Karachi, Multan, Peshawar and Quetta.
+- Sign-in and guest entry now continue to `/start`. The wizard verifies an authenticated Supabase user or the existing local guest marker before showing the choices.
+- Important access boundary: selecting Official / Admin does not grant a role or permission. The official workspace remains restricted and the wizard explains that an already-authorised moderator account is required. No moderator role or backend access policy is fabricated by this UI.
+- Public users can continue to the existing route planner or map workspace. The city choice is saved as a preference; applying that city to map centering and route defaults remains a follow-up integration, not yet claimed as complete.
+- Commits: `4bfbbdbba93cb79c98f188ac1846ecdb74016c85`, `13ebe818b5ce94a9839a9a9afa2579a8d0340bc4`, `fb6374a89745a49c8a9afe1de8dec23739209dfa`, `80ec70ef517b0b410e0d1669a13aaecc40f39f9c`.
+- GitHub CI, live deployment and browser acceptance are pending.
