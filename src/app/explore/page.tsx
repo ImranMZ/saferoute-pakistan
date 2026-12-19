@@ -65,6 +65,10 @@ export default function ExplorePage() {
   async function saveSelectedPlace() {
     if (!selectedPoint) return;
     try {
+      if (syntheticEnabled) {
+        createSimulatedSavedItem({ item_type: "place", title: (selectedPoint.label || "Saved map location").slice(0, 160), payload: { coordinates: selectedPoint.coordinates } });
+        setStatus("Place saved to your illustrative browser library."); return;
+      }
       const supabase = createSupabaseBrowserClient();
       const { data: { user }, error: authError } = await supabase.auth.getUser();
       if (authError) throw authError;
