@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import AccountStatus from "@/components/account-status";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { useSyntheticData } from "@/components/synthetic-data-provider";
+import { readSyntheticWorkspace, removeSimulatedSavedItem } from "@/lib/synthetic/workspace";
 
 type SavedItem = {
   id: string;
@@ -13,7 +15,7 @@ type SavedItem = {
   created_at: string;
 };
 
-export default function SavedPage() {
+export default function SavedPage() {\n  const { enabled: syntheticEnabled } = useSyntheticData();
   const [items, setItems] = useState<SavedItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -36,7 +38,7 @@ export default function SavedPage() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [syntheticEnabled]);
 
   useEffect(() => { void load(); }, [load]);
 
@@ -61,7 +63,7 @@ export default function SavedPage() {
         <div className="rail-spacer" /><Link className="rail-sos" href="/sos" aria-label="SOS">SOS</Link>
       </nav>
       <section className="saved-panel">
-        <header className="saved-header"><span className="section-kicker">YOUR LIBRARY</span><h1>Saved places & routes</h1><p>Private to your account. Save a place from Explore or a route after comparing directions.</p></header>
+        <header className="saved-header"><span className="section-kicker">YOUR LIBRARY</span><h1>Saved places & routes</h1><p>{syntheticEnabled ? "Illustrative items are stored only in this browser simulation." : "Private to your account. Save a place from Explore or a route after comparing directions."}</p></header>
         <div className="saved-actions"><Link href="/explore">Explore places →</Link><Link href="/routes">Plan a route →</Link></div>
         {error && <p className="saved-message" role="alert">{error}</p>}
         {loading ? <p className="saved-empty" role="status">Loading your saved items…</p> : items.length ? (
