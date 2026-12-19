@@ -50,7 +50,7 @@ export default function AccountPage() {
       const { error: updateError } = await supabase.auth.updateUser(updates);
       if (updateError) throw updateError;
       const { data: profile, error: profileError } = await supabase.from("profiles")
-        .update({ display_name: displayName.trim() }).eq("id", auth.user.id).select("id").maybeSingle();
+        .upsert({ id: auth.user.id, display_name: displayName.trim() }, { onConflict: "id" }).select("id").maybeSingle();
       if (profileError) throw profileError;
       if (!profile) throw new Error("Profile record is missing. Your account metadata was updated, but the profile could not be synchronized.");
       setPassword("");
