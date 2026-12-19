@@ -864,3 +864,13 @@ A future publication implementation must use a separate derived/publication tabl
 - [ ] Continue screen-by-screen Figma alignment for Explore, Routes, Saved, Trip, Account, SOS, reporting, Scoring Lab and audit log.
 - [ ] Continue admin/moderation permission and error-state review; live role testing still requires an authorized moderator account.
 - [ ] Browser workflow verification remains blocked by Vercel Deployment Protection; do not weaken protection to bypass it.
+
+
+## 2026-12-19 — Admin permission and evidence-state hardening
+
+- [x] Scoring Lab now displays the moderator-access verification error in its denied state instead of silently hiding the cause.
+- [x] Moderation queue now checks report-specific review permission before requesting private review history or evidence; recused or otherwise ineligible reviewers receive neither dataset in the UI.
+- [x] Permission-check failures fail closed and keep private evidence/history hidden.
+- [x] If private evidence cannot be loaded, the review decision action is disabled until evidence access is restored or absence can be confirmed; the UI explains why.
+- [ ] Verify GitHub CI for the Scoring Lab and moderation evidence-guard commits (runs 50482745333 and 50482757646).
+- [ ] Live role/recusal tests still require an authorized moderator account; browser tests still require authorized access through Vercel Deployment Protection.
