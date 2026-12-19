@@ -144,7 +144,7 @@ export default function SosPage() {
   }
 
   return (
-    <main className="sos-page" data-theme="cream-teal">
+    <main id="main-content" className="sos-page" data-theme="cream-teal">
       <header className="sos-header">
         <Link className="sos-back" href="/">← SafePath map</Link>
         <AccountStatus />
