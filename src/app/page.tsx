@@ -1,14 +1,16 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useMemo, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import MapCanvas from "@/components/map-canvas";
 import AccountStatus from "@/components/account-status";
 import type { MapPoint } from "@/lib/mapbox/types";
+import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 const timeOptions = ["Dawn", "Day", "Dusk", "Night"] as const;
 
 type SearchResult = { place_id: number; display_name: string; lat: string; lon: string };
+type DemoMapPoint = { coordinates: [number, number]; category: string; scenario: string; incidentDate: string; zone: string; timeWindow: string };
 
 export default function Home() {
   const [time, setTime] = useState<(typeof timeOptions)[number]>("Night");
@@ -18,7 +20,60 @@ export default function Home() {
   const [searchResults, setSearchResults] = useState<SearchResult[]>([]);
   const [searchStatus, setSearchStatus] = useState("");
   const [isSearching, setIsSearching] = useState(false);
+  const [demoMode, setDemoMode] = useState(false);
+  const [demoLoading, setDemoLoading] = useState(false);
+  const [demoError, setDemoError] = useState("");
+  const [demoPoints, setDemoPoints] = useState<DemoMapPoint[]>([]);
   const lastSearchAt = useRef(0);
+
+  const timeWindow = useMemo(() => ({ Dawn: "morning", Day: "day", Dusk: "evening", Night: "night" })[time], [time]);
+  const visibleDemoPoints = useMemo(() => demoPoints.filter((point) => point.timeWindow === timeWindow), [demoPoints, timeWindow]);
+
+  async function toggleDemoMode() {
+    if (demoMode) {
+      setDemoMode(false);
+      setDemoError("");
+      return;
+    }
+    setDemoLoading(true);
+    setDemoError("");
+    try {
+      const supabase = createSupabaseBrowserClient();
+      const { data: points, error: pointsError } = await supabase.from("demo_map_points")
+        .select("scenario_id,latitude,longitude,demo_zone,time_window,synthetic,disclaimer")
+        .eq("synthetic", true);
+      if (pointsError) throw pointsError;
+      if (!points?.length) throw new Error("No synthetic map points are available in Supabase.");
+      if (points.some((point) => point.disclaimer !== "SYNTHETIC DEMO MARKER — NOT A REAL INCIDENT LOCATION")) {
+        throw new Error("A map record is missing its synthetic disclaimer. Demo markers were not enabled.");
+      }
+      const ids = points.map((point) => point.scenario_id);
+      const { data: scenarios, error: scenariosError } = await supabase.from("demo_scenarios")
+        .select("id,category,scenario,incident_date,synthetic,evidence_tier,publication_status")
+        .in("id", ids);
+      if (scenariosError) throw scenariosError;
+      const byId = new Map((scenarios ?? []).map((scenario) => [scenario.id, scenario]));
+      const mapped = points.flatMap((point) => {
+        const scenario = byId.get(point.scenario_id);
+        if (!scenario || !scenario.synthetic || scenario.evidence_tier !== "synthetic_test" || scenario.publication_status !== "test_only") return [];
+        return [{
+          coordinates: [point.longitude, point.latitude] as [number, number],
+          category: scenario.category,
+          scenario: scenario.scenario,
+          incidentDate: scenario.incident_date,
+          zone: point.demo_zone,
+          timeWindow: point.time_window,
+        }];
+      });
+      if (mapped.length !== points.length) throw new Error("Some map points could not be matched to safe synthetic records.");
+      setDemoPoints(mapped);
+      setDemoMode(true);
+    } catch (cause) {
+      setDemoError(cause instanceof Error ? cause.message : "Synthetic map data could not be loaded.");
+    } finally {
+      setDemoLoading(false);
+    }
+  }
 
   async function searchAddress(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -185,7 +240,7 @@ export default function Home() {
       </aside>
 
       <section className="map-workspace" aria-label="Lahore map workspace">
-        <MapCanvas onLocationSelect={setSelectedPoint} selectedPoint={selectedPoint} mapStyle={mapStyle} />
+        <MapCanvas onLocationSelect={setSelectedPoint} selectedPoint={selectedPoint} mapStyle={mapStyle} demoPoints={demoMode ? visibleDemoPoints : []} />
         <div className="map-topbar">
           <div className="map-context">
             <span className="live-dot" />
@@ -194,14 +249,23 @@ export default function Home() {
           <div className="map-actions">
             <button type="button" className="map-action" aria-pressed={mapStyle === "light"} onClick={() => setMapStyle("light")}>Light map</button>
             <button type="button" className="map-action" aria-pressed={mapStyle === "satellite"} onClick={() => setMapStyle("satellite")}>Satellite</button>
+            <button type="button" className="map-action" aria-pressed={demoMode} onClick={() => void toggleDemoMode()} disabled={demoLoading}>{demoLoading ? "Loading…" : demoMode ? "Hide demo" : "Show demo data"}</button>
           </div>
         </div>
 
+        {demoError && <div className="demo-map-error" role="alert">{demoError}</div>}
+        {demoMode && <div className="demo-map-banner" role="status"><strong>DEMO MODE · SYNTHETIC MARKERS</strong><span>{visibleDemoPoints.length} fictional scenarios for {time.toLowerCase()}. These are generated demonstration points, not real incidents or risk indicators.</span></div>}
         <div className="map-legend">
-          <strong>Map data status</strong>
-          <p>No verified safety readings are currently connected for this area.</p>
-          <div className="legend-empty"><span className="status-dot" /> Geographic basemap only</div>
-          <span className="legend-note">No risk bands or safety score displayed</span>
+          <strong>{demoMode ? "Synthetic demo map" : "Map data status"}</strong>
+          {demoMode ? <>
+            <p>Only the clearly labelled synthetic dataset is shown in this demo overlay.</p>
+            <div className="legend-empty"><span className="status-dot" /> {visibleDemoPoints.length} demo markers · {time.toLowerCase()}</div>
+            <span className="legend-note">Not real incidents · No safety score or ranking</span>
+          </> : <>
+            <p>No verified safety readings are currently connected for this area.</p>
+            <div className="legend-empty"><span className="status-dot" /> Geographic basemap only</div>
+            <span className="legend-note">No risk bands or safety score displayed</span>
+          </>}
         </div>
 
         <div className="time-card">
