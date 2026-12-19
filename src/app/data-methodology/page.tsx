@@ -70,7 +70,7 @@ export default function DataMethodologyPage() {
       <section className="methodology-section methodology-boundary">
         <div className="methodology-section-heading"><span>04 / DATA BOUNDARY</span><h2>How we prevent accidental misuse</h2></div>
         <ul>
-          <li>Each generated record carries <code>synthetic: true</code> and <code>evidence_tier: "synthetic_test"</code>.</li>
+          <li>Each generated record carries <code>synthetic: true</code> and <code>evidence_tier: &quot;synthetic_test&quot;</code>.</li>
           <li>Fictional zone labels are not actual neighbourhoods and no latitude/longitude is generated.</li>
           <li>The fixture is stored as a version-controlled development asset, not inserted into Supabase production tables.</li>
           <li>Production incident feeds must explicitly exclude synthetic records; a missing source or verification record is not silently accepted.</li>
