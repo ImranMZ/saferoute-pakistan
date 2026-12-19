@@ -7,11 +7,12 @@ A Pakistan-focused safety-information and route-awareness platform. SafePath pro
 ## Current implementation
 
 - Next.js 15 App Router, React 19 and TypeScript.
-- Supabase Auth and PostgreSQL with row-level security for user profiles, community reports, private evidence, moderation, trusted contacts and saved items.
+- Supabase Auth and PostgreSQL with row-level security for user profiles, community reports, private evidence, moderation, trusted contacts, saved items and a separate read-only synthetic demo dataset.
 - Mapbox map display and OpenStreetMap/Nominatim place lookup; route calculation uses the configured OpenStreetMap routing provider.
 - Community reporting and moderator review workflows with structured verification, recusal/conflict controls, escalation and audit records.
 - SOS/trusted-contact interface supports consent-confirmed contacts and user-initiated location sharing. It does **not** send automatic SMS, dispatch responders or initiate emergency calls.
 - Admin overview, moderation tools, Scoring Lab readiness gates and audit history.
+- Interactive Supabase-backed synthetic presentation explorer at [/demo](https://safepath-2024csf056-7681.vercel.app/demo), including fictional-zone summaries, category filtering and explicit demo-only labels.
 - Public data-methodology page: [/data-methodology](https://safepath-2024csf056-7681.vercel.app/data-methodology).
 
 ## Data transparency
@@ -64,6 +65,7 @@ Never expose Supabase secret/service-role keys in browser code or commit them to
 - `npm run lint` — ESLint.
 - `node scripts/generate-synthetic-dataset.mjs` — regenerate the deterministic fictional fixture.
 - `node scripts/validate-synthetic-dataset.mjs` — validate synthetic fixture safeguards (also run in CI).
+- `npm run seed:demo` — upsert the 48 validated synthetic demo scenarios into Supabase. Requires `SUPABASE_SERVICE_ROLE_KEY` locally or in the server environment; the key must never be exposed or committed.
 
 ## Security and safety principles
 
