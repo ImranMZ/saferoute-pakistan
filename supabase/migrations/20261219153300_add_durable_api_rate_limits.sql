@@ -45,8 +45,7 @@ begin
           when current_limit.window_started_at + make_interval(secs => p_window_seconds) <= v_now
           then 1 else least(current_limit.request_count + 1, p_limit + 1) end,
         expires_at = v_now + make_interval(secs => p_window_seconds) + interval '1 day'
-  returning private.api_rate_limits.window_started_at,
-            private.api_rate_limits.request_count
+  returning current_limit.window_started_at, current_limit.request_count
   into v_started, v_count;
 
   delete from private.api_rate_limits
