@@ -4,7 +4,6 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import MapCanvas from "@/components/map-canvas";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
-import type { MapPoint } from "@/lib/mapbox/types";
 import "../demo/demo.css";
 import "./punjab-demo.css";
 
