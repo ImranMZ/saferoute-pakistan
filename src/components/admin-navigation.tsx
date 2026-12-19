@@ -9,6 +9,8 @@ const items = [
   { href: "/admin/reports", label: "Moderation", symbol: "▤" },
   { href: "/admin/verification", label: "Verification", symbol: "✓" },
   { href: "/admin/team", label: "Team & permissions", symbol: "♙" },
+  { href: "/admin/data", label: "Data Centre", symbol: "▧" },
+  { href: "/admin/health", label: "System Health", symbol: "⌁" },
   { href: "/admin/scoring", label: "Data & methodology", symbol: "◈" },
   { href: "/admin/audit", label: "Audit logs", symbol: "≡" },
 ];
