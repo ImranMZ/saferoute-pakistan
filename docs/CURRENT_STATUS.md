@@ -471,3 +471,15 @@ The site-wide Illustrative dataset mode now has a browser-local workspace layer 
 - No role was assigned. The first Super Admin must be bootstrapped by a trusted database operator after identity confirmation. The live migration inventory did not contain Phases 6–10; migrations remain unapplied.
 - This is the permission foundation, not yet a complete platform-wide enforcement audit. Every API, server action, storage operation and RLS policy still needs a role-by-role review before declaring the hierarchy fully enforced.
 - Source changes are on `fix/design-fixes`. No tests, lint, build, CI or browser checks were run, per the user's instruction. No Supabase migration was applied, no role was changed, and no merge or deployment was performed.
+
+
+## Update 2.0 — Nearby Emergency Facilities & SOS (2026-12-20)
+
+- Added `/nearby` with nearest-three default, View All, category filters for hospitals/clinics, police, pharmacies and rescue facilities, straight-line distance, directions and a Mapbox map.
+- Nearby directory records are queried from OpenStreetMap Overpass with provider fallback and short in-memory caching. Facility availability, opening status and completeness are not guaranteed; the UI explains this limitation.
+- Added an explicit user action to use browser geolocation; Faisalabad city centre is the initial fallback.
+- Added a global floating SOS shortcut while retaining the existing navigation SOS link and dedicated `/sos` page.
+- SOS now presents an editable message preview, trusted-contact selection and explicit WhatsApp/SMS/device-share handoff. The user must confirm sending inside the selected app; SafePath does not automatically dispatch or send messages.
+- Added `docs/UPDATE_2_0_NEARBY_SOS.md`.
+- Urdu support and offline mode were not included in this implementation.
+- Source changes are on `fix/design-fixes`. No tests, lint, build, CI or browser checks were run, per the user's instruction. No merge or deployment was performed.
