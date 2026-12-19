@@ -730,3 +730,19 @@ A future publication implementation must use a separate derived/publication tabl
 - [ ] Deploy after the Vercel Hobby deployment quota resets.
 
 **Next action:** continue with the desktop Saved places and routes workflow, first checking whether a secure persistence model already exists before adding one.
+
+
+## Production 6 — saved places and routes — 19 December 2026
+
+- [x] Added `public.saved_items` with owner-scoped rows for saved places and routes, a bounded JSON payload, and a user/creation-time index.
+- [x] Enabled RLS with separate authenticated owner-only SELECT, INSERT, UPDATE and DELETE policies; anonymous access is revoked.
+- [x] Applied the migration to the connected Supabase project and verified RLS is enabled, four policies exist, authenticated SELECT is granted, and anonymous SELECT is denied.
+- [x] Added generated TypeScript database definitions.
+- [x] Added a private Saved places & routes library with loading, signed-out, empty, populated and remove states.
+- [x] Added Save place to Explore and Save selected route to the route planner.
+- [x] Added Saved navigation entry points from the map, Explore and route workspaces.
+- [ ] Verify GitHub lint/build and signed-in persistence across browser sessions.
+- [ ] Browser-test saved item deletion and owner isolation with two real accounts.
+- [ ] Confirm the saved-item links restore selected coordinates/route inputs rather than only opening the relevant workspace.
+
+**Next action:** continue the Trip mode desktop workflow after CI and saved-library verification.
