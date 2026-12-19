@@ -220,7 +220,7 @@ export default function ModerationQueuePage() {
     } finally { setBusy(false); }
   }
 
-  if (loading || allowed === null) return <main className="admin-shell"><p className="admin-state">Loading moderator access…</p></main>;
+  if (loading || allowed === null) return <main className="admin-shell"><p className="admin-state" role="status">Loading moderator access…</p></main>;
   if (!allowed) return <main className="admin-shell"><section className="admin-denied"><span className="admin-brand-mark">S</span><p className="admin-kicker">SAFEPATH ADMIN</p><h1>Moderator access required</h1><p>This workspace is restricted to assigned moderators and administrators. Community accounts cannot access private reports or review history.</p>{error && <p className="admin-alert error" role="alert">{error}</p>}<Link href="/" className="admin-button secondary">Return to map</Link></section></main>;
 
   return (
@@ -252,7 +252,7 @@ export default function ModerationQueuePage() {
             <div className="admin-filters" role="group" aria-label="Filter reports">
               {statuses.map((item) => <button key={item.value} type="button" className={filter === item.value ? "selected" : ""} onClick={() => setFilter(item.value)}>{item.label}</button>)}
             </div>
-            {loading ? <p className="admin-empty">Loading reports…</p> : visibleReports.length === 0 ? <div className="admin-empty"><strong>No reports in this view</strong><p>New community submissions will appear here after they are received. No sample incidents are shown.</p></div> : (
+            {loading ? <p className="admin-empty" role="status">Loading reports…</p> : visibleReports.length === 0 ? <div className="admin-empty"><strong>No reports in this view</strong><p>New community submissions will appear here after they are received. No sample incidents are shown.</p></div> : (
               <div className="admin-report-list">
                 {visibleReports.map((report) => <button type="button" key={report.id} onClick={() => { setSelectedId(report.id); setMessage(""); }} className={selectedId === report.id ? "admin-report selected" : "admin-report"}>
                   <span className="admin-report-copy"><strong>{label(report.category)}</strong><small>{date(report.occurred_at || report.created_at)}</small><small>{report.latitude.toFixed(4)}, {report.longitude.toFixed(4)}</small></span>
