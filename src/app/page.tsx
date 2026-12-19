@@ -1,18 +1,19 @@
 "use client";
 
-import { useMemo, useRef, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import MapCanvas from "@/components/map-canvas";
 import AccountStatus from "@/components/account-status";
 import type { MapPoint } from "@/lib/mapbox/types";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { useSyntheticData } from "@/components/synthetic-data-provider";
 
 const timeOptions = ["Dawn", "Day", "Dusk", "Night"] as const;
 
 type SearchResult = { place_id: number; display_name: string; lat: string; lon: string };
 type DemoMapPoint = { coordinates: [number, number]; category: string; scenario: string; incidentDate: string; zone: string; timeWindow: string };
 
-export default function Home() {
+export default function Home() {\n  const { enabled: syntheticEnabled, ready: preferenceReady } = useSyntheticData();
   const [time, setTime] = useState<(typeof timeOptions)[number]>("Night");
   const [mapStyle, setMapStyle] = useState<"light" | "satellite">("light");
   const [selectedPoint, setSelectedPoint] = useState<MapPoint | null>(null);
@@ -26,7 +27,7 @@ export default function Home() {
   const [demoPoints, setDemoPoints] = useState<DemoMapPoint[]>([]);
   const lastSearchAt = useRef(0);
 
-  const timeWindow = useMemo(() => ({ Dawn: "morning", Day: "day", Dusk: "evening", Night: "night" })[time], [time]);
+  useEffect(() => {\n    if (preferenceReady && !syntheticEnabled) { setDemoMode(false); setDemoPoints([]); setDemoError(""); }\n  }, [preferenceReady, syntheticEnabled]);\n\n  const timeWindow = useMemo(() => ({ Dawn: "morning", Day: "day", Dusk: "evening", Night: "night" })[time], [time]);
   const visibleDemoPoints = useMemo(() => demoPoints.filter((point) => point.timeWindow === timeWindow), [demoPoints, timeWindow]);
   const demoCategoryCounts = useMemo(() => visibleDemoPoints.reduce<Record<string, number>>((counts, point) => {
     counts[point.category] = (counts[point.category] ?? 0) + 1;
@@ -133,7 +134,7 @@ export default function Home() {
         <Link className="rail-item" href="/demo" aria-label="Lahore synthetic demo" title="Lahore demo">D</Link>
         <Link className="rail-item" href="/punjab-demo" aria-label="Punjab synthetic dataset" title="Punjab demo">PB</Link>
         <Link className="rail-item" href="/saved" aria-label="Saved places and routes" title="Saved">☆</Link>
-        <Link className="rail-item" href="/data-methodology" aria-label="Synthetic data methodology" title="Data methodology">ⓘ</Link>
+        <Link className="rail-item" href="/settings" aria-label="Settings" title="Settings">⚙</Link>\n        <Link className="rail-item" href="/data-methodology" aria-label="Data methodology" title="Data methodology">ⓘ</Link>
         <Link className="rail-item" href="/my-reports" aria-label="My reports" title="My reports">▤</Link>
         <div className="rail-spacer" />
         <Link className="rail-sos" href="/sos" aria-label="SOS">SOS</Link>
@@ -262,7 +263,7 @@ export default function Home() {
           <div className="map-actions">
             <button type="button" className="map-action" aria-pressed={mapStyle === "light"} onClick={() => setMapStyle("light")}>Light map</button>
             <button type="button" className="map-action" aria-pressed={mapStyle === "satellite"} onClick={() => setMapStyle("satellite")}>Satellite</button>
-            <button type="button" className="map-action" aria-pressed={demoMode} onClick={() => void toggleDemoMode()} disabled={demoLoading}>{demoLoading ? "Loading…" : demoMode ? "Hide demo" : "Show demo data"}</button>
+            {syntheticEnabled && <button type="button" className="map-action" aria-pressed={demoMode} onClick={() => void toggleDemoMode()} disabled={demoLoading}>{demoLoading ? "Loading…" : demoMode ? "Hide demo" : "Show demo data"}</button>}
           </div>
         </div>
 
