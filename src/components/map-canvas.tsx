@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import mapboxgl from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
 import type { MapPoint } from "@/lib/mapbox/types";
+import { useSyntheticData } from "@/components/synthetic-data-provider";
 
 const DEFAULT_MAP_CENTER: [number, number] = [74.3587, 31.5204];
 
@@ -26,6 +27,9 @@ export default function MapCanvas({ onLocationSelect, selectedPoint, mapStyle = 
   const demoMarkersRef = useRef<mapboxgl.Marker[]>([]);
   const currentStyleRef = useRef<"light" | "satellite">(mapStyle);
   const initialMapStyleRef = useRef<"light" | "satellite">(mapStyle);
+  const { enabled: syntheticEnabled, mapPoints: sharedSyntheticPoints } = useSyntheticData();
+  const activeDemoPoints = demoPoints.length > 0 ? demoPoints : sharedSyntheticPoints;
+  const visibleSyntheticPoints = syntheticEnabled ? activeDemoPoints : [];
   const [mapError, setMapError] = useState("");
   const [mapLoaded, setMapLoaded] = useState(false);
 
@@ -75,21 +79,21 @@ export default function MapCanvas({ onLocationSelect, selectedPoint, mapStyle = 
     demoMarkersRef.current.forEach((marker) => marker.remove());
     demoMarkersRef.current = [];
     const map = mapRef.current;
-    if (!map || !mapLoaded || demoPoints.length === 0) return;
+    if (!map || !mapLoaded || visibleSyntheticPoints.length === 0) return;
 
-    demoMarkersRef.current = demoPoints.map((point) => {
+    demoMarkersRef.current = visibleSyntheticPoints.map((point) => {
       const category = point.category.replaceAll("_", " ");
       const element = document.createElement("button");
       element.type = "button";
       element.className = "demo-map-marker";
-      element.setAttribute("aria-label", `Synthetic demo marker: ${category}, ${point.zone}, ${point.timeWindow}. Generated demo coordinate only; not a real incident.`);
-      element.title = `DEMO ONLY · ${category} · ${point.zone}`;
+      element.setAttribute("aria-label", `Illustrative ${category} report in ${point.zone}, ${point.timeWindow}. Not a verified incident.`);
+      element.title = `${category} · ${point.zone}`;
       Object.assign(element.style, {
         width: "20px", height: "20px", borderRadius: "50%", border: "3px solid white",
         background: "#c47b32", boxShadow: "0 2px 8px rgb(0 0 0 / 35%)", cursor: "pointer",
       });
       const popup = new mapboxgl.Popup({ offset: 22, closeButton: true, maxWidth: "260px" })
-        .setText(`SYNTHETIC DEMO · ${category} · ${point.zone} · ${point.timeWindow} · ${point.incidentDate}. ${point.scenario} GENERATED DEMO COORDINATES ONLY — NOT A REAL INCIDENT.`);
+        .setText(`${category} · ${point.zone} · ${point.timeWindow} · ${point.incidentDate}. ${point.scenario} Illustrative dataset record; not a verified real-world incident or location.`);
       return new mapboxgl.Marker({ element, anchor: "center" })
         .setLngLat(point.coordinates)
         .setPopup(popup)
@@ -100,7 +104,7 @@ export default function MapCanvas({ onLocationSelect, selectedPoint, mapStyle = 
       demoMarkersRef.current.forEach((marker) => marker.remove());
       demoMarkersRef.current = [];
     };
-  }, [demoPoints, mapLoaded]);
+  }, [visibleSyntheticPoints, mapLoaded]);
 
   useEffect(() => {
     const map = mapRef.current;
