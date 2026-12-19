@@ -54,6 +54,8 @@ SafePath has a working application foundation and a protected Vercel production 
 - Account profile screen now reads and synchronizes display names with the owner-scoped `public.profiles` row as well as Auth user metadata. Browser acceptance remains pending.
 - Added email password-recovery request and completion routes (`/forgot-password`, `/reset-password`) through the existing Auth callback. No SMS/OTP path is used. Email delivery/redirect configuration and browser acceptance remain pending.
 - Demo explorer includes a fictional zone summary grid derived from Supabase records. It is explicitly schematic and does not display geographic boundaries, coordinates or safety rankings.
+- **Opt-in synthetic map overlay added:** created separate read-only `public.demo_map_points` table with 48 generated Lahore-context demonstration points, six fictional DEMO zones and four synthetic time windows. Live SQL verification confirms 48/48 rows carry the synthetic disclaimer. The home map exposes an explicit “Show demo data” toggle (off by default), time-window filtering via Dawn/Day/Dusk/Night, and marker popups that state the points are synthetic and not real incidents or locations. This overlay is not connected to the real community-report feed and does not generate safety scores. Migration `20261219161235_create_synthetic_demo_map_points`.
+- `npm run seed:demo` now deterministically upserts both the 48 synthetic scenarios and 48 synthetic map points after validating fixture safety metadata.
 
 ### Production 6 — real dataset boundary (not complete)
 - No independent publisher or research source has been inspected and approved.
