@@ -62,7 +62,7 @@ export default function DemoPage() {
         <div className="demo-warning"><span aria-hidden="true">ⓘ</span> DEMONSTRATION ONLY · 100% SYNTHETIC DATA</div>
         <p className="demo-eyebrow">SAFEPATH · INTERACTIVE PRODUCT DEMO</p>
         <h1>Community safety, clearly presented.</h1>
-        <p className="demo-intro">Explore fictional scenarios stored in SafePath's Supabase database. Search and filter sample records to see how the product organizes information. These are not real incidents and do not describe actual Lahore locations.</p>
+        <p className="demo-intro">Explore fictional scenarios stored in SafePath&apos;s Supabase database. Search and filter sample records to see how the product organizes information. These are not real incidents and do not describe actual Lahore locations.</p>
         <div className="demo-stats">
           <article><strong>{loading ? "…" : records.length}</strong><span>fictional scenarios in Supabase</span></article>
           <article><strong>{loading ? "…" : Object.keys(counts).length}</strong><span>demo categories</span></article>
