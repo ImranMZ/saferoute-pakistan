@@ -8,6 +8,7 @@ export type ActiveTrip = {
   route: RouteOption;
   startedAt: string;
   status: "active" | "completed";
+  progressPercent?: number;
 };
 
 const KEY = "safepath.active-trip.v1";
