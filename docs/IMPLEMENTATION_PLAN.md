@@ -929,3 +929,12 @@ A future publication implementation must use a separate derived/publication tabl
 - Remaining desktop accessibility QA: keyboard traversal on every route, screen-reader announcements/landmarks, contrast verification for all component states, focus restoration after dialogs/menus, and responsive zoom/reflow checks.
 - Browser E2E remains blocked by deployment protection; Vercel Hobby deployment quota previously returned HTTP 402. Do not mark the latest commits as production-deployed until a READY deployment points at the latest commit.
 - Real moderator/ordinary-user/recused-moderator end-to-end tests remain blocked until an authorized moderator test identity is provided.
+
+
+## Production browser access audit — 19 December 2026
+
+- A read-only desktop browser inspection was run against the current production alias at 1920 × 962.
+- All ten requested routes (`/`, `/explore`, `/routes`, `/saved`, `/trip`, `/account`, `/sos`, `/report`, `/my-reports`, `/admin`) redirected to the Vercel authentication page before SafePath loaded.
+- This confirms Vercel Deployment Protection is blocking unauthenticated browser QA. No sign-in, bypass, form submission or other side effect was attempted.
+- No SafePath app-side console/runtime result can be inferred from this run because the application JavaScript did not load. The browser inspection is therefore a blocker finding, not a successful E2E test.
+- Next required step for browser QA: an authorized preview/deployment-protection access path must be available. Keep the protection enabled; do not weaken production access controls merely to make tests pass.
