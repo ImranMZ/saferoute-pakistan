@@ -414,3 +414,14 @@ The site-wide Illustrative dataset mode now has a browser-local workspace layer 
 - Added Settings to the expandable Admin navigation and the overview workspace cards; added Voyager styling.
 - Existing audit history remains a bounded moderation-review log, not a complete security or administrative event export. Conflict, escalation and evidence-access events remain in restricted database storage and are not falsely presented as fully browsable in the current audit UI.
 - Source implementation on `fix/design-fixes`. No tests, lint, build, CI or browser checks were run, per the user's instruction. No merge or deployment was performed.
+
+
+## Admin Console Phase 6 — Unified audit & accountability (2026-12-20)
+
+- Added a permission-checked database function that combines moderation status transitions, conflict declarations, escalation actions and private evidence-access metadata into one paginated timeline.
+- The database function requires moderator authentication, caps page size, and filters every event through the report-specific recusal check. It does not grant direct access to private audit tables.
+- Non-review events expose event type, action, actor, report and timestamp only. Conflict/escalation rationale and evidence identifiers remain private.
+- Updated `/admin/audit` to use the unified RPC, filter by event category and label actors consistently.
+- Scope remains limited to available moderation/security audit sources; it is not a complete platform-wide security log. No role-specific auditor permissions exist yet.
+- Migration must be applied to Supabase before the unified RPC can be used. Source changes are on `fix/design-fixes`.
+- No tests, lint, build, CI or browser checks were run, per the user's instruction. No merge or deployment was performed.
