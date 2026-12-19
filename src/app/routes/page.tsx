@@ -7,6 +7,8 @@ import RouteMap from "@/components/route-map";
 import type { RouteMode, RouteOption, RoutePlace } from "@/lib/routes/types";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { saveActiveTrip } from "@/lib/trips/storage";
+import { useSyntheticData } from "@/components/synthetic-data-provider";
+import { createSimulatedSavedItem } from "@/lib/synthetic/workspace";
 
 type PlaceResult = { place_id: number; display_name: string; lat: string; lon: string };
 type Field = "origin" | "destination";
@@ -28,7 +30,7 @@ function formatDistance(meters: number) {
   return meters >= 1000 ? `${(meters / 1000).toFixed(1)} km` : `${Math.round(meters)} m`;
 }
 
-export default function RoutesPage() {
+export default function RoutesPage() {\n  const { enabled: syntheticEnabled } = useSyntheticData();
   const [originQuery, setOriginQuery] = useState("");
   const [destinationQuery, setDestinationQuery] = useState("");
   const [origin, setOrigin] = useState<RoutePlace | null>(null);
