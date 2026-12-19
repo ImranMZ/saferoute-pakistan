@@ -153,8 +153,12 @@ export default function RoutesPage() {
 
   function startTrip() {
     if (!origin || !destination || !routes[selectedRoute]) return;
-    saveActiveTrip({ id: crypto.randomUUID(), origin, destination, mode, route: routes[selectedRoute], startedAt: new Date().toISOString(), status: "active" });
-    window.location.href = "/trip";
+    try {
+      saveActiveTrip({ id: crypto.randomUUID(), origin, destination, mode, route: routes[selectedRoute], startedAt: new Date().toISOString(), status: "active" });
+      window.location.href = "/trip";
+    } catch {
+      setStatus("This browser could not store the trip offline. Check available site storage and try again.");
+    }
   }
 
   function swapPlaces() {
