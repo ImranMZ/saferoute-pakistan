@@ -9,6 +9,7 @@ import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { saveActiveTrip } from "@/lib/trips/storage";
 import { useSyntheticData } from "@/components/synthetic-data-provider";
 import { createSimulatedSavedItem } from "@/lib/synthetic/workspace";
+import { getCityCenter, readStartPreferences } from "@/lib/start-preferences";
 
 type PlaceResult = { place_id: number; display_name: string; lat: string; lon: string };
 type Field = "origin" | "destination";
@@ -57,6 +58,8 @@ async function photonSearch(query: string): Promise<PlaceResult[]> {
 
 export default function RoutesPage() {
   const { enabled: syntheticEnabled, records: syntheticRecords, dataLoading: syntheticLoading } = useSyntheticData();
+  const [city, setCity] = useState("Faisalabad");
+  const [cityCenter, setCityCenter] = useState<[number, number]>([73.0791, 31.4504]);
   const [originQuery, setOriginQuery] = useState("");
   const [destinationQuery, setDestinationQuery] = useState("");
   const [origin, setOrigin] = useState<RoutePlace | null>(null);
@@ -74,6 +77,12 @@ export default function RoutesPage() {
   const lastSearchAt = useRef(0);
 
   useEffect(() => {
+    const preferences = readStartPreferences();
+    if (preferences.city) {
+      setCity(preferences.city);
+      setCityCenter(getCityCenter(preferences.city));
+      setOriginQuery(preferences.city + ", Pakistan");
+    }
     const params = new URLSearchParams(window.location.search);
     const readPoint = (prefix: "origin" | "destination"): RoutePlace | null => {
       const label = params.get(prefix + "Label");
@@ -221,7 +230,7 @@ export default function RoutesPage() {
 
       <aside className="route-panel">
         <header className="route-heading">
-          <div className="section-kicker">JOURNEY PLANNER · PAKISTAN</div>
+          <div className="section-kicker">JOURNEY PLANNER · {city.toUpperCase()}, PAKISTAN</div>
           <h1>Plan your journey</h1>
           <p>Find places, compare available directions, and preview your route.</p>
         </header>
@@ -318,7 +327,7 @@ export default function RoutesPage() {
       </aside>
 
       <section className="route-map-workspace" aria-label="Route map">
-        <RouteMap routes={routes} selectedRoute={selectedRoute} origin={origin} destination={destination} />
+        <RouteMap routes={routes} selectedRoute={selectedRoute} origin={origin} destination={destination} initialCenter={cityCenter} mapLabel={`Journey planner map centred on ${city}, Pakistan`} />
         <div className="route-map-topbar"><Link href="/" className="route-back-link">← Map workspace</Link><span>Pakistan · Directions preview</span></div>
         {routes.length === 0 && <div className="route-map-empty"><span>↗</span><strong>Your journey map</strong><p>Selected places and route geometry will appear here.</p></div>}
         {routes.length > 0 && <div className="route-map-legend"><span><i className="route-legend-selected" />Selected route</span><span><i className="route-legend-alt" />Alternative</span></div>}
