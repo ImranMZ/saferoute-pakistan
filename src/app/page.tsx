@@ -64,6 +64,7 @@ export default function Home() {
         <div className="rail-divider" />
         <button className="rail-item active" aria-label="Map" title="Map">⌖</button>
         <Link className="rail-item" href="/routes" aria-label="Routes" title="Routes">↗</Link>
+        <Link className="rail-item" href="/trip" aria-label="Trip mode" title="Trip">◷</Link>
         <Link className="rail-item" href="/explore" aria-label="Explore" title="Explore">◎</Link>
         <Link className="rail-item" href="/saved" aria-label="Saved places and routes" title="Saved">☆</Link>
         <Link className="rail-item" href="/my-reports" aria-label="My reports" title="My reports">▤</Link>
