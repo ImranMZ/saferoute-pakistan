@@ -20,6 +20,7 @@ export default function SosPage() {
   const [consent, setConsent] = useState(false);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [removingId, setRemovingId] = useState<string | null>(null);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [sharing, setSharing] = useState(false);
@@ -90,14 +91,19 @@ export default function SosPage() {
   async function removeContact(id: string) {
     setError("");
     setMessage("");
-    const { error: deleteError } = await createSupabaseBrowserClient()
-      .from("trusted_contacts")
-      .delete()
-      .eq("id", id);
-    if (deleteError) setError(deleteError.message);
-    else {
+    setRemovingId(id);
+    try {
+      const { error: deleteError } = await createSupabaseBrowserClient()
+        .from("trusted_contacts")
+        .delete()
+        .eq("id", id);
+      if (deleteError) throw deleteError;
       setContacts((current) => current.filter((contact) => contact.id !== id));
       setMessage("Contact removed.");
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Could not remove this contact. Try again.");
+    } finally {
+      setRemovingId(null);
     }
   }
 
@@ -176,7 +182,7 @@ export default function SosPage() {
                   <div><strong>{contact.name}</strong><span>{contact.relationship || "Trusted contact"} · {contact.phone}</span></div>
                   <div className="sos-contact-actions">
                     <a href={`tel:${contact.phone.replace(/[^+0-9]/g, "")}`}>Call</a>
-                    <button type="button" onClick={() => void removeContact(contact.id)} aria-label={`Remove ${contact.name}`}>Remove</button>
+                    <button type="button" onClick={() => void removeContact(contact.id)} disabled={removingId === contact.id} aria-label={`Remove ${contact.name}`}>{removingId === contact.id ? "Removing…" : "Remove"}</button>
                   </div>
                 </article>
               ))}
