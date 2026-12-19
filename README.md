@@ -25,7 +25,8 @@ See:
 - [Data methodology page](https://safepath-2024csf056-7681.vercel.app/data-methodology)
 - [Dataset policy](docs/PAKISTAN_SAFETY_DATASET.md)
 - [Independent source audit](docs/PRODUCTION_6_INDEPENDENT_SOURCE_AUDIT.md)
-- [Synthetic Lahore fixture documentation](docs/PRODUCTION_6_SYNTHETIC_DATASET.md)\n- [Punjab synthetic dataset documentation](docs/PRODUCTION_6_PUNJAB_SYNTHETIC_DATASET.md)
+- [Synthetic Lahore fixture documentation](docs/PRODUCTION_6_SYNTHETIC_DATASET.md)
+- [Punjab synthetic dataset documentation](docs/PRODUCTION_6_PUNJAB_SYNTHETIC_DATASET.md)
 
 ## Current project status
 
@@ -65,7 +66,10 @@ Never expose Supabase secret/service-role keys in browser code or commit them to
 - `npm run lint` — ESLint.
 - `node scripts/generate-synthetic-dataset.mjs` — regenerate the deterministic fictional fixture.
 - `node scripts/validate-synthetic-dataset.mjs` — validate synthetic fixture safeguards (also run in CI).
-- `npm run seed:demo` — upsert the 48 validated Lahore synthetic scenarios and fictional map points into Supabase.\n- `node scripts/generate-punjab-synthetic-dataset.mjs` — regenerate the deterministic 144-record Punjab fixture.\n- `npm run validate:punjab-demo` — validate Punjab fixture safeguards (also run in CI).\n- `npm run seed:punjab-demo` — upsert Punjab synthetic scenarios and separate map points into Supabase. Requires the server-only `SUPABASE_SERVICE_ROLE_KEY`; never expose or commit it.
+- `npm run seed:demo` — upsert the 48 validated Lahore synthetic scenarios and fictional map points into Supabase.
+- `node scripts/generate-punjab-synthetic-dataset.mjs` — regenerate the deterministic 144-record Punjab fixture.
+- `npm run validate:punjab-demo` — validate Punjab fixture safeguards (also run in CI).
+- `npm run seed:punjab-demo` — upsert Punjab synthetic scenarios and separate map points into Supabase. Requires the server-only `SUPABASE_SERVICE_ROLE_KEY`; never expose or commit it.
 
 ## Security and safety principles
 
