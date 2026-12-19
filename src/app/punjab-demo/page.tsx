@@ -122,10 +122,10 @@ export default function PunjabDemoPage() {
           <label>Category<select value={category} onChange={(event) => setCategory(event.target.value)}><option value="all">All categories</option>{categories.map((value) => <option key={value} value={value}>{value.replaceAll("_"," ")}</option>)}</select></label>
         </div>
         <div className="punjab-summary-grid">
-          {cities.map(([code,label]) => <button type="button" key={code} className={city === code ? "active" : ""} onClick={() => setCity(city === code ? "all" : code)}><span>{label}</span><strong>{cityCounts[code] ?? 0}</strong></button>)}
+          {cities.map(([code,label]) => <button type="button" key={code} className={city === code ? "active" : ""} aria-pressed={city === code} onClick={() => setCity(city === code ? "all" : code)}><span>{label}</span><strong>{cityCounts[code] ?? 0}</strong></button>)}
         </div>
         <div className="demo-category-grid">
-          {categories.map((value) => <button type="button" key={value} className={"demo-category" + (category === value ? " active" : "")} onClick={() => setCategory(category === value ? "all" : value)}><span>{value.replaceAll("_"," ")}</span><strong>{categoryCounts[value] ?? 0}</strong></button>)}
+          {categories.map((value) => <button type="button" key={value} className={"demo-category" + (category === value ? " active" : "")} aria-pressed={category === value} onClick={() => setCategory(category === value ? "all" : value)}><span>{value.replaceAll("_"," ")}</span><strong>{categoryCounts[value] ?? 0}</strong></button>)}
         </div>
         <div className="demo-record-grid">
           {loading ? <div className="demo-no-results">Loading Punjab synthetic records…</div> : visible.length ? visible.slice(0, 36).map((record) => (
