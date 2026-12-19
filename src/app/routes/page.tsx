@@ -347,9 +347,16 @@ export default function RoutesPage() {
 
         {routes.length > 0 && <div className="route-action-row"><button type="button" className="route-save-button" onClick={() => void saveSelectedRoute()}>☆ Save route</button><button type="button" className="trip-start-button" onClick={startTrip}>Start trip →</button></div>}
 
+        {routes.length > 0 && <section className="route-synthetic-context" aria-live="polite">
+          <div className="route-synthetic-context-heading"><div><span>SYNTHETIC ROUTE CONTEXT</span><h2>Generated scenarios near this route</h2></div><strong>{routeContextLoading ? "Loading…" : selectedRouteHazards.length + " nearby"}</strong></div>
+          <p className="route-synthetic-disclaimer">Fictional development records within approximately 1.5 km of the selected route. These are not observed hazards, live closures, verified reports or evidence that this route is unsafe. They do not change route recommendations.</p>
+          {routeContextError && <p className="route-status route-status-error" role="alert">Synthetic context unavailable: {routeContextError}</p>}
+          {!routeContextLoading && !routeContextError && selectedRouteHazards.length === 0 && <p className="route-synthetic-empty">No generated examples fall within the selected route corridor.</p>}
+          <div className="route-synthetic-list">{selectedRouteHazards.slice(0, 8).map(record => <article key={record.id}><span className={"route-synthetic-severity " + record.severity}>{record.severity} sample</span><strong>{record.title}</strong><small>{record.city_label} · {record.fictional_zone} · {record.distance_km.toFixed(1)} km from route</small></article>)}</div>
+        </section>}
         <div className="route-safety-note">
-          <strong>{syntheticEnabled ? "Illustrative area context" : "Route information and safety limits"}</strong>
-          <p>{syntheticEnabled ? (syntheticLoading ? "Loading the illustrative dataset. " : syntheticRecords.length + " illustrative records are available. ") + "These records do not measure conditions along this route or rank route safety." : "Directions are based on travel time and distance. SafePath does not currently have verified live area data to identify a safer route."}</p>
+          <strong>Route information and safety limits</strong>
+          <p>Directions are based on available routing data. Synthetic scenarios are a separate illustrative overlay and do not represent real conditions, change route ranking or provide a safer-route guarantee.</p>
         </div>
         <footer className="route-footer"><span className="status-dot" /> OpenStreetMap place search and community routing <AccountStatus /></footer>
       </aside>
