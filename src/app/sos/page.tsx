@@ -171,7 +171,7 @@ export default function SosPage() {
         <section className="sos-contacts-section">
           <div className="sos-section-heading">
             <div><span className="sos-eyebrow">YOUR PRIVATE LIST</span><h2>Trusted contacts</h2></div>
-            <span>{contacts.length} saved</span>
+            <span aria-live="polite">{contacts.length} saved</span>
           </div>
           {loading ? <p className="sos-muted" role="status">Loading your contacts…</p> : contacts.length === 0 ? (
             <div className="sos-empty"><strong>No trusted contacts yet</strong><p>Add someone you trust. Only your signed-in account can view or manage this list.</p></div>
