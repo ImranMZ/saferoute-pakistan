@@ -92,6 +92,17 @@ export default function StartWizardPage() {
     router.push(destination === "route" ? "/routes" : "/");
   }
 
+  function chooseDestination(value: Destination) {
+    if (timer.current) clearTimeout(timer.current);
+    setError("");
+    setSelected(value);
+    setDestination(value);
+    timer.current = setTimeout(() => {
+      setSelected("");
+      if (savePreferences()) router.push(value === "route" ? "/routes" : "/");
+    }, 280);
+  }
+
   function goBack() {
     if (timer.current) clearTimeout(timer.current);
     setSelected("");
@@ -178,11 +189,11 @@ export default function StartWizardPage() {
           {step === 2 && role === "user" && <>
             <div className="start-step-heading"><span>03</span><div><h2>What would you like to do first?</h2><p>Choose your starting point. You can visit the other tool anytime.</p></div></div>
             <div className="start-wizard-grid">
-              <button type="button" className={`start-wizard-card ${selected === "route" ? "is-selected" : ""}`} aria-pressed={destination === "route"} onClick={() => choose(2, "route", () => { setDestination("route"); window.setTimeout(() => { if (savePreferences()) router.push("/routes"); }, 280); })}>
+              <button type="button" className={`start-wizard-card ${selected === "route" ? "is-selected" : ""}`} aria-pressed={destination === "route"} onClick={() => chooseDestination("route")}>
                 {selected === "route" && <span className="start-wizard-check" aria-hidden="true">✓</span>}
                 <span className="start-wizard-symbol" aria-hidden="true">↗</span><strong>Plan a journey</strong><small>Set your origin and destination and review available directions.</small><em>Journey planner</em>
               </button>
-              <button type="button" className={`start-wizard-card ${selected === "map" ? "is-selected" : ""}`} aria-pressed={destination === "map"} onClick={() => choose(2, "map", () => { setDestination("map"); window.setTimeout(() => { if (savePreferences()) router.push("/"); }, 280); })}>
+              <button type="button" className={`start-wizard-card ${selected === "map" ? "is-selected" : ""}`} aria-pressed={destination === "map"} onClick={() => chooseDestination("map")}>
                 {selected === "map" && <span className="start-wizard-check" aria-hidden="true">✓</span>}
                 <span className="start-wizard-symbol" aria-hidden="true">⌖</span><strong>Explore the map</strong><small>Search places and explore available information around your area.</small><em>Map workspace</em>
               </button>
