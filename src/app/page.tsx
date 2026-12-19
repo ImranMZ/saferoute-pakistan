@@ -59,7 +59,7 @@ export default function Home() {
 
   return (
     <main className="workspace">
-      <aside className="nav-rail" aria-label="Main navigation">
+      <nav className="nav-rail" aria-label="Main navigation">
         <div className="brand-mark" aria-label="SafePath">S</div>
         <div className="rail-divider" />
         <button className="rail-item active" aria-current="page" aria-label="Map" title="Map">⌖</button>
@@ -71,7 +71,7 @@ export default function Home() {
         <div className="rail-spacer" />
         <Link className="rail-sos" href="/sos" aria-label="SOS">SOS</Link>
         <button className="rail-item" aria-label="More" title="More" disabled>···</button>
-      </aside>
+      </nav>
 
       <aside className="area-panel">
         <div className="search-area">
