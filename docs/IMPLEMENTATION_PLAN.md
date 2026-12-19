@@ -948,3 +948,29 @@ A future publication implementation must use a separate derived/publication tabl
 - Source-reviewed Account, Community Reporting, My Reports, Admin Overview, Moderation Queue, Audit Log and Scoring Lab. Account/report form controls have explicit label associations; status and success/loading feedback use status or alert semantics; the report and account forms expose field labels and privacy guidance.
 - Added `aria-current="page"` to the active navigation item in Admin Overview, Moderation Queue, Audit Log and Scoring Lab. This complements the earlier five primary-screen navigation updates.
 - Remaining accessibility verification: authenticated browser/screen-reader pass, keyboard traversal and focus order across all desktop screens, and a full icon-only control/name audit. Production browser checks remain blocked by Vercel Deployment Protection; this protection remains enabled.
+
+
+### Desktop accessibility and visual consistency completion pass — 19 Dec 2026
+
+**Source-level accessibility updates**
+- Converted the primary desktop rail on Map, Explore, Routes, Saved, Trip and Account from a labelled `aside` to a semantic `nav` landmark. Existing visible focus indicators and active-page semantics remain in place.
+- Added `aria-pressed` state to the Sign in / Create account mode controls.
+- Added live status semantics to asynchronous loading states on Saved, Account, SOS, Admin Overview, Moderation Queue, Audit Log and Scoring Lab, including the moderation report-list loading state.
+- Switched Login and My Reports to the approved shared light theme; Report was already aligned. Account and the other signed-in desktop surfaces use the same light-first palette.
+- Reviewed form labels, checkbox labels, status/error announcements, search result controls, route mode controls, and admin verification checklist associations. Existing form fields use explicit labels or wrapping labels; error feedback uses alert semantics and result/status regions use live announcements.
+
+**Figma desktop visual consistency and data-integrity updates**
+- Map Home: removed the unsupported nearby-area score/sample locations and coloured time/data bars. Replaced them with explicit unavailable/not-connected states.
+- Route Planner: removed placeholder suggested/alternative route cards and replaced them with a truthful no-results state until both places are selected and a routing provider responds.
+- Trip Mode: removed the sample active trip, sample origin/destination and fabricated 25% progress. Replaced with the no-active-journey state and privacy guidance.
+- Account: removed the sample email address and aligned the canvas background with the shared light surface.
+- Admin Overview: removed legacy illustrative activity/map content and unsupported time filters; added an explicit no-live-records state.
+- Scoring Lab: rebuilt the Figma screen to match the implemented evidence-dimensions, dataset-readiness and publication-gates workspace. Removed old preview-map shapes and weighting sliders; no sample areas, scores or weights remain.
+- Moderation Queue: aligned the admin rail with implemented workspaces and hid decision actions when no report is selected.
+- Audit Log: corrected the title and aligned navigation. All four admin screens now show only implemented destinations: Overview, Map workspace, Moderation queue, Scoring Lab and Audit log.
+- Captured and visually inspected desktop Figma frames for Map Home, Explore, Saved, Route Planner, Trip, Account, SOS, Community Reporting, Admin Overview, Moderation Queue, Scoring Lab and Audit Log. The editable Figma frames remain the design reference.
+
+**Verification boundary / remaining checks**
+- GitHub Actions runs for the latest light-theme, loading-status and semantic-navigation changes were still queued/in progress at the time of this update; do not mark them passed until their conclusions are successful.
+- The production browser audit remains blocked by Vercel Deployment Protection. No app runtime, keyboard-only browser traversal or screen-reader interaction could be verified against the protected deployment. Protection remains enabled; a permitted authenticated preview path is still required for those checks.
+- This is a source and Figma design audit, not a formal WCAG conformance certification. Follow-up should include authenticated browser keyboard traversal, screen-reader announcement checks, zoom/reflow and contrast verification once the protected deployment can be accessed.
