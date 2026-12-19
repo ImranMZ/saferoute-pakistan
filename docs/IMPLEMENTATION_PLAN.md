@@ -819,3 +819,21 @@ A future publication implementation must use a separate derived/publication tabl
 - [x] SOS trusted-contact removal now catches Supabase/client failures, shows a safe error state, and prevents repeat removal clicks while a delete is pending. CI run 50478991172 passed; Vercel production deployment dpl_DTTxinoLauKYN7UrR1zYXUV9Q1hA is READY.
 - [ ] Interactive browser workflow verification remains blocked: direct requests to the production alias are redirected to Vercel Login / Deployment Protection. No protection setting was weakened and no bypass credential was requested or exposed. An authorized Vercel Trusted Sources browser credential or approved preview access is needed to continue.
 - [ ] Moderator-role allow/deny testing remains blocked until a real, authorized moderator test account is designated. Do not create or promote a user implicitly. Ordinary-user and recusal-path testing must use authorized test identities.
+
+
+## 2026-12-19 — Desktop visual system and moderation review checkpoint
+
+### Completed in this pass
+- Introduced the SafePath visual-system v2 light palette in the shared frontend stylesheet: cool off-white/white surfaces, deep forest text, teal primary actions, slate secondary text, and semantic green/amber/rust/rose states.
+- Unified the desktop workspace, account, report submission, SOS navigation, Explore, route planner, and admin/moderation styling around the same semantic tokens.
+- Reworked admin cards, panels, navigation, status chips, forms, notices, focus rings, and reduced-motion styling to use the shared system.
+- Updated the existing Figma Theme collection's former “Cream & Teal” mode to “SafePath Light”; refreshed all 70 color variables in that mode and added WEB code syntax to the 16 core semantic color tokens. Existing component and screen identities were preserved.
+- Fixed a moderator-access verification failure state in the overview, moderation queue, and audit log so an RPC/network failure no longer leaves the page stuck indefinitely on an access-check spinner. Access fails closed and shows the error.
+- Report submission page now has matching shared light styling.
+
+### Verification and remaining work
+- GitHub changes committed; latest Vercel production deployment for commit `a96651eafe605a56b2281502bcb0ef6a6868bfa8` is currently QUEUED. Do not mark build or production verification complete until it reaches READY.
+- Continue the full desktop visual review: inspect each implemented screen against the refreshed Figma system, refine layout density and hierarchy, and address remaining per-screen inconsistencies.
+- Continue admin/moderation review for accessible checklist layout, escalation/recusal states, evidence states, audit readability, and permission-denied/error/loading states.
+- Real moderator-role testing remains blocked until an authorized moderator test account is designated.
+- Browser end-to-end testing remains blocked by Vercel Deployment Protection; do not disable or weaken protection to bypass it.
