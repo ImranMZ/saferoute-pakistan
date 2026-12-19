@@ -47,7 +47,7 @@ export default function Home() {
     setSearchStatus("");
     setSearchResults([]);
     try {
-      const response = await fetch("/api/places?q=" + encodeURIComponent(query), { cache: "force-cache" });
+      const response = await fetch("/api/places?q=" + encodeURIComponent(query), { cache: "no-store" });
       const payload = (await response.json()) as { results?: SearchResult[]; error?: string };
       if (!response.ok) throw new Error(payload.error || "Search unavailable");
       const results = payload.results ?? [];
