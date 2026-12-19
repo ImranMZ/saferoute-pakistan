@@ -178,7 +178,7 @@ export default function RoutesPage() {
     const place = { label: result.display_name, coordinates: [Number(result.lon), Number(result.lat)] as [number, number] };
     if (activeField === "origin") { setOrigin(place); setOriginQuery(result.display_name); }
     if (activeField === "destination") { setDestination(place); setDestinationQuery(result.display_name); }
-    setPlaceResults([]); setActiveField(null); setSearchError(""); setRoutes([]); setStatus("Place selected.");
+    setPlaceResults([]); setActiveField(null); setSearchError(""); setRoutes([]); setSyntheticRouteRecords([]); setRouteContextError(""); setRouteContextLoading(false); setStatus("Place selected.");
   }
 
   async function calculateRoutes(event: FormEvent<HTMLFormElement>) {
@@ -249,7 +249,7 @@ export default function RoutesPage() {
   function changeQuery(field: Field, value: string) {
     if (field === "origin") { setOriginQuery(value); setOrigin(null); }
     else { setDestinationQuery(value); setDestination(null); }
-    setRoutes([]); setPlaceResults([]); setSearchError(""); setStatus("");
+    setRoutes([]); setSyntheticRouteRecords([]); setRouteContextError(""); setRouteContextLoading(false); setPlaceResults([]); setSearchError(""); setStatus("");
   }
 
   return (
@@ -323,7 +323,7 @@ export default function RoutesPage() {
           {searchError && <p className="route-status route-status-error" role="alert">{searchError}</p>}
 
           <div className="route-mode-row" aria-label="Travel mode">
-            {modes.map(item => <button type="button" key={item.value} className={mode === item.value ? "selected" : ""} aria-pressed={mode === item.value} onClick={() => { setMode(item.value); setRoutes([]); }}><strong>{item.label}</strong><small>{item.detail}</small></button>)}
+            {modes.map(item => <button type="button" key={item.value} className={mode === item.value ? "selected" : ""} aria-pressed={mode === item.value} onClick={() => { setMode(item.value); setRoutes([]); setSyntheticRouteRecords([]); setRouteContextError(""); setRouteContextLoading(false); }}><strong>{item.label}</strong><small>{item.detail}</small></button>)}
           </div>
           <button className="route-submit" type="submit" disabled={loading || searchingField !== null}>
             {loading ? "Calculating directions…" : "Compare available routes"}
