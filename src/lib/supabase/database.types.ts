@@ -4,324 +4,520 @@ export type Json =
   | boolean
   | null
   | { [key: string]: Json | undefined }
-  | Json[];
+  | Json[]
 
 export type Database = {
+  // Allows to automatically instantiate createClient with right options
+  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "17.2";
-  };
+    PostgrestVersion: "17.2"
+  }
   public: {
     Tables: {
-      demo_map_points: {
-        Row: { scenario_id: string; latitude: number; longitude: number; demo_zone: string; time_window: string; synthetic: boolean; disclaimer: string; created_at: string };
-        Insert: { scenario_id: string; latitude: number; longitude: number; demo_zone: string; time_window: string; synthetic?: boolean; disclaimer?: string; created_at?: string };
-        Update: { scenario_id?: string; latitude?: number; longitude?: number; demo_zone?: string; time_window?: string; synthetic?: boolean; disclaimer?: string; created_at?: string };
-        Relationships: [];
-      };
-      demo_scenarios: {
-        Row: { id: string; synthetic: boolean; evidence_tier: string; publication_status: string; incident_date: string; date_precision: string; city_label: string; locality_label: string; location_precision: string; coordinates: Json | null; category: string; scenario: string; source_reference: string | null; verification_status: string; confidence: number | null; generated_by: string; generation_seed: number; disclaimer: string; dataset_version: string; created_at: string };
-        Insert: { id: string; synthetic?: boolean; evidence_tier?: string; publication_status?: string; incident_date: string; date_precision: string; city_label: string; locality_label: string; location_precision: string; coordinates?: Json | null; category: string; scenario: string; source_reference?: string | null; verification_status?: string; confidence?: number | null; generated_by: string; generation_seed: number; disclaimer?: string; dataset_version?: string; created_at?: string };
-        Update: { id?: string; synthetic?: boolean; evidence_tier?: string; publication_status?: string; incident_date?: string; date_precision?: string; city_label?: string; locality_label?: string; location_precision?: string; coordinates?: Json | null; category?: string; scenario?: string; source_reference?: string | null; verification_status?: string; confidence?: number | null; generated_by?: string; generation_seed?: number; disclaimer?: string; dataset_version?: string; created_at?: string };
-        Relationships: [];
-      };
-      profiles: {
-        Row: {
-          created_at: string;
-          display_name: string | null;
-          id: string;
-          updated_at: string;
-        };
-        Insert: {
-          created_at?: string;
-          display_name?: string | null;
-          id: string;
-          updated_at?: string;
-        };
-        Update: {
-          created_at?: string;
-          display_name?: string | null;
-          id?: string;
-          updated_at?: string;
-        };
-        Relationships: [];
-      };
-      trusted_contacts: {
-        Row: {
-          id: string;
-          user_id: string;
-          name: string;
-          phone: string;
-          relationship: string | null;
-          consent_confirmed: boolean;
-          created_at: string;
-        };
-        Insert: {
-          id?: string;
-          user_id: string;
-          name: string;
-          phone: string;
-          relationship?: string | null;
-          consent_confirmed: true;
-          created_at?: string;
-        };
-        Update: {
-          id?: string;
-          user_id?: string;
-          name?: string;
-          phone?: string;
-          relationship?: string | null;
-          consent_confirmed?: true;
-          created_at?: string;
-        };
-        Relationships: [];
-      };
-      community_reports: {
-        Row: {
-          category: string;
-          created_at: string;
-          description: string;
-          id: string;
-          latitude: number;
-          longitude: number;
-          occurred_at: string | null;
-          reporter_id: string;
-          status: string;
-          reviewed_by: string | null;
-          reviewed_at: string | null;
-          review_note: string | null;
-          expires_at: string | null;
-          review_checklist: Json;
-          serious_case: boolean;
-          escalation_status: string;
-          escalation_reason: string | null;
-          escalated_by: string | null;
-          escalated_at: string | null;
-        };
-        Insert: {
-          category: string;
-          created_at?: string;
-          description: string;
-          id?: string;
-          latitude: number;
-          longitude: number;
-          occurred_at?: string | null;
-          reporter_id: string;
-          status?: string;
-          reviewed_by?: string | null;
-          reviewed_at?: string | null;
-          review_note?: string | null;
-          expires_at?: string | null;
-          review_checklist?: Json;
-          serious_case?: boolean;
-          escalation_status?: string;
-          escalation_reason?: string | null;
-          escalated_by?: string | null;
-          escalated_at?: string | null;
-        };
-        Update: {
-          category?: string;
-          created_at?: string;
-          description?: string;
-          id?: string;
-          latitude?: number;
-          longitude?: number;
-          occurred_at?: string | null;
-          reporter_id?: string;
-          status?: string;
-          reviewed_by?: string | null;
-          reviewed_at?: string | null;
-          review_note?: string | null;
-          expires_at?: string | null;
-          review_checklist?: Json;
-        };
-        Relationships: [];
-      };
-      community_report_reviews: {
-        Row: {
-          id: string;
-          report_id: string;
-          reviewer_id: string;
-          action: string;
-          note: string | null;
-          created_at: string;
-          checklist: Json;
-        };
-        Insert: {
-          id?: string;
-          report_id: string;
-          reviewer_id: string;
-          action: string;
-          note?: string | null;
-          created_at?: string;
-          checklist?: Json;
-        };
-        Update: {
-          id?: string;
-          report_id?: string;
-          reviewer_id?: string;
-          action?: string;
-          note?: string | null;
-          created_at?: string;
-          checklist?: Json;
-        };
-        Relationships: [];
-      };
       community_report_evidence: {
         Row: {
-          byte_size: number;
-          content_type: string;
-          created_at: string;
-          id: string;
-          object_path: string;
-          report_id: string;
-          reporter_id: string;
-        };
+          byte_size: number
+          content_type: string
+          created_at: string
+          id: string
+          object_path: string
+          report_id: string
+          reporter_id: string
+        }
+        ComputedFields: never
         Insert: {
-          byte_size: number;
-          content_type: string;
-          created_at?: string;
-          id?: string;
-          object_path: string;
-          report_id: string;
-          reporter_id: string;
-        };
+          byte_size: number
+          content_type: string
+          created_at?: string
+          id?: string
+          object_path: string
+          report_id: string
+          reporter_id: string
+        }
         Update: {
-          byte_size?: number;
-          content_type?: string;
-          created_at?: string;
-          id?: string;
-          object_path?: string;
-          report_id?: string;
-          reporter_id?: string;
-        };
-        Relationships: [];
-      };
+          byte_size?: number
+          content_type?: string
+          created_at?: string
+          id?: string
+          object_path?: string
+          report_id?: string
+          reporter_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "community_report_evidence_report_id_fkey"
+            columns: ["report_id"]
+            isOneToOne: false
+            referencedRelation: "community_reports"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      community_report_reviews: {
+        Row: {
+          action: string
+          checklist: NonNullable<Json>
+          created_at: string
+          id: string
+          note: string | null
+          report_id: string
+          reviewer_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          checklist?: NonNullable<Json>
+          created_at?: string
+          id?: string
+          note?: string | null
+          report_id: string
+          reviewer_id: string
+        }
+        Update: {
+          action?: string
+          checklist?: NonNullable<Json>
+          created_at?: string
+          id?: string
+          note?: string | null
+          report_id?: string
+          reviewer_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "community_report_reviews_report_id_fkey"
+            columns: ["report_id"]
+            isOneToOne: false
+            referencedRelation: "community_reports"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      community_reports: {
+        Row: {
+          category: string
+          created_at: string
+          description: string
+          escalated_at: string | null
+          escalated_by: string | null
+          escalation_reason: string | null
+          escalation_status: string
+          expires_at: string | null
+          id: string
+          latitude: number
+          longitude: number
+          occurred_at: string | null
+          reporter_id: string
+          review_checklist: NonNullable<Json>
+          review_note: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          serious_case: boolean
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          category: string
+          created_at?: string
+          description: string
+          escalated_at?: string | null
+          escalated_by?: string | null
+          escalation_reason?: string | null
+          escalation_status?: string
+          expires_at?: string | null
+          id?: string
+          latitude: number
+          longitude: number
+          occurred_at?: string | null
+          reporter_id: string
+          review_checklist?: NonNullable<Json>
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          serious_case?: boolean
+          status?: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          description?: string
+          escalated_at?: string | null
+          escalated_by?: string | null
+          escalation_reason?: string | null
+          escalation_status?: string
+          expires_at?: string | null
+          id?: string
+          latitude?: number
+          longitude?: number
+          occurred_at?: string | null
+          reporter_id?: string
+          review_checklist?: NonNullable<Json>
+          review_note?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          serious_case?: boolean
+          status?: string
+        }
+        Relationships: []
+      }
+      demo_map_points: {
+        Row: {
+          created_at: string
+          demo_zone: string
+          disclaimer: string
+          latitude: number
+          longitude: number
+          scenario_id: string
+          synthetic: boolean
+          time_window: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          demo_zone: string
+          disclaimer?: string
+          latitude: number
+          longitude: number
+          scenario_id: string
+          synthetic?: boolean
+          time_window: string
+        }
+        Update: {
+          created_at?: string
+          demo_zone?: string
+          disclaimer?: string
+          latitude?: number
+          longitude?: number
+          scenario_id?: string
+          synthetic?: boolean
+          time_window?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "demo_map_points_scenario_id_fkey"
+            columns: ["scenario_id"]
+            isOneToOne: true
+            referencedRelation: "demo_scenarios"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      demo_scenarios: {
+        Row: {
+          category: string
+          city_label: string
+          confidence: number | null
+          coordinates: Json | null
+          created_at: string
+          dataset_version: string
+          date_precision: string
+          disclaimer: string
+          evidence_tier: string
+          generated_by: string
+          generation_seed: number
+          id: string
+          incident_date: string
+          locality_label: string
+          location_precision: string
+          publication_status: string
+          scenario: string
+          source_reference: string | null
+          synthetic: boolean
+          verification_status: string
+        }
+        ComputedFields: never
+        Insert: {
+          category: string
+          city_label: string
+          confidence?: number | null
+          coordinates?: Json | null
+          created_at?: string
+          dataset_version?: string
+          date_precision: string
+          disclaimer?: string
+          evidence_tier?: string
+          generated_by: string
+          generation_seed: number
+          id: string
+          incident_date: string
+          locality_label: string
+          location_precision: string
+          publication_status?: string
+          scenario: string
+          source_reference?: string | null
+          synthetic?: boolean
+          verification_status?: string
+        }
+        Update: {
+          category?: string
+          city_label?: string
+          confidence?: number | null
+          coordinates?: Json | null
+          created_at?: string
+          dataset_version?: string
+          date_precision?: string
+          disclaimer?: string
+          evidence_tier?: string
+          generated_by?: string
+          generation_seed?: number
+          id?: string
+          incident_date?: string
+          locality_label?: string
+          location_precision?: string
+          publication_status?: string
+          scenario?: string
+          source_reference?: string | null
+          synthetic?: boolean
+          verification_status?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          display_name: string | null
+          id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          display_name?: string | null
+          id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       saved_items: {
-        Row: { id: string; user_id: string; item_type: string; title: string; payload: Json; created_at: string };
-        Insert: { id?: string; user_id: string; item_type: string; title: string; payload?: Json; created_at?: string };
-        Update: { id?: string; user_id?: string; item_type?: string; title?: string; payload?: Json; created_at?: string };
-        Relationships: [];
-      };
-    };
-    Views: { [_ in never]: never };
-    Functions: { has_moderator_access: { Args: Record<PropertyKey, never>; Returns: boolean }; can_review_community_report: { Args: { p_report_id: string }; Returns: boolean }; report_community_report_conflict: { Args: { p_report_id: string; p_reason: string }; Returns: undefined }; set_community_report_escalation: { Args: { p_report_id: string; p_action: string; p_reason: string }; Returns: undefined }; log_community_report_evidence_access: { Args: { p_evidence_id: string }; Returns: undefined }; consume_api_rate_limit: { Args: { p_bucket: string; p_subject_hash: string; p_limit: number; p_window_seconds: number }; Returns: { allowed: boolean; retry_after_seconds: number }[] } };
-    Enums: { [_ in never]: never };
-    CompositeTypes: { [_ in never]: never };
-  };
-};
+        Row: {
+          created_at: string
+          id: string
+          item_type: string
+          payload: NonNullable<Json>
+          title: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          item_type: string
+          payload?: NonNullable<Json>
+          title: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          item_type?: string
+          payload?: NonNullable<Json>
+          title?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      trusted_contacts: {
+        Row: {
+          consent_confirmed: boolean
+          created_at: string
+          id: string
+          name: string
+          phone: string
+          relationship: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          consent_confirmed?: boolean
+          created_at?: string
+          id?: string
+          name: string
+          phone: string
+          relationship?: string | null
+          user_id: string
+        }
+        Update: {
+          consent_confirmed?: boolean
+          created_at?: string
+          id?: string
+          name?: string
+          phone?: string
+          relationship?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+    }
+    Views: {
+      [_ in never]: never
+    }
+    Functions: {
+      can_review_community_report: {
+        Args: { p_report_id: string }
+        Returns: boolean
+      }
+      consume_api_rate_limit: {
+        Args: {
+          p_bucket: string
+          p_limit: number
+          p_subject_hash: string
+          p_window_seconds: number
+        }
+        Returns: {
+          allowed: boolean
+          retry_after_seconds: number
+        }[]
+      }
+      has_moderator_access: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
+      log_community_report_evidence_access: {
+        Args: { p_evidence_id: string }
+        Returns: undefined
+      }
+      report_community_report_conflict: {
+        Args: { p_reason: string; p_report_id: string }
+        Returns: undefined
+      }
+      set_community_report_escalation: {
+        Args: { p_action: string; p_reason: string; p_report_id: string }
+        Returns: undefined
+      }
+    }
+    Enums: {
+      [_ in never]: never
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
+  }
+}
 
-type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">;
-type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">];
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">
+
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
 
 export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals;
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
+  schema: keyof DatabaseWithoutInternals
 }
   ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
       DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
-      Row: infer R;
+      Row: infer R
     }
     ? R
     : never
-  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
-    ? (DefaultSchema["Tables"] & DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
-        Row: infer R;
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+        Row: infer R
       }
       ? R
       : never
-    : never;
+    : never
 
 export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals;
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
+  schema: keyof DatabaseWithoutInternals
 }
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
-      Insert: infer I;
+      Insert: infer I
     }
     ? I
     : never
   : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
-    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends { Insert: infer I }
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Insert: infer I
+      }
       ? I
       : never
-    : never;
+    : never
 
 export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals;
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
+  schema: keyof DatabaseWithoutInternals
 }
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
-      Update: infer U;
+      Update: infer U
     }
     ? U
     : never
   : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
-    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends { Update: infer U }
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Update: infer U
+      }
       ? U
       : never
-    : never;
+    : never
 
 export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals;
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
+  schema: keyof DatabaseWithoutInternals
 }
   ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
   : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
     ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
-    : never;
+    : never
 
 export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals;
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never,
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
+  schema: keyof DatabaseWithoutInternals
 }
   ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
   : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
     ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
-    : never;
+    : never
 
 export const Constants = {
   public: {
     Enums: {},
   },
-} as const;
+} as const
