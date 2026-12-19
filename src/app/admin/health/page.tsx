@@ -19,7 +19,7 @@ export default function AdminSystemHealthPage() {
       const supabase = createSupabaseBrowserClient();
       const { data: auth, error: authError } = await supabase.auth.getUser();
       if (authError || !auth.user) { setAllowed(false); return; }
-      const { data: access, error: gateError } = await supabase.rpc("has_moderator_access");
+      const { data: access, error: gateError } = await supabase.rpc("has_permission", { p_permission: "system_health.read" });
       if (gateError) throw gateError;
       if (!access) { setAllowed(false); return; }
       setAllowed(true);
