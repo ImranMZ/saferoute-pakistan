@@ -30,6 +30,7 @@ export default function StartWizardPage() {
   const [city, setCity] = useState("Faisalabad");
   const [destination, setDestination] = useState<Destination>("map");
   const [selected, setSelected] = useState("");
+  const [isAdvancing, setIsAdvancing] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -75,10 +76,12 @@ export default function StartWizardPage() {
     if (timer.current) clearTimeout(timer.current);
     setError("");
     setSelected(value);
+    setIsAdvancing(true);
     update();
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     timer.current = setTimeout(() => {
       setSelected("");
+      setIsAdvancing(false);
       setStep(nextStep);
     }, reducedMotion ? 250 : 280);
   }
@@ -96,9 +99,11 @@ export default function StartWizardPage() {
     if (timer.current) clearTimeout(timer.current);
     setError("");
     setSelected(value);
+    setIsAdvancing(true);
     setDestination(value);
     timer.current = setTimeout(() => {
       setSelected("");
+      setIsAdvancing(false);
       if (savePreferences(value)) router.push(value === "route" ? "/routes" : "/");
     }, 280);
   }
@@ -106,6 +111,7 @@ export default function StartWizardPage() {
   function goBack() {
     if (timer.current) clearTimeout(timer.current);
     setSelected("");
+    setIsAdvancing(false);
     setError("");
     setStep((current) => (current === 2 ? 1 : 0));
   }
@@ -156,17 +162,17 @@ export default function StartWizardPage() {
           <span style={{ width: progress }} />
         </div>
 
-        <div className="start-wizard-stage" key={step}>
+        <div className="start-wizard-stage" key={step} aria-live="polite" aria-busy={isAdvancing}>
           {step > 0 && <button type="button" className="start-wizard-back" onClick={goBack}>← Back</button>}
 
           {step === 0 && <>
             <div className="start-step-heading"><span>01</span><div><h2>How will you use SafePath?</h2><p>Choose the option that best describes you.</p></div></div>
             <div className="start-wizard-grid">
-              <button type="button" className={`start-wizard-card ${selected === "user" ? "is-selected" : ""}`} aria-pressed={role === "user"} onClick={() => choose(1, "user", () => setRole("user"))}>
+              <button type="button" className={`start-wizard-card ${selected === "user" ? "is-selected" : ""}`} aria-pressed={role === "user"} disabled={isAdvancing} onClick={() => choose(1, "user", () => setRole("user"))}>
                 {selected === "user" && <span className="start-wizard-check" aria-hidden="true">✓</span>}
                 <span className="start-wizard-symbol" aria-hidden="true">◎</span><strong>Public user</strong><small>Explore the map, plan journeys and use community features.</small><em>Personal use</em>
               </button>
-              <button type="button" className={`start-wizard-card ${selected === "official" ? "is-selected" : ""}`} aria-pressed={role === "official"} onClick={() => choose(1, "official", () => setRole("official"))}>
+              <button type="button" className={`start-wizard-card ${selected === "official" ? "is-selected" : ""}`} aria-pressed={role === "official"} disabled={isAdvancing} onClick={() => choose(1, "official", () => setRole("official"))}>
                 {selected === "official" && <span className="start-wizard-check" aria-hidden="true">✓</span>}
                 <span className="start-wizard-symbol" aria-hidden="true">▣</span><strong>Official / Admin</strong><small>For staff with an existing, approved SafePath account.</small><em>Restricted access</em>
               </button>
@@ -177,7 +183,7 @@ export default function StartWizardPage() {
             <div className="start-step-heading"><span>02</span><div><h2>Which city should we start with?</h2><p>We’ll use this as your initial map and journey-planning area.</p></div></div>
             <div className="start-wizard-grid">
               {cities.map((item) => (
-                <button key={item.name} type="button" className={`start-wizard-card start-wizard-city ${selected === item.name ? "is-selected" : ""}`} aria-pressed={city === item.name} onClick={() => choose(2, item.name, () => setCity(item.name))}>
+                <button key={item.name} type="button" className={`start-wizard-card start-wizard-city ${selected === item.name ? "is-selected" : ""}`} aria-pressed={city === item.name} disabled={isAdvancing} onClick={() => choose(2, item.name, () => setCity(item.name))}>
                   {selected === item.name && <span className="start-wizard-check" aria-hidden="true">✓</span>}
                   <span className="start-wizard-symbol" aria-hidden="true">{item.mark}</span><strong>{item.name}</strong><small>{item.detail}</small>
                 </button>
@@ -189,11 +195,11 @@ export default function StartWizardPage() {
           {step === 2 && role === "user" && <>
             <div className="start-step-heading"><span>03</span><div><h2>What would you like to do first?</h2><p>Choose your starting point. You can visit the other tool anytime.</p></div></div>
             <div className="start-wizard-grid">
-              <button type="button" className={`start-wizard-card ${selected === "route" ? "is-selected" : ""}`} aria-pressed={destination === "route"} onClick={() => chooseDestination("route")}>
+              <button type="button" className={`start-wizard-card ${selected === "route" ? "is-selected" : ""}`} aria-pressed={destination === "route"} disabled={isAdvancing} onClick={() => chooseDestination("route")}>
                 {selected === "route" && <span className="start-wizard-check" aria-hidden="true">✓</span>}
                 <span className="start-wizard-symbol" aria-hidden="true">↗</span><strong>Plan a journey</strong><small>Set your origin and destination and review available directions.</small><em>Journey planner</em>
               </button>
-              <button type="button" className={`start-wizard-card ${selected === "map" ? "is-selected" : ""}`} aria-pressed={destination === "map"} onClick={() => chooseDestination("map")}>
+              <button type="button" className={`start-wizard-card ${selected === "map" ? "is-selected" : ""}`} aria-pressed={destination === "map"} disabled={isAdvancing} onClick={() => chooseDestination("map")}>
                 {selected === "map" && <span className="start-wizard-check" aria-hidden="true">✓</span>}
                 <span className="start-wizard-symbol" aria-hidden="true">⌖</span><strong>Explore the map</strong><small>Search places and explore available information around your area.</small><em>Map workspace</em>
               </button>
@@ -210,7 +216,7 @@ export default function StartWizardPage() {
         </div>
 
         {error && <p className="start-error" role="alert">{error}</p>}
-        <div className="start-wizard-foot"><span>Selection advances automatically · 250ms feedback</span><Link href="/settings">More preferences and settings</Link></div>
+        <div className="start-wizard-foot"><span>Choose a card to continue automatically · brief selection feedback</span><Link href="/settings">More preferences and settings</Link></div>
         <p className="start-footnote">SafePath provides information and planning tools; it does not dispatch emergency services or guarantee that a route is safe.</p>
       </section>
     </main>
