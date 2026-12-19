@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import WorkspaceNavigation from "@/components/workspace-navigation";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import AccountStatus from "@/components/account-status";
 import RouteMap from "@/components/route-map";
 import type { RouteMode, RouteOption, RoutePlace } from "@/lib/routes/types";
@@ -14,6 +14,22 @@ import { getCityCenter, readStartPreferences } from "@/lib/start-preferences";
 
 type PlaceResult = { place_id: number; display_name: string; lat: string; lon: string };
 type Field = "origin" | "destination";
+type SyntheticRouteHazard = { id:string; category:string; title:string; description:string; severity:"low"|"medium"|"high"; city_label:string; fictional_zone:string; latitude:number; longitude:number; sample_date:string; time_window:string; synthetic:true; publication_status:"synthetic_only"; verification_status:"not_applicable_synthetic"; disclaimer:string };
+
+function distanceToRouteKm(point:[number,number], line:[number,number][]) {
+  if (!line.length) return Number.POSITIVE_INFINITY;
+  if (line.length===1) return Math.hypot((point[0]-line[0][0])*111.32*Math.cos(point[1]*Math.PI/180),(point[1]-line[0][1])*110.57);
+  let best=Number.POSITIVE_INFINITY;
+  for(let i=1;i<line.length;i++){
+    const lat0=point[1]*Math.PI/180, scaleX=111.32*Math.cos(lat0), scaleY=110.57;
+    const ax=(line[i-1][0]-point[0])*scaleX, ay=(line[i-1][1]-point[1])*scaleY;
+    const bx=(line[i][0]-point[0])*scaleX, by=(line[i][1]-point[1])*scaleY;
+    const dx=bx-ax,dy=by-ay,denom=dx*dx+dy*dy;
+    const t=denom===0?0:Math.max(0,Math.min(1,-(ax*dx+ay*dy)/denom));
+    best=Math.min(best,Math.hypot(ax+t*dx,ay+t*dy));
+  }
+  return best;
+}
 const modes: { value: RouteMode; label: string; detail: string }[] = [
   { value: "driving", label: "Drive", detail: "By car" },
   { value: "walking", label: "Walk", detail: "On foot" },
@@ -74,8 +90,17 @@ export default function RoutesPage() {
   const [status, setStatus] = useState("");
   const [loading, setLoading] = useState(false);
   const [searchError, setSearchError] = useState("");
+  const [syntheticRouteRecords, setSyntheticRouteRecords] = useState<SyntheticRouteHazard[]>([]);
+  const [routeContextLoading, setRouteContextLoading] = useState(false);
+  const [routeContextError, setRouteContextError] = useState("");
   const requestRef = useRef(0);
   const lastSearchAt = useRef(0);
+  const selectedRouteHazards = useMemo(() => {
+    const selected = routes[selectedRoute];
+    if (!selected) return [];
+    return syntheticRouteRecords.map(record => ({ record, distance: distanceToRouteKm([record.longitude,record.latitude],selected.geometry.coordinates) }))
+      .filter(item => item.distance <= 1.5).sort((a,b)=>a.distance-b.distance).slice(0,24).map(item=>({...item.record,distance_km:item.distance}));
+  },[routes,selectedRoute,syntheticRouteRecords]);
 
   useEffect(() => {
     const preferences = readStartPreferences();
@@ -162,7 +187,7 @@ export default function RoutesPage() {
       setStatus("Use Find and select a result for both locations before comparing routes.");
       return;
     }
-    setLoading(true); setRoutes([]); setStatus("");
+    setLoading(true); setRoutes([]); setSyntheticRouteRecords([]); setRouteContextError(""); setRouteContextLoading(false); setStatus("");
     try {
       const response = await fetch("/api/routes", {
         method: "POST", cache: "no-store",
@@ -173,6 +198,19 @@ export default function RoutesPage() {
       if (!response.ok) throw new Error(data.error || "Could not calculate directions.");
       if (!data.routes?.length) throw new Error("No route options were returned for these places.");
       setRoutes(data.routes); setSelectedRoute(0); setStatus("Directions calculated. Select a route to preview it on the map.");
+      setRouteContextLoading(true);
+      void (async()=>{
+        try{
+          const db=createSupabaseBrowserClient();
+          const {data:rows,error:contextError}=await db.from("safety_synthetic_records")
+            .select("id,category,title,description,severity,city_label,fictional_zone,latitude,longitude,sample_date,time_window,synthetic,publication_status,verification_status,disclaimer")
+            .eq("synthetic",true).eq("publication_status","synthetic_only").eq("verification_status","not_applicable_synthetic");
+          if(contextError)throw contextError;
+          const valid=(rows??[]).filter((row:any)=>row.synthetic===true&&row.publication_status==="synthetic_only"&&row.verification_status==="not_applicable_synthetic"&&row.disclaimer==="SYNTHETIC DATA — NOT A REAL HAZARD, REPORT, OR INCIDENT LOCATION"&&Number.isFinite(row.latitude)&&Number.isFinite(row.longitude)) as SyntheticRouteHazard[];
+          setSyntheticRouteRecords(valid);
+        }catch(cause){setRouteContextError(cause instanceof Error?cause.message:"Synthetic route context could not be loaded.");}
+        finally{setRouteContextLoading(false);}
+      })();
     } catch (cause) {
       setStatus(cause instanceof Error ? cause.message : "Could not calculate directions. Please try again.");
     } finally { setLoading(false); }
@@ -206,7 +244,7 @@ export default function RoutesPage() {
   function swapPlaces() {
     setOrigin(destination); setDestination(origin);
     setOriginQuery(destinationQuery); setDestinationQuery(originQuery);
-    setRoutes([]); setPlaceResults([]); setSearchError("");
+    setRoutes([]); setSyntheticRouteRecords([]); setRouteContextError(""); setPlaceResults([]); setSearchError("");
   }
   function changeQuery(field: Field, value: string) {
     if (field === "origin") { setOriginQuery(value); setOrigin(null); }
@@ -317,7 +355,7 @@ export default function RoutesPage() {
       </aside>
 
       <section className="route-map-workspace" aria-label="Route map">
-        <RouteMap routes={routes} selectedRoute={selectedRoute} origin={origin} destination={destination} initialCenter={cityCenter} mapLabel={`Journey planner map centred on ${city}, Pakistan`} />
+        <RouteMap routes={routes} selectedRoute={selectedRoute} origin={origin} destination={destination} syntheticHazards={selectedRouteHazards} initialCenter={cityCenter} mapLabel={`Journey planner map centred on ${city}, Pakistan`} />
         <div className="route-map-topbar"><Link href="/" className="route-back-link">← Map workspace</Link><span>Pakistan · Directions preview</span></div>
         {routes.length === 0 && <div className="route-map-empty"><span>↗</span><strong>Your journey map</strong><p>Selected places and route geometry will appear here.</p></div>}
         {routes.length > 0 && <div className="route-map-legend"><span><i className="route-legend-selected" />Selected route</span><span><i className="route-legend-alt" />Alternative</span></div>}
