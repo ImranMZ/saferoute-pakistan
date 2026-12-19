@@ -530,3 +530,59 @@
   .auth-feedback { border-radius: 14px; }
   .auth-back { color: #315f4e; }
 }
+
+
+/* Live authentication hero: subtle moving landscape, route trace and location pulses. */
+@media (min-width: 761px) {
+  .auth-visual {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-size: 112% 112%;
+    animation: auth-landscape-drift 24s ease-in-out infinite alternate;
+  }
+  .auth-visual::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 72% 68%, rgba(191,220,190,.17), transparent 38%),
+      linear-gradient(115deg, rgba(12,34,25,.12), transparent 48%, rgba(12,34,25,.2));
+    animation: auth-light-shift 12s ease-in-out infinite alternate;
+  }
+  .auth-visual-grid { opacity: .16; }
+  .auth-map-orbit { opacity: .48; animation: auth-orbit-breathe 7s ease-in-out infinite alternate; }
+  .auth-map-orbit.orbit-two { animation-delay: -3.5s; }
+  .auth-route-svg { opacity: 1; overflow: visible; }
+  .auth-road { stroke: rgba(239,247,237,.32); }
+  .auth-route-line {
+    stroke: #dcebdd;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 12 15;
+    animation: auth-route-flow 5s linear infinite;
+    filter: drop-shadow(0 0 7px rgba(220,235,221,.8));
+  }
+  .auth-map-pin { animation: auth-pin-float 4s ease-in-out infinite; }
+  .auth-map-pin.pin-b { animation-delay: -2s; }
+  .auth-map-pulse { opacity: .75; animation: auth-location-pulse 2.8s ease-out infinite; }
+  .auth-map-pulse.pulse-b { animation-delay: 1.4s; }
+  .auth-caption-dot { animation: auth-dot-glow 2s ease-in-out infinite alternate; }
+}
+@keyframes auth-landscape-drift {
+  from { background-position: 48% 48%; background-size: 108% 108%; }
+  to { background-position: 55% 56%; background-size: 116% 116%; }
+}
+@keyframes auth-light-shift { from { opacity: .45; } to { opacity: 1; } }
+@keyframes auth-orbit-breathe { from { transform: scale(.96); opacity: .25; } to { transform: scale(1.04); opacity: .55; } }
+@keyframes auth-route-flow { to { stroke-dashoffset: -108; } }
+@keyframes auth-pin-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes auth-location-pulse { 0% { transform: scale(.55); opacity: .75; } 85%,100% { transform: scale(1.8); opacity: 0; } }
+@keyframes auth-dot-glow { from { box-shadow: 0 0 4px rgba(220,235,221,.45); } to { box-shadow: 0 0 15px rgba(220,235,221,.95); } }
+@media (min-width: 761px) and (prefers-reduced-motion: reduce) {
+  .auth-visual, .auth-visual::after, .auth-map-orbit, .auth-route-line,
+  .auth-map-pin, .auth-map-pulse, .auth-caption-dot { animation: none !important; }
+  .auth-route-line { stroke-dasharray: none; }
+}
