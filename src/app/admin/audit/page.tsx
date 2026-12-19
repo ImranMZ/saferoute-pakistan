@@ -16,7 +16,7 @@ type AuditEntry = {
   event_type: string;
 };
 
-const actions = ["all", "status_change", "conflict_declared", "escalated", "acknowledged", "resolved", "evidence_accessed"];
+const actions = ["all", "status_change", "conflict_declared", "escalation", "evidence_access"];
 const label = (value: string) => value.replaceAll("_", " ").replace(/\b\w/g, (c) => c.toUpperCase());
 const formatDate = (value: string) => new Date(value).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
 const shortId = (value: string) => value.slice(0, 8);
@@ -45,7 +45,7 @@ export default function AdminAuditPage() {
       const { data, error: queryError } = await supabase
         .rpc("get_admin_audit_events", { p_limit: 250, p_offset: 0 });
       if (queryError) throw queryError;
-      setEntries((data ?? []) as unknown as AuditEntry[]);
+      setEntries((data ?? []).map((row: { event_id: string; report_id: string; actor_id: string; event_type: string; action: string; note: string | null; occurred_at: string; checklist: Record<string, unknown> | null }) => ({ id: row.event_id, report_id: row.report_id, reviewer_id: row.actor_id, event_type: row.event_type, action: row.action, note: row.note, created_at: row.occurred_at, checklist: row.checklist })));
     } catch (cause) {
       if (!accessVerified) setAllowed(false);
       setError(cause instanceof Error ? cause.message : "Could not load the audit history.");
@@ -58,7 +58,7 @@ export default function AdminAuditPage() {
   const visible = useMemo(() => {
     const query = search.trim().toLowerCase();
     return entries.filter((entry) => {
-      if (filter !== "all" && entry.action !== filter) return false;
+      if (filter !== "all" && entry.event_type !== filter) return false;
       if (!query) return true;
       return [entry.report_id, entry.reviewer_id, entry.action, entry.event_type, entry.note ?? "", String(entry.checklist?.rationale ?? "")]
         .some((value) => value.toLowerCase().includes(query));
@@ -88,16 +88,16 @@ export default function AdminAuditPage() {
             <div className="admin-audit-entry-head"><div><span className={`admin-status-pill ${entry.action}`}>{label(entry.event_type === "status_change" ? entry.action : entry.event_type)}</span><time dateTime={entry.created_at}>{formatDate(entry.created_at)}</time></div><span className="admin-audit-id">Event {shortId(entry.id)}</span></div>
             <div className="admin-audit-meta"><span>Report <strong>{shortId(entry.report_id)}</strong></span><span>Actor <strong>{shortId(entry.reviewer_id)}</strong></span></div>
             {entry.note && <p className="admin-audit-note">{entry.note}</p>}{entry.event_type !== "status_change" && <p className="admin-audit-rationale">Recorded event metadata only. Private rationale and evidence identifiers are not displayed in this timeline.</p>}
-            {typeof entry.checklist?.rationale === "string" && entry.checklist.rationale && <p className="admin-audit-rationale"><strong>Verification rationale:</strong> {entry.checklist.rationale}</p>}
-            <details className="admin-audit-details"><summary>Verification snapshot</summary><dl>
+            {entry.event_type === "status_change" && typeof entry.checklist?.rationale === "string" && entry.checklist.rationale && <p className="admin-audit-rationale"><strong>Verification rationale:</strong> {entry.checklist.rationale}</p>}
+            {entry.event_type === "status_change" && <details className="admin-audit-details"><summary>Verification snapshot</summary><dl>
               <div><dt>Source basis</dt><dd>{String(entry.checklist?.first_hand_basis ?? "Not recorded")}</dd></div>
               <div><dt>Time checked / verified</dt><dd>{String(entry.checklist?.time_checked ?? "—")} / {String(entry.checklist?.time_verified ?? "—")}</dd></div>
               <div><dt>Location checked / verified</dt><dd>{String(entry.checklist?.location_checked ?? "—")} / {String(entry.checklist?.location_verified ?? "—")}</dd></div>
               <div><dt>Corroboration</dt><dd>{String(entry.checklist?.corroboration ?? "Not recorded")}</dd></div>
               <div><dt>Privacy / evidence reviewed</dt><dd>{String(entry.checklist?.privacy_reviewed ?? "—")} / {String(entry.checklist?.evidence_reviewed ?? "—")}</dd></div>
-            </dl></details>
+            </dl></details>}
           </article>)}
-        </div> : <div className="admin-empty"><strong>{entries.length ? "No matching events" : "No review events available"}</strong><p>{entries.length ? "Try another action or search term." : "Review history will appear here after a moderator records a status transition."}</p></div>}
+        </div> : <div className="admin-empty"><strong>{entries.length ? "No matching events" : "No audit events available"}</strong><p>{entries.length ? "Try another action or search term." : "Audit events will appear here as permitted actions are recorded."}</p></div>}
       </section>
       <footer className="admin-audit-footer"><span>Showing up to 250 permitted events from the available moderation and restricted audit sources. This is not a complete platform security log.</span><Link href="/admin">← Back to overview</Link></footer>
     </section>
