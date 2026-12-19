@@ -356,3 +356,12 @@ The site-wide Illustrative dataset mode now has a browser-local workspace layer 
 - Changes are deliberately scoped to desktop breakpoints; the existing mobile stylesheet and mobile page layouts were not redesigned in this pass.
 - Source/style commit: `0481b9ca1611780af7f20cad27b13d6e7f96e3a1`.
 - No tests, CI, lint, build or browser checks were run, per the user's instruction. CSS cascade and rendered appearance remain unverified. No merge or deployment was performed.
+
+
+### Expandable horizontal desktop navigation — source implementation added (2026-12-20)
+- Replaced the vertical icon rail with one shared WorkspaceNavigation component on the dashboard, Explore, journey planner, Saved, Trip, Account and Settings workspaces.
+- Added readable text labels and active-page highlighting for Dashboard, Explore, Plan Journey, Saved, My Trips and Reports. Account, Settings, Notifications and Data methodology are grouped under an expandable More menu; SOS remains a distinct emergency action.
+- Added a user-controlled expand/collapse toggle. Expanded mode shows brand and full labels; collapsed mode retains icon navigation with accessible labels and titles.
+- Added sticky desktop placement, responsive wrapping at tablet widths and a compact mobile layout. Existing page content and data/action logic were left unchanged.
+- Source commits: shared component 61d470bb3a70bc2c5d3175259a2709d87b0595db; page integration commits b05a9c4, 2e2ab00, 7be2d2d, 89dc15f, 571a8af, ad9f9e9, 9ffec9f; styling 1ea97d94c4c1155bd6319af94dafefc0ae1b1473.
+- No tests, lint, build or browser checks were run, in line with the user's standing instruction. Rendered layout, responsive behavior and interaction acceptance remain unverified. No merge or deployment was performed.
