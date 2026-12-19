@@ -24,7 +24,8 @@ const evidenceExtensions: Record<string, string> = {
 };
 const maxEvidenceBytes = 5 * 1024 * 1024;
 
-export default function ReportPage() {\n  const { enabled: syntheticEnabled } = useSyntheticData();
+export default function ReportPage() {
+  const { enabled: syntheticEnabled } = useSyntheticData();
   const [userId, setUserId] = useState<string | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
   const [category, setCategory] = useState<string>("harassment");
@@ -72,7 +73,7 @@ export default function ReportPage() {\n  const { enabled: syntheticEnabled } = 
       setError("Description must be between 10 and 2,000 characters.");
       return;
     }
-    if (!userId) {
+    if (!syntheticEnabled && !userId) {
       setError("Sign in before submitting a report.");
       return;
     }
@@ -83,6 +84,12 @@ export default function ReportPage() {\n  const { enabled: syntheticEnabled } = 
 
     setSubmitting(true);
     try {
+      if (syntheticEnabled) {
+        createSimulatedReport({ category, description: description.trim(), latitude: lat, longitude: lng, occurred_at: occurredAt ? new Date(occurredAt).toISOString() : null, evidence_name: evidence ? evidence.name : null });
+        setSuccess("Illustrative observation submitted to the local simulation queue. No real report or evidence file was created.");
+        setDescription(""); setOccurredAt(""); setEvidence(null); setFileInputKey((key) => key + 1);
+        return;
+      }
       const supabase = createSupabaseBrowserClient();
       const { data: report, error: insertError } = await supabase
         .from("community_reports")
@@ -140,7 +147,8 @@ export default function ReportPage() {\n  const { enabled: syntheticEnabled } = 
         <Link className="report-back" href="/">← Back to map</Link>
         <p className="report-eyebrow">COMMUNITY CONTRIBUTION</p>
         <h1 id="report-title">Submit an observation</h1>
-        <p className="report-intro">Share a time-stamped, location-based observation to help build a reviewed information base.</p>\n        {syntheticEnabled && <p className="report-notice" role="status">Illustrative mode is active. Submissions and evidence labels stay in this browser-only simulation and never enter real reports or storage.</p>}
+        <p className="report-intro">Share a time-stamped, location-based observation to help build a reviewed information base.</p>
+        {syntheticEnabled && <p className="report-notice" role="status">Illustrative mode is active. Submissions and evidence labels stay in this browser-only simulation and never enter real reports or storage.</p>}
 
         {authLoading ? (
           <p className="report-notice" role="status">Checking your account…</p>
