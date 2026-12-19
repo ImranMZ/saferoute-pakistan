@@ -86,7 +86,7 @@ export default function ReportPage() {
     setSubmitting(true);
     try {
       if (syntheticEnabled) {
-        createSimulatedReport({ category, description: description.trim(), latitude: lat, longitude: lng, occurred_at: occurredAt ? new Date(occurredAt).toISOString() : null, evidence_name: evidence ? evidence.name : null });
+        createSimulatedReport({ category, description: description.trim(), latitude: lat, longitude: lng, occurred_at: occurredAt ? new Date(occurredAt).toISOString() : null, evidence_name: evidence ? evidence.name : null, evidence_type: evidence ? evidence.type : null, evidence_size: evidence ? evidence.size : null });
         setSuccess("Illustrative observation submitted to the local simulation queue. No real report or evidence file was created.");
         setDescription(""); setOccurredAt(""); setEvidence(null); setFileInputKey((key) => key + 1);
         return;
