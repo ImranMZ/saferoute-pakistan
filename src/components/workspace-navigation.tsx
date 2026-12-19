@@ -6,6 +6,7 @@ import { useState } from "react";
 
 const primaryItems = [
   { href: "/", label: "Dashboard", symbol: "⌂", exact: true },
+  { href: "/safety-map", label: "Safety Map", symbol: "⌖" },
   { href: "/explore", label: "Explore", symbol: "◎" },
   { href: "/nearby", label: "Nearby facilities", symbol: "✚" },
   { href: "/request-assistance", label: "Request help", symbol: "＋" },
