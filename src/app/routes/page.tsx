@@ -227,19 +227,48 @@ export default function RoutesPage() {
         </header>
 
         <form className="route-form" onSubmit={calculateRoutes}>
-          <div className="route-location-fields">
-            <div className="route-location-field">
-              <span className="route-point-dot origin-dot" aria-hidden="true" />
-              <label htmlFor="route-origin">Starting point</label>
-              <input id="route-origin" type="text" name="origin" autoComplete="street-address" spellCheck={false} value={originQuery} placeholder="e.g. Clock Tower, Faisalabad" onChange={event => changeQuery("origin", event.target.value)} onKeyDown={event => { if (event.key === "Enter") { event.preventDefault(); void searchPlace("origin"); } }} />
-              <button type="button" onClick={() => void searchPlace("origin")} disabled={searchingField !== null}>{searchingField === "origin" ? "Searching…" : "Find"}</button>
+          <div className="journey-search-stack">
+            <div className="journey-place-card">
+              <label htmlFor="route-origin">FROM</label>
+              <div className="journey-input-row">
+                <span className="journey-marker journey-marker-start" aria-hidden="true" />
+                <input
+                  id="route-origin"
+                  type="text"
+                  value={originQuery}
+                  placeholder="Enter starting place"
+                  autoComplete="off"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  onChange={event => changeQuery("origin", event.currentTarget.value)}
+                />
+                <button type="button" onClick={() => void searchPlace("origin")} disabled={searchingField !== null}>
+                  {searchingField === "origin" ? "…" : "Find"}
+                </button>
+              </div>
             </div>
-            <button type="button" className="route-swap" onClick={swapPlaces} disabled={!origin && !destination} aria-label="Swap start and destination">⇅</button>
-            <div className="route-location-field">
-              <span className="route-point-dot destination-dot" aria-hidden="true" />
-              <label htmlFor="route-destination">Destination</label>
-              <input id="route-destination" type="text" name="destination" autoComplete="street-address" spellCheck={false} value={destinationQuery} placeholder="e.g. Faisalabad Railway Station" onChange={event => changeQuery("destination", event.target.value)} onKeyDown={event => { if (event.key === "Enter") { event.preventDefault(); void searchPlace("destination"); } }} />
-              <button type="button" onClick={() => void searchPlace("destination")} disabled={searchingField !== null}>{searchingField === "destination" ? "Searching…" : "Find"}</button>
+            <div className="journey-swap-row">
+              <span>Journey locations</span>
+              <button type="button" onClick={swapPlaces} disabled={!origin && !destination}>Swap places ↕</button>
+            </div>
+            <div className="journey-place-card">
+              <label htmlFor="route-destination">TO</label>
+              <div className="journey-input-row">
+                <span className="journey-marker journey-marker-end" aria-hidden="true" />
+                <input
+                  id="route-destination"
+                  type="text"
+                  value={destinationQuery}
+                  placeholder="Enter destination"
+                  autoComplete="off"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  onChange={event => changeQuery("destination", event.currentTarget.value)}
+                />
+                <button type="button" onClick={() => void searchPlace("destination")} disabled={searchingField !== null}>
+                  {searchingField === "destination" ? "…" : "Find"}
+                </button>
+              </div>
             </div>
           </div>
 
