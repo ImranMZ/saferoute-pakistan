@@ -12,6 +12,8 @@ type OverpassElement = {
   tags?: Record<string, string>;
 };
 
+const responseCache = new Map<string, { expiresAt: number; payload: { facilities: Array<Record<string, unknown>>; source: string; retrievedAt: string; radiusMeters: number } }>();
+
 const OVERPASS_ENDPOINTS = [
   "https://overpass-api.de/api/interpreter",
   "https://overpass.kumi.systems/api/interpreter",
@@ -29,10 +31,15 @@ export async function GET(request: Request) {
   const params = new URL(request.url).searchParams;
   const lat = Number(params.get("lat"));
   const lon = Number(params.get("lon"));
-  const radius = Math.min(15000, Math.max(1000, Number(params.get("radius") || 8000)));
+  const requestedRadius = Number(params.get("radius") || 8000);
+  const radius = Number.isFinite(requestedRadius) ? Math.min(15000, Math.max(1000, requestedRadius)) : 8000;
   if (!Number.isFinite(lat) || !Number.isFinite(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180) {
     return NextResponse.json({ error: "A valid latitude and longitude are required." }, { status: 400 });
   }
+
+  const cacheKey = `${lat.toFixed(3)}:${lon.toFixed(3)}:${radius}`;
+  const cached = responseCache.get(cacheKey);
+  if (cached && cached.expiresAt > Date.now()) return NextResponse.json(cached.payload, { headers: { "Cache-Control": "private, max-age=120" } });
 
   const query = `[out:json][timeout:20];(node(around:${radius},${lat},${lon})[amenity~"^(hospital|clinic|police|pharmacy|fire_station)$"];way(around:${radius},${lat},${lon})[amenity~"^(hospital|clinic|police|pharmacy|fire_station)$"];relation(around:${radius},${lat},${lon})[amenity~"^(hospital|clinic|police|pharmacy|fire_station)$"];node(around:${radius},${lat},${lon})[healthcare~"^(hospital|clinic|pharmacy)$"];way(around:${radius},${lat},${lon})[healthcare~"^(hospital|clinic|pharmacy)$"];relation(around:${radius},${lat},${lon})[healthcare~"^(hospital|clinic|pharmacy)$"];node(around:${radius},${lat},${lon})[emergency~"^(ambulance_station|rescue_station)$"];way(around:${radius},${lat},${lon})[emergency~"^(ambulance_station|rescue_station)$"];relation(around:${radius},${lat},${lon})[emergency~"^(ambulance_station|rescue_station)$"];);out center tags;`;
 
@@ -41,7 +48,7 @@ export async function GET(request: Request) {
     try {
       const response = await fetch(endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8", Accept: "application/json" },
+        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8", Accept: "application/json", "User-Agent": "SafePath/1.0 (nearby emergency facilities)" },
         body: new URLSearchParams({ data: query }).toString(),
         cache: "no-store",
         signal: AbortSignal.timeout(24000),
@@ -73,10 +80,14 @@ export async function GET(request: Request) {
         }];
       });
       const unique = Array.from(new Map(facilities.map((item) => [item.id, item])).values());
-      return NextResponse.json(
-        { facilities: unique, source: "OpenStreetMap contributors", retrievedAt: new Date().toISOString(), radiusMeters: radius },
-        { headers: { "Cache-Control": "private, max-age=120" } },
-      );
+      const result = { facilities: unique, source: "OpenStreetMap contributors", retrievedAt: new Date().toISOString(), radiusMeters: radius };
+      responseCache.set(cacheKey, { expiresAt: Date.now() + 120000, payload: result });
+      if (responseCache.size > 100) {
+        const now = Date.now();
+        for (const [key, entry] of responseCache) if (entry.expiresAt <= now) responseCache.delete(key);
+        while (responseCache.size > 100) responseCache.delete(responseCache.keys().next().value as string);
+      }
+      return NextResponse.json(result, { headers: { "Cache-Control": "private, max-age=120" } });
     } catch {
       lastError = "Could not reach the emergency facility data source. Please try again.";
     }
