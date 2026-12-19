@@ -1,0 +1,130 @@
+"use client";
+
+import type { SyntheticRecord } from "@/components/synthetic-data-provider";
+
+const KEY = "safepath.synthetic-workspace.v1";
+
+export type SimulatedReport = {
+  id: string;
+  category: string;
+  description: string;
+  latitude: number;
+  longitude: number;
+  occurred_at: string | null;
+  created_at: string;
+  status: "pending" | "under_review" | "needs_information" | "approved" | "rejected";
+  evidence_name: string | null;
+  review_note: string | null;
+};
+
+export type SimulatedSavedItem = {
+  id: string;
+  item_type: "place" | "route";
+  title: string;
+  payload: Record<string, unknown>;
+  created_at: string;
+};
+
+export type SimulatedNotification = {
+  id: string;
+  title: string;
+  message: string;
+  created_at: string;
+  read: boolean;
+};
+
+export type SyntheticWorkspace = {
+  reports: SimulatedReport[];
+  savedItems: SimulatedSavedItem[];
+  notifications: SimulatedNotification[];
+};
+
+const emptyWorkspace = (): SyntheticWorkspace => ({ reports: [], savedItems: [], notifications: [] });
+
+export function readSyntheticWorkspace(): SyntheticWorkspace {
+  if (typeof window === "undefined") return emptyWorkspace();
+  try {
+    const raw = window.localStorage.getItem(KEY);
+    if (!raw) return emptyWorkspace();
+    const value = JSON.parse(raw) as Partial<SyntheticWorkspace>;
+    return {
+      reports: Array.isArray(value.reports) ? value.reports : [],
+      savedItems: Array.isArray(value.savedItems) ? value.savedItems : [],
+      notifications: Array.isArray(value.notifications) ? value.notifications : [],
+    };
+  } catch {
+    return emptyWorkspace();
+  }
+}
+
+export function writeSyntheticWorkspace(workspace: SyntheticWorkspace): void {
+  if (typeof window === "undefined") throw new Error("Synthetic workspace is available only in a browser.");
+  window.localStorage.setItem(KEY, JSON.stringify(workspace));
+  window.dispatchEvent(new CustomEvent("safepath:synthetic-workspace"));
+}
+
+export function createSimulatedReport(input: Omit<SimulatedReport, "id" | "created_at" | "status" | "review_note">): SimulatedReport {
+  const workspace = readSyntheticWorkspace();
+  const report: SimulatedReport = {
+    ...input,
+    id: crypto.randomUUID(),
+    created_at: new Date().toISOString(),
+    status: "pending",
+    review_note: null,
+  };
+  workspace.reports.unshift(report);
+  workspace.notifications.unshift({
+    id: crypto.randomUUID(),
+    title: "Observation submitted",
+    message: "Your illustrative observation is in the simulated review queue.",
+    created_at: report.created_at,
+    read: false,
+  });
+  writeSyntheticWorkspace(workspace);
+  return report;
+}
+
+export function createSimulatedSavedItem(input: Omit<SimulatedSavedItem, "id" | "created_at">): SimulatedSavedItem {
+  const workspace = readSyntheticWorkspace();
+  const item = { ...input, id: crypto.randomUUID(), created_at: new Date().toISOString() };
+  workspace.savedItems.unshift(item);
+  writeSyntheticWorkspace(workspace);
+  return item;
+}
+
+export function updateSimulatedReport(id: string, status: SimulatedReport["status"], review_note: string | null): void {
+  const workspace = readSyntheticWorkspace();
+  const report = workspace.reports.find((item) => item.id === id);
+  if (!report) throw new Error("The simulated report could not be found.");
+  report.status = status;
+  report.review_note = review_note;
+  workspace.notifications.unshift({
+    id: crypto.randomUUID(),
+    title: "Review status updated",
+    message: `Your illustrative observation is now marked “${status.replaceAll("_", " ")}”.`,
+    created_at: new Date().toISOString(),
+    read: false,
+  });
+  writeSyntheticWorkspace(workspace);
+}
+
+export function removeSimulatedSavedItem(id: string): void {
+  const workspace = readSyntheticWorkspace();
+  workspace.savedItems = workspace.savedItems.filter((item) => item.id !== id);
+  writeSyntheticWorkspace(workspace);
+}
+
+export function syntheticFeed(records: SyntheticRecord[]): SimulatedReport[] {
+  return records.map((record) => ({
+    id: `dataset-${record.id}`,
+    category: record.category,
+    description: record.scenario,
+    latitude: 0,
+    longitude: 0,
+    occurred_at: record.incident_date,
+    created_at: record.incident_date,
+    status: "approved",
+    evidence_name: null,
+    review_note: "Pre-generated illustrative dataset entry. This is not a real report or a moderation outcome.",
+  }));
+}
