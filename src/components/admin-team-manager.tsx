@@ -6,7 +6,7 @@ import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 type RoleRequest = {
   request_id: string;
   target_user_id: string;
-  requested_role: "moderator" | "admin";
+  requested_role: "super_admin" | "admin" | "senior_moderator" | "moderator" | "data_reviewer" | "read_only_auditor";
   operation: "grant" | "revoke";
   requested_by: string;
   reason: string;
@@ -114,7 +114,11 @@ export default function AdminTeamManager() {
               <p className="admin-note">Use the target account's Supabase Auth UUID. This tool does not search for or expose staff email addresses.</p>
               <label>Target Auth user ID<input required value={form.target} onChange={(event) => setForm({ ...form, target: event.target.value })} placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" /></label>
               <div className="admin-team-fields">
-                <label>Role<select value={form.role} onChange={(event) => setForm({ ...form, role: event.target.value as "moderator" | "admin" })}><option value="moderator">Moderator</option><option value="admin">Admin</option></select></label>
+                <label>Role<select value={form.role} onChange={(event) => setForm({ ...form, role: event.target.value as typeof form.role })}>
+                  <option value="super_admin">Super Admin (super-admin approval required)</option>
+                  <option value="admin">Admin</option><option value="senior_moderator">Senior Moderator</option>
+                  <option value="moderator">Moderator</option><option value="data_reviewer">Data Reviewer</option>
+                  <option value="read_only_auditor">Read-only Auditor</option></select></label>
                 <label>Operation<select value={form.operation} onChange={(event) => setForm({ ...form, operation: event.target.value as "grant" | "revoke" })}><option value="grant">Grant role</option><option value="revoke">Revoke role</option></select></label>
               </div>
               <label>Reason (20–1000 characters)<textarea required minLength={20} maxLength={1000} rows={4} value={form.reason} onChange={(event) => setForm({ ...form, reason: event.target.value })} placeholder="Explain the operational need and authorization for this change." /></label>
@@ -128,7 +132,7 @@ export default function AdminTeamManager() {
                 <li>Role mutation and its private audit record are committed together.</li>
                 <li>The final administrator cannot be removed.</li>
               </ul>
-              <p className="admin-note">Only the existing moderator and admin roles are supported. The broader six-level hierarchy is not active.</p>
+              <p className="admin-note">The six roles are defined by the Phase 10 capability matrix. Super Admin changes require an existing Super Admin to request and a different Super Admin to decide. Role access remains subject to each workspace permission gate.</p>
             </aside>
           </section>
           <section className="admin-panel admin-team-requests">
@@ -137,7 +141,7 @@ export default function AdminTeamManager() {
               <div className="admin-team-request-list">
                 {requests.map((request) => <article key={request.request_id}>
                   <div className="admin-team-request-top">
-                    <div><span className="admin-kicker">{request.operation === "grant" ? "ROLE GRANT" : "ROLE REVOCATION"}</span><h3>{request.requested_role === "admin" ? "Administrator" : "Moderator"}</h3></div>
+                    <div><span className="admin-kicker">{request.operation === "grant" ? "ROLE GRANT" : "ROLE REVOCATION"}</span><h3>{{ super_admin: "Super Admin", admin: "Admin", senior_moderator: "Senior Moderator", moderator: "Moderator", data_reviewer: "Data Reviewer", read_only_auditor: "Read-only Auditor" }[request.requested_role]}</h3></div>
                     <span className={"admin-governance-state " + (request.status === "approved" ? "enforced" : request.status === "pending" ? "pending" : "rejected")}>{request.status}</span>
                   </div>
                   <dl><div><dt>Target account</dt><dd>{request.target_user_id}</dd></div><div><dt>Requested by</dt><dd>{request.requested_by}</dd></div><div><dt>Submitted</dt><dd>{new Date(request.created_at).toLocaleString()}</dd></div></dl>
