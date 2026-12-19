@@ -3,6 +3,7 @@ import "./globals.css";
 import "./safepath-fixes.css";
 import "./voyager-desktop.css";
 import "./voyager-foundation.css";
+import "./help-centre.css";
 import { SyntheticDataProvider } from "@/components/synthetic-data-provider";
 import SyntheticModeBanner from "@/components/synthetic-mode-banner";
 
