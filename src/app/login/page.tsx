@@ -15,7 +15,7 @@ export default function LoginPage() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(false);\n\n  function continueAsGuest() {\n    try {\n      window.localStorage.setItem("safepath.guest-session.v1", "true");\n    } catch {\n      setError("Guest access needs browser storage enabled. Please allow site storage or sign in.");\n      return;\n    }\n    router.replace("/");\n    router.refresh();\n  }
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -39,7 +39,7 @@ export default function LoginPage() {
       const supabase = createSupabaseBrowserClient();
 
       if (mode === "signup") {
-        const { data, error: authError } = await supabase.auth.signUp({
+        window.localStorage.removeItem("safepath.guest-session.v1");\n        const { data, error: authError } = await supabase.auth.signUp({
           email: email.trim(),
           password,
           options: {
@@ -112,7 +112,7 @@ export default function LoginPage() {
           </button>
         </form>
 
-        {mode === "signin" && <Link className="auth-back" href="/forgot-password">Forgot your password?</Link>}
+        {mode === "signin" && <Link className="auth-back" href="/forgot-password">Forgot your password?</Link>}\n        <div className="auth-guest-divider"><span>OR</span></div>\n        <button className="auth-guest" type="button" onClick={continueAsGuest}>Continue as guest <span aria-hidden="true">→</span></button>\n        <p className="auth-guest-note">Explore without creating an account. Guest activity stays on this device; submitting reports, saving items to an account and trusted-contact features require sign-in.</p>
         <p className="auth-privacy">Email and password only. No phone number, SMS, or phone OTP is required.</p>
         <Link className="auth-back" href="/">← Back to map</Link>
       </section>
