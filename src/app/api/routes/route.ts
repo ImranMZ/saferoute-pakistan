@@ -133,11 +133,19 @@ export async function POST(request: Request) {
       }];
     });
 
+    if (routes.length === 0) {
+      return NextResponse.json({ error: "The routing provider returned no valid route geometry." }, { status: 502 });
+    }
+
     return NextResponse.json(
       { routes },
       { headers: { "Cache-Control": "no-store" } },
     );
-  } catch {
-    return NextResponse.json({ error: "The routing service timed out. Please try again." }, { status: 504 });
+  } catch (cause) {
+    const timedOut = cause instanceof Error && (cause.name === "TimeoutError" || cause.name === "AbortError");
+    return NextResponse.json(
+      { error: timedOut ? "The routing service timed out. Please try again." : "The routing provider returned an invalid response." },
+      { status: timedOut ? 504 : 502 },
+    );
   }
 }
