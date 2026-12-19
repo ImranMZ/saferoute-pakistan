@@ -7,6 +7,7 @@ import "./help-centre.css";
 import "./emergency-features.css";
 import "./patrol-network.css";
 import "./safety-map.css";
+import "./safepath-modern.css";
 import { SyntheticDataProvider } from "@/components/synthetic-data-provider";
 import SyntheticModeBanner from "@/components/synthetic-mode-banner";
 import QuickSosAccess from "@/components/quick-sos-access";
