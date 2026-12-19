@@ -1,0 +1,114 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
+import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+
+type Report = {
+  id: string;
+  category: string;
+  description: string;
+  occurred_at: string | null;
+  created_at: string;
+  status: string;
+};
+
+const statusCopy: Record<string, string> = {
+  pending: "Submitted and waiting for moderator review.",
+  under_review: "A moderator is currently reviewing this observation.",
+  needs_information: "A moderator needs more information before completing the review.",
+  approved: "The observation passed moderation. This does not make it a live safety warning or guarantee its accuracy.",
+  rejected: "The observation was not approved for use.",
+};
+
+const categoryLabels: Record<string, string> = {
+  harassment: "Harassment",
+  theft: "Theft",
+  assault: "Physical assault",
+  suspicious_activity: "Suspicious activity",
+  road_hazard: "Road hazard",
+  infrastructure: "Street or infrastructure issue",
+  other: "Other",
+};
+
+function formatDate(value: string) {
+  return new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(value));
+}
+
+export default function MyReportsPage() {
+  const [loading, setLoading] = useState(true);
+  const [signedIn, setSignedIn] = useState(false);
+  const [reports, setReports] = useState<Report[]>([]);
+  const [error, setError] = useState("");
+
+  const loadReports = useCallback(async () => {
+    setLoading(true);
+    setError("");
+    try {
+      const supabase = createSupabaseBrowserClient();
+      const { data: auth, error: authError } = await supabase.auth.getUser();
+      if (authError) throw authError;
+      if (!auth.user) {
+        setSignedIn(false);
+        setReports([]);
+        return;
+      }
+      setSignedIn(true);
+      const { data, error: queryError } = await supabase
+        .from("community_reports")
+        .select("id,category,description,occurred_at,created_at,status")
+        .eq("reporter_id", auth.user.id)
+        .order("created_at", { ascending: false });
+      if (queryError) throw queryError;
+      setReports(data ?? []);
+    } catch {
+      setError("Your reports could not be loaded. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => { void loadReports(); }, [loadReports]);
+
+  return (
+    <main className="report-page" data-theme="night">
+      <section className="report-card" aria-labelledby="my-reports-title">
+        <Link className="report-back" href="/">← Back to map</Link>
+        <p className="report-eyebrow">YOUR CONTRIBUTIONS</p>
+        <h1 id="my-reports-title">My reports</h1>
+        <p className="report-intro">Review the submission status of observations you have shared with SafePath.</p>
+
+        {loading ? <p className="report-notice" role="status">Loading your reports…</p> : !signedIn ? (
+          <div className="report-notice">
+            <p>Sign in to view reports submitted from your account.</p>
+            <Link className="report-submit" href="/login">Sign in</Link>
+          </div>
+        ) : error ? (
+          <div className="report-notice" role="alert">{error}<button className="report-submit" type="button" onClick={() => void loadReports()}>Try again</button></div>
+        ) : reports.length === 0 ? (
+          <div className="report-notice">
+            <p>You have not submitted any observations yet.</p>
+            <Link className="report-submit" href="/report">Submit an observation</Link>
+          </div>
+        ) : (
+          <div className="my-reports-list">
+            {reports.map((report) => (
+              <article className="my-report-item" key={report.id}>
+                <div className="my-report-heading">
+                  <strong>{categoryLabels[report.category] ?? "Community observation"}</strong>
+                  <span className={`my-report-status status-${report.status}`}>{report.status.replaceAll("_", " ")}</span>
+                </div>
+                <p>{report.description}</p>
+                <p className="my-report-meta">Submitted {formatDate(report.created_at)}{report.occurred_at ? ` · Observed ${formatDate(report.occurred_at)}` : ""}</p>
+                <p className="my-report-status-copy">{statusCopy[report.status] ?? "The current review status is not available."}</p>
+              </article>
+            ))}
+          </div>
+        )}
+
+        <p className="report-privacy">Your reports are private to your account and authorized moderators. Approval is a moderation outcome, not a public safety score or guarantee.</p>
+        <Link className="report-location-link" href="/report">Submit another observation</Link>
+      </section>
+    </main>
+  );
+}
