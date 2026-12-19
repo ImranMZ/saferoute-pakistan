@@ -279,3 +279,4 @@ The site-wide Illustrative dataset mode now has a browser-local workspace layer 
 - This is a first desktop visual foundation pass, not a completed page-by-page visual acceptance. Browser review, screenshot comparison, contrast checks, and route-by-route regression testing remain outstanding. No deployment was triggered and no PR was merged.
 
 - Follow-up desktop refinement added explicit page composition for the map dashboard, onboarding wizard, report/notification surfaces, SOS and moderator workspace, plus wider desktop grid sizing. Commit: `aef7c1c597cf6bedb46cad1ae656cbcd1786e4ab`.
+- Corrected desktop wizard styling selectors to match the actual `.start-wizard-card.is-selected` component markup; no onboarding behaviour changed.
