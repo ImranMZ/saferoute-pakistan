@@ -30,6 +30,7 @@ export default function AdminAuditPage() {
   const load = useCallback(async () => {
     setLoading(true);
     setError("");
+    let accessVerified = false;
     try {
       const supabase = createSupabaseBrowserClient();
       const { data: auth, error: authError } = await supabase.auth.getUser();
@@ -37,6 +38,7 @@ export default function AdminAuditPage() {
       const { data: access, error: accessError } = await supabase.rpc("has_moderator_access");
       if (accessError) throw accessError;
       if (!access) { setAllowed(false); return; }
+      accessVerified = true;
       setAllowed(true);
       const { data, error: queryError } = await supabase
         .from("community_report_reviews")
@@ -46,6 +48,7 @@ export default function AdminAuditPage() {
       if (queryError) throw queryError;
       setEntries((data ?? []) as unknown as AuditEntry[]);
     } catch (cause) {
+      if (!accessVerified) setAllowed(false);
       setError(cause instanceof Error ? cause.message : "Could not load the moderation audit history.");
       setEntries([]);
     } finally { setLoading(false); }
@@ -64,7 +67,7 @@ export default function AdminAuditPage() {
   }, [entries, filter, search]);
 
   if (loading || allowed === null) return <main className="admin-shell"><p className="admin-state">Checking moderator access…</p></main>;
-  if (!allowed) return <main className="admin-shell"><section className="admin-denied"><span className="admin-brand-mark">S</span><p className="admin-kicker">SAFEPATH ADMIN</p><h1>Moderator access required</h1><p>This audit workspace is restricted to assigned moderators and administrators.</p><Link href="/" className="admin-button secondary">Return to map</Link></section></main>;
+  if (!allowed) return <main className="admin-shell"><section className="admin-denied"><span className="admin-brand-mark">S</span><p className="admin-kicker">SAFEPATH ADMIN</p><h1>Moderator access required</h1><p>This audit workspace is restricted to assigned moderators and administrators.</p>{error && <p className="admin-alert error" role="alert">{error}</p>}<Link href="/" className="admin-button secondary">Return to map</Link></section></main>;
 
   return <main className="admin-shell">
     <aside className="admin-rail">
