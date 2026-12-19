@@ -365,3 +365,10 @@ The site-wide Illustrative dataset mode now has a browser-local workspace layer 
 - Added sticky desktop placement, responsive wrapping at tablet widths and a compact mobile layout. Existing page content and data/action logic were left unchanged.
 - Source commits: shared component 61d470bb3a70bc2c5d3175259a2709d87b0595db; page integration commits b05a9c4, 2e2ab00, 7be2d2d, 89dc15f, 571a8af, ad9f9e9, 9ffec9f; styling 1ea97d94c4c1155bd6319af94dafefc0ae1b1473.
 - No tests, lint, build or browser checks were run, in line with the user's standing instruction. Rendered layout, responsive behavior and interaction acceptance remain unverified. No merge or deployment was performed.
+
+### SafePath Admin Console — implementation specification (2026-12-20)
+
+- Added `docs/ADMIN_CONSOLE_IMPLEMENTATION_SPEC.md` on `fix/design-fixes`.
+- The specification defines the full-scope Admin Console, hierarchical role and permission model, human-led moderation, page/route structure, screen-level requirements, logical data domains, service boundaries, security/privacy constraints, notifications, phased delivery and acceptance criteria.
+- This is a documentation/architecture deliverable only. No application code, database schema, RLS policy, role assignment or deployment was changed.
+- The next engineering step is a read-only reconciliation of the existing admin routes, Supabase migrations, generated types, role functions and RLS before implementing Phase 1. No tests, CI or browser QA were run; no merge or deployment was performed.
