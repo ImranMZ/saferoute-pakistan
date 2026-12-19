@@ -320,3 +320,12 @@ The site-wide Illustrative dataset mode now has a browser-local workspace layer 
 - Moved onboarding wizard styling out of the page's inline style block into the shared foundation. The three-step visual card layout and existing 280 ms selection-to-next-step behavior remain in the page logic.
 - Existing Supabase email/password auth, guest access, preferences persistence, city choices, destination routing and official-role permission boundary were retained.
 - This is the first foundation/reference-screen pass, not completion of the whole app redesign. No tests, CI or browser QA were run, per user instruction. No merge or deployment was performed.
+
+
+### Voyager map workspaces — dashboard, Explore and journey planning (2026-12-20)
+
+- Extended the shared ivory / forest / sage foundation across the desktop map dashboard, Explore and journey-planning workspaces.
+- Standardised workspace backgrounds, panel surfaces, editorial headings, search fields, selected-place cards, category and route cards, map overlays, mode controls, result lists, status messages and footer treatments.
+- Kept the existing three-column desktop map composition and preserved the current page components, Mapbox map integration, route provider calls, place-selection flow, saved-item handling and Synthetic Mode disclosures.
+- Changed dashboard and Explore place-search requests to avoid browser force-caching, matching the journey planner's fresh-search approach.
+- The update is a source/style pass only. At the user's direction, no tests, CI or browser visual checks were run. The rendered layout and search behaviour remain unverified; no merge or deployment was performed.
