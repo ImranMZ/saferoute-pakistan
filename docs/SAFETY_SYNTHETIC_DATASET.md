@@ -21,3 +21,12 @@ The map uses Mapbox when `NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN` is configured. The li
 
 ## Operational limitations
 This is synthetic product-development content only. It must not be used for emergency decisions, live route avoidance, public safety claims, crime statistics, police deployment, or area risk scoring. Real reports remain separately moderated. No tests/build/lint/browser QA were run as requested; no deployment or merge was performed.
+
+## Journey planner integration
+The journey planner reads only rows with the synthetic-only flags and validates the fixed disclaimer before using them. For each calculated route, it measures generated point-to-route distance against the selected route geometry and shows examples within an approximate 1.5 km corridor. The matching examples appear in a clearly labelled route-context panel and as distinct `S` map markers with explicit synthetic-only popups.
+
+This is a demonstration overlay only:
+- It does not alter route geometry, ranking, ETA, route selection or navigation instructions.
+- It does not create road closures, live alerts, risk scores or claims that a route is unsafe.
+- Selecting an alternative route recalculates which generated examples fall near that route.
+- Changing journey inputs clears the previous route context.
