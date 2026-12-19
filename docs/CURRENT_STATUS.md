@@ -68,9 +68,10 @@ SafePath has a working application foundation and a protected Vercel production 
 - `SUPABASE_SERVICE_ROLE_KEY` is documented as a server-only deployment variable in README and `.env.example`; it must never be prefixed `NEXT_PUBLIC_` or committed. Deployment environment configuration has not been verified, so distributed limiting is not yet confirmed active in production.
 - API source already maps provider timeout to 504, malformed place responses and upstream errors to 502, upstream rate limiting to 429/502 as appropriate. These are source-reviewed only; live provider timeout, malformed-response and 429/5xx acceptance has not been run.
 - **Real-account tests not possible yet:** live Supabase currently has zero Auth users. No real reporter, trusted-contact owner or designated moderator exists to run authenticated ownership/recusal tests. No test identities were fabricated or created.
-- GitHub Actions run for `a259cf2fb9e98d2f0de17832b1ed98d2b721e10c` failed at TypeScript checking because the generated database types did not yet declare the new RPC. Added the `consume_api_rate_limit` function signature to `database.types.ts` and re-triggered CI on `25c83343b68ff7d38a485c8ba5ee01db3354c974`; that run was still in progress at the last check. Fixture validation and ESLint passed on the failed run; production build failed only at the missing RPC type. Do not treat the corrected run as passed until it reports success.
+- GitHub Actions run for `a259cf2fb9e98d2f0de17832b1ed98d2b721e10c` failed at TypeScript checking because the generated database types did not yet declare the new RPC. Added the `consume_api_rate_limit` function signature to `database.types.ts` and re-triggered CI on `25c83343b68ff7d38a485c8ba5ee01db3354c974`. The corrected run `50505780190` completed with failure: fixture validation and ESLint passed, but production build still fails at `src/lib/server/rate-limit.ts:49` because the RPC argument type resolves to `undefined`. Do not treat the build as passed.
 
 ### Documentation added/updated
+- `docs/PRODUCTION_8_RELEASE_ACCEPTANCE.md` — route-by-route desktop/mobile, accessibility, reliability, security, performance and release decision matrix.
 - `docs/PRODUCTION_6_CLOSEOUT.md` — Production 6 implementation and real-data acceptance boundary.
 - `docs/PRODUCTION_6_SYNTHETIC_DATASET.md` — fixture details and handling.
 - `docs/PRODUCTION_6_INDEPENDENT_SOURCE_AUDIT.md` — candidate register and source audit protocol (candidates remain unverified).
@@ -107,7 +108,9 @@ SafePath has a working application foundation and a protected Vercel production 
 - [ ] Confirm GitHub Actions run for `25c83343b68ff7d38a485c8ba5ee01db3354c974` succeeds after the generated RPC type fix.
 - [ ] Complete authenticated browser acceptance; no such tests have been claimed as complete.
 
-### Production 8 release acceptance
+### Production 8 release acceptance (in progress)
+- [x] Create a route-by-route desktop/mobile, accessibility, failure-state, security, performance and release-decision acceptance matrix in `docs/PRODUCTION_8_RELEASE_ACCEPTANCE.md`.
+- [x] Add consistent keyboard `:focus-visible` outlines for links, buttons, form controls, summaries and keyboard-focusable elements in the global stylesheet (commit `fe243dc5ea5551ad3c098e34250aa8b317c2f3db`).
 - [ ] Route-by-route desktop and mobile end-to-end tests.
 - [ ] Keyboard, focus, screen-reader, zoom/reflow and reduced-motion checks.
 - [ ] Loading, empty, error and upstream-provider failure states.
@@ -126,13 +129,14 @@ SafePath has a working application foundation and a protected Vercel production 
 
 ## Efficient execution order
 
-1. Confirm latest GitHub CI result.
-2. Configure server-only Supabase service-role key in deployment settings, then verify distributed rate limiting in the deployed API without exposing the secret.
-3. Run authenticated report/evidence/contact/role acceptance with legitimate accounts, including a designated moderator and a recused moderator.
-4. Test upstream provider timeout, malformed response and rate-limit behavior.
-5. Complete Production 5/8 acceptance and final release review.
-6. Continue real-data source audit only when an accessible, permitted research route is available.
-7. Update this file at each handoff; deploy only at deliberate release checkpoints.
+1. Resolve the outstanding TypeScript build blocker before treating any release validation as green.
+2. Complete the Production 8 browser, keyboard/screen-reader, responsive, failure-state and security/performance acceptance matrix; capture real evidence.
+3. Configure server-only Supabase service-role key in deployment settings, then verify distributed rate limiting in the deployed API without exposing the secret.
+4. Run authenticated report/evidence/contact/role acceptance with legitimate accounts, including a designated moderator and a recused moderator.
+5. Test upstream provider timeout, malformed response and rate-limit behavior.
+6. Complete Production 5/8 acceptance and final release review.
+7. Continue real-data source audit only when an accessible, permitted research route is available.
+8. Update this file at each handoff; deploy only at deliberate release checkpoints.
 
 ## Documentation index
 
