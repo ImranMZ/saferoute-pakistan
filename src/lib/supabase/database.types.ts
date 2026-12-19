@@ -192,7 +192,7 @@ export type Database = {
       };
     };
     Views: { [_ in never]: never };
-    Functions: { has_moderator_access: { Args: Record<PropertyKey, never>; Returns: boolean }; can_review_community_report: { Args: { p_report_id: string }; Returns: boolean }; report_community_report_conflict: { Args: { p_report_id: string; p_reason: string }; Returns: undefined }; set_community_report_escalation: { Args: { p_report_id: string; p_action: string; p_reason: string }; Returns: undefined }; log_community_report_evidence_access: { Args: { p_evidence_id: string }; Returns: undefined } };
+    Functions: { has_moderator_access: { Args: Record<PropertyKey, never>; Returns: boolean }; can_review_community_report: { Args: { p_report_id: string }; Returns: boolean }; report_community_report_conflict: { Args: { p_report_id: string; p_reason: string }; Returns: undefined }; set_community_report_escalation: { Args: { p_report_id: string; p_action: string; p_reason: string }; Returns: undefined }; log_community_report_evidence_access: { Args: { p_evidence_id: string }; Returns: undefined }; consume_api_rate_limit: { Args: { p_bucket: string; p_subject_hash: string; p_limit: number; p_window_seconds: number }; Returns: { allowed: boolean; retry_after_seconds: number }[] } };
     Enums: { [_ in never]: never };
     CompositeTypes: { [_ in never]: never };
   };
