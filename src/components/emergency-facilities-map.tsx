@@ -50,7 +50,7 @@ export default function EmergencyFacilitiesMap({ center, facilities, selectedId,
     markersRef.current = facilities.map((facility) => {
       const element = document.createElement("button");
       element.type = "button";
-      element.className = "facility-map-marker";
+      element.className = facility.id === selectedId ? "facility-map-marker selected" : "facility-map-marker";
       element.setAttribute("aria-label", `${facility.name}, ${labels[facility.category]}`);
       element.title = facility.name;
       element.textContent = facility.category === "hospital" ? "H" : facility.category === "police" ? "P" : facility.category === "pharmacy" ? "+" : "R";
@@ -59,7 +59,7 @@ export default function EmergencyFacilitiesMap({ center, facilities, selectedId,
       return new mapboxgl.Marker({ element, anchor: "center" }).setLngLat([facility.longitude, facility.latitude]).setPopup(popup).addTo(map);
     });
     return () => { markersRef.current.forEach((marker) => marker.remove()); markersRef.current = []; };
-  }, [facilities, onSelect, mapReady]);
+  }, [facilities, onSelect, selectedId, mapReady]);
 
   const hasToken = Boolean(process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN);
   return <div className="nearby-map"><div ref={containerRef} className="nearby-map-canvas" aria-label="Map of nearby emergency facilities" />{!hasToken && <div className="nearby-map-fallback">Add the Mapbox public token to display the map. The facility list and directions remain available.</div>}</div>;
