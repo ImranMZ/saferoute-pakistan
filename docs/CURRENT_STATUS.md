@@ -86,6 +86,9 @@ SafePath has a working application foundation and a protected Vercel production 
 
 - Regenerated `src/lib/supabase/database.types.ts` directly from the live Supabase public schema after adding both demo tables, including the `demo_map_points` foreign-key relationship. This keeps the frontend's typed client aligned with the deployed schema.
 
+- The `/demo` center now includes a feature walkthrough linking the map/demo overlay, Explore/save, route/trip, report submission, SOS/trusted contacts, account recovery and role-restricted moderation console. It explicitly explains which flows require a real account and that no demo moderator identity is created.
+- Public methodology and dataset documentation now disclose that the base scenario table has null coordinates while a separate, opt-in read-only map table contains generated presentation coordinates; this corrects the prior ambiguity about the map overlay.
+
 ### Documentation added/updated
 - `docs/PRODUCTION_8_RELEASE_ACCEPTANCE.md` — route-by-route desktop/mobile, accessibility, reliability, security, performance and release decision matrix, updated with source-audit results.
 - `scripts/validate-accessibility-basics.mjs` — CI guard for baseline accessibility semantics.
