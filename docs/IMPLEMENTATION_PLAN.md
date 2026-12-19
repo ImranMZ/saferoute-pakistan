@@ -941,3 +941,10 @@ A future publication implementation must use a separate derived/publication tabl
 
 
 - Follow-up accessibility refinement: marked the active primary desktop navigation link with `aria-current="page"` on the map home, Explore, Routes, Saved and Trip screens so assistive technology can identify the current destination. GitHub Actions validation is pending for these changes.
+
+
+### Desktop accessibility follow-up — 19 Dec 2026
+- Confirmed successful GitHub Actions CI for the five primary desktop active-navigation changes and the browser-audit documentation update (runs 50486124994, 50486131262, 50486135140, 50486140366, 50486144969, 50486154590, and 50486099659).
+- Source-reviewed Account, Community Reporting, My Reports, Admin Overview, Moderation Queue, Audit Log and Scoring Lab. Account/report form controls have explicit label associations; status and success/loading feedback use status or alert semantics; the report and account forms expose field labels and privacy guidance.
+- Added `aria-current="page"` to the active navigation item in Admin Overview, Moderation Queue, Audit Log and Scoring Lab. This complements the earlier five primary-screen navigation updates.
+- Remaining accessibility verification: authenticated browser/screen-reader pass, keyboard traversal and focus order across all desktop screens, and a full icon-only control/name audit. Production browser checks remain blocked by Vercel Deployment Protection; this protection remains enabled.
