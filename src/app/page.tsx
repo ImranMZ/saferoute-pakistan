@@ -58,7 +58,7 @@ export default function Home() {
   }
 
   return (
-    <main className="workspace" data-theme="night">
+    <main className="workspace">
       <aside className="nav-rail" aria-label="Main navigation">
         <div className="brand-mark" aria-label="SafePath">S</div>
         <div className="rail-divider" />
@@ -196,13 +196,10 @@ export default function Home() {
         </div>
 
         <div className="map-legend">
-          <strong>Safety bands</strong>
-          <p>Indicators will appear when verified data is available.</p>
-          <div className="legend-row"><i className="legend-dot safer" />Safer</div>
-          <div className="legend-row"><i className="legend-dot moderate" />Moderate</div>
-          <div className="legend-row"><i className="legend-dot elevated" />Elevated</div>
-          <div className="legend-row"><i className="legend-dot high" />High concern</div>
-          <span className="legend-note">No live safety overlay</span>
+          <strong>Map data status</strong>
+          <p>No verified safety readings are currently connected for this area.</p>
+          <div className="legend-empty"><span className="status-dot" /> Geographic basemap only</div>
+          <span className="legend-note">No risk bands or safety score displayed</span>
         </div>
 
         <div className="time-card">
