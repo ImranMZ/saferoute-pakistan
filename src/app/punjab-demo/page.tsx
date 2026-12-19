@@ -98,12 +98,12 @@ export default function PunjabDemoPage() {
 
 
   if (!preferenceReady) return <main className="demo-page"><p role="status">Loading display preferences…</p></main>;
-  if (!syntheticEnabled) return <main className="demo-page"><header className="demo-nav"><Link href="/" className="demo-brand"><span>S</span> SafePath</Link><nav aria-label="Settings navigation"><Link href="/settings">Settings</Link><Link href="/">Map workspace</Link></nav></header><section className="demo-hero"><div className="demo-warning">SYNTHETIC DATA IS DISABLED</div><h1>Punjab demonstration data is hidden.</h1><p className="demo-intro">The Punjab dataset and its generated map points are disabled across SafePath. Your regular app workflows remain available.</p><Link href="/settings" className="demo-workflow-card">Open Settings to enable synthetic data</Link></section></main>;
+  if (!syntheticEnabled) return <main className="demo-page"><header className="demo-nav"><Link href="/" className="demo-brand"><span>S</span> SafePath</Link><nav aria-label="Settings navigation"><Link href="/settings">Settings</Link><Link href="/">Map workspace</Link></nav></header><section className="demo-hero"><div className="demo-warning">SYNTHETIC DATA IS DISABLED</div><h1>Punjab community observations are hidden.</h1><p className="demo-intro">The Punjab dataset and its generated map points are disabled across SafePath. Your regular app workflows remain available.</p><Link href="/settings" className="demo-workflow-card">Open Settings to enable synthetic data</Link></section></main>;
   return (
     <main id="main-content" className="demo-page punjab-demo-page">
       <header className="demo-nav">
         <Link href="/" className="demo-brand"><span>S</span> SafePath</Link>
-        <nav aria-label="Demo navigation"><Link href="/demo">Lahore demo</Link><Link href="/settings">Settings</Link><Link href="/data-methodology">Methodology</Link><Link href="/">Map workspace</Link></nav>
+        <nav aria-label="Demo navigation"><Link href="/demo">Lahore observations</Link><Link href="/settings">Settings</Link><Link href="/data-methodology">Methodology</Link><Link href="/">Map workspace</Link></nav>
       </header>
       <section className="demo-hero">
         <div className="demo-warning"><span aria-hidden="true">ⓘ</span> ILLUSTRATIVE DATASET · NOT VERIFIED INCIDENTS</div>
@@ -111,7 +111,7 @@ export default function PunjabDemoPage() {
         <h1>Community reports across Punjab.</h1>
         <p className="demo-intro">Explore 144 illustrative community records across 12 Punjab city and district contexts. The dates and map locations are generated examples, not actual incident locations or measured safety conditions.</p>
         <div className="demo-stats">
-          <article><strong>{loading ? "…" : records.length}</strong><span>synthetic scenarios in Supabase</span></article>
+          <article><strong>{loading ? "…" : records.length}</strong><span>illustrative community records</span></article>
           <article><strong>{loading ? "…" : cities.length}</strong><span>city / district contexts</span></article>
           <article><strong>{loading ? "…" : categories.length}</strong><span>categories</span></article>
           <article><strong>0</strong><span>verified incidents or safety claims</span></article>
@@ -120,7 +120,7 @@ export default function PunjabDemoPage() {
       <section className="demo-content punjab-map-section">
         <div className="demo-section-heading"><div><p className="demo-eyebrow">COMMUNITY MAP</p><h2>Community reports across Punjab</h2></div><span className="demo-count">Illustrative locations · not actual incidents</span></div>
         <div className="punjab-map-frame">
-          <MapCanvas onLocationSelect={selectNothing} selectedPoint={null} initialCenter={PUNJAB_CENTER} initialZoom={6.1} mapLabel="Illustrative map of Punjab with synthetic demonstration markers" demoPoints={markers} />
+          <MapCanvas onLocationSelect={selectNothing} selectedPoint={null} initialCenter={PUNJAB_CENTER} initialZoom={6.1} mapLabel="Punjab map with illustrative community report locations" demoPoints={markers} />
         </div>
         <p className="punjab-map-note">Map points are generated around approximate city contexts to demonstrate geographic interface behaviour. They are not addresses, incident coordinates, or a representation of actual event distribution.</p>
       </section>
