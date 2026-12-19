@@ -267,7 +267,7 @@ Audit events are append-only. Ordinary admin roles cannot edit/delete audit reco
 
 ## 4. Role/permission matrix (initial proposal)
 
-The following is a product baseline. It must be reconciled against existing Supabase role functions and policies before implementation; do not assume current role names or permissions match this matrix.
+The following is the approved six-role product baseline. Phase 10 now defines these roles and a private capability matrix in Supabase. The permission foundation is implemented, but a complete route/API/storage/RLS enforcement audit remains required before claiming platform-wide enforcement.
 
 | Capability | Super Admin | Admin | Senior Moderator | Moderator | Data Reviewer | Auditor |
 |---|---:|---:|---:|---:|---:|---:|
@@ -280,7 +280,7 @@ The following is a product baseline. It must be reconciled against existing Supa
 | Manage moderator roles | Yes | Explicit grant | No | No | No | No |
 | Manage data sources | Yes | Explicit grant | No | No | Yes | Read |
 | Publish data imports | Yes | Explicit grant | No | No | Review/approve per policy | Read |
-| View audit records | Yes | Yes | Scoped | Own/permitted | Data events | Yes |
+| View audit records | Yes | Yes | Scoped | Own/permitted | Data events | Redacted read-only |
 | Change platform settings | Yes | Explicit grant | No | No | No | No |
 
 "Explicit grant" means a separate permission, not automatic access inherited from the role title. Implement permission scopes and separation-of-duties constraints rather than relying on this table alone.
