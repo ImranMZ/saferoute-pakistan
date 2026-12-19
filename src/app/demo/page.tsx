@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { useSyntheticData } from "@/components/synthetic-data-provider";
 import "./demo.css";
 
 type DemoRecord = {
@@ -12,6 +13,7 @@ type DemoRecord = {
 };
 
 export default function DemoPage() {
+  const { enabled: syntheticEnabled, ready: preferenceReady } = useSyntheticData();
   const [category, setCategory] = useState("all");
   const [query, setQuery] = useState("");
   const [records, setRecords] = useState<DemoRecord[]>([]);
@@ -39,7 +41,10 @@ export default function DemoPage() {
     } finally { setLoading(false); }
   }, []);
 
-  useEffect(() => { void loadRecords(); }, [loadRecords]);
+  useEffect(() => {
+    if (preferenceReady && syntheticEnabled) void loadRecords();
+    else if (preferenceReady) { setRecords([]); setLoading(false); }
+  }, [loadRecords, preferenceReady, syntheticEnabled]);
   const categories = useMemo(() => ["all", ...Array.from(new Set(records.map((record) => record.category))).sort()], [records]);
   const visibleRecords = useMemo(() => records.filter((record) => {
     const matchesCategory = category === "all" || record.category === category;
@@ -61,12 +66,15 @@ export default function DemoPage() {
   }, [records]);
   const seed = records[0]?.generation_seed ?? 6202619;
   const version = records[0]?.dataset_version ?? "1.0.0";
+  if (!preferenceReady) return <main className="demo-page"><p role="status">Loading display preferences…</p></main>;
+  if (!syntheticEnabled) return <main className="demo-page"><header className="demo-nav"><Link href="/" className="demo-brand"><span>S</span> SafePath</Link><nav aria-label="Settings navigation"><Link href="/settings">Settings</Link><Link href="/">Map workspace</Link></nav></header><section className="demo-hero"><div className="demo-warning">SYNTHETIC DATA IS DISABLED</div><h1>Demonstration data is hidden.</h1><p className="demo-intro">Synthetic datasets and generated map points are disabled across SafePath. Your regular app workflows remain available.</p><Link href="/settings" className="demo-workflow-card">Open Settings to enable synthetic data</Link></section></main>;
+
 
   return (
     <main className="demo-page">
       <header className="demo-nav">
         <Link href="/" className="demo-brand"><span>S</span> SafePath</Link>
-        <nav aria-label="Demo navigation"><Link href="/">Map workspace</Link><Link href="/explore">Explore</Link><Link href="/punjab-demo">Punjab dataset</Link><Link href="/data-methodology">Methodology</Link></nav>
+        <nav aria-label="Demo navigation"><Link href="/">Map workspace</Link><Link href="/explore">Explore</Link><Link href="/punjab-demo">Punjab dataset</Link><Link href="/settings">Settings</Link><Link href="/data-methodology">Methodology</Link></nav>
       </header>
       <section className="demo-hero">
         <div className="demo-warning"><span aria-hidden="true">ⓘ</span> DEMONSTRATION ONLY · 100% SYNTHETIC DATA</div>
