@@ -13,7 +13,7 @@ The dashboard remains a concise landing page with links to those four workspaces
 
 ## Consolidated map experience
 
-The old Explore page duplicated map-based discovery and synthetic map context. Its route now redirects to /safety-map, which is the canonical map workspace. The home dashboard no longer renders a second interactive map or a second area-search experience.
+The old Explore page duplicated map-based discovery and synthetic map context. Its route now redirects to /safety-map, which is the canonical map workspace. Place/address search, result selection, map focus and report-at-location handoff are retained inside the Safety Map. The home dashboard no longer renders a second interactive map or a second area-analysis experience.
 
 The dedicated nearby facilities, journey planner, report submission/history, and assistance request/history pages remain available because they serve distinct tasks and are linked from their parent workspaces or More.
 
