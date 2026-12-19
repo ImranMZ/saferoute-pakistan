@@ -57,6 +57,8 @@ export default function MapCanvas({ onLocationSelect, selectedPoint, mapStyle = 
     return () => {
       markerRef.current?.remove();
       markerRef.current = null;
+      demoMarkersRef.current.forEach((marker) => marker.remove());
+      demoMarkersRef.current = [];
       mapRef.current = null;
       map.remove();
     };
