@@ -15,7 +15,8 @@ type SavedItem = {
   created_at: string;
 };
 
-export default function SavedPage() {\n  const { enabled: syntheticEnabled } = useSyntheticData();
+export default function SavedPage() {
+  const { enabled: syntheticEnabled } = useSyntheticData();
   const [items, setItems] = useState<SavedItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -24,6 +25,7 @@ export default function SavedPage() {\n  const { enabled: syntheticEnabled } = u
     setLoading(true);
     setError("");
     try {
+      if (syntheticEnabled) { setItems(readSyntheticWorkspace().savedItems); return; }
       const supabase = createSupabaseBrowserClient();
       const { data: { user }, error: authError } = await supabase.auth.getUser();
       if (authError) throw authError;
@@ -44,6 +46,7 @@ export default function SavedPage() {\n  const { enabled: syntheticEnabled } = u
 
   async function remove(id: string) {
     setError("");
+    if (syntheticEnabled) { removeSimulatedSavedItem(id); setItems((current) => current.filter((item) => item.id !== id)); return; }
     const { error: deleteError } = await createSupabaseBrowserClient()
       .from("saved_items").delete().eq("id", id);
     if (deleteError) setError(deleteError.message);
