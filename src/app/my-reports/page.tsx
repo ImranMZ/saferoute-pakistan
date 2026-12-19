@@ -71,7 +71,7 @@ export default function MyReportsPage() {
   useEffect(() => { void loadReports(); }, [loadReports]);
 
   return (
-    <main className="report-page" data-theme="cream-teal">
+    <main id="main-content" className="report-page" data-theme="cream-teal">
       <section className="report-card" aria-labelledby="my-reports-title">
         <Link className="report-back" href="/">← Back to map</Link>
         <p className="report-eyebrow">YOUR CONTRIBUTIONS</p>
