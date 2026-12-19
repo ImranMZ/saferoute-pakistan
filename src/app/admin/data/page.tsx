@@ -15,6 +15,7 @@ export default function AdminDataCentrePage() {
   const [reports, setReports] = useState<number | null>(null);
   const [lahore, setLahore] = useState<Snapshot>(blank());
   const [punjab, setPunjab] = useState<Snapshot>(blank());
+  const [safetySyntheticCount, setSafetySyntheticCount] = useState<number | null>(null);
   const [error, setError] = useState("");
 
   const load = useCallback(async () => {
@@ -28,15 +29,17 @@ export default function AdminDataCentrePage() {
       if (!access) { setAllowed(false); return; }
       setAllowed(true);
 
-      const [reportResult, lahoreResult, punjabResult] = await Promise.all([
+      const [reportResult, lahoreResult, punjabResult, safetyResult] = await Promise.all([
         supabase.from("community_reports").select("id", { count: "exact", head: true }),
         supabase.from("demo_scenarios").select("id,evidence_tier,publication_status,verification_status,generated_by,dataset_version,synthetic,source_reference", { count: "exact" }).limit(250),
         supabase.from("punjab_demo_scenarios").select("id,evidence_tier,publication_status,verification_status,generated_by,dataset_version,synthetic,source_reference", { count: "exact" }).limit(500),
+        supabase.from("safety_synthetic_records").select("id", { count: "exact", head: true }).eq("synthetic", true).eq("publication_status", "synthetic_only"),
       ]);
       if (reportResult.error) setError("Community-report counts are unavailable: " + reportResult.error.message);
       setReports(reportResult.error ? null : reportResult.count ?? 0);
       setLahore(lahoreResult.error ? { ...blank(), error: lahoreResult.error.message } : { count: lahoreResult.count ?? (lahoreResult.data ?? []).length, rows: (lahoreResult.data ?? []) as SourceRow[], error: "" });
       setPunjab(punjabResult.error ? { ...blank(), error: punjabResult.error.message } : { count: punjabResult.count ?? (punjabResult.data ?? []).length, rows: (punjabResult.data ?? []) as SourceRow[], error: "" });
+      setSafetySyntheticCount(safetyResult.error ? null : safetyResult.count ?? 0);
     } catch (cause) {
       setAllowed(false);
       setError(cause instanceof Error ? cause.message : "Data inventory could not be loaded.");
@@ -66,21 +69,21 @@ export default function AdminDataCentrePage() {
     <AdminNavigation />
     <section className="admin-main">
       <header className="admin-heading"><div><p className="admin-kicker">DATA PROVENANCE</p><h1>Data Centre</h1><p>Inventory, provenance and readiness of the data currently stored by SafePath.</p></div><button className="admin-button secondary" type="button" onClick={() => void load()} disabled={loading}>Refresh inventory</button></header>
-      <aside className="admin-review-boundary" role="note"><strong>Illustrative data is not live incident intelligence</strong><span>The demo tables below are separate from genuine community submissions. Their presence, volume or generated metadata must not be interpreted as crime prevalence, verified incidents or area safety.</span></aside>
+      <aside className="admin-review-boundary" role="note"><strong>Synthetic data is not live incident intelligence</strong><span>Generated safety scenarios are separate from genuine community submissions. Their volume, map positions or sample severity must not be interpreted as actual hazards, verified incidents, crime prevalence or area safety.</span></aside>
       {error && <p className="admin-alert error" role="alert">{error}</p>}
       <div className="admin-verification-metrics">
         <article><span>Community submissions</span><strong>{reports === null ? "—" : reports}</strong><small>Real report table · moderator-visible count</small></article>
-        <article><span>Lahore demo dataset</span><strong>{lahore.count === null ? "—" : lahore.count}</strong><small>Illustrative scenarios only</small></article>
-        <article><span>Punjab demo dataset</span><strong>{punjab.count === null ? "—" : punjab.count}</strong><small>Illustrative scenarios only</small></article>
-        <article><span>External source registry</span><strong>Not configured</strong><small>No dedicated registry table exists</small></article>
+        <article><span>Lahore synthetic dataset</span><strong>{lahore.count === null ? "—" : lahore.count}</strong><small>Illustrative scenarios only</small></article>
+        <article><span>Punjab synthetic dataset</span><strong>{punjab.count === null ? "—" : punjab.count}</strong><small>Illustrative scenarios only</small></article>
+        <article><span>Safety scenarios</span><strong>{safetySyntheticCount === null ? "—" : safetySyntheticCount}</strong><small>Generated hazard examples · synthetic only</small></article>
       </div>
-      {renderDataset("Lahore illustrative dataset", "Stored in demo_scenarios", lahore)}
-      {renderDataset("Punjab illustrative dataset", "Stored in punjab_demo_scenarios", punjab)}
+      {renderDataset("Lahore synthetic dataset", "Stored in demo_scenarios", lahore)}
+      {renderDataset("Punjab synthetic dataset", "Stored in punjab_demo_scenarios", punjab)}
       <section className="admin-panel admin-source-readiness">
         <div className="admin-panel-heading"><h2>External source readiness</h2><span>Not operational</span></div>
         <p>No dedicated external-source registry or live incident-feed table was found in the current database schema. SafePath therefore cannot yet report source owners, licences, refresh schedules, ingestion freshness or independent source verification from a central register.</p>
         <ul><li>Official source catalogue and accountable source owner</li><li>Licensing, collection period and geographic coverage</li><li>Automated ingestion status and last successful refresh</li><li>Data quality, duplicate handling and revision history</li><li>Privacy review and public-release approval</li></ul>
-        <p className="admin-note">No new source records or fictional source statuses have been created.</p>
+        <p className="admin-note">Safety scenarios are generated and isolated from the real community_reports table.</p>
       </section>
       <footer className="admin-audit-footer"><span>Read-only inventory · no source records modified.</span><Link href="/admin/scoring">Open methodology gates →</Link></footer>
     </section>
