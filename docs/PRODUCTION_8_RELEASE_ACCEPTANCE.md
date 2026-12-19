@@ -4,7 +4,7 @@
 
 ## Current verified baseline
 
-- The application has dedicated routes for the home/map workspace, Explore, Routes, Report, SOS, account/authentication, My Reports, Saved items, and Admin/moderation.
+- The application has dedicated routes for the home/map workspace, Explore, Routes, Report, SOS, account/authentication, My Reports, Saved items, Admin/moderation, the Lahore synthetic demo, and the Punjab synthetic dataset explorer.
 - Main application routes inspected in source expose a main landmark and page-level heading.
 - Explore, Routes, Report, and SOS contain user-facing loading/error handling; the map components contain map error handling.
 - A reduced-motion media query is already present in the global stylesheet.
@@ -12,7 +12,7 @@
 - Map and route-map components now expose labelled map regions, polite loading/setup announcements, and alert semantics for map failures.
 - Added `scripts/validate-accessibility-basics.mjs` and wired it into GitHub Actions to guard skip-link targets, keyboard focus, reduced motion, forced colors and map status semantics. This is a source-level baseline check, not a replacement for browser/screen-reader testing.
 - Source review confirms responsive CSS breakpoints exist for the map workspace, Explore, Routes, Saved, SOS and Admin layouts. Actual visual viewport/zoom testing remains unperformed.
-- GitHub Actions run `50506460864` completed successfully. Synthetic-fixture validation, accessibility baseline validation, ESLint, and the Next.js production build all passed. This confirms the source/build baseline only; it does not replace browser or assistive-technology acceptance.
+- GitHub Actions runs `50513046186` and `50513148615` completed successfully. They passed Lahore fixture validation, deterministic Punjab fixture regeneration/diff check, Punjab safeguards validation, accessibility baseline validation, ESLint and the Next.js production build. This confirms the source/build baseline only; it does not replace browser or assistive-technology acceptance.
 - No browser automation/test framework is currently configured in `package.json`. No authenticated browser, screen-reader, or real-device test is claimed as performed. The CI accessibility script validates source-level invariants only. Per the current project decision, all acceptance testing is deferred until the remaining implementation work is frozen.
 
 ## Route-by-route desktop and mobile test matrix
@@ -28,7 +28,7 @@ Run each route at desktop (1440×900) and mobile (390×844), then repeat at 200%
 | SOS | Trusted-contact list, explicit location-sharing consent, revoke/stop flow | Location denied/unavailable, no contacts, permission/session error |
 | Login / account | Keyboard form completion, validation, sign-in/out and session expiry | Invalid credentials, network failure, expired session |
 | My Reports / Saved | Owner-scoped list/detail and empty states | Signed-out state, no records, read/delete failure |
-| Admin / moderation | Authorized role access, review workflow and audit visibility | Ordinary-user denial, recusal denial, no pending reports |
+| Admin / moderation | Authorized role access, review workflow and audit visibility | Ordinary-user denial, recusal denial, no pending reports |\n| Lahore / Punjab demo | Supabase data load, visible synthetic disclaimers, map markers, city/category filters and search | Empty dataset, Supabase read failure, missing/invalid synthetic labels, map token failure |
 
 ## Accessibility acceptance
 
