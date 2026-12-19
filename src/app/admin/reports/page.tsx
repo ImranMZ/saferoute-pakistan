@@ -298,6 +298,7 @@ export default function ModerationQueuePage() {
             {selected ? <>
               <div className="admin-panel-heading"><div><p className="admin-kicker">REPORT DETAIL</p><h2>{label(selected.category)}</h2><p className="admin-detail-id">Reference {selected.id}</p></div><span className={"admin-status-pill " + selected.status}>{label(selected.status)}</span></div>
               <p className="admin-description">{selected.description}</p>
+              <div className="admin-review-boundary" role="note"><strong>Moderation is not incident verification.</strong><span>A report decision records a human review of this submission. Approval does not independently verify the incident, confirm current conditions, or automatically publish a public safety indicator.</span></div>
               <div className="admin-detail-grid"><div><small>Observed</small><strong>{date(selected.occurred_at)}</strong></div><div><small>Submitted</small><strong>{date(selected.created_at)}</strong></div><div><small>Coordinates</small><strong>{selected.latitude.toFixed(6)}, {selected.longitude.toFixed(6)}</strong></div><div><small>Expiry</small><strong>{date(selected.expires_at)}</strong></div></div>
               <div className="admin-subsection"><h3>Case controls</h3>
                 <p><strong>{selected.serious_case ? "Serious case" : "Standard case"}</strong> · Escalation: {label(selected.escalation_status)}</p>
