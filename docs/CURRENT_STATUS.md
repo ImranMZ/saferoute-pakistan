@@ -329,3 +329,12 @@ The site-wide Illustrative dataset mode now has a browser-local workspace layer 
 - Kept the existing three-column desktop map composition and preserved the current page components, Mapbox map integration, route provider calls, place-selection flow, saved-item handling and Synthetic Mode disclosures.
 - Changed dashboard and Explore place-search requests to avoid browser force-caching, matching the journey planner's fresh-search approach.
 - The update is a source/style pass only. At the user's direction, no tests, CI or browser visual checks were run. The rendered layout and search behaviour remain unverified; no merge or deployment was performed.
+
+
+### Voyager supporting workspaces — Saved, Trip, Reports, Account and Settings (2026-12-20)
+
+- Extended the shared Voyager desktop design system across the saved-items library, Trip mode, My Reports, account profile and settings/preferences centre.
+- Added consistent ivory workspace framing, forest-green editorial headings, sage surfaces, rounded cards, search/action button language, quiet borders, status chips and focus/reduced-motion-aware interaction styling.
+- Refined Saved place/route rows and empty states; Trip connectivity, route stops, self-reported progress, metrics and offline disclaimers; report status cards and notices; account form controls; and the eight-section settings centre with sticky section navigation and accessible custom switches.
+- Existing Supabase account/profile operations, browser-local trip storage, saved-item removal, report loading, settings persistence and Synthetic Mode boundaries were not intentionally changed.
+- Source/style pass only. Per the user's standing instruction, no tests, CI or browser visual checks were run. Rendered layout and runtime behaviour remain unverified; no merge or deployment was performed.
