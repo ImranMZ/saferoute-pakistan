@@ -82,14 +82,14 @@ export default function RoutesPage() {
     setPlaceResults([]);
     setStatus("");
     try {
-      const response = await fetch("/api/places?q=" + encodeURIComponent(query), { cache: "force-cache" });
+      const response = await fetch("/api/places?q=" + encodeURIComponent(query), { cache: "no-store" });
       const data = (await response.json()) as { results?: PlaceResult[]; error?: string };
       if (!response.ok) throw new Error(data.error || "Place search is unavailable.");
       const results = data.results ?? [];
       setPlaceResults(results);
       if (!results.length) setStatus("No matching places found in Pakistan.");
-    } catch {
-      setStatus("Place search is unavailable right now. Try again later.");
+    } catch (cause) {
+      setStatus(cause instanceof Error ? cause.message : "Place search is unavailable right now. Try again later.");
     } finally {
       setSearchingField(null);
     }
