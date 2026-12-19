@@ -74,8 +74,8 @@ export default function NearbyFacilitiesPage() {
       </div>
       <div className="nearby-results-heading"><div><h2>{showAll ? "All nearby facilities" : "Nearest 3 facilities"}</h2><span>{filtered.length} listed within 8 km</span></div>{filtered.length > 3 && <button type="button" onClick={() => setShowAll((value) => !value)}>{showAll ? "Show nearest 3" : "View All"}</button>}</div>
       {loading ? <p className="nearby-state" role="status">Finding nearby facilities…</p> : error && facilities.length === 0 ? <div className="nearby-error" role="alert"><p>{error}</p><button type="button" onClick={() => void loadFacilities(center)}>Try again</button></div> : filtered.length === 0 ? <p className="nearby-state">No matching facilities were found in this search radius. Try another category or use your current location.</p> : (
-        <div className="nearby-list">{visible.map((facility) => <article key={facility.id} className={selectedId === facility.id ? "nearby-facility selected" : "nearby-facility"} onClick={() => setSelectedId(facility.id)}>
-          <span className={`nearby-facility-icon ${facility.category}`} aria-hidden="true">{categoryIcons[facility.category]}</span>
+        <div className="nearby-list">{visible.map((facility) => <article key={facility.id} className={selectedId === facility.id ? "nearby-facility selected" : "nearby-facility"}>
+          <button type="button" className="nearby-facility-select" onClick={() => setSelectedId(facility.id)} aria-label={`Show ${facility.name} on map`}><span className={`nearby-facility-icon ${facility.category}`} aria-hidden="true">{categoryIcons[facility.category]}</span></button>
           <div className="nearby-facility-copy"><strong>{facility.name}</strong><span>{categoryLabels[facility.category]} · {formatDistance(facility.distanceMeters)}</span>{facility.address && <small>{facility.address}</small>}</div>
           <a href={`https://www.google.com/maps/dir/?api=1&destination=${facility.latitude},${facility.longitude}`} target="_blank" rel="noreferrer" onClick={(event) => event.stopPropagation()}>Directions</a>
         </article>)}</div>
