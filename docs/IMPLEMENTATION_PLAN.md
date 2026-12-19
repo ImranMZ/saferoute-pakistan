@@ -837,3 +837,15 @@ A future publication implementation must use a separate derived/publication tabl
 - Continue admin/moderation review for accessible checklist layout, escalation/recusal states, evidence states, audit readability, and permission-denied/error/loading states.
 - Real moderator-role testing remains blocked until an authorized moderator test account is designated.
 - Browser end-to-end testing remains blocked by Vercel Deployment Protection; do not disable or weaken protection to bypass it.
+
+
+## 2026-12-19 — Desktop admin/moderation layout refinement
+
+- [x] Refined the desktop admin navigation rail, page width, heading hierarchy, overview metrics, and workspace spacing.
+- [x] Improved moderation queue scanability, report-detail metadata, escalation/recusal control grouping, and verification checklist presentation.
+- [x] Refined Scoring Lab and audit-log spacing, cards, and readable evidence/history surfaces.
+- [x] Added tablet and mobile breakpoints for the admin navigation and moderation workspace.
+- [ ] GitHub CI run 50480073821 is queued for commit `5315ee50ec34331156d9a79eb20d8b165f26c9d6`; verify lint/build result before treating this pass as build-verified.
+- [ ] Sync the corresponding existing Figma admin overview and moderation queue frames to the refined layout while preserving existing page/frame identities.
+- [ ] Continue screen-by-screen desktop visual refinement beyond admin: map home, Explore, routes, saved, Trip, account, SOS and reporting.
+- [ ] Moderator allow/deny, recusal and evidence tests remain blocked pending an authorized moderator identity; browser tests remain blocked by Vercel Deployment Protection.
