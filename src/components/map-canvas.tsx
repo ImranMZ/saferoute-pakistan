@@ -15,6 +15,7 @@ export default function MapCanvas({ onLocationSelect, selectedPoint, mapStyle = 
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<mapboxgl.Map | null>(null);
   const markerRef = useRef<mapboxgl.Marker | null>(null);
+  const currentStyleRef = useRef<"light" | "satellite">(mapStyle);
   const [mapError, setMapError] = useState("");
   const [mapLoaded, setMapLoaded] = useState(false);
 
@@ -53,7 +54,8 @@ export default function MapCanvas({ onLocationSelect, selectedPoint, mapStyle = 
 
   useEffect(() => {
     const map = mapRef.current;
-    if (!map) return;
+    if (!map || currentStyleRef.current === mapStyle) return;
+    currentStyleRef.current = mapStyle;
     map.setStyle(mapStyle === "satellite" ? "mapbox://styles/mapbox/satellite-streets-v12" : "mapbox://styles/mapbox/light-v11");
   }, [mapStyle]);
 
