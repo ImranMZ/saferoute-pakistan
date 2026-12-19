@@ -68,7 +68,7 @@ SafePath has a working application foundation and a protected Vercel production 
 - `SUPABASE_SERVICE_ROLE_KEY` is documented as a server-only deployment variable in README and `.env.example`; it must never be prefixed `NEXT_PUBLIC_` or committed. Deployment environment configuration has not been verified, so distributed limiting is not yet confirmed active in production.
 - API source already maps provider timeout to 504, malformed place responses and upstream errors to 502, upstream rate limiting to 429/502 as appropriate. These are source-reviewed only; live provider timeout, malformed-response and 429/5xx acceptance has not been run.
 - **Real-account tests not possible yet:** live Supabase currently has zero Auth users. No real reporter, trusted-contact owner or designated moderator exists to run authenticated ownership/recusal tests. No test identities were fabricated or created.
-- GitHub Actions run `50506049406` confirmed the original build blocker: Supabase RPC client was inferred without the project's generated `Database` generic, so RPC arguments resolved to `undefined`. Fixed `src/lib/server/rate-limit.ts` to use `SupabaseClient<Database>` and `createClient<Database>`. The later run `50506396996` is queued against the updated accessibility/skip-link changes; its result must be checked before claiming the build fix passed. Earlier fixture validation and ESLint passed.
+- GitHub Actions run `50506049406` confirmed the original build blocker: Supabase RPC client was inferred without the project's generated `Database` generic, so RPC arguments resolved to `undefined`. Fixed `src/lib/server/rate-limit.ts` to use `SupabaseClient<Database>` and `createClient<Database>`. The first accessibility-validator attempt (`50506396996`) failed because the generated script contained literal `\\n` sequences; corrected the file in commit `d6046bfced4075ac1bc6459b67bf028484413438`. CI run `50506460864` is now in progress on the corrected script. Do not claim the RPC type fix or new validator passed until this run completes.
 
 ### Documentation added/updated
 - `docs/PRODUCTION_8_RELEASE_ACCEPTANCE.md` — route-by-route desktop/mobile, accessibility, reliability, security, performance and release decision matrix, updated with source-audit results.
@@ -133,7 +133,7 @@ SafePath has a working application foundation and a protected Vercel production 
 
 ## Efficient execution order
 
-1. Confirm CI run `50506396996` passes the typed Supabase RPC fix and accessibility baseline script; fix any remaining failures.
+1. Confirm CI run `50506460864` passes the typed Supabase RPC fix and corrected accessibility baseline script; fix any remaining failures.
 2. Complete the Production 8 browser, keyboard/screen-reader, responsive, failure-state and security/performance acceptance matrix; capture real evidence.
 3. Configure server-only Supabase service-role key in deployment settings, then verify distributed rate limiting in the deployed API without exposing the secret.
 4. Run authenticated report/evidence/contact/role acceptance with legitimate accounts, including a designated moderator and a recused moderator.
