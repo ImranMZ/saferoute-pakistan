@@ -65,5 +65,28 @@ if (!response.ok) {
   const detail = await response.text();
   throw new Error(`Supabase seed failed (${response.status}): ${detail}`);
 }
-console.log(`Seeded ${rows.length} synthetic demo scenarios into public.demo_scenarios (version ${fixture.dataset_version}, seed ${fixture.generation_seed}).`);
-console.log("These records remain read-only and separate from live community reports.");
+const mapRows = fixture.records.map((record, index) => ({
+  scenario_id: record.id,
+  latitude: Number((31.30 + (((index * 73 + 19) % 390) / 1000)).toFixed(6)),
+  longitude: Number((74.15 + (((index * 97 + 31) % 430) / 1000)).toFixed(6)),
+  demo_zone: record.locality_label,
+  time_window: ["morning", "day", "evening", "night"][index % 4],
+  synthetic: true,
+  disclaimer: "SYNTHETIC DEMO MARKER — NOT A REAL INCIDENT LOCATION",
+}));
+const mapResponse = await fetch(new URL("/rest/v1/demo_map_points?on_conflict=scenario_id", url), {
+  method: "POST",
+  headers: {
+    apikey: serviceKey,
+    Authorization: `Bearer ${serviceKey}`,
+    "Content-Type": "application/json",
+    Prefer: "resolution=merge-duplicates,return=minimal",
+  },
+  body: JSON.stringify(mapRows),
+});
+if (!mapResponse.ok) {
+  const detail = await mapResponse.text();
+  throw new Error(`Supabase map-point seed failed (${mapResponse.status}): ${detail}`);
+}
+console.log(`Seeded ${rows.length} synthetic scenarios and ${mapRows.length} fictional map points into Supabase (version ${fixture.dataset_version}, seed ${fixture.generation_seed}).`);
+console.log("Map points are demonstration-only and remain separate from live community reports.");
