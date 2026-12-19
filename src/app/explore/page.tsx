@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
+import WorkspaceNavigation from "@/components/workspace-navigation";
 import AccountStatus from "@/components/account-status";
 import MapCanvas from "@/components/map-canvas";
 import type { MapPoint } from "@/lib/mapbox/types";
@@ -93,18 +94,7 @@ export default function ExplorePage() {
 
   return (
     <main id="main-content" className="explore-workspace" data-theme="cream-teal">
-      <nav className="nav-rail" aria-label="Main navigation">
-        <Link className="brand-mark" href="/" aria-label="SafePath home">S</Link>
-        <div className="rail-divider" />
-        <Link className="rail-item" href="/" aria-label="Map" title="Map">⌖</Link>
-        <Link className="rail-item" href="/routes" aria-label="Routes" title="Routes">↗</Link>
-        <Link className="rail-item" href="/trip" aria-label="Trip mode" title="Trip">◷</Link>
-        <Link className="rail-item active" aria-current="page" href="/explore" aria-label="Explore" title="Explore">◎</Link>
-        <Link className="rail-item" href="/saved" aria-label="Saved places and routes" title="Saved">☆</Link>
-        <Link className="rail-item" href="/my-reports" aria-label="My reports" title="My reports">▤</Link>
-        <div className="rail-spacer" />
-        <Link className="rail-sos" href="/sos" aria-label="SOS">SOS</Link>
-      </nav>
+      <WorkspaceNavigation />
 
       <aside className="explore-panel">
         <header className="explore-heading">
