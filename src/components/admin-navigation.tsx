@@ -46,7 +46,7 @@ export default function AdminNavigation() {
       <button type="button" className="sp-collapse-button" onClick={() => setCollapsed(value => !value)} aria-expanded={!collapsed}><span aria-hidden="true">{collapsed ? "›" : "‹"}</span><span>Collapse menu</span></button>
     </div>
     <nav className="sp-mobile-nav" aria-label="Admin quick navigation">
-      {groups[0].items.map(item => <Link key={item.href} href={item.href} className={active(item.href,item.exact) ? "sp-nav-link is-active" : "sp-nav-link"}><span className="sp-admin-nav-monogram">{item.icon}</span><span>{item.label}</span></Link>)}
+      {groups.flatMap(group => group.items).map(item => <Link key={item.href} href={item.href} className={active(item.href,item.exact) ? "sp-nav-link is-active" : "sp-nav-link"}><span className="sp-admin-nav-monogram">{item.icon}</span><span>{item.label}</span></Link>)}
       <Link href="/" className="sp-admin-mobile-return">User app</Link>
     </nav>
   </aside>;
