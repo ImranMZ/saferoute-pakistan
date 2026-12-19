@@ -71,6 +71,10 @@ export default function SimulationModerationPage() {
               <strong>Simulation boundary</strong>
               <p>Only observations submitted while Illustrative dataset mode is ON appear here. Actions and audit entries are saved in this browser only. Generated dataset examples are not reviewable submissions and never count as verified reports.</p>
             </section>
+            <section className="admin-audit-notice">
+              <strong>Illustrative dataset context</strong>
+              <p>{dataLoading ? "Loading generated dataset context…" : `${datasetRecords.length} generated examples are available across the dataset. They are read-only context, not submitted reports, and cannot be approved or rejected.`}</p>
+            </section>
             {message && <p className="admin-alert" role="status">{message}</p>}
 
             <section className="admin-overview-section">
