@@ -52,7 +52,7 @@ export default function ExplorePage() {
     setStatus("");
     setResults([]);
     try {
-      const response = await fetch("/api/places?q=" + encodeURIComponent(value), { cache: "force-cache" });
+      const response = await fetch("/api/places?q=" + encodeURIComponent(value), { cache: "no-store" });
       const payload = (await response.json()) as { results?: PlaceResult[]; error?: string };
       if (!response.ok) throw new Error(payload.error || "Place search is unavailable.");
       const places = payload.results ?? [];

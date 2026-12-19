@@ -258,3 +258,92 @@ The site-wide Illustrative dataset mode now has a browser-local workspace layer 
 - City-centre coordinates are approximate map starting views, not official administrative boundary definitions. Cross-device sync and automatic city detection are not implemented.
 - Source commits: `82c8c1197ffbd8f0d41fa9c60478ad4d97cc8c2e`, `89d4b1db9df9db6d17a6e8df019a7d32900c47c8`, `2955f94b83e138e4e852446fedb36e441ad822f8`, `f0f7a7b2f07b927090aa59d77dfeb5400ab1239e`, `de738934d276d67f4f0b998486502de819f57552`, `5d0ac32bf761a6fd1e3e5ace2bc5773431a36a51`, `4a1ddc3aa1f176edb737b9ca83bf6f820e76d2ca`.
 - GitHub CI, Vercel deployment and browser acceptance remain pending.
+
+
+### Login and registration experience redesign (2026-12-20)
+- Reworked `/login` into a responsive split-screen entry experience: an illustrative night-city map/route hero on desktop and a focused email/password panel.
+- Added subtle animated route tracing and location pulses using inline SVG/CSS; no autoplay video, external wallpaper dependency or live-location/incident implication.
+- Mobile layout prioritizes the account form and hides the large decorative hero to keep sign-in compact.
+- Preserved existing Supabase email/password sign-in, email confirmation, registration, password recovery link, guest continuation and post-authentication `/start` flow. No SMS/OTP added.
+- Added reduced-motion and forced-colors handling plus visible keyboard focus styling.
+- Source commits: `0e88b231401f0d5864e16935afdbb2f3a1a8637c` (login page) and `236c95f201bde3495afa682bf9e7f8946e6f2ccf` (styles).
+- Source implementation only; GitHub CI, browser/device visual checks and deployment are pending.
+
+
+## Voyager-inspired desktop redesign (2026-12-20)
+
+- Added `src/app/voyager-desktop.css` and loaded it after the existing application styles from `src/app/layout.tsx`.
+- Established a desktop-only visual layer at widths above 760px: forest-green / sage / white palette, rounded white navigation and content surfaces, softer form fields, refined cards and map overlays, and a Voyager-inspired photographic split authentication layout.
+- Applied shared styling to the existing dashboard, Explore, journey planner, saved/account/settings, reporting, SOS, and admin page class systems without replacing page logic or data integrations.
+- Responsive/mobile styling is intentionally left unchanged by the new theme; the current mobile breakpoints and component behaviour remain in place.
+- This is a first desktop visual foundation pass, not a completed page-by-page visual acceptance. Browser review, screenshot comparison, contrast checks, and route-by-route regression testing remain outstanding. No deployment was triggered and no PR was merged.
+
+- Follow-up desktop refinement added explicit page composition for the map dashboard, onboarding wizard, report/notification surfaces, SOS and moderator workspace, plus wider desktop grid sizing. Commit: `aef7c1c597cf6bedb46cad1ae656cbcd1786e4ab`.
+- Corrected desktop wizard styling selectors to match the actual `.start-wizard-card.is-selected` component markup; no onboarding behaviour changed.
+
+- Desktop visual QA checkpoint: GitHub Actions completed successfully for the latest theme/status commits (`5e9dfd9`, `a828f25`) and preceding Voyager desktop commits. The latest available Vercel preview lookup is stale at `8c233c8`; no preview deployment was found for current commit `a828f25862bd16e6fdcf4132166e2cf2b9732a4f`. Browser-based 1440×900 rendering review could not be performed because Browser Use returned an insufficient-credits error. Actual visual acceptance remains pending; CI success does not prove rendered layout correctness.
+
+- Continued Voyager desktop redesign without browser testing at the user's direction. Added desktop styling for saved places, notifications, account, trip details, My Reports, moderation review queues/details, data methodology, and password recovery pages. Commit: `22a9f270bfa8fabdf4487734a5eb7829f1961983`. Testing and rendered visual QA intentionally skipped; no deployment or merge performed.
+
+
+## Code cleanup checkpoint (2026-12-20)
+- Removed the obsolete navy/purple authentication CSS block from `globals.css` and replaced it with shared SafePath theme-token styling. This removes conflicting legacy colours while preserving the existing auth class hooks and responsive structure.
+- Updated README implementation notes to describe Synthetic Mode accurately and removed stale claims that the latest source is already deployed/production-ready.
+- Kept the synthetic dataset inspection routes, fixtures, migrations and seed/validation scripts because they are still used by the Synthetic Mode/data-transparency workflow. No database migrations, API handlers, auth flows, or user data paths were deleted.
+- Did not delete files solely because their names contain “demo” or “synthetic”; those files still support the explicit Synthetic Mode feature. Unused-code and dependency removal would require reference/build analysis, which was intentionally not claimed here.
+- Testing skipped at the user's direction. No merge or deployment performed.
+
+
+## Authentication hero and onboarding interaction follow-up — 2026-12-20
+- Replaced the desktop authentication panel's suppressed route-art treatment with an animated hero: slow landscape drift, animated route trace, breathing location orbits, floating pins and pulsing location indicators. The existing reduced-motion preference disables these effects. The animation is CSS-based and does not depend on autoplay video or third-party streaming.
+- The onboarding source already contained a 280ms selection-feedback timer for role and city cards and automatic navigation for the destination cards. This source-level presence is not proof of runtime behaviour; no browser acceptance test was run, in line with the user's instruction to skip testing. The wizard's automatic progression therefore remains **unverified**, not marked complete.
+- No test, merge or deployment was performed.
+
+
+## 2026-12-20 — Signup hero and onboarding interaction correction
+- Reworked the desktop signup/sign-in scenic hero so the landscape itself is rendered on an independently animated background layer with a slow, visible cinematic drift; the route trace, location pulses and lighting remain layered above it. Reduced-motion preference disables the motion.
+- Hardened onboarding auto-advance feedback: selected cards are briefly locked during the 280ms transition, the active stage exposes its busy/live state to assistive technology, and selection feedback is cleared before the next step. Role and city choices advance to the next step; the final destination choice saves preferences and navigates automatically. The restricted official-access confirmation remains an explicit security checkpoint and is not an auto-granted role.
+- Source changes only. Per the user's instruction, no tests or browser checks were run; visual/runtime acceptance remains unverified. No merge or deployment was performed.
+
+## Voyager-inspired redesign — 2026-12-20
+
+- The approved direction is **A: Voyager-inspired SafePath**. This is a full desktop-first experience redesign, not a cosmetic CSS pass.
+- Design brief and implementation sequence: [`docs/VOYAGER_REDESIGN.md`](./VOYAGER_REDESIGN.md).
+- Scope includes the shared application frame, authentication hero, auto-advancing onboarding, map workspaces, supporting workflows and admin/moderation surfaces.
+- Existing product behavior, privacy boundaries, synthetic-data separation, accessibility and role permissions must be preserved.
+- Implementation has not yet been completed. No browser QA, tests or CI were run, in accordance with the user's instruction to skip testing. No merge or deployment was performed.
+
+### Voyager foundation and first reference screens — 2026-12-20
+
+- Added `src/app/voyager-foundation.css` and loaded it after the existing desktop styling layer. It establishes the shared ivory / forest / sage token system, desktop surface and control foundations, focus treatment, and reduced-motion-aware animation rules.
+- Reworked the desktop authentication split-screen styling. The landscape hero, animated route trace, location pins and ambient motion remain present for both sign-in and create-account modes; the mobile form remains available without the desktop hero.
+- Moved onboarding wizard styling out of the page's inline style block into the shared foundation. The three-step visual card layout and existing 280 ms selection-to-next-step behavior remain in the page logic.
+- Existing Supabase email/password auth, guest access, preferences persistence, city choices, destination routing and official-role permission boundary were retained.
+- This is the first foundation/reference-screen pass, not completion of the whole app redesign. No tests, CI or browser QA were run, per user instruction. No merge or deployment was performed.
+
+
+### Voyager map workspaces — dashboard, Explore and journey planning (2026-12-20)
+
+- Extended the shared ivory / forest / sage foundation across the desktop map dashboard, Explore and journey-planning workspaces.
+- Standardised workspace backgrounds, panel surfaces, editorial headings, search fields, selected-place cards, category and route cards, map overlays, mode controls, result lists, status messages and footer treatments.
+- Kept the existing three-column desktop map composition and preserved the current page components, Mapbox map integration, route provider calls, place-selection flow, saved-item handling and Synthetic Mode disclosures.
+- Changed dashboard and Explore place-search requests to avoid browser force-caching, matching the journey planner's fresh-search approach.
+- The update is a source/style pass only. At the user's direction, no tests, CI or browser visual checks were run. The rendered layout and search behaviour remain unverified; no merge or deployment was performed.
+
+
+### Voyager supporting workspaces — Saved, Trip, Reports, Account and Settings (2026-12-20)
+
+- Extended the shared Voyager desktop design system across the saved-items library, Trip mode, My Reports, account profile and settings/preferences centre.
+- Added consistent ivory workspace framing, forest-green editorial headings, sage surfaces, rounded cards, search/action button language, quiet borders, status chips and focus/reduced-motion-aware interaction styling.
+- Refined Saved place/route rows and empty states; Trip connectivity, route stops, self-reported progress, metrics and offline disclaimers; report status cards and notices; account form controls; and the eight-section settings centre with sticky section navigation and accessible custom switches.
+- Existing Supabase account/profile operations, browser-local trip storage, saved-item removal, report loading, settings persistence and Synthetic Mode boundaries were not intentionally changed.
+- Source/style pass only. Per the user's standing instruction, no tests, CI or browser visual checks were run. Rendered layout and runtime behaviour remain unverified; no merge or deployment was performed.
+
+
+### Voyager supporting workflows — report submission and SOS (2026-12-20)
+- Added a desktop-first two-column composition for the report submission form, including coordinated category/description, coordinate, date and private evidence controls, clear validation feedback and privacy guidance.
+- Refined the personal SOS workspace with a wide editorial introduction, location-sharing panel, trusted-contact list and contact form, plus clear action hierarchy and limitation notice.
+- Notification cards continue to use the shared Voyager saved-workspace/card language; moderator overview and queue retain the existing role-restricted admin design layer.
+- Preserved existing report submission, private evidence handling, trusted-contact CRUD, consent confirmation and user-initiated location sharing logic. No automatic emergency dispatch, SMS or notification delivery was added.
+- Source/style commit: `e0a96791c2ee5b20022dd386eb42568f1aae4364`.
+- Per the user's standing instruction, no tests, CI or browser visual checks were run. Rendered layout and runtime behaviour remain unverified. No merge or deployment was performed.
