@@ -483,3 +483,18 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .admin-audit-footer a{color:#007871;font-weight:700;text-decoration:none}
 .admin-status-pill.pending{background:#f6ebd9;color:#8f5422}
 @media(max-width:640px){.admin-audit-toolbar{grid-template-columns:1fr}.admin-audit-details dl{grid-template-columns:1fr}.admin-audit-footer{flex-direction:column}}
+
+
+/* Private report history */
+.my-reports-list { display: grid; gap: 12px; margin: 22px 0; }
+.my-report-item { padding: 17px 18px; border: 1px solid var(--line, rgba(255,255,255,.12)); border-radius: 12px; background: rgba(255,255,255,.025); }
+.my-report-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.my-report-heading strong { color: var(--text, inherit); font-size: 14px; }
+.my-report-status { display: inline-flex; padding: 5px 9px; border: 1px solid rgba(128,190,174,.28); border-radius: 999px; color: #a9d8c9; font-size: 11px; text-transform: capitalize; white-space: nowrap; }
+.my-report-status.status-rejected { color: #e7a8a8; border-color: rgba(231,168,168,.28); }
+.my-report-item > p { margin: 12px 0 0; color: var(--text-muted, #a5aaa8); font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; }
+.my-report-item .my-report-meta { margin-top: 13px; font-size: 11px; }
+.my-report-item .my-report-status-copy { color: var(--text, #e8ece9); }
+@media (max-width: 560px) {
+  .my-report-heading { align-items: flex-start; flex-direction: column; }
+}
