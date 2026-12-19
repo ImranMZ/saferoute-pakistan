@@ -2,7 +2,7 @@
 
 **Status:** Implemented in source; content requires team review before public release.  
 **Route:** `/help`  
-**Content model:** Static, reviewed-by-team content. No AI generation, user-generated Q&A, or live answer service.
+**Content model:** Static content prepared for team review. No AI generation, user-generated Q&A, or live answer service.
 
 ## Scope from Update 2.0
 
