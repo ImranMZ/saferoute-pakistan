@@ -304,3 +304,11 @@ The site-wide Illustrative dataset mode now has a browser-local workspace layer 
 - Reworked the desktop signup/sign-in scenic hero so the landscape itself is rendered on an independently animated background layer with a slow, visible cinematic drift; the route trace, location pulses and lighting remain layered above it. Reduced-motion preference disables the motion.
 - Hardened onboarding auto-advance feedback: selected cards are briefly locked during the 280ms transition, the active stage exposes its busy/live state to assistive technology, and selection feedback is cleared before the next step. Role and city choices advance to the next step; the final destination choice saves preferences and navigates automatically. The restricted official-access confirmation remains an explicit security checkpoint and is not an auto-granted role.
 - Source changes only. Per the user's instruction, no tests or browser checks were run; visual/runtime acceptance remains unverified. No merge or deployment was performed.
+
+## Voyager-inspired redesign — 2026-12-20
+
+- The approved direction is **A: Voyager-inspired SafePath**. This is a full desktop-first experience redesign, not a cosmetic CSS pass.
+- Design brief and implementation sequence: [`docs/VOYAGER_REDESIGN.md`](./VOYAGER_REDESIGN.md).
+- Scope includes the shared application frame, authentication hero, auto-advancing onboarding, map workspaces, supporting workflows and admin/moderation surfaces.
+- Existing product behavior, privacy boundaries, synthetic-data separation, accessibility and role permissions must be preserved.
+- Implementation has not yet been completed. No browser QA, tests or CI were run, in accordance with the user's instruction to skip testing. No merge or deployment was performed.
