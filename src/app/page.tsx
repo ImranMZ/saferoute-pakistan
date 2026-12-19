@@ -13,7 +13,8 @@ const timeOptions = ["Dawn", "Day", "Dusk", "Night"] as const;
 type SearchResult = { place_id: number; display_name: string; lat: string; lon: string };
 type DemoMapPoint = { coordinates: [number, number]; category: string; scenario: string; incidentDate: string; zone: string; timeWindow: string };
 
-export default function Home() {\n  const { enabled: syntheticEnabled, ready: preferenceReady } = useSyntheticData();
+export default function Home() {
+  const { enabled: syntheticEnabled, ready: preferenceReady } = useSyntheticData();
   const [time, setTime] = useState<(typeof timeOptions)[number]>("Night");
   const [mapStyle, setMapStyle] = useState<"light" | "satellite">("light");
   const [selectedPoint, setSelectedPoint] = useState<MapPoint | null>(null);
@@ -27,7 +28,11 @@ export default function Home() {\n  const { enabled: syntheticEnabled, ready: pr
   const [demoPoints, setDemoPoints] = useState<DemoMapPoint[]>([]);
   const lastSearchAt = useRef(0);
 
-  useEffect(() => {\n    if (preferenceReady && !syntheticEnabled) { setDemoMode(false); setDemoPoints([]); setDemoError(""); }\n  }, [preferenceReady, syntheticEnabled]);\n\n  const timeWindow = useMemo(() => ({ Dawn: "morning", Day: "day", Dusk: "evening", Night: "night" })[time], [time]);
+  useEffect(() => {
+    if (preferenceReady && !syntheticEnabled) { setDemoMode(false); setDemoPoints([]); setDemoError(""); }
+  }, [preferenceReady, syntheticEnabled]);
+
+  const timeWindow = useMemo(() => ({ Dawn: "morning", Day: "day", Dusk: "evening", Night: "night" })[time], [time]);
   const visibleDemoPoints = useMemo(() => demoPoints.filter((point) => point.timeWindow === timeWindow), [demoPoints, timeWindow]);
   const demoCategoryCounts = useMemo(() => visibleDemoPoints.reduce<Record<string, number>>((counts, point) => {
     counts[point.category] = (counts[point.category] ?? 0) + 1;
@@ -39,6 +44,7 @@ export default function Home() {\n  const { enabled: syntheticEnabled, ready: pr
   }, {}), [visibleDemoPoints]);
 
   async function toggleDemoMode() {
+    if (!syntheticEnabled) return;
     if (demoMode) {
       setDemoMode(false);
       setDemoError("");
@@ -131,10 +137,10 @@ export default function Home() {\n  const { enabled: syntheticEnabled, ready: pr
         <Link className="rail-item" href="/routes" aria-label="Routes" title="Routes">↗</Link>
         <Link className="rail-item" href="/trip" aria-label="Trip mode" title="Trip">◷</Link>
         <Link className="rail-item" href="/explore" aria-label="Explore" title="Explore">◎</Link>
-        <Link className="rail-item" href="/demo" aria-label="Lahore synthetic demo" title="Lahore demo">D</Link>
-        <Link className="rail-item" href="/punjab-demo" aria-label="Punjab synthetic dataset" title="Punjab demo">PB</Link>
+        {syntheticEnabled && <><Link className="rail-item" href="/demo" aria-label="Lahore synthetic demo" title="Lahore demo">D</Link><Link className="rail-item" href="/punjab-demo" aria-label="Punjab synthetic dataset" title="Punjab demo">PB</Link></>}
         <Link className="rail-item" href="/saved" aria-label="Saved places and routes" title="Saved">☆</Link>
-        <Link className="rail-item" href="/settings" aria-label="Settings" title="Settings">⚙</Link>\n        <Link className="rail-item" href="/data-methodology" aria-label="Data methodology" title="Data methodology">ⓘ</Link>
+        <Link className="rail-item" href="/settings" aria-label="Settings" title="Settings">⚙</Link>
+        <Link className="rail-item" href="/data-methodology" aria-label="Data methodology" title="Data methodology">ⓘ</Link>
         <Link className="rail-item" href="/my-reports" aria-label="My reports" title="My reports">▤</Link>
         <div className="rail-spacer" />
         <Link className="rail-sos" href="/sos" aria-label="SOS">SOS</Link>
