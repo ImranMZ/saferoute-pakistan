@@ -245,3 +245,124 @@
   .auth-hero-copy { margin-top: 52px; }
   .auth-map-art { min-height: 170px; }
 }
+
+
+/* Desktop page composition refinement: stronger hierarchy and consistent density. */
+@media (min-width: 1100px) {
+  .workspace { grid-template-columns: 76px minmax(350px, 390px) minmax(0, 1fr); gap: 16px; padding: 16px; }
+  .explore-workspace, .route-workspace { grid-template-columns: 76px minmax(350px, 390px) minmax(0, 1fr); gap: 16px; padding: 16px; }
+  .nav-rail { width: 76px; min-width: 76px; }
+  .area-panel, .explore-panel, .route-panel { padding: 27px 25px 22px; }
+  .map-topbar, .explore-map-topbar, .route-map-topbar { top: 18px; left: 18px; right: 18px; }
+}
+
+/* Home dashboard */
+.area-panel { gap: 22px; }
+.search-area { display: grid; gap: 11px; }
+.search-box { min-height: 54px; padding-inline: 17px; }
+.search-results { overflow: hidden; border: 1px solid #e8ede8; border-radius: 16px; background: #fff; }
+.search-results > * { border-bottom: 1px solid #edf0ed; }
+.city-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.theme-chip { padding: 8px 13px; background: #edf3ed; color: #315f4e; }
+.area-card { padding: 17px; border: 1px solid #e6ece6; border-radius: 20px; background: linear-gradient(145deg,#f8faf7,#edf3ed); }
+.coordinate-value { color: #315f4e; font-variant-numeric: tabular-nums; }
+.panel-section { padding-top: 19px; border-top: 1px solid #e9eee9; }
+.section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.factor-row { padding: 12px 0; border-bottom: 1px solid #eef1ee; }
+.nearby-empty, .clock-empty, .factor-unavailable { border-radius: 16px; background: #f6f8f5; color: #748078; }
+.map-legend { border: 1px solid rgba(49,95,78,.09); border-radius: 18px; background: rgba(255,255,255,.94); box-shadow: 0 10px 28px rgba(24,49,37,.09); backdrop-filter: blur(12px); }
+.time-card { border: 1px solid rgba(49,95,78,.1); border-radius: 22px; background: rgba(255,255,255,.96); box-shadow: 0 12px 35px rgba(24,49,37,.1); backdrop-filter: blur(14px); }
+.time-options { display: flex; gap: 6px; }
+.time-option { border-radius: 999px; background: #f0f3f0; color: #65736a; }
+.time-option.selected { background: #315f4e; color: #fff; }
+
+/* Onboarding wizard */
+.start-page { background: #edf1ed; }
+.start-header { max-width: 1180px; margin-inline: auto; }
+.start-brand { color: #315f4e; }
+.start-brand-mark { border-radius: 14px; background: #315f4e; color: #fff; box-shadow: none; }
+.start-shell {
+  width: min(100%, 1180px);
+  margin: 36px auto 0;
+  padding: clamp(38px, 4vw, 64px);
+  border: 1px solid #e6ebe6;
+  border-radius: 30px;
+  background: #fff;
+  box-shadow: 0 20px 60px rgba(28,54,42,.07);
+}
+.start-intro { max-width: 720px; }
+.start-eyebrow { color: #47745c; letter-spacing: .16em; }
+.start-step-heading { color: #151a17; letter-spacing: -.04em; }
+.start-wizard-progress { overflow: hidden; border-radius: 999px; background: #edf1ed; }
+.start-wizard-progress > span { border-radius: inherit; background: #47775d; }
+.start-wizard-grid { gap: 14px; }
+.start-wizard-grid > button, .start-wizard-grid > a, .start-wizard-grid > div {
+  border: 1px solid #e6ebe6;
+  border-radius: 21px;
+  background: #fafbf9;
+  box-shadow: none;
+  transition: border-color .18s, background .18s, transform .18s, box-shadow .18s;
+}
+.start-wizard-grid > button:hover, .start-wizard-grid > a:hover {
+  transform: translateY(-2px);
+  border-color: #b9d0bf;
+  background: #f3f7f2;
+}
+.start-wizard-grid > button[aria-pressed="true"], .start-wizard-grid > button.selected,
+.start-wizard-grid > a[aria-current="step"] {
+  border-color: #7da68a;
+  background: #edf4ed;
+  box-shadow: inset 0 0 0 1px #7da68a;
+}
+.start-wizard-symbol { border-radius: 16px; background: #e6efe7; color: #315f4e; }
+.start-wizard-note, .start-footnote { color: #718077; }
+.start-continue { min-width: 190px; min-height: 52px; }
+.start-wizard-back { color: #315f4e; }
+
+/* Reports and notifications */
+.report-page { display: grid; place-items: start center; padding: 56px 28px; }
+.report-card { width: min(100%, 760px); padding: 42px; }
+.report-eyebrow { color: #47745c; letter-spacing: .16em; }
+.report-intro { max-width: 620px; color: #68756c; }
+.report-notice { border: 1px solid #dce8de; background: #f2f6f1; color: #395844; }
+.report-form { gap: 17px; }
+.report-form label { color: #26352b; }
+.report-form input, .report-form select, .report-form textarea { min-height: 50px; padding: 13px 16px; }
+.report-form textarea { min-height: 125px; border-radius: 17px; }
+.report-hint, .report-privacy { color: #758078; }
+.report-privacy { padding: 16px; border-radius: 16px; background: #f5f7f4; }
+.report-feedback { border-radius: 14px; }
+.saved-list { gap: 12px; }
+.saved-card { padding: 17px 19px; }
+.saved-card-icon { border-radius: 14px; background: #eaf1ea; color: #315f4e; }
+.saved-card-actions button { border-radius: 999px; }
+.saved-empty { border: 1px dashed #d9e2da; border-radius: 20px; background: #fafbf9; }
+
+/* SOS and emergency contact surfaces retain high-salience warning semantics. */
+.sos-content { width: min(100%, 900px); }
+.sos-intro { color: #647168; }
+.sos-alert-card { border: 1px solid #ead7d2; background: #fff8f6; box-shadow: 0 12px 35px rgba(90,39,30,.05); }
+.sos-primary { background: #a63f36; box-shadow: 0 9px 22px rgba(166,63,54,.16); }
+.sos-primary:hover { background: #873128; }
+.sos-secondary { border: 1px solid #dce6dd; border-radius: 999px; background: #f1f5f1; color: #315f4e; }
+.sos-limits { border: 1px solid #eaded0; border-radius: 18px; background: #faf6f0; }
+
+/* Desktop moderator workspace */
+.admin-shell { gap: 18px; padding: 18px; }
+.admin-rail { padding: 20px 14px; }
+.admin-main { padding: 26px 28px 42px; }
+.admin-heading { margin-bottom: 26px; }
+.admin-heading h1 { letter-spacing: -.045em; }
+.admin-kicker { color: #47745c; }
+.admin-nav-item { border-radius: 13px; }
+.admin-nav-item:hover { background: #f1f5f1; }
+.admin-alert { border-radius: 16px; }
+.admin-policy-note { border: 1px solid #dce8de; border-radius: 19px; background: #f3f7f2; color: #3f5d48; }
+.admin-status-pill { border-radius: 999px; }
+
+@media (min-width: 761px) {
+  .settings-workspace { grid-template-columns: 76px minmax(0, 1fr); padding: 16px; gap: 16px; background: #edf1ed; }
+  .settings-panel { max-width: 1440px; margin: 0 auto; width: 100%; border: 1px solid #e6ebe6; border-radius: 27px; background: #fff; box-shadow: var(--sp-shadow-card); }
+  .account-panel { max-width: 1100px; }
+  .saved-panel { padding: 32px 38px; }
+}
