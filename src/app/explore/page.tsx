@@ -5,6 +5,7 @@ import Link from "next/link";
 import AccountStatus from "@/components/account-status";
 import MapCanvas from "@/components/map-canvas";
 import type { MapPoint } from "@/lib/mapbox/types";
+import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 type PlaceResult = { place_id: number; display_name: string; lat: string; lon: string };
 
@@ -49,6 +50,19 @@ export default function ExplorePage() {
     }
   }
 
+  async function saveSelectedPlace() {
+    if (!selectedPoint) return;
+    try {
+      const supabase = createSupabaseBrowserClient();
+      const { data: { user }, error: authError } = await supabase.auth.getUser();
+      if (authError) throw authError;
+      if (!user) throw new Error("Sign in to save places.");
+      const { error } = await supabase.from("saved_items").insert({ user_id: user.id, item_type: "place", title: selectedPoint.label || "Saved map location", payload: { coordinates: selectedPoint.coordinates } });
+      if (error) throw error;
+      setStatus("Place saved to your private library.");
+    } catch (cause) { setStatus(cause instanceof Error ? cause.message : "Could not save this place."); }
+  }
+
   function choosePlace(place: PlaceResult) {
     setSelectedPoint({
       coordinates: [Number(place.lon), Number(place.lat)],
@@ -66,6 +80,7 @@ export default function ExplorePage() {
         <Link className="rail-item" href="/" aria-label="Map" title="Map">⌖</Link>
         <Link className="rail-item" href="/routes" aria-label="Routes" title="Routes">↗</Link>
         <Link className="rail-item active" href="/explore" aria-label="Explore" title="Explore">◎</Link>
+        <Link className="rail-item" href="/saved" aria-label="Saved places and routes" title="Saved">☆</Link>
         <Link className="rail-item" href="/my-reports" aria-label="My reports" title="My reports">▤</Link>
         <div className="rail-spacer" />
         <Link className="rail-sos" href="/sos" aria-label="SOS">SOS</Link>
@@ -95,6 +110,7 @@ export default function ExplorePage() {
               <h2>{selectedPoint.label || "Selected map point"}</h2>
               <p className="explore-coordinates">{selectedPoint.coordinates[1].toFixed(5)}, {selectedPoint.coordinates[0].toFixed(5)}</p>
               <Link href={`/report?lat=${selectedPoint.coordinates[1]}&lng=${selectedPoint.coordinates[0]}`} className="explore-report-link">Report an observation here →</Link>
+              <button type="button" className="explore-save-button" onClick={() => void saveSelectedPlace()}>☆ Save place</button>
             </>
           ) : (
             <>
