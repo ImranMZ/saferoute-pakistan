@@ -17,7 +17,7 @@ A Pakistan-focused safety-information and route-awareness platform. SafePath pro
 
 ## Data transparency
 
-The current Lahore fixture contains 48 **fictional synthetic test records**. It has no real incident sources or coordinates and must never be treated as observed crime data, production incident records, model training truth or evidence that one locality is safer than another.
+The current Lahore fixture contains 48 **fictional synthetic test records**. The base scenario records have no incident coordinates or real sources. A separate read-only Supabase demo-map table holds generated coordinates for the opt-in presentation overlay only; every point is marked synthetic and does not represent a real incident location. None of this data may be treated as observed crime data, model training truth or evidence that one locality is safer than another.
 
 No independently verified Lahore historical incident dataset has been imported or published. The project excludes government sources by decision and intends to keep media reports, research aggregates and community submissions as separate evidence streams. No locality safety scores are enabled.
 
