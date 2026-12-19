@@ -938,3 +938,6 @@ A future publication implementation must use a separate derived/publication tabl
 - This confirms Vercel Deployment Protection is blocking unauthenticated browser QA. No sign-in, bypass, form submission or other side effect was attempted.
 - No SafePath app-side console/runtime result can be inferred from this run because the application JavaScript did not load. The browser inspection is therefore a blocker finding, not a successful E2E test.
 - Next required step for browser QA: an authorized preview/deployment-protection access path must be available. Keep the protection enabled; do not weaken production access controls merely to make tests pass.
+
+
+- Follow-up accessibility refinement: marked the active primary desktop navigation link with `aria-current="page"` on the map home, Explore, Routes, Saved and Trip screens so assistive technology can identify the current destination. GitHub Actions validation is pending for these changes.
