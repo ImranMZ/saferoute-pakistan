@@ -1,139 +1,153 @@
-# Pakistan Safety Dataset — Production 6
+# SafePath Independent Safety Dataset — Production 6
 
-**Status:** architecture and governance design in progress. No incident data has been imported or published.
+**Status:** Independent-source strategy approved; Phase 1 source audit protocol documented. Source-by-source verification is pending. No incident data has been imported or published.
 
-## Purpose
+## Locked scope and decisions
 
-Build a traceable, geographically organized dataset of documented safety incidents and official aggregate statistics for SafePath. Begin with a Lahore pilot only after source availability, licensing, granularity, and methodology have been verified. Expand to other cities only when the same quality gates can be met.
+- Pilot: Lahore, Pakistan.
+- Historical window: 2024-12-19 through 2026-12-19.
+- Map precision: locality-level only where directly supported; city-level where that is all the source supports; otherwise not mappable.
+- Optimization: accuracy, traceability, and privacy over record volume.
+- Collection cadence: daily discovery and extraction where permitted.
+- Publication: human review required; no automatic publication.
+- Primary source class: independent media and journalism.
+- Supporting source class: independent university, NGO, and civil-society research.
+- Separate stream: SafePath community submissions.
+- Explicit exclusion: government and police websites, publications, datasets, portals, and formal government information requests. Do not use them as collection sources or fallback sources.
 
-## Non-negotiable data rules
+## Non-negotiable rules
 
 1. Never fabricate, infer, extrapolate, or geocode an incident beyond what its source supports.
-2. Preserve source provenance for every record: publisher, source URL/document identifier, publication date, retrieval date, source page/row where possible, and licence/terms assessment.
-3. Keep incident-level records separate from aggregate statistics. A city-wide annual total is not a set of individual incident locations and must never be plotted as individual incidents.
-4. Preserve temporal and spatial precision. Unknown dates stay unknown or as a source-supported date range; approximate locations remain approximate.
-5. Public map output must not reveal victim identities, private addresses, sensitive evidence, or exact locations where that creates risk.
-6. A missing record, missing source, or low-coverage area is unknown, not safe.
-7. Do not calculate or display an area safety score during this production. No score until coverage, completeness, source bias, recency, and methodology are independently validated.
-8. Keep unreviewed imports private. Publish only records that pass documented source, duplicate, location, privacy, and quality checks.
-9. Retain a reversible audit trail for every import, correction, rejection, publication, and withdrawal.
-10. Respect source terms, copyright, privacy law, and data minimization. Store only what SafePath is permitted and needs to retain.
+2. Preserve provenance: publisher, canonical URL/document identifier, publication date, retrieval date, source locator, and terms/access assessment.
+3. Keep individual media-reported incidents separate from aggregate research, surveys, and community submissions.
+4. A media report is not automatically a confirmed crime. Label allegations and claims accurately.
+5. Syndicated copies of one story do not count as independent corroboration.
+6. Preserve temporal and spatial precision. Approximate locations remain approximate.
+7. Public outputs must not reveal victim identities, private addresses, sensitive evidence, or unsafe exact locations.
+8. Missing records or low coverage mean unknown, not safe.
+9. Do not calculate or display area safety scores in this production.
+10. Keep unreviewed candidates private; publish only after source, duplicate, location, privacy, and quality checks.
+11. Respect source terms, copyright, privacy requirements, robots rules, rate limits, and access controls. Never bypass paywalls, CAPTCHAs, login controls, or other restrictions.
+12. Maintain a reversible audit trail for discovery, import, correction, rejection, publication, and withdrawal.
 
-## Dataset domains
+## Separate data domains
 
-### Reference geography
-- Canonical cities and administrative districts.
-- Locality/neighbourhood labels only when they can be tied to a credible boundary or source description.
-- Geometry provenance and geographic precision must be recorded; do not invent neighbourhood polygons or centroid incident locations.
+### A. Media-reported incidents
 
-### Source registry
-Each source should record:
-- Stable source identifier, publisher, title, source type, canonical URL/document reference.
-- Geography and period covered.
-- Whether the material is incident-level, aggregated, or contextual research.
-- Publication date, retrieval date, licence/terms status, source format, and methodology notes.
-- Reliability assessment with rationale and reviewer; a source tier is not a claim that every record is accurate.
+One record represents one distinct reported event, not one article. Multiple independent reports may be linked to the same event. Required metadata includes:
+- Internal incident ID.
+- Normalized category and source-native category.
+- Incident date/date range and precision.
+- City and locality only as supported by the source.
+- Publisher, canonical source URL, publication date, retrieval date.
+- Evidence type = media report.
+- Verification status, confidence rationale, reviewer and review timestamps.
+- Duplicate cluster/relationship and public location-generalization level.
 
-### Incident-level records
-Candidate fields:
-- Stable internal ID and source record reference.
-- Category and optional source-native category.
-- Date/time or bounded date range, with precision and timezone where known.
-- City/district/locality as supported by source.
-- Optional coordinates only where the source supports them; coordinate precision and display generalization recorded separately.
-- Source ID, source locator (page/table/row), verification status, confidence rationale, review status, and timestamps.
-- No victim names, phone numbers, CNICs, private narratives, or raw evidence in the public dataset.
+Do not put victim/suspect names, phone numbers, CNICs, private addresses, faces, raw evidence, or unsupported accusations in public records.
 
-### Aggregate statistics
-Separate records for counts/rates published by official sources:
-- Metric name and definition, value/unit, period, geography and geographic level.
-- Numerator/denominator and rate basis where provided.
-- Source ID and source locator, methodology, caveats, and revision history.
-- These statistics must be displayed as aggregate statistics, never converted into invented incident points.
+### B. Independent research
 
-### Coverage and import audit
-- Import batches capture source, importer/process, retrieval date, file/document checksum where applicable, row counts, validation counts, and status.
-- Coverage records describe which geography and time periods were actually searched or supplied by a source, known omissions, and last review date.
-- Candidate rows remain private until accepted; rejected/duplicate candidates retain reason codes in the audit trail.
+Store research publications, survey findings, methodology, sample, geography, period, definitions, and caveats separately. Aggregate survey findings must never be converted into individual incident points. Contextual research may inform interpretation, not fabricate incidents.
+
+### C. Community submissions
+
+Keep existing SafePath user-submitted reports in their existing reporting/moderation domain. They are not media-reported historical incidents and must not be silently merged with them.
+
+## Source registry and approval
+
+Candidate publishers for Phase 1 evaluation:
+- Dawn — https://www.dawn.com/
+- The Express Tribune — https://tribune.com.pk/
+- The News International — https://www.thenews.com.pk/
+- Geo News — https://www.geo.tv/
+- ARY News — https://arynews.tv/
+
+These are candidates only, not approved integrations. Verify exact search/archive/RSS/API routes, Lahore coverage, two-year historical completeness, article accessibility, incident-date and locality detail, robots rules, rate limits, terms, copyright, syndication and permitted metadata extraction before collection.
+
+Also investigate independent university, NGO and civil-society research. Do not treat any candidate as suitable merely because its homepage is public.
+
+For every source, record canonical URL, source type, geography/period, material type (incident-level, aggregate, contextual), publication/retrieval dates, terms/access status, format, methodology, coverage gaps, reliability rationale, reviewer, and approval decision.
+
+## Collection and review workflow
+
+1. Daily scheduler creates a collection run.
+2. Source adapters discover candidate URLs through permitted interfaces.
+3. Fetch only pages/metadata that source terms and access controls permit.
+4. Extract candidate facts into private staging.
+5. Normalize categories, dates, locality phrases and canonical URLs.
+6. Deduplicate by canonical URL, publisher identifiers, headline similarity, date/category/locality and manual merge review. Syndicated copies are not independent corroboration.
+7. Human reviewer checks source, event relevance, date, locality, category, allegation wording, duplicate links, privacy and terms.
+8. Publish only approved, privacy-minimized records with attribution and coverage caveats.
+9. Track which sources/date ranges/localities were searched and any failures. Never infer safety from an empty result.
+
+Daily collection does not mean daily publication. No automatic publication of unreviewed records.
+
+## Verification and confidence
+
+Statuses:
+- `unreviewed`: private candidate only.
+- `media_reported`: a publisher reported the event; not equivalent to independently confirmed.
+- `corroborated`: at least one genuinely independent source supports the same event.
+- `disputed`: credible sources materially conflict.
+- `rejected`: duplicate, out of scope, unsupported, unsafe, or otherwise unsuitable.
+
+Confidence is a separate assessment of evidence completeness and quality. It must not be represented as a determination of guilt or truth.
+
+## Geographic precision
+
+- City-level: display only at city level.
+- Locality-level: display a generalized locality marker only when the source explicitly supports that locality and it is safe to show.
+- More precise source location: apply a privacy generalization before public display; do not expose private addresses or sensitive points.
+- Unknown/ambiguous locality: retain for non-map analysis or exclude from public map.
+- Coordinates must never be guessed from a locality name. Record source precision and display precision separately.
 
 ## Proposed database boundary
 
-Use a private staging area for import batches and candidate records. Keep the publishable dataset in read-only public-facing tables with explicit SELECT grants and RLS limited to published records. No browser client writes to dataset tables. Curator/import writes must be server-side and narrowly privileged; never expose a Supabase service-role key.
+Use private staging for collection runs and candidates. Publish only reviewed records through read-only public-facing tables with explicit SELECT grants and RLS restricted to published rows. No browser client writes to dataset tables. Curator/import operations must be server-side and narrowly privileged; never expose a Supabase service-role key.
 
 Proposed logical entities:
-- safety_cities, safety_districts
-- safety_sources
-- safety_incidents (incident-level only)
-- safety_statistics (aggregate only)
-- safety_coverage
-- private.safety_dataset_imports
-- private.safety_incident_candidates
-- private.safety_statistic_candidates
-- private.safety_dataset_review_events
+- `safety_sources`
+- `safety_incidents`
+- `safety_incident_sources` (many-to-one source links for corroboration and attribution)
+- `safety_research_publications`
+- `safety_research_statistics` (aggregate findings, not incident points)
+- `safety_coverage`
+- `private.safety_collection_runs`
+- `private.safety_candidates`
+- `private.safety_review_events`
 
-The final physical schema, grants, RLS policies, and indexes will be created only after the source audit and data-contract review. Public tables must not be treated as writable merely because they are in the public schema.
+Do not create physical tables, grants, or RLS policies until Phase 1 establishes at least one suitable source and the source-specific data contract is approved.
 
-## Category taxonomy (initial proposal)
+## Phase 1 source audit and acceptance gates
 
-- Robbery / snatching
-- Theft
-- Assault / violent crime
-- Harassment / public-space safety
-- Burglary
-- Vehicle theft
-- Other documented safety incident
+For each candidate source, verify:
+- Exact search/archive/RSS/API URL and unauthenticated accessibility.
+- Lahore coverage and coverage across the full two-year window.
+- Incident date versus publication date availability.
+- Actual locality-level precision in article samples.
+- Access restrictions, robots rules, rate limits, terms, copyright and syndication limitations.
+- Whether automated discovery, metadata extraction, storage and attribution are permitted.
+- Reproducible retrieval method and small manually reviewed article sample.
+- Known reporting bias, omissions and reliability limitations.
 
-Preserve the source-native category alongside SafePath's normalized category. Do not force an ambiguous source classification into a more specific category.
+Decision per source: accepted, conditional, contextual-only, or rejected, with rationale. If only city-level information is supported, retain city-level information; do not invent locality points. If automation is not permitted, use a permitted manual workflow or exclude the source.
 
-## Source acceptance workflow
+## Lahore pilot exit criteria
 
-1. Discover the original publisher and source document, not just a secondary article.
-2. Confirm the material is publicly accessible and identify its licence/terms and reuse restrictions.
-3. Classify it as incident-level, aggregate, or contextual.
-4. Record geographic and temporal granularity, definitions, known coverage gaps, and revisions.
-5. Assess source reliability and likely reporting/recording bias; explain the rationale.
-6. Build a small dry-run import in private staging; validate schema, duplicates, date parsing, geography, coordinate precision, and privacy.
-7. Human review of ambiguous or sensitive records.
-8. Publish only approved records and show source attribution, coverage, and last-updated date.
+- At least one accepted independent source with documented permitted, repeatable retrieval.
+- Source-specific extraction mapping and test fixtures.
+- Demonstrated Lahore coverage, dates and actual geographic precision.
+- Tested category normalization and duplicate handling.
+- Human review protocol and audit history.
+- Privacy and copyright/access review passed.
+- Coverage and limitations statement published alongside any map layer.
+- Tests prove anonymous/authenticated users can read only approved public fields/rows and cannot write to or inspect staging/review data.
 
-## Lahore pilot — exit criteria
+## Phase 1 execution status — 2026-12-19
 
-The pilot is not complete merely because a table exists. It must have:
-- At least one accepted primary source with documented reuse terms and a reproducible retrieval method.
-- A source-specific mapping specification and reproducible import process.
-- Separate handling for incident-level data and aggregate counts.
-- Validated date, geography, category, duplicate, and privacy checks.
-- An explicit coverage statement and known limitations.
-- No public records until reviewed and approved.
-- Tests proving that anonymous/authenticated clients can only read published fields/rows and cannot write or inspect staging/audit records.
-
-If no suitable incident-level source is available, do not manufacture a point dataset. The pilot may begin with transparently labelled aggregate official statistics, while incident-level data remains unavailable.
-
-## Source discovery register
-
-The following are discovery targets, not yet accepted datasets. Their current availability, granularity, licensing, and download formats must be checked against the actual source material before importing anything:
-- Punjab Police official publications and statistics.
-- Lahore Police official public notices, reports, and statistics.
-- Punjab Bureau of Statistics publications.
-- Pakistan Bureau of Statistics publications.
-- Punjab Government open-data/catalogue resources.
-- Credible institutional research where original official data is unavailable.
-
-News reporting may help locate an original source or corroborate an event, but must not silently be treated as an official incident database. Any use of secondary reporting requires its own documented methodology and explicit lower-confidence label.
-
-## Production 6 delivery sequence
-
-1. Source audit: verify original sources, formats, terms, time coverage, and geographic precision.
-2. Data contract: finalize category taxonomy, incident-vs-aggregate separation, source and coverage metadata.
-3. Secure schema: private staging + read-only published tables; grants, RLS, indexes, and tests.
-4. Lahore pilot import: one source at a time, dry-run first, duplicate and privacy review.
-5. Quality report: counts by source/status/period/geography, missingness, limitations, and reproducibility.
-6. Admin workflow: controlled import review and publication/withdrawal audit.
-7. Exit review: approve or reject expansion to Karachi and other cities.
-
-## Current verified state
-
-- The Supabase project currently contains community-report, moderation, profile, saved-item, and trusted-contact tables; no dedicated safety dataset tables were found during the initial read-only schema inventory.
-- Existing community reports are private user-submitted observations and are not the same thing as official/historical dataset records. Do not merge them into the official dataset.
-- No crime incident records have been generated, seeded, or published.
-- Supabase current guidance distinguishes object grants from RLS row policies; new public tables require deliberate API grants. See [Securing your API](https://supabase.com/docs/guides/api/securing-your-api), [RLS](https://supabase.com/docs/guides/database/postgres/row-level-security), and [Database migrations](https://supabase.com/docs/guides/deployment/database-migrations).
+- Independent-source strategy and locked product decisions are documented in `docs/PRODUCTION_6_INDEPENDENT_SOURCE_AUDIT.md`.
+- Candidate publishers have been identified but not verified or approved.
+- A read-only Browser Use audit attempt failed before navigation because the Browser Use project returned `insufficient_credits`. No source websites were inspected in that attempt.
+- No automated scraping, bulk import, physical dataset schema creation, or public incident publication has occurred.
+- Next action: complete the source-by-source evidence audit using an available permitted research route. Do not treat the Browser Use credit blocker as evidence about source suitability.
