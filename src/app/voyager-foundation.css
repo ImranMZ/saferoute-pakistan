@@ -1041,3 +1041,197 @@ body { background: var(--sp-bg); color: var(--sp-text); }
 @media (min-width: 761px) and (prefers-reduced-motion: reduce) {
   .sos-primary, .sos-secondary, .sos-contact-actions a, .sos-contact-actions button { transition: none; }
 }
+
+
+/* Shared expandable horizontal navigation — replaces the desktop icon rail. */
+@media (min-width: 761px) {
+  .workspace, .explore-workspace, .route-workspace, .saved-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-flow: row;
+    align-content: start;
+    gap: 16px;
+    padding: 16px;
+  }
+  .nav-rail.nav-horizontal {
+    position: sticky;
+    z-index: 30;
+    top: 12px;
+    grid-column: 1 / -1;
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    min-height: 72px;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 14px;
+    overflow: visible;
+    border: 1px solid #e2e8dd;
+    border-radius: 22px;
+    background: rgba(255,254,250,.96);
+    box-shadow: 0 10px 30px rgba(30,53,37,.055);
+    backdrop-filter: blur(18px);
+  }
+  .nav-brand {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    width: auto;
+    min-width: 142px;
+    height: 44px;
+    padding: 0 10px 0 4px;
+    border-radius: 14px;
+    color: #fffefa;
+    text-decoration: none;
+  }
+  .nav-brand > span:first-child {
+    display: grid;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border-radius: 12px;
+    background: #173b2b;
+    color: #fffefa;
+    font-size: 19px;
+    font-weight: 800;
+  }
+  .nav-brand-name { color: #173b2b; font: 700 18px var(--sp-font-display); letter-spacing: -.04em; }
+  .nav-links {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 0;
+  }
+  .nav-rail .nav-link {
+    display: inline-flex;
+    flex: 0 1 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: auto;
+    min-width: 0;
+    min-height: 43px;
+    height: 43px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 13px;
+    background: transparent;
+    color: #627265;
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .nav-rail .nav-link:hover { transform: translateY(-1px); background: #f0f3eb; color: #173b2b; }
+  .nav-rail .nav-link.active { background: #e7eee3; color: #173b2b; box-shadow: inset 0 0 0 1px #dce7d7; }
+  .nav-link-symbol { display: inline-grid; width: 18px; place-items: center; font-size: 17px; font-weight: 600; }
+  .nav-link-label { display: inline; }
+  .nav-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; }
+  .nav-rail .nav-sos {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 54px;
+    min-height: 42px;
+    padding: 0 13px;
+    border-radius: 13px;
+    background: #a9362c;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .nav-sos > span:first-child { font-size: 16px; }
+  .nav-expand-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 0 11px;
+    border: 1px solid #e3e9df;
+    border-radius: 13px;
+    background: #fffefa;
+    color: #58705c;
+    font-size: 11px;
+    font-weight: 650;
+    white-space: nowrap;
+  }
+  .nav-more { position: relative; }
+  .nav-more > summary { list-style: none; }
+  .nav-more > summary::-webkit-details-marker { display: none; }
+  .nav-more-chevron { margin-left: 1px; color: #89968a; }
+  .nav-more-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 50;
+    display: grid;
+    width: 218px;
+    gap: 4px;
+    padding: 8px;
+    border: 1px solid #e3e9df;
+    border-radius: 16px;
+    background: #fffefa;
+    box-shadow: 0 18px 42px rgba(25,48,32,.14);
+  }
+  .nav-more-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    padding: 0 11px;
+    border-radius: 10px;
+    color: #526756;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .nav-more-link:hover, .nav-more-link.active { background: #edf2e9; color: #173b2b; }
+  .nav-rail.is-collapsed { gap: 10px; }
+  .nav-rail.is-collapsed .nav-brand { min-width: 44px; width: 44px; padding: 0; }
+  .nav-rail.is-collapsed .nav-brand-name,
+  .nav-rail.is-collapsed .nav-link-label,
+  .nav-rail.is-collapsed .nav-more-chevron { display: none; }
+  .nav-rail.is-collapsed .nav-links { justify-content: flex-start; }
+  .nav-rail.is-collapsed .nav-link { width: 43px; padding: 0; }
+  .nav-rail.is-collapsed .nav-sos { min-width: 42px; width: 42px; padding: 0; }
+  .nav-rail.is-collapsed .nav-expand-toggle { width: 42px; padding: 0; }
+}
+@media (min-width: 1100px) {
+  .workspace, .explore-workspace, .route-workspace {
+    grid-template-columns: minmax(350px, 390px) minmax(0, 1fr);
+  }
+}
+@media (min-width: 761px) and (max-width: 1099px) {
+  .nav-rail.nav-horizontal { flex-wrap: wrap; gap: 8px; }
+  .nav-links { order: 3; flex-basis: 100%; justify-content: flex-start; flex-wrap: wrap; }
+  .nav-actions { margin-left: auto; }
+}
+@media (max-width: 760px) {
+  .nav-rail.nav-horizontal {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+  }
+  .nav-rail.nav-horizontal .nav-brand { display: inline-flex; width: auto; min-width: 42px; height: 42px; padding: 0 8px; }
+  .nav-rail.nav-horizontal .nav-links { display: flex; flex: 1 1 100%; flex-wrap: wrap; gap: 4px; }
+  .nav-rail.nav-horizontal .nav-link { display: inline-flex; width: auto; min-height: 38px; height: 38px; padding: 0 9px; gap: 5px; }
+  .nav-rail.nav-horizontal .nav-link-label { display: inline; font-size: 11px; }
+  .nav-rail.nav-horizontal .nav-actions { display: flex; gap: 6px; margin-left: auto; }
+  .nav-rail.nav-horizontal .nav-expand-toggle { min-height: 38px; padding: 0 9px; }
+  .nav-rail.nav-horizontal .nav-more-menu { left: 0; right: auto; }
+}
