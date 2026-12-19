@@ -31,7 +31,7 @@ function formatDistance(meters: number) {
 }
 
 export default function RoutesPage() {
-  const { enabled: syntheticEnabled } = useSyntheticData();
+  const { enabled: syntheticEnabled, records: syntheticRecords, dataLoading: syntheticLoading } = useSyntheticData();
   const [originQuery, setOriginQuery] = useState("");
   const [destinationQuery, setDestinationQuery] = useState("");
   const [origin, setOrigin] = useState<RoutePlace | null>(null);
@@ -270,8 +270,8 @@ export default function RoutesPage() {
         {routes.length > 0 && <div className="route-action-row"><button type="button" className="route-save-button" onClick={() => void saveSelectedRoute()}>☆ Save selected route</button><button type="button" className="trip-start-button" onClick={startTrip}>Start trip →</button></div>}
 
         <div className="route-safety-note">
-          <strong>Safety information is not available yet</strong>
-          <p>These options use travel time and distance only. SafePath does not currently have verified area data to identify a safer route.</p>
+          <strong>{syntheticEnabled ? "Illustrative area context — not a route safety assessment" : "Safety information is not available yet"}</strong>
+          <p>{syntheticEnabled ? (syntheticLoading ? "Loading the illustrative dataset. " : `${syntheticRecords.length} generated records are available across Punjab for product walkthroughs. `) + "These records do not measure conditions along this route or rank route safety. Directions are based on travel time and distance only." : "These options use travel time and distance only. SafePath does not currently have verified area data to identify a safer route."}</p>
         </div>
 
         <footer className="route-footer">
