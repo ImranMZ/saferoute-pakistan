@@ -596,3 +596,89 @@
   .auth-map-pin, .auth-map-pulse, .auth-caption-dot { animation: none !important; }
   .auth-route-line { stroke-dasharray: none; }
 }
+
+
+/* SafePath Admin Console — shared horizontal command navigation */
+@media (min-width: 761px) {
+  .admin-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    min-height: 100vh;
+    padding: 18px clamp(18px, 2.4vw, 38px) 30px;
+    background: #edf1ed;
+  }
+  .admin-topbar {
+    position: sticky;
+    top: 12px;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    min-height: 76px;
+    padding: 12px 18px;
+    border: 1px solid #e3e9e3;
+    border-radius: 23px;
+    background: rgba(255,255,255,.96);
+    box-shadow: 0 12px 36px rgba(28,54,42,.07);
+    backdrop-filter: blur(16px);
+  }
+  .admin-topbar-brand {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 10px;
+    min-width: 156px;
+    color: #1c2d23;
+    text-decoration: none;
+  }
+  .admin-topbar-brand-copy strong, .admin-topbar-brand-copy small { display: block; }
+  .admin-topbar-brand-copy strong { font: 600 19px/1.15 var(--sp-font-display); }
+  .admin-topbar-brand-copy small { margin-top: 3px; color: #758077; font-size: 10px; letter-spacing: .04em; }
+  .admin-topbar-links {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+  }
+  .admin-topbar-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 0 13px;
+    border: 1px solid transparent;
+    border-radius: 13px;
+    color: #66746a;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background .18s ease, color .18s ease, border-color .18s ease;
+  }
+  .admin-topbar-link > span:first-child { color: #47745c; font-size: 16px; }
+  .admin-topbar-link:hover { background: #f1f5f1; color: #244c3d; }
+  .admin-topbar-link.active { border-color: #dce8de; background: #eaf1eb; color: #28553f; }
+  .admin-topbar-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 12px; }
+  .admin-topbar-private { display: inline-flex; align-items: center; gap: 7px; color: #718075; font-size: 10px; white-space: nowrap; }
+  .admin-topbar-map { padding: 10px 13px; border: 1px solid #e2e9e2; border-radius: 999px; color: #315f4e; font-size: 11px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .admin-topbar-toggle { display: inline-grid; place-items: center; width: 36px; height: 36px; border: 1px solid #e2e9e2; border-radius: 11px; background: #f7f9f6; color: #315f4e; font-size: 16px; cursor: pointer; }
+  .admin-topbar.is-collapsed { gap: 14px; }
+  .admin-topbar.is-collapsed .admin-topbar-brand { min-width: auto; }
+  .admin-topbar.is-collapsed .admin-topbar-brand-copy,
+  .admin-topbar.is-collapsed .admin-topbar-label,
+  .admin-topbar.is-collapsed .admin-topbar-private { display: none; }
+  .admin-main { width: 100%; max-width: 1680px; margin: 0 auto; padding: 30px 4px 42px; }
+  .admin-heading { align-items: center; }
+}
+@media (min-width: 761px) and (max-width: 1120px) {
+  .admin-topbar { gap: 12px; padding: 10px 12px; }
+  .admin-topbar-brand { min-width: 128px; }
+  .admin-topbar-link { gap: 6px; padding: 0 9px; }
+  .admin-topbar-private { display: none; }
+}
+@media (min-width: 761px) and (prefers-reduced-motion: reduce) {
+  .admin-topbar-link { transition: none; }
+}
