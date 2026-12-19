@@ -228,12 +228,26 @@ export default function SosPage() {
         <section className="sos-alert-card" aria-labelledby="sos-share-title">
           <div className="sos-alert-mark" aria-hidden="true">!</div>
           <div>
-            <h2 id="sos-share-title">Share my current location</h2>
-            <p>SafePath asks your browser for your location, then opens your device’s share sheet. You choose who receives it; no automatic emergency dispatch or SMS is sent.</p>
+            <h2 id="sos-share-title">Prepare an SOS message</h2>
+            <p>Get your current location, review or edit the message, choose a trusted contact and select a sharing method. SafePath never sends it automatically.</p>
             <button className="sos-primary" type="button" onClick={shareLocation} disabled={sharing}>
-              {sharing ? "Getting your location…" : "Get current location"}
+              {sharing ? "Getting your location…" : sharePayload ? "Refresh my location" : "Get current location"}
             </button>
-            {sharePayload && <button className="sos-secondary" type="button" onClick={sharePreparedLocation}>Open share sheet</button>}
+            {sharePayload && <div className="sos-share-review">
+              <label htmlFor="sos-message-preview">Review your message</label>
+              <textarea id="sos-message-preview" value={sharePayload} onChange={(event) => setSharePayload(event.target.value)} rows={4} maxLength={1000} />
+              <label htmlFor="sos-share-contact">Choose a trusted contact</label>
+              <select id="sos-share-contact" value={selectedContactId} onChange={(event) => setSelectedContactId(event.target.value)}>
+                <option value="">Choose contact…</option>
+                {contacts.map((contact) => <option key={contact.id} value={contact.id}>{contact.name} · {contact.phone}</option>)}
+              </select>
+              <div className="sos-share-actions">
+                <button className="sos-secondary" type="button" onClick={shareViaWhatsApp} disabled={!selectedContactId}>WhatsApp</button>
+                <button className="sos-secondary" type="button" onClick={shareViaSms} disabled={!selectedContactId}>SMS</button>
+                <button className="sos-secondary" type="button" onClick={sharePreparedLocation}>Device share sheet</button>
+              </div>
+              <p className="sos-share-disclaimer">No message is sent by SafePath. WhatsApp, SMS or your device share sheet opens with the draft; you must confirm and send it there.</p>
+            </div>}
           </div>
         </section>
 
