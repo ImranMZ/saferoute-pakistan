@@ -41,6 +41,7 @@ export default function ReportPage() {
 
   useEffect(() => {
     let active = true;
+    if (syntheticEnabled) { setAuthLoading(false); return () => { active = false; }; }
     const params = new URLSearchParams(window.location.search);
     const lat = params.get("lat");
     const lng = params.get("lng");
@@ -56,7 +57,7 @@ export default function ReportPage() {
     });
 
     return () => { active = false; };
-  }, []);
+  }, [syntheticEnabled]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
