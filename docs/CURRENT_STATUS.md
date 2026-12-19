@@ -248,3 +248,13 @@ The site-wide Illustrative dataset mode now has a browser-local workspace layer 
 - Public users can continue to the existing route planner or map workspace. The city choice is saved as a preference; applying that city to map centering and route defaults remains a follow-up integration, not yet claimed as complete.
 - Commits: `4bfbbdbba93cb79c98f188ac1846ecdb74016c85`, `13ebe818b5ce94a9839a9a9afa2579a8d0340bc4`, `fb6374a89745a49c8a9afe1de8dec23739209dfa`, `80ec70ef517b0b410e0d1669a13aaecc40f39f9c`.
 - GitHub CI, live deployment and browser acceptance are pending.
+
+
+### Selected-city integration — source implementation added, validation pending
+- Added shared Pakistan city-centre coordinates and a safe browser preference reader in `src/lib/start-preferences.ts`.
+- The map workspace now reads the selected city preference, centres its Mapbox view on that city's coordinates and updates the visible city labels. Selecting a map search result still moves the map to that exact point.
+- The journey planner now reads the same city preference, centres its map on the selected city and pre-fills the origin search field with `<city>, Pakistan` so the user can Find and confirm a precise origin. It does not silently treat the city centre as a confirmed route endpoint.
+- The start wizard restores the previous city, role and destination choices when revisited. City selection therefore remains consistent across the wizard, map and journey planner on the same browser.
+- City-centre coordinates are approximate map starting views, not official administrative boundary definitions. Cross-device sync and automatic city detection are not implemented.
+- Source commits: `82c8c1197ffbd8f0d41fa9c60478ad4d97cc8c2e`, `89d4b1db9df9db6d17a6e8df019a7d32900c47c8`, `2955f94b83e138e4e852446fedb36e441ad822f8`, `f0f7a7b2f07b927090aa59d77dfeb5400ab1239e`, `de738934d276d67f4f0b998486502de819f57552`, `5d0ac32bf761a6fd1e3e5ace2bc5773431a36a51`, `4a1ddc3aa1f176edb737b9ca83bf6f820e76d2ca`.
+- GitHub CI, Vercel deployment and browser acceptance remain pending.
