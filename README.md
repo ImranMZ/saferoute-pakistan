@@ -52,6 +52,7 @@ Open http://localhost:3000.
 - `NEXT_PUBLIC_SUPABASE_URL` — Supabase project URL.
 - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` — Supabase publishable client key.
 - `NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN` — Mapbox public browser token.
+- `SUPABASE_SERVICE_ROLE_KEY` — server-only Supabase service-role key used for atomic, cross-instance API rate limiting. Configure it in the deployment environment only; never prefix it with `NEXT_PUBLIC_`, expose it to browser bundles, or commit its value.
 
 Never expose Supabase secret/service-role keys in browser code or commit them to Git. Restrict the Mapbox public token to approved SafePath origins before unrestricted public launch.
 
