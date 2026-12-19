@@ -298,3 +298,9 @@ The site-wide Illustrative dataset mode now has a browser-local workspace layer 
 - Replaced the desktop authentication panel's suppressed route-art treatment with an animated hero: slow landscape drift, animated route trace, breathing location orbits, floating pins and pulsing location indicators. The existing reduced-motion preference disables these effects. The animation is CSS-based and does not depend on autoplay video or third-party streaming.
 - The onboarding source already contained a 280ms selection-feedback timer for role and city cards and automatic navigation for the destination cards. This source-level presence is not proof of runtime behaviour; no browser acceptance test was run, in line with the user's instruction to skip testing. The wizard's automatic progression therefore remains **unverified**, not marked complete.
 - No test, merge or deployment was performed.
+
+
+## 2026-12-20 — Signup hero and onboarding interaction correction
+- Reworked the desktop signup/sign-in scenic hero so the landscape itself is rendered on an independently animated background layer with a slow, visible cinematic drift; the route trace, location pulses and lighting remain layered above it. Reduced-motion preference disables the motion.
+- Hardened onboarding auto-advance feedback: selected cards are briefly locked during the 280ms transition, the active stage exposes its busy/live state to assistive technology, and selection feedback is cleared before the next step. Role and city choices advance to the next step; the final destination choice saves preferences and navigates automatically. The restricted official-access confirmation remains an explicit security checkpoint and is not an auto-granted role.
+- Source changes only. Per the user's instruction, no tests or browser checks were run; visual/runtime acceptance remains unverified. No merge or deployment was performed.
