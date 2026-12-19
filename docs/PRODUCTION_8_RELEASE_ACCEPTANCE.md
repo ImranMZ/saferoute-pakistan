@@ -12,8 +12,8 @@
 - Map and route-map components now expose labelled map regions, polite loading/setup announcements, and alert semantics for map failures.
 - Added `scripts/validate-accessibility-basics.mjs` and wired it into GitHub Actions to guard skip-link targets, keyboard focus, reduced motion, forced colors and map status semantics. This is a source-level baseline check, not a replacement for browser/screen-reader testing.
 - Source review confirms responsive CSS breakpoints exist for the map workspace, Explore, Routes, Saved, SOS and Admin layouts. Actual visual viewport/zoom testing remains unperformed.
-- GitHub Actions currently runs the synthetic-fixture validator, ESLint, and a Next.js production build. The latest checked run fails at TypeScript in `src/lib/server/rate-limit.ts` because the RPC argument type resolves to `undefined`. This is an existing build blocker, not a Production 8 test pass.
-- No browser automation/test framework is currently configured in `package.json`. No authenticated browser, screen-reader, or real-device test is claimed as performed. The new CI accessibility script validates source-level invariants only.
+- GitHub Actions run `50506460864` completed successfully. Synthetic-fixture validation, accessibility baseline validation, ESLint, and the Next.js production build all passed. This confirms the source/build baseline only; it does not replace browser or assistive-technology acceptance.
+- No browser automation/test framework is currently configured in `package.json`. No authenticated browser, screen-reader, or real-device test is claimed as performed. The CI accessibility script validates source-level invariants only. Per the current project decision, all acceptance testing is deferred until the remaining implementation work is frozen.
 
 ## Route-by-route desktop and mobile test matrix
 
