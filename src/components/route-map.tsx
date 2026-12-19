@@ -10,9 +10,11 @@ type Props = {
   selectedRoute: number;
   origin: RoutePlace | null;
   destination: RoutePlace | null;
+  initialCenter?: [number, number];
+  mapLabel?: string;
 };
 
-export default function RouteMap({ routes, selectedRoute, origin, destination }: Props) {
+export default function RouteMap({ routes, selectedRoute, origin, destination, initialCenter = [73.0791, 31.4504], mapLabel = "Journey planner map" }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<mapboxgl.Map | null>(null);
   const [mapError, setMapError] = useState("");
@@ -26,7 +28,7 @@ export default function RouteMap({ routes, selectedRoute, origin, destination }:
     const map = new mapboxgl.Map({
       container: containerRef.current,
       style: "mapbox://styles/mapbox/light-v11",
-      center: [74.3587, 31.5204],
+      center: initialCenter,
       zoom: 11,
       attributionControl: true,
     });
@@ -105,7 +107,7 @@ export default function RouteMap({ routes, selectedRoute, origin, destination }:
 
   return (
     <div className="route-map">
-      <div ref={containerRef} className="mapbox-container" role="region" aria-label="Map showing calculated route options" />
+      <div ref={containerRef} className="mapbox-container" role="region" aria-label={mapLabel} />
       {!hasToken && (
         <div className="map-setup-state" role="status" aria-live="polite">
           <strong>Mapbox is not configured</strong>
