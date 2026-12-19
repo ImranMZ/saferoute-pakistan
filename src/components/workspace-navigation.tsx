@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 type Item = { href: string; label: string; icon: string; exact?: boolean };
 const primary: Item[] = [
@@ -28,7 +28,7 @@ const account: Item[] = [
 ];
 
 function Icon({ name }: { name: string }) {
-  const paths: Record<string, React.ReactNode> = {
+  const paths: Record<string, ReactNode> = {
     home: <><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-6h6v6"/></>,
     map: <><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15m6-12v15"/></>,
     route: <><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h3a3 3 0 0 0 3-3V9a3 3 0 0 1 3-3"/></>,
@@ -72,7 +72,7 @@ export default function WorkspaceNavigation() {
     </div>
     <div className="sp-sidebar-bottom">
       <Link href="/sos" className="sp-sos-link"><span className="sp-sos-icon">!</span><span><strong>Emergency SOS</strong><small>Open emergency options</small></span></Link>
-      <button type="button" className="sp-collapse-button" onClick={() => setCollapsed(value => !value} aria-expanded={!collapsed}><span aria-hidden="true">{collapsed ? "›" : "‹"}</span><span>Collapse menu</span></button>
+      <button type="button" className="sp-collapse-button" onClick={() => setCollapsed(value => !value)} aria-expanded={!collapsed}><span aria-hidden="true">{collapsed ? "›" : "‹"}</span><span>Collapse menu</span></button>
     </div>
     <div className="sp-mobile-nav">
       {primary.slice(0, 4).map(item => <NavLink key={item.href} item={item} active={active(item)}/>)}
