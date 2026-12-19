@@ -221,3 +221,12 @@ The site-wide Illustrative dataset mode now has a browser-local workspace layer 
 - Updated `src/app/routes/page.tsx` to avoid browser-side force-caching of place-search API responses and to surface the API's actual error message instead of replacing it with a generic failure.
 - Commits: `b142c1ccd1afd2d6a80bed942cb798cf1f92152d` (provider fallback) and `d23d44be7f2f2ac8d557863676e78eb66d1d2c3a` (client feedback/cache handling).
 - This is a source-level repair only. GitHub Actions validation, a successful Vercel deployment and live browser search using the deployed version are still pending. Do not mark journey planning as accepted until both origin and destination search and route calculation have been exercised.
+
+
+### Settings & preferences centre — implemented, acceptance pending
+- Rebuilt `/settings` as an eight-section preferences centre: appearance, notifications, privacy/security, journey preferences, emergency preparedness, accessibility, data/transparency and account.
+- Added locally persisted controls for theme, text scale, compact layout, map labels, reduced motion, notification categories, location-sharing/profile-discoverability defaults, travel mode and route preferences, plus a device-local emergency note.
+- Appearance, text scale, compact density and reduced-motion preferences are applied to the current browser interface. Other controls are stored as user preferences and clearly described as preferences rather than claims of backend enforcement or delivery.
+- Linked the relevant existing account, trusted-contact, report, saved-items, notifications, methodology and route screens. The existing global illustrative dataset switch remains integrated with the shared provider and retains its safety boundary.
+- Preferences are stored in browser localStorage; cross-device account synchronization, actual push/email/SMS delivery, account export/deletion and server-enforced privacy controls are not implemented by this screen.
+- Source commits: `6882b1c8577c70f524448468179a91f827275091` and `0918f159354f4d1b3fe5c84ea5deef9f95b3663e`. GitHub Actions validation is running; browser acceptance and current Vercel deployment are pending.
