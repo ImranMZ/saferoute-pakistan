@@ -29,6 +29,7 @@ export default function AdminOverviewPage() {
   const load = useCallback(async () => {
     setLoading(true);
     setError("");
+    let accessVerified = false;
     try {
       const supabase = createSupabaseBrowserClient();
       const { data: auth, error: authError } = await supabase.auth.getUser();
@@ -36,6 +37,7 @@ export default function AdminOverviewPage() {
       const { data: access, error: accessError } = await supabase.rpc("has_moderator_access");
       if (accessError) throw accessError;
       if (!access) { setAllowed(false); return; }
+      accessVerified = true;
       setAllowed(true);
 
       const { data, error: reportsError } = await supabase
@@ -56,6 +58,7 @@ export default function AdminOverviewPage() {
         return result;
       }, { ...emptyMetrics }));
     } catch (cause) {
+      if (!accessVerified) setAllowed(false);
       setError(cause instanceof Error ? cause.message : "Could not load the admin overview.");
       setMetrics(null);
     } finally {
@@ -72,7 +75,7 @@ export default function AdminOverviewPage() {
         <span className="admin-brand-mark">S</span>
         <p className="admin-kicker">SAFEPATH ADMIN</p>
         <h1>Moderator access required</h1>
-        <p>This overview contains private operational information and is restricted to assigned moderators and administrators.</p>
+        <p>This overview contains private operational information and is restricted to assigned moderators and administrators.</p>{error && <p className="admin-alert error" role="alert">{error}</p>}
         <Link href="/" className="admin-button secondary">Return to map</Link>
       </section>
     </main>
