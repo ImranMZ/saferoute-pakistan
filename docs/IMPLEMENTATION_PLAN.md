@@ -791,3 +791,6 @@ A future publication implementation must use a separate derived/publication tabl
 
 - [x] Added device-persisted, self-reported trip progress and a route-planner deep link for manual refresh/recalculation; no background GPS or automatic deviation detection is claimed.
 - [x] Updated the editable Figma Trip mode frame with the manual-progress and route-refresh states; corrected spacing and validated the final frame structure.
+
+- [x] Added a narrowly scoped service-worker cache for the Trip mode app shell and its Next.js static assets. Only the Trip page shell/static assets are cached; per-user route details remain in localStorage, and live map tiles/routing still require connectivity.
+- [ ] Verify service-worker installation and offline reload behavior in a real browser; this cannot be confirmed by lint/build alone.
