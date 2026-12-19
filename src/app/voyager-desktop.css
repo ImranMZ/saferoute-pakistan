@@ -772,3 +772,41 @@
   .admin-team-grid { grid-template-columns:1fr; }
   .admin-verification-meta { display:grid; gap:6px; }
 }
+
+
+/* Data Centre and operational health workspaces */
+.admin-dataset-panel { margin:16px 0; }
+.admin-dataset-panel .admin-panel-heading { align-items:flex-start; }
+.admin-dataset-panel .admin-panel-heading p { margin-top:5px; color:#718075; font-size:11px; }
+.admin-dataset-panel .admin-panel-heading > strong { color:#315f4e; white-space:nowrap; font-size:12px; }
+.admin-dataset-list { display:grid; }
+.admin-dataset-list article { display:grid; grid-template-columns:minmax(0,1.2fr) auto; gap:6px 16px; padding:13px 0; border-bottom:1px solid #edf0ed; }
+.admin-dataset-list article > div { display:grid; gap:4px; }
+.admin-dataset-list article > span { color:#42634b; font-size:11px; font-weight:700; }
+.admin-dataset-list article small { color:#7b877e; font-size:10px; }
+.admin-dataset-list article > small { grid-column:1/-1; }
+.admin-source-readiness { margin-top:16px; }
+.admin-source-readiness p { color:#627166; font-size:12px; line-height:1.65; }
+.admin-source-readiness ul { display:grid; gap:8px; padding-left:20px; color:#627166; font-size:12px; }
+.admin-health-timestamp { margin:10px 0; color:#77847a; font-size:11px; }
+.admin-health-list { display:grid; }
+.admin-health-list article { display:grid; grid-template-columns:32px minmax(0,1fr) auto; align-items:center; gap:13px; padding:16px 0; border-bottom:1px solid #edf0ed; }
+.admin-health-list article > div strong { color:#263c2d; font-size:13px; }
+.admin-health-list article p { margin:4px 0 0; color:#718075; font-size:11px; line-height:1.5; }
+.admin-health-indicator { display:grid; width:30px; height:30px; place-items:center; border-radius:50%; background:#edf4ee; color:#426b4c; font-weight:800; }
+.admin-health-indicator.warn { background:#f7f1e5; color:#94703a; }
+.admin-health-indicator.error { background:#f9ecea; color:#a34d43; }
+.admin-health-indicator.unknown { background:#eff1ef; color:#7b857d; }
+.admin-health-state { color:#426b4c; font-size:10px; font-weight:700; white-space:nowrap; }
+.admin-health-state.warn { color:#94703a; }
+.admin-health-state.error { color:#a34d43; }
+.admin-health-state.unknown { color:#7b857d; }
+.admin-health-footnote { margin-top:16px; }
+.admin-health-footnote h2 { color:#294b35; font:600 19px var(--sp-font-display); }
+.admin-health-footnote p { color:#718075; font-size:12px; line-height:1.65; }
+@media (max-width:760px) {
+  .admin-dataset-list article { grid-template-columns:1fr; gap:5px; }
+  .admin-dataset-list article > small { grid-column:auto; }
+  .admin-health-list article { grid-template-columns:30px minmax(0,1fr); gap:10px; }
+  .admin-health-state { grid-column:2; }
+}
