@@ -10,7 +10,7 @@ const controls = [
   { title: "Moderation decision history", state: "Enforced", detail: "Status transitions create append-only review records with actor, action, timestamp and review note." },
   { title: "Escalation workflow", state: "Enforced", detail: "Escalation actions use server/database-side checks and require a reason. This does not create an emergency dispatch service." },
   { title: "Role-specific permission matrix", state: "Not configured", detail: "There is no separate permission set for team administration, data review, auditing or platform settings." },
-  { title: "Two-person privileged approval", state: "Not configured", detail: "No second-approver workflow exists for role grants, removals or other privileged changes." },
+  { title: "Two-person privileged role approval", state: "Migration pending", detail: "The Phase 8 request/decision workflow is implemented for moderator/admin grants and revocations. Apply the Phase 7 and Phase 8 migrations in order before it is available in this environment." },
   { title: "Retention and deletion policy", state: "Not configured", detail: "No admin-editable retention schedule or policy enforcement control has been established." },
   { title: "Platform configuration registry", state: "Not configured", detail: "Operational values are not managed through a governed admin settings store. Secrets and provider keys are intentionally not displayed here." },
 ];
@@ -49,7 +49,7 @@ export default async function AdminSettingsPage() {
         <div className="admin-panel-heading"><h2>Operational boundaries</h2><span>Do not configure in the browser</span></div>
         <ul>
           <li>Supabase service-role credentials, Mapbox tokens and other secrets must remain in server-side environment configuration.</li>
-          <li>Role assignment and account suspension require a dedicated server-side permission model and attributable audit events.</li>
+          <li>Role assignment is limited to the Phase 8 two-person moderator/admin workflow; apply its migrations before use. Account suspension still requires a separate server-side permission model and attributable audit events.</li>
           <li>Policy changes affecting evidence, personal data or retention require an approved policy and migration plan before implementation.</li>
           <li>Moderation approval remains a human publication decision, not independent incident verification.</li>
         </ul>
