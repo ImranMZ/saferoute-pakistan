@@ -448,3 +448,13 @@ The site-wide Illustrative dataset mode now has a browser-local workspace layer 
 - The workflow deliberately does not add Super Admin, Senior Moderator, Data Reviewer or Read-only Auditor roles because current routes and RLS still share a moderator gate. Those roles require a coordinated permission migration across every workspace and data operation.
 - Apply Phase 7 migration `20261220133000_admin_access_boundary.sql` first, then `20261220140000_admin_role_change_workflow.sql`. Neither migration was applied to Supabase from this task.
 - No tests, lint, build, CI or browser checks were run, per the user's standing instruction. No merge or deployment was performed.
+
+
+## Admin Console Phase 9 — Team management interface (2026-12-20)
+
+- Connected the Team workspace to the Phase 8 request/list/decision RPCs through an administrator-gated client interface.
+- Added role-change request submission for existing moderator/admin roles, Auth UUID targeting, reason validation, pending-first queue, and separate approve/reject decisions with mandatory rationale.
+- Database RPCs remain the security boundary; the UI does not query private role tables. The requester cannot decide their own request and the final administrator cannot be removed.
+- Added a clear migration-not-applied message and updated the governance register. The interface is not operational until Phase 7 and Phase 8 migrations are applied in order.
+- No staff directory, email exposure, invitations, suspension, account recovery or additional hierarchy roles were added.
+- Source changes are on `fix/design-fixes`. No tests, lint, build, CI or browser checks were run, per the user's instruction. No Supabase migrations were applied, no role was changed, and no merge or deployment was performed.
