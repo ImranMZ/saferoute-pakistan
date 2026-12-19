@@ -7,8 +7,10 @@ self.addEventListener("install", (event) => {
     if (response.ok) {
       await cache.put("/trip", response.clone());
       const html = await response.text();
-      const assets = [...html.matchAll(/(?:src|href)="([^"]*\/_next\/static\/[^"]+)"/g)]
-        .map((match) => new URL(match[1], self.location.origin).href);
+      const refs = html.match(/(?:src|href)="[^"]+"/g) || [];
+      const assets = refs.map((ref) => ref.slice(ref.indexOf("\"") + 1, -1))
+        .filter((path) => path.includes("/_next/static/"))
+        .map((path) => new URL(path, self.location.origin).href);
       if (assets.length) await cache.addAll([...new Set(assets)]).catch(() => undefined);
     }
     await self.skipWaiting();
