@@ -102,24 +102,44 @@ export default function ModerationQueuePage() {
     let active = true;
     setCanReviewSelected(false);
     const supabase = createSupabaseBrowserClient();
-    supabase.rpc("can_review_community_report", { p_report_id: selected.id }).then(({ data, error }) => {
-      if (!active) return;
-      if (error) setError(error.message);
-      setCanReviewSelected(Boolean(data));
-    });
-    Promise.all([
-      supabase.from("community_report_reviews").select("id,action,note,created_at,reviewer_id,checklist").eq("report_id", selected.id).order("created_at", { ascending: false }),
-      supabase.from("community_report_evidence").select("id,content_type,byte_size,created_at").eq("report_id", selected.id).order("created_at", { ascending: true }),
-    ]).then(([reviewResult, evidenceResult]) => {
-      if (!active) return;
-      if (reviewResult.error) setError(reviewResult.error.message);
-      else setReviews((reviewResult.data ?? []) as Review[]);
-      if (evidenceResult.error) setError(evidenceResult.error.message);
-      else setEvidence((evidenceResult.data ?? []) as Evidence[]);
-      setNote(selected.review_note ?? "");
-      setDecision(selected.status === "approved" || selected.status === "rejected" ? "under_review" : selected.status);
-      setChecklist({ ...emptyChecklist, ...(selected.review_checklist ?? {}) });
-    });
+    void (async () => {
+      try {
+        const { data: permission, error: permissionError } = await supabase.rpc("can_review_community_report", { p_report_id: selected.id });
+        if (!active) return;
+        if (permissionError) {
+          setError("Could not verify permission for this report. Private evidence and review history remain hidden.");
+          setReviews([]);
+          setEvidence([]);
+          return;
+        }
+        const permitted = Boolean(permission);
+        setCanReviewSelected(permitted);
+        if (!permitted) {
+          setReviews([]);
+          setEvidence([]);
+          setMessage("You are recused from this report or do not have permission to review it. Private evidence and review history are hidden.");
+          return;
+        }
+        const [reviewResult, evidenceResult] = await Promise.all([
+          supabase.from("community_report_reviews").select("id,action,note,created_at,reviewer_id,checklist").eq("report_id", selected.id).order("created_at", { ascending: false }),
+          supabase.from("community_report_evidence").select("id,content_type,byte_size,created_at").eq("report_id", selected.id).order("created_at", { ascending: true }),
+        ]);
+        if (!active) return;
+        if (reviewResult.error) setError("Review history could not be loaded. Other report details remain available.");
+        else setReviews((reviewResult.data ?? []) as Review[]);
+        if (evidenceResult.error) setError("Private evidence could not be loaded. Do not make a decision until evidence access is restored or its absence is confirmed.");
+        else setEvidence((evidenceResult.data ?? []) as Evidence[]);
+        setNote(selected.review_note ?? "");
+        setDecision(selected.status === "approved" || selected.status === "rejected" ? "under_review" : selected.status);
+        setChecklist({ ...emptyChecklist, ...(selected.review_checklist ?? {}) });
+      } catch {
+        if (!active) return;
+        setCanReviewSelected(false);
+        setReviews([]);
+        setEvidence([]);
+        setError("Could not verify report permissions. Private evidence and review history remain hidden.");
+      }
+    })();
     return () => { active = false; };
   }, [selected, allowed]);
 
