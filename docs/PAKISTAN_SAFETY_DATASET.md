@@ -202,4 +202,4 @@ Synthetic records may be generated now to test schemas, map rendering, filters, 
 - All records are marked `synthetic: true`, `evidence_tier: synthetic_test`, and `publication_status: test_only`; source and coordinates are null and locality labels are fictional DEMO-ZONE values.
 - Fixture is a version-controlled development asset only. It has not been imported into Supabase or connected to the public incident feed.
 - The category allocation and date distribution are artificial test-design choices, not observed counts, prevalence, locality claims, or a crime model.
-- Build/CI verification is pending; no real-world incident collection or source verification is implied by this fixture.
+- GitHub Actions CI passed on commit `59c8d58f069f3aab17485f7b480d07f0aed46f92` on 2026-12-19; the workflow validates the fixture, runs ESLint, and builds the production app. No real-world incident collection or source verification is implied by this fixture.
