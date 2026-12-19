@@ -60,10 +60,10 @@ export default function DemoPage() {
   const zoneStats = useMemo(() => {
     const zones = new Map<string, { total: number; categories: Record<string, number> }>();
     for (const record of records) {
-      const zone = zones.get(record.locality_label) ?? { total: 0, categories: {} };
+      const zone = zones.get(record.city_label) ?? { total: 0, categories: {} };
       zone.total += 1;
       zone.categories[record.category] = (zone.categories[record.category] ?? 0) + 1;
-      zones.set(record.locality_label, zone);
+      zones.set(record.city_label, zone);
     }
     return Array.from(zones.entries()).sort(([a], [b]) => a.localeCompare(b));
   }, [records]);
