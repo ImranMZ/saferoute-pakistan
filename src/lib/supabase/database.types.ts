@@ -293,6 +293,121 @@ export type Database = {
         }
         Relationships: []
       }
+      punjab_demo_map_points: {
+        Row: {
+          created_at: string
+          demo_area: string
+          disclaimer: string
+          latitude: number
+          longitude: number
+          scenario_id: string
+          synthetic: boolean
+          time_window: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          demo_area: string
+          disclaimer?: string
+          latitude: number
+          longitude: number
+          scenario_id: string
+          synthetic?: boolean
+          time_window: string
+        }
+        Update: {
+          created_at?: string
+          demo_area?: string
+          disclaimer?: string
+          latitude?: number
+          longitude?: number
+          scenario_id?: string
+          synthetic?: boolean
+          time_window?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "punjab_demo_map_points_scenario_id_fkey"
+            columns: ["scenario_id"]
+            isOneToOne: true
+            referencedRelation: "punjab_demo_scenarios"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      punjab_demo_scenarios: {
+        Row: {
+          category: string
+          city_code: string
+          city_label: string
+          confidence: number | null
+          created_at: string
+          dataset_version: string
+          date_precision: string
+          disclaimer: string
+          district_label: string
+          evidence_tier: string
+          generated_by: string
+          generation_seed: number
+          id: string
+          incident_date: string
+          locality_label: string
+          location_precision: string
+          publication_status: string
+          scenario: string
+          source_reference: string | null
+          synthetic: boolean
+          verification_status: string
+        }
+        ComputedFields: never
+        Insert: {
+          category: string
+          city_code: string
+          city_label: string
+          confidence?: number | null
+          created_at?: string
+          dataset_version?: string
+          date_precision?: string
+          disclaimer?: string
+          district_label: string
+          evidence_tier?: string
+          generated_by: string
+          generation_seed: number
+          id: string
+          incident_date: string
+          locality_label: string
+          location_precision?: string
+          publication_status?: string
+          scenario: string
+          source_reference?: string | null
+          synthetic?: boolean
+          verification_status?: string
+        }
+        Update: {
+          category?: string
+          city_code?: string
+          city_label?: string
+          confidence?: number | null
+          created_at?: string
+          dataset_version?: string
+          date_precision?: string
+          disclaimer?: string
+          district_label?: string
+          evidence_tier?: string
+          generated_by?: string
+          generation_seed?: number
+          id?: string
+          incident_date?: string
+          locality_label?: string
+          location_precision?: string
+          publication_status?: string
+          scenario?: string
+          source_reference?: string | null
+          synthetic?: boolean
+          verification_status?: string
+        }
+        Relationships: []
+      }
       saved_items: {
         Row: {
           created_at: string
