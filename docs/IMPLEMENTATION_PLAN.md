@@ -760,3 +760,6 @@ A future publication implementation must use a separate derived/publication tabl
 - [ ] Confirm GitHub lint/build for the trip-mode commits.
 - [ ] Browser-test trip start, reload persistence, offline transition, completion, and clearing local data.
 - [ ] Add Figma desktop Trip mode frame and review visual consistency.
+
+- [x] GitHub CI passed for trip mode (run 50477694020): lint and production build both succeeded.
+- [x] Added editable desktop Trip mode frame (node 39:566) to the existing Desktop & Admin Figma page; all prior frames were preserved. The map area is deliberately neutral and does not imply fabricated route geometry.
