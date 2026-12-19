@@ -52,8 +52,8 @@ begin
   if auth.uid() is null or not private.is_admin() then
     raise insufficient_privilege using message = 'Administrator access is required';
   end if;
-  if p_target_user_id is null or p_role not in ('moderator','admin')
-     or p_operation not in ('grant','revoke')
+  if p_target_user_id is null or p_role is null or p_role not in ('moderator','admin')
+     or p_operation is null or p_operation not in ('grant','revoke')
      or p_reason is null or char_length(trim(p_reason)) < 20
      or char_length(p_reason) > 1000 then
     raise check_violation using message = 'Provide a valid target, supported role, operation and reason of at least 20 characters.';
@@ -109,7 +109,7 @@ begin
   if auth.uid() is null or not private.is_admin() then
     raise insufficient_privilege using message = 'Administrator access is required';
   end if;
-  if p_decision not in ('approve','reject') or p_reason is null
+  if p_decision is null or p_decision not in ('approve','reject') or p_reason is null
      or char_length(trim(p_reason)) < 20 or char_length(p_reason) > 1000 then
     raise check_violation using message = 'Provide an approve/reject decision and a reason of at least 20 characters.';
   end if;
@@ -124,6 +124,9 @@ begin
   end if;
 
   if p_decision = 'approve' then
+    -- Serialize administrator mutations so concurrent removals cannot remove
+    -- the final administrator based on the same stale count.
+    perform 1 from private.user_roles r where r.role = 'admin' for update;
     if q.operation = 'grant' then
       if exists (select 1 from private.user_roles r where r.user_id=q.target_user_id and r.role=q.requested_role) then
         raise check_violation using message = 'The target already has this role.';
@@ -212,3 +215,19 @@ comment on table private.admin_role_change_requests is
   'Private two-person approval queue for changes to the existing moderator/admin role set.';
 comment on table private.admin_role_change_audit is
   'Private append-only record of approved role grants and revocations.';
+
+
+-- The role-change audit is immutable through normal database operations.
+create or replace function private.prevent_admin_role_audit_mutation()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  raise insufficient_privilege using message = 'Administrative role audit records are immutable';
+end;
+$$;
+revoke all on function private.prevent_admin_role_audit_mutation() from public, anon, authenticated;
+create trigger admin_role_change_audit_immutable
+  before update or delete on private.admin_role_change_audit
+  for each row execute function private.prevent_admin_role_audit_mutation();
