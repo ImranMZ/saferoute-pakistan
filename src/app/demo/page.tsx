@@ -1,26 +1,56 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import fixture from "@/data/synthetic-lahore-fixture.json";
+import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import "./demo.css";
 
-type DemoRecord = (typeof fixture.records)[number];
-const categories = ["all", ...Array.from(new Set(fixture.records.map((record) => record.category)))];
+type DemoRecord = {
+  id: string; synthetic: boolean; evidence_tier: string; publication_status: string;
+  incident_date: string; city_label: string; locality_label: string; category: string;
+  scenario: string; disclaimer: string; generation_seed: number; dataset_version: string;
+};
 
 export default function DemoPage() {
   const [category, setCategory] = useState("all");
   const [query, setQuery] = useState("");
-  const records = useMemo(() => fixture.records.filter((record) => {
+  const [records, setRecords] = useState<DemoRecord[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  const loadRecords = useCallback(async () => {
+    setLoading(true); setError("");
+    try {
+      const supabase = createSupabaseBrowserClient();
+      const { data, error: queryError } = await supabase.from("demo_scenarios")
+        .select("id,synthetic,evidence_tier,publication_status,incident_date,city_label,locality_label,category,scenario,disclaimer,generation_seed,dataset_version")
+        .order("incident_date", { ascending: false }).order("id", { ascending: true });
+      if (queryError) throw queryError;
+      const safeRecords = (data ?? []).filter((record) =>
+        record.synthetic === true && record.evidence_tier === "synthetic_test" &&
+        record.publication_status === "test_only" && record.locality_label.startsWith("DEMO-ZONE-") &&
+        record.disclaimer === "FICTIONAL TEST DATA — NOT A REAL INCIDENT"
+      );
+      if (safeRecords.length !== (data ?? []).length) throw new Error("A record did not meet the synthetic-data safeguards. No records were displayed.");
+      setRecords(safeRecords);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Could not load the synthetic dataset from Supabase.");
+      setRecords([]);
+    } finally { setLoading(false); }
+  }, []);
+
+  useEffect(() => { void loadRecords(); }, [loadRecords]);
+  const categories = useMemo(() => ["all", ...Array.from(new Set(records.map((record) => record.category))).sort()], [records]);
+  const visibleRecords = useMemo(() => records.filter((record) => {
     const matchesCategory = category === "all" || record.category === category;
     const text = (record.id + " " + record.category + " " + record.scenario + " " + record.locality_label).toLowerCase();
     return matchesCategory && text.includes(query.trim().toLowerCase());
-  }), [category, query]);
-
-  const counts = useMemo(() => fixture.records.reduce<Record<string, number>>((result, record) => {
-    result[record.category] = (result[record.category] ?? 0) + 1;
-    return result;
-  }, {}), []);
+  }), [records, category, query]);
+  const counts = useMemo(() => records.reduce<Record<string, number>>((result, record) => {
+    result[record.category] = (result[record.category] ?? 0) + 1; return result;
+  }, {}), [records]);
+  const seed = records[0]?.generation_seed ?? 6202619;
+  const version = records[0]?.dataset_version ?? "1.0.0";
 
   return (
     <main className="demo-page">
@@ -28,46 +58,43 @@ export default function DemoPage() {
         <Link href="/" className="demo-brand"><span>S</span> SafePath</Link>
         <nav aria-label="Demo navigation"><Link href="/">Map workspace</Link><Link href="/explore">Explore</Link><Link href="/data-methodology">Methodology</Link></nav>
       </header>
-
       <section className="demo-hero">
         <div className="demo-warning"><span aria-hidden="true">ⓘ</span> DEMONSTRATION ONLY · 100% SYNTHETIC DATA</div>
         <p className="demo-eyebrow">SAFEPATH · INTERACTIVE PRODUCT DEMO</p>
         <h1>Community safety, clearly presented.</h1>
-        <p className="demo-intro">Explore a fictional dataset that demonstrates how SafePath can organize community observations, support category filtering, and communicate data limitations. These are not real incidents and do not describe actual Lahore locations.</p>
+        <p className="demo-intro">Explore fictional scenarios stored in SafePath's Supabase database. Search and filter sample records to see how the product organizes information. These are not real incidents and do not describe actual Lahore locations.</p>
         <div className="demo-stats">
-          <article><strong>{fixture.record_count}</strong><span>fictional scenarios</span></article>
-          <article><strong>{Object.keys(counts).length}</strong><span>demo categories</span></article>
+          <article><strong>{loading ? "…" : records.length}</strong><span>fictional scenarios in Supabase</span></article>
+          <article><strong>{loading ? "…" : Object.keys(counts).length}</strong><span>demo categories</span></article>
           <article><strong>0</strong><span>real-world claims</span></article>
           <article><strong>0</strong><span>verified locations</span></article>
         </div>
       </section>
-
       <section className="demo-content">
-        <div className="demo-section-heading"><div><p className="demo-eyebrow">SAMPLE DATA EXPLORER</p><h2>Browse fictional reports</h2></div><span className="demo-count">{records.length} of {fixture.record_count} shown</span></div>
-        <div className="demo-controls">
-          <label>Search demo records<input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search category, scenario, or demo zone" /></label>
-          <label>Category<select value={category} onChange={(event) => setCategory(event.target.value)}>{categories.map((value) => <option key={value} value={value}>{value === "all" ? "All categories" : value.replaceAll("_", " ")}</option>)}</select></label>
-        </div>
-        <div className="demo-category-grid">
-          {Object.entries(counts).map(([name, count]) => <button key={name} type="button" className={category === name ? "demo-category active" : "demo-category"} onClick={() => setCategory(category === name ? "all" : name)}><span>{name.replaceAll("_", " ")}</span><strong>{count}</strong></button>)}
-        </div>
-        <div className="demo-record-grid">
-          {records.map((record: DemoRecord) => <article className="demo-record" key={record.id}>
-            <div className="demo-record-top"><span className="demo-record-id">{record.id}</span><span className="demo-synthetic-tag">SYNTHETIC</span></div>
-            <h3>{record.category.replaceAll("_", " ")}</h3>
-            <p>{record.scenario}</p>
-            <div className="demo-record-meta"><span>{record.locality_label}</span><span>Fictional date · {record.incident_date}</span></div>
-            <div className="demo-record-disclaimer">FICTIONAL TEST DATA — NOT A REAL INCIDENT</div>
-          </article>)}
-          {records.length === 0 && <div className="demo-no-results"><strong>No matching demo records</strong><p>Try another search term or select a different category.</p><button type="button" onClick={() => { setCategory("all"); setQuery(""); }}>Clear filters</button></div>}
-        </div>
+        <div className="demo-section-heading"><div><p className="demo-eyebrow">LIVE SUPABASE DATA</p><h2>Browse fictional reports</h2></div><span className="demo-count">{loading ? "Loading…" : `${visibleRecords.length} of ${records.length} shown`}</span></div>
+        {error && <div className="demo-no-results" role="alert"><strong>Demo data could not be loaded</strong><p>{error}</p><button type="button" onClick={() => void loadRecords()}>Retry database connection</button></div>}
+        {!error && <>
+          <div className="demo-controls">
+            <label>Search demo records<input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search category, scenario, or demo zone" /></label>
+            <label>Category<select value={category} onChange={(event) => setCategory(event.target.value)}>{categories.map((value) => <option key={value} value={value}>{value === "all" ? "All categories" : value.replaceAll("_", " ")}</option>)}</select></label>
+          </div>
+          <div className="demo-category-grid">{Object.entries(counts).map(([name, count]) => <button key={name} type="button" className={category === name ? "demo-category active" : "demo-category"} onClick={() => setCategory(category === name ? "all" : name)}><span>{name.replaceAll("_", " ")}</span><strong>{count}</strong></button>)}</div>
+          <div className="demo-record-grid">
+            {loading ? <div className="demo-no-results" role="status">Loading synthetic records from Supabase…</div> : visibleRecords.map((record) => <article className="demo-record" key={record.id}>
+              <div className="demo-record-top"><span className="demo-record-id">{record.id}</span><span className="demo-synthetic-tag">SYNTHETIC</span></div>
+              <h3>{record.category.replaceAll("_", " ")}</h3><p>{record.scenario}</p>
+              <div className="demo-record-meta"><span>{record.locality_label}</span><span>Fictional date · {record.incident_date}</span></div>
+              <div className="demo-record-disclaimer">{record.disclaimer}</div>
+            </article>)}
+            {!loading && visibleRecords.length === 0 && <div className="demo-no-results"><strong>{records.length ? "No matching demo records" : "No demo records found"}</strong><p>{records.length ? "Try another search term or select a different category." : "The synthetic dataset has not been seeded into Supabase yet."}</p><button type="button" onClick={() => { setCategory("all"); setQuery(""); }}>Clear filters</button></div>}
+          </div>
+        </>}
       </section>
-
       <section className="demo-boundary">
-        <div><p className="demo-eyebrow">IMPORTANT DATA BOUNDARY</p><h2>Demo records never become live reports.</h2><p>This demonstration dataset is isolated from the production community-report feed and moderation queue. It contains no real coordinates, source links, reporter identities, verification claims, risk scores, or safety predictions. Real-world safety status remains unknown wherever verified evidence is unavailable.</p></div>
+        <div><p className="demo-eyebrow">IMPORTANT DATA BOUNDARY</p><h2>Demo records never become live reports.</h2><p>This dataset is stored in a dedicated read-only Supabase table. It is isolated from community reports, evidence storage and moderation workflows. It contains no real coordinates, source links, reporter identities, verification claims, risk scores, or safety predictions. Real-world safety status remains unknown wherever verified evidence is unavailable.</p></div>
         <Link href="/data-methodology">Read the full data methodology →</Link>
       </section>
-      <footer className="demo-footer">SafePath · Synthetic presentation environment · Dataset v{fixture.dataset_version} · Seed {fixture.generation_seed}</footer>
+      <footer className="demo-footer">SafePath · Synthetic presentation environment · Dataset v{version} · Seed {seed} · Supabase-backed</footer>
     </main>
   );
 }
