@@ -1,14 +1,15 @@
 import "server-only";
 
 import { createHmac } from "node:crypto";
-import { createClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import type { Database } from "@/lib/supabase/database.types";
 
 type RateLimitResult = {
   allowed: boolean;
   retryAfterSeconds: number;
 };
 
-let adminClient: ReturnType<typeof createClient> | null = null;
+let adminClient: SupabaseClient<Database> | null = null;
 
 function getAdminClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -16,7 +17,7 @@ function getAdminClient() {
 
   if (!url || !secretKey) return null;
 
-  adminClient ??= createClient(url, secretKey, {
+  adminClient ??= createClient<Database>(url, secretKey, {
     auth: { autoRefreshToken: false, persistSession: false },
   });
 
