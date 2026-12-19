@@ -30,7 +30,8 @@ function formatDistance(meters: number) {
   return meters >= 1000 ? `${(meters / 1000).toFixed(1)} km` : `${Math.round(meters)} m`;
 }
 
-export default function RoutesPage() {\n  const { enabled: syntheticEnabled } = useSyntheticData();
+export default function RoutesPage() {
+  const { enabled: syntheticEnabled } = useSyntheticData();
   const [originQuery, setOriginQuery] = useState("");
   const [destinationQuery, setDestinationQuery] = useState("");
   const [origin, setOrigin] = useState<RoutePlace | null>(null);
@@ -142,6 +143,10 @@ export default function RoutesPage() {\n  const { enabled: syntheticEnabled } = 
   async function saveSelectedRoute() {
     if (!origin || !destination || !routes[selectedRoute]) return;
     try {
+      if (syntheticEnabled) {
+        createSimulatedSavedItem({ item_type: "route", title: `${origin.label} → ${destination.label}`.slice(0, 160), payload: { originLabel: origin.label, destinationLabel: destination.label, originCoordinates: origin.coordinates, destinationCoordinates: destination.coordinates, mode, distance: routes[selectedRoute].distance, duration: routes[selectedRoute].duration } });
+        setStatus("Route saved to your illustrative browser library."); return;
+      }
       const supabase = createSupabaseBrowserClient();
       const { data: { user }, error: authError } = await supabase.auth.getUser();
       if (authError) throw authError;
