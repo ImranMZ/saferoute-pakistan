@@ -71,35 +71,67 @@ export async function GET(request: Request) {
   });
 
   try {
-    const response = await fetch(`https://nominatim.openstreetmap.org/search?${params}`, {
-      headers: {
-        Accept: "application/json",
-        "User-Agent": "SafePath/1.0 (https://safepath-2024csf056-7681.vercel.app/routes)",
-        Referer: "https://safepath-2024csf056-7681.vercel.app/",
-      },
-      next: { revalidate: 86400 },
-      signal: AbortSignal.timeout(8000),
-    });
-    if (!response.ok) {
-      if (response.status === 429) return NextResponse.json({ error: "The place-search provider is rate limited. Please try again shortly." }, { status: 429, headers: { "Retry-After": response.headers.get("Retry-After") || "30" } });
-      return NextResponse.json({ error: "Place search is temporarily unavailable." }, { status: 502 });
+    let results: NominatimPlace[] = [];
+    try {
+      const response = await fetch(`https://nominatim.openstreetmap.org/search?${params}`, {
+        headers: {
+          Accept: "application/json",
+          "User-Agent": "SafePath/1.0 (https://safepath-2024csf056-7681.vercel.app/routes)",
+          Referer: "https://safepath-2024csf056-7681.vercel.app/",
+        },
+        cache: "no-store",
+        signal: AbortSignal.timeout(7000),
+      });
+      if (response.ok) {
+        const payload: unknown = await response.json();
+        if (Array.isArray(payload)) {
+          results = payload.filter((place): place is NominatimPlace =>
+            typeof place === "object" &&
+            place !== null &&
+            typeof place.place_id === "number" &&
+            typeof place.display_name === "string" &&
+            typeof place.lat === "string" &&
+            typeof place.lon === "string" &&
+            Number.isFinite(Number(place.lat)) &&
+            Number.isFinite(Number(place.lon)),
+          ).slice(0, 5);
+        }
+      }
+    } catch {
+      // Try the independent public geocoder below when Nominatim is unavailable.
     }
 
-    const payload: unknown = await response.json();
-    if (!Array.isArray(payload)) {
-      return NextResponse.json({ error: "Place search returned an invalid response." }, { status: 502 });
+    // Photon is a secondary OpenStreetMap-based geocoder. Filter its results to
+    // Pakistan so a common place name cannot silently select another country.
+    if (results.length === 0) {
+      const photonParams = new URLSearchParams({ q: query, limit: "8", lang: "en" });
+      const photonResponse = await fetch(`https://photon.komoot.io/api/?${photonParams}`, {
+        headers: { Accept: "application/json" },
+        cache: "no-store",
+        signal: AbortSignal.timeout(7000),
+      });
+      if (photonResponse.ok) {
+        const photonPayload: unknown = await photonResponse.json();
+        const features = photonPayload && typeof photonPayload === "object" && "features" in photonPayload && Array.isArray(photonPayload.features)
+          ? photonPayload.features
+          : [];
+        results = features.flatMap((feature, index): NominatimPlace[] => {
+          if (!feature || typeof feature !== "object" || !("properties" in feature) || !("geometry" in feature)) return [];
+          const properties = feature.properties;
+          const geometry = feature.geometry;
+          if (!properties || typeof properties !== "object" || !geometry || typeof geometry !== "object") return [];
+          const country = "country" in properties && typeof properties.country === "string" ? properties.country : "";
+          const coordinates = "coordinates" in geometry && Array.isArray(geometry.coordinates) ? geometry.coordinates : [];
+          const lon = coordinates[0];
+          const lat = coordinates[1];
+          if (country.toLocaleLowerCase("en") !== "pakistan" || typeof lon !== "number" || typeof lat !== "number" || !Number.isFinite(lon) || !Number.isFinite(lat)) return [];
+          const name = "name" in properties && typeof properties.name === "string" ? properties.name : "";
+          const details = ["street", "district", "city", "state", "country"].flatMap((key) => key in properties && typeof properties[key] === "string" ? [properties[key] as string] : []);
+          const displayName = [name, ...details].filter((part, partIndex, all) => part && all.indexOf(part) === partIndex).join(", ");
+          return displayName ? [{ place_id: "osm_id" in properties && typeof properties.osm_id === "number" ? properties.osm_id : index + 1, display_name: displayName, lat: String(lat), lon: String(lon) }] : [];
+        }).slice(0, 5);
+      }
     }
-
-    const results = payload.filter((place): place is NominatimPlace =>
-      typeof place === "object" &&
-      place !== null &&
-      typeof place.place_id === "number" &&
-      typeof place.display_name === "string" &&
-      typeof place.lat === "string" &&
-      typeof place.lon === "string" &&
-      Number.isFinite(Number(place.lat)) &&
-      Number.isFinite(Number(place.lon)),
-    ).slice(0, 5);
 
     cache.set(key, { expiresAt: Date.now() + 86400000, results });
     if (cache.size > 500) {
@@ -117,7 +149,7 @@ export async function GET(request: Request) {
   } catch (cause) {
     const timedOut = cause instanceof Error && (cause.name === "TimeoutError" || cause.name === "AbortError");
     return NextResponse.json(
-      { error: timedOut ? "Place search timed out. Please try again." : "Place search provider returned an invalid response." },
+      { error: timedOut ? "Place search timed out. Please try again." : "Place search providers are temporarily unavailable." },
       { status: timedOut ? 504 : 502 },
     );
   }
