@@ -4,10 +4,12 @@ import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import AccountStatus from "@/components/account-status";
-import { createSupabaseBrowserClient } from "@/lib/supabase/client";\nimport { useSyntheticData } from "@/components/synthetic-data-provider";
+import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { useSyntheticData } from "@/components/synthetic-data-provider";
 
 export default function AccountPage() {
-  const router = useRouter();\n  const { enabled: syntheticEnabled } = useSyntheticData();
+  const router = useRouter();
+  const { enabled: syntheticEnabled } = useSyntheticData();
   const [email, setEmail] = useState("");
   const [displayName, setDisplayName] = useState("");
   const [password, setPassword] = useState("");
@@ -20,6 +22,12 @@ export default function AccountPage() {
     let active = true;
     void (async () => {
       try {
+        if (syntheticEnabled) {
+          const profile = JSON.parse(window.localStorage.getItem("safepath.synthetic-profile.v1") || "{}") as { displayName?: string };
+          if (!active) return;
+          setEmail(""); setDisplayName(profile.displayName || "");
+          return;
+        }
         const supabase = createSupabaseBrowserClient();
         const { data, error: authError } = await supabase.auth.getUser();
         if (authError || !data.user) throw new Error("Sign in to manage your account.");
@@ -42,6 +50,12 @@ export default function AccountPage() {
     event.preventDefault();
     setSaving(true); setError(""); setMessage("");
     try {
+      if (syntheticEnabled) {
+        window.localStorage.setItem("safepath.synthetic-profile.v1", JSON.stringify({ displayName: displayName.trim() }));
+        setPassword("");
+        setMessage("Illustrative profile preference saved in this browser only. No account or password was created or changed.");
+        return;
+      }
       const supabase = createSupabaseBrowserClient();
       const { data: auth, error: authError } = await supabase.auth.getUser();
       if (authError || !auth.user) throw new Error("Your session has expired. Sign in again.");
@@ -62,7 +76,8 @@ export default function AccountPage() {
     }
   }
 
-  async function signOut() {\n    if (syntheticEnabled) { setMessage("There is no signed-in account in simulation mode."); return; }
+  async function signOut() {
+    if (syntheticEnabled) { setMessage("There is no signed-in account in simulation mode."); return; }
     const { error: signOutError } = await createSupabaseBrowserClient().auth.signOut();
     if (signOutError) { setError("Could not sign out. Please try again."); return; }
     router.replace("/login");
@@ -85,18 +100,16 @@ export default function AccountPage() {
         <header className="saved-header"><span className="section-kicker">ACCOUNT</span><h1>Profile & settings</h1><p>{syntheticEnabled ? "Practice profile preferences are stored only in this browser; no account is created." : "Manage the profile details attached to your SafePath sign-in."}</p></header>
         {loading ? <p className="saved-empty" role="status">Loading account…</p> : error && !email ? <div className="saved-empty" role="alert"><strong>{syntheticEnabled ? "Simulation profile" : "Sign in required"}</strong><p>{error}</p><Link href="/login">Sign in</Link></div> : (
           <form className="account-form" onSubmit={saveProfile}>
-            <label htmlFor="account-email">Email address</label>
-            <input id="account-email" type="email" value={email} readOnly />
+            {!syntheticEnabled && <><label htmlFor="account-email">Email address</label><input id="account-email" type="email" value={email} readOnly /></>}
             <label htmlFor="display-name">Display name</label>
             <input id="display-name" value={displayName} onChange={(event) => setDisplayName(event.target.value)} maxLength={80} placeholder="How your name appears in SafePath" />
-            <label htmlFor="new-password">Change password <span>(optional)</span></label>
-            <input id="new-password" type="password" value={password} onChange={(event) => setPassword(event.target.value)} minLength={8} autoComplete="new-password" placeholder="Leave blank to keep your current password" />
+            {!syntheticEnabled && <><label htmlFor="new-password">Change password <span>(optional)</span></label><input id="new-password" type="password" value={password} onChange={(event) => setPassword(event.target.value)} minLength={8} autoComplete="new-password" placeholder="Leave blank to keep your current password" /></>}
             {error && <p className="saved-message" role="alert">{error}</p>}
             {message && <p className="saved-message" role="status">{message}</p>}
             <button className="trip-primary" type="submit" disabled={saving}>{saving ? "Saving…" : "Save account details"}</button>
           </form>
         )}
-        {!syntheticEnabled && <button className="trip-secondary" type="button" onClick={() => void signOut()}>Sign out</button>}
+        {!syntheticEnabled && {!syntheticEnabled && <button className="trip-secondary" type="button" onClick={() => void signOut()}>Sign out</button>}}
         <p className="trip-offline-note">SafePath uses email and password authentication. Phone OTP and SMS are not used. Account deletion is not available in this screen.</p>
         <footer className="saved-footer"><span className="status-dot" /> <AccountStatus /></footer>
       </section>
