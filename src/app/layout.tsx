@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { SyntheticDataProvider } from "@/components/synthetic-data-provider";
+import SyntheticModeBanner from "@/components/synthetic-mode-banner";
 
 export const metadata: Metadata = {
   title: "SafePath Pakistan — Make informed journeys",
@@ -8,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><a className="skip-link" href="#main-content">Skip to main content</a><SyntheticDataProvider>{children}</SyntheticDataProvider></body></html>;
+  return <html lang="en"><body><a className="skip-link" href="#main-content">Skip to main content</a><SyntheticDataProvider><SyntheticModeBanner />{children}</SyntheticDataProvider></body></html>;
 }
