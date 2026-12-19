@@ -20,6 +20,8 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Validate synthetic fixture safeguards
         run: node scripts/validate-synthetic-dataset.mjs
+      - name: Validate Punjab synthetic dataset safeguards
+        run: npm run validate:punjab-demo
       - name: Validate accessibility baseline
         run: node scripts/validate-accessibility-basics.mjs
       - name: Lint
