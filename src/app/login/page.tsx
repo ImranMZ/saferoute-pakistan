@@ -71,7 +71,7 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="auth-page" data-theme="cream-teal">
+    <main id="main-content" className="auth-page" data-theme="cream-teal">
       <section className="auth-card" aria-labelledby="auth-title">
         <Link className="auth-brand" href="/" aria-label="SafePath home">
           <span className="auth-brand-mark">S</span>
