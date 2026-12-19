@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import AccountStatus from "@/components/account-status";
 import RouteMap from "@/components/route-map";
 import type { RouteMode, RouteOption, RoutePlace } from "@/lib/routes/types";
@@ -41,6 +41,25 @@ export default function RoutesPage() {
   const [status, setStatus] = useState("");
   const [loading, setLoading] = useState(false);
   const lastSearchAt = useRef(0);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const readPoint = (prefix: "origin" | "destination"): RoutePlace | null => {
+      const label = params.get(prefix + "Label");
+      const lng = Number(params.get(prefix + "Lng"));
+      const lat = Number(params.get(prefix + "Lat"));
+      return label && params.has(prefix + "Lng") && params.has(prefix + "Lat") && Number.isFinite(lng) && Number.isFinite(lat) && lng >= -180 && lng <= 180 && lat >= -90 && lat <= 90 ? { label, coordinates: [lng, lat] } : null;
+    };
+    const savedOrigin = readPoint("origin");
+    const savedDestination = readPoint("destination");
+    if (savedOrigin && savedDestination) {
+      setOrigin(savedOrigin); setDestination(savedDestination);
+      setOriginQuery(savedOrigin.label); setDestinationQuery(savedDestination.label);
+      const savedMode = params.get("mode");
+      if (savedMode === "driving" || savedMode === "walking" || savedMode === "cycling") setMode(savedMode);
+      setStatus("Saved route loaded. Compare routes to refresh current directions.");
+    }
+  }, []);
 
   async function searchPlace(field: Field) {
     const query = (field === "origin" ? originQuery : destinationQuery).trim();
