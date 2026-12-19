@@ -12,7 +12,7 @@ A Pakistan-focused safety-information and route-awareness platform. SafePath pro
 - Community reporting and moderator review workflows with structured verification, recusal/conflict controls, escalation and audit records.
 - SOS/trusted-contact interface supports consent-confirmed contacts and user-initiated location sharing. It does **not** send automatic SMS, dispatch responders or initiate emergency calls.
 - Admin overview, moderation tools, Scoring Lab readiness gates and audit history.
-- Interactive Supabase-backed synthetic presentation explorer at [/demo](https://safepath-2024csf056-7681.vercel.app/demo), including fictional-zone summaries, category filtering and explicit demo-only labels.
+- Interactive Supabase-backed synthetic presentation explorer at [/demo](https://safepath-2024csf056-7681.vercel.app/demo), including fictional-zone summaries, category filtering and explicit demo-only labels. The home map has an opt-in synthetic marker overlay with time-window filtering; it is off by default and never feeds the real community-report layer.
 - Public data-methodology page: [/data-methodology](https://safepath-2024csf056-7681.vercel.app/data-methodology).
 
 ## Data transparency
@@ -65,7 +65,7 @@ Never expose Supabase secret/service-role keys in browser code or commit them to
 - `npm run lint` — ESLint.
 - `node scripts/generate-synthetic-dataset.mjs` — regenerate the deterministic fictional fixture.
 - `node scripts/validate-synthetic-dataset.mjs` — validate synthetic fixture safeguards (also run in CI).
-- `npm run seed:demo` — upsert the 48 validated synthetic demo scenarios into Supabase. Requires `SUPABASE_SERVICE_ROLE_KEY` locally or in the server environment; the key must never be exposed or committed.
+- `npm run seed:demo` — upsert the 48 validated synthetic demo scenarios and their separate fictional map points into Supabase. Requires `SUPABASE_SERVICE_ROLE_KEY` locally or in the server environment; the key must never be exposed or committed.
 
 ## Security and safety principles
 
