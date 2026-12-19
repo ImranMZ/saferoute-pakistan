@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { RouteMode } from "@/lib/routes/types";
+import { consumeDurableRateLimit, getClientIp } from "@/lib/server/rate-limit";
 
 export const runtime = "nodejs";
 
@@ -35,21 +36,39 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Choose a supported travel mode." }, { status: 400 });
   }
 
-  const forwardedFor = request.headers.get("x-forwarded-for");
-  const clientKey = forwardedFor?.split(",")[0]?.trim() || "unknown";
-  const now = Date.now();
-  const recent = (requestTimes.get(clientKey) ?? []).filter((time) => now - time < 60_000);
-  if (recent.length >= 8) {
-    return NextResponse.json(
-      { error: "Too many route requests. Please wait a minute and try again." },
-      { status: 429, headers: { "Retry-After": "60" } },
-    );
+  let distributedLimiterAvailable = false;
+  try {
+    const limit = await consumeDurableRateLimit("route-api", getClientIp(request), 8, 60);
+    if (limit) {
+      distributedLimiterAvailable = true;
+      if (!limit.allowed) {
+        return NextResponse.json(
+          { error: "Too many route requests. Please wait before trying again." },
+          { status: 429, headers: { "Retry-After": String(limit.retryAfterSeconds) } },
+        );
+      }
+    }
+  } catch {
+    return NextResponse.json({ error: "Route protection is temporarily unavailable." }, { status: 503 });
   }
-  recent.push(now);
-  requestTimes.set(clientKey, recent);
-  if (requestTimes.size > 2000) {
-    for (const [key, times] of requestTimes) {
-      if (!times.length || now - times[times.length - 1] > 60_000) requestTimes.delete(key);
+
+  if (!distributedLimiterAvailable) {
+    // Conservative per-instance fallback until the server-only service-role key is configured.
+    const clientKey = getClientIp(request);
+    const now = Date.now();
+    const recent = (requestTimes.get(clientKey) ?? []).filter((time) => now - time < 60_000);
+    if (recent.length >= 8) {
+      return NextResponse.json(
+        { error: "Too many route requests. Please wait a minute and try again." },
+        { status: 429, headers: { "Retry-After": "60" } },
+      );
+    }
+    recent.push(now);
+    requestTimes.set(clientKey, recent);
+    if (requestTimes.size > 2000) {
+      for (const [key, times] of requestTimes) {
+        if (!times.length || now - times[times.length - 1] > 60_000) requestTimes.delete(key);
+      }
     }
   }
 
