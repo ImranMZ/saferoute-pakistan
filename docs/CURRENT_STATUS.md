@@ -404,3 +404,13 @@ The site-wide Illustrative dataset mode now has a browser-local workspace layer 
 - Added both pages to the horizontal admin navigation and Admin overview, with Voyager styling.
 - Schema inspection found public community-report/evidence/review tables, the two illustrative demo dataset families, profiles, saved items and trusted contacts; private moderation role/conflict/escalation/evidence-access/rate-limit tables; no dedicated external-source registry or incident-ingestion table.
 - All changes are source implementation on `fix/design-fixes`. No tests, lint, build, CI or browser checks were run, per the user's instruction. No merge or deployment was performed.
+
+
+## Admin Console Phase 5 — Settings & governance (2026-12-20)
+
+- Added `/admin/settings`, a moderator-gated, read-only governance register documenting existing access, recusal, evidence-access, review-history and escalation safeguards alongside controls that are not configured.
+- Added clear boundaries for secrets, role assignment, retention and privileged policy changes. No service-role keys, provider tokens or other secrets are displayed.
+- Explicitly kept settings non-editable: the current authorization model does not provide action-specific permissions, a governed settings store, two-person approval or a complete administrative audit workflow. Exposing browser-side toggles would imply controls that are not enforced server-side.
+- Added Settings to the expandable Admin navigation and the overview workspace cards; added Voyager styling.
+- Existing audit history remains a bounded moderation-review log, not a complete security or administrative event export. Conflict, escalation and evidence-access events remain in restricted database storage and are not falsely presented as fully browsable in the current audit UI.
+- Source implementation on `fix/design-fixes`. No tests, lint, build, CI or browser checks were run, per the user's instruction. No merge or deployment was performed.
