@@ -6,6 +6,7 @@ import AccountStatus from "@/components/account-status";
 import RouteMap from "@/components/route-map";
 import type { RouteMode, RouteOption, RoutePlace } from "@/lib/routes/types";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { saveActiveTrip } from "@/lib/trips/storage";
 
 type PlaceResult = { place_id: number; display_name: string; lat: string; lon: string };
 type Field = "origin" | "destination";
@@ -150,6 +151,12 @@ export default function RoutesPage() {
     } catch (cause) { setStatus(cause instanceof Error ? cause.message : "Could not save this route."); }
   }
 
+  function startTrip() {
+    if (!origin || !destination || !routes[selectedRoute]) return;
+    saveActiveTrip({ id: crypto.randomUUID(), origin, destination, mode, route: routes[selectedRoute], startedAt: new Date().toISOString(), status: "active" });
+    window.location.href = "/trip";
+  }
+
   function swapPlaces() {
     setOrigin(destination);
     setDestination(origin);
@@ -249,7 +256,7 @@ export default function RoutesPage() {
           )}
         </section>
 
-        {routes.length > 0 && <button type="button" className="route-save-button" onClick={() => void saveSelectedRoute()}>☆ Save selected route</button>}
+        {routes.length > 0 && <div className="route-action-row"><button type="button" className="route-save-button" onClick={() => void saveSelectedRoute()}>☆ Save selected route</button><button type="button" className="trip-start-button" onClick={startTrip}>Start trip →</button></div>}
 
         <div className="route-safety-note">
           <strong>Safety information is not available yet</strong>
