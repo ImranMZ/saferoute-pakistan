@@ -7,7 +7,7 @@ self.addEventListener("install", (event) => {
     if (response.ok) {
       await cache.put("/trip", response.clone());
       const html = await response.text();
-      const assets = [...html.matchAll(/(?:src|href)="([^"]*\\/_next\\/static\\/[^"]+)"/g)]
+      const assets = [...html.matchAll(/(?:src|href)="([^"]*\/_next\/static\/[^"]+)"/g)]
         .map((match) => new URL(match[1], self.location.origin).href);
       if (assets.length) await cache.addAll([...new Set(assets)]).catch(() => undefined);
     }
