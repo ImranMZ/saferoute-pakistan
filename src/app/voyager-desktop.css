@@ -870,3 +870,16 @@
   .admin-team-fields, .admin-team-request-list dl { grid-template-columns:1fr; }
   .admin-team-request-list dl { gap:8px; }
 }
+
+
+/* Phase 10 — six-role catalogue and capability governance */
+.admin-team-role-catalog { margin:18px 0; }
+.admin-team-role-catalog > .admin-panel-heading { margin-bottom:13px; }
+.admin-team-role-catalog > .admin-panel-heading h2 { margin:0; color:#294536; font:600 23px var(--sp-font-display); }
+.admin-team-role-catalog > .admin-panel-heading p:not(.admin-kicker) { margin:5px 0 0; color:#718075; font-size:11px; line-height:1.55; }
+.admin-team-role-catalog .admin-team-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.admin-team-role-catalog .admin-panel { min-height:174px; }
+.admin-team-role-catalog .admin-panel h2 { margin:7px 0; color:#294536; font:600 20px var(--sp-font-display); }
+.admin-team-role-catalog .admin-panel p:not(.admin-kicker) { color:#718075; font-size:11px; line-height:1.6; }
+@media(max-width:1050px) { .admin-team-role-catalog .admin-team-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:760px) { .admin-team-role-catalog .admin-team-grid { grid-template-columns:1fr; } }
