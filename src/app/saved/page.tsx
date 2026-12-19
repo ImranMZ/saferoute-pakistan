@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import WorkspaceNavigation from "@/components/workspace-navigation";
 import { useCallback, useEffect, useState } from "react";
 import AccountStatus from "@/components/account-status";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
@@ -55,16 +56,7 @@ export default function SavedPage() {
 
   return (
     <main id="main-content" className="saved-workspace" data-theme="cream-teal">
-      <nav className="nav-rail" aria-label="Main navigation">
-        <Link className="brand-mark" href="/" aria-label="SafePath home">S</Link><div className="rail-divider" />
-        <Link className="rail-item" href="/" aria-label="Map" title="Map">⌖</Link>
-        <Link className="rail-item" href="/routes" aria-label="Routes" title="Routes">↗</Link>
-        <Link className="rail-item" href="/trip" aria-label="Trip mode" title="Trip">◷</Link>
-        <Link className="rail-item" href="/explore" aria-label="Explore" title="Explore">◎</Link>
-        <Link className="rail-item active" aria-current="page" href="/saved" aria-label="Saved places and routes" title="Saved">☆</Link>
-        <Link className="rail-item" href="/my-reports" aria-label="My reports" title="My reports">▤</Link>
-        <div className="rail-spacer" /><Link className="rail-sos" href="/sos" aria-label="SOS">SOS</Link>
-      </nav>
+      <WorkspaceNavigation />
       <section className="saved-panel">
         <header className="saved-header"><span className="section-kicker">YOUR LIBRARY</span><h1>Saved places & routes</h1><p>{syntheticEnabled ? "Illustrative items are stored only in this browser simulation." : "Private to your account. Save a place from Explore or a route after comparing directions."}</p></header>
         <div className="saved-actions"><Link href="/explore">Explore places →</Link><Link href="/routes">Plan a route →</Link></div>
