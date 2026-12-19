@@ -49,6 +49,16 @@ export default function DemoPage() {
   const counts = useMemo(() => records.reduce<Record<string, number>>((result, record) => {
     result[record.category] = (result[record.category] ?? 0) + 1; return result;
   }, {}), [records]);
+  const zoneStats = useMemo(() => {
+    const zones = new Map<string, { total: number; categories: Record<string, number> }>();
+    for (const record of records) {
+      const zone = zones.get(record.locality_label) ?? { total: 0, categories: {} };
+      zone.total += 1;
+      zone.categories[record.category] = (zone.categories[record.category] ?? 0) + 1;
+      zones.set(record.locality_label, zone);
+    }
+    return Array.from(zones.entries()).sort(([a], [b]) => a.localeCompare(b));
+  }, [records]);
   const seed = records[0]?.generation_seed ?? 6202619;
   const version = records[0]?.dataset_version ?? "1.0.0";
 
@@ -70,6 +80,18 @@ export default function DemoPage() {
           <article><strong>0</strong><span>verified locations</span></article>
         </div>
       </section>
+      <section className="demo-content demo-zone-section">
+        <div className="demo-section-heading"><div><p className="demo-eyebrow">SYNTHETIC AREA SUMMARY</p><h2>Fictional zone overview</h2></div><span className="demo-count">Schematic · not geographic</span></div>
+        <p className="demo-zone-note">These labelled tiles are abstract dataset groupings, not real neighbourhoods, boundaries, map coordinates or safety rankings.</p>
+        <div className="demo-zone-grid">
+          {zoneStats.map(([zone, stats]) => <article className="demo-zone-card" key={zone}>
+            <div><span>{zone}</span><strong>{stats.total}</strong></div><p>synthetic scenarios</p>
+            <div className="demo-zone-categories">{Object.entries(stats.categories).sort((a,b) => b[1]-a[1]).map(([name,count]) => <span key={name}>{name.replaceAll("_"," ")} · {count}</span>)}</div>
+          </article>)}
+          {!loading && zoneStats.length === 0 && <div className="demo-no-results">Zone summaries appear when Supabase records are loaded.</div>}
+        </div>
+      </section>
+
       <section className="demo-content">
         <div className="demo-section-heading"><div><p className="demo-eyebrow">LIVE SUPABASE DATA</p><h2>Browse fictional reports</h2></div><span className="demo-count">{loading ? "Loading…" : `${visibleRecords.length} of ${records.length} shown`}</span></div>
         {error && <div className="demo-no-results" role="alert"><strong>Demo data could not be loaded</strong><p>{error}</p><button type="button" onClick={() => void loadRecords()}>Retry database connection</button></div>}
