@@ -11,7 +11,7 @@ import { useSyntheticData } from "@/components/synthetic-data-provider";
 type PlaceResult = { place_id: number; display_name: string; lat: string; lon: string };
 
 export default function ExplorePage() {
-  const { enabled: syntheticEnabled, records: syntheticRecords, dataLoading: syntheticLoading, dataError: syntheticError } = useSyntheticData();
+  const { enabled: syntheticEnabled, records: syntheticRecords, dataLoading: syntheticLoading } = useSyntheticData();
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<PlaceResult[]>([]);
   const [selectedPoint, setSelectedPoint] = useState<MapPoint | null>(null);
@@ -80,7 +80,7 @@ export default function ExplorePage() {
       label: place.display_name,
     });
     setQuery(place.display_name);
-    setStatus("Location selected. {syntheticEnabled ? "Illustrative dataset active; no verified safety assessment is available." : "No verified safety assessment is available for this place."}");
+    setStatus(syntheticEnabled ? "Location selected. Illustrative dataset active; no verified safety assessment is available." : "Location selected. No verified safety assessment is available for this place.");
   }
 
   return (
