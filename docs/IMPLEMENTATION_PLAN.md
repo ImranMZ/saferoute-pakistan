@@ -980,3 +980,25 @@ A future publication implementation must use a separate derived/publication tabl
 
 - Archived (hidden, not deleted) 25 legacy Figma frames containing synthetic incident feeds, fabricated area scores, sample locations, or unimplemented review flows. The 12 current desktop/admin frames remain visible as the canonical design set; the archived frames are retained for reversible design history only.
 - Final source-level status refinements: the Account sign-in-required state is announced as an alert, and the SOS trusted-contact count announces updates politely.
+
+
+## Production 5 — release readiness checkpoint (19 December 2026)
+
+### Verified
+- [x] Confirmed GitHub `master` points to `0119cdc2257c83c8124cf3d2afbd33426164ca68`.
+- [x] Confirmed GitHub Actions CI run `50488104269` for that exact commit completed successfully.
+- [x] Confirmed the Vercel project is linked to `ImranMZ/saferoute-pakistan` and is on the Hobby plan.
+- [x] Confirmed expected public client configuration entries exist for Supabase URL, Supabase publishable key and Mapbox browser token. Secret values were not retrieved.
+- [x] Confirmed SSO deployment protection remains enabled for Vercel-hosted deployment URLs.
+
+### Still open — do not mark Production 5 complete
+- [ ] Latest GitHub commit `0119cdc2257c83c8124cf3d2afbd33426164ca68` is not yet confirmed deployed. The newest READY production deployment inspected is `dpl_G9Vv4xDsaqKdRDLUkoYHqphripCV`, running older commit `705b00eda5ff9960eba2d2e2b5b811ef6e82e26a`.
+- [ ] Do not trigger repeated Vercel deployment API requests while the previously observed Hobby deployment quota window may still be active. Retry once the quota is known to have reset; do not upgrade the plan or weaken protection.
+- [ ] Browser E2E remains blocked: the prior read-only inspection of ten desktop routes redirected to Vercel SSO before SafePath loaded. A permitted authenticated preview/browser access path is required.
+- [ ] Complete desktop route-by-route functional, keyboard, focus, responsive zoom/reflow and screen-reader checks after authorized access is available. Source-level accessibility review is not formal WCAG certification.
+- [ ] Validate Mapbox browser-token allowed origins against the actual SafePath Vercel domains; do not expose token values in logs or documentation.
+- [ ] Validate sign-in, signed-in user journeys and sign-out in an authorized browser session.
+- [ ] Moderator allow/deny, recusal and evidence-access tests remain pending a real authorized moderator identity. Do not create or promote a test user implicitly.
+- [ ] Complete release sign-off only after the above blockers are resolved and recorded.
+
+**Release status:** source and CI checks are green; deployment freshness and authenticated runtime QA remain outstanding. Production 5 is not complete. Production 6 dataset work remains deferred until Production 5 is closed.
