@@ -8,9 +8,10 @@ import type { MapPoint } from "@/lib/mapbox/types";
 type MapCanvasProps = {
   onLocationSelect: (point: MapPoint) => void;
   selectedPoint: MapPoint | null;
+  mapStyle?: "light" | "satellite";
 };
 
-export default function MapCanvas({ onLocationSelect, selectedPoint }: MapCanvasProps) {
+export default function MapCanvas({ onLocationSelect, selectedPoint, mapStyle = "light" }: MapCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<mapboxgl.Map | null>(null);
   const markerRef = useRef<mapboxgl.Marker | null>(null);
@@ -24,7 +25,7 @@ export default function MapCanvas({ onLocationSelect, selectedPoint }: MapCanvas
     mapboxgl.accessToken = token;
     const map = new mapboxgl.Map({
       container: containerRef.current,
-      style: "mapbox://styles/mapbox/light-v11",
+      style: mapStyle === "satellite" ? "mapbox://styles/mapbox/satellite-streets-v12" : "mapbox://styles/mapbox/light-v11",
       center: [74.3587, 31.5204],
       zoom: 11,
       attributionControl: true,
@@ -49,6 +50,12 @@ export default function MapCanvas({ onLocationSelect, selectedPoint }: MapCanvas
       map.remove();
     };
   }, [onLocationSelect]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    map.setStyle(mapStyle === "satellite" ? "mapbox://styles/mapbox/satellite-streets-v12" : "mapbox://styles/mapbox/light-v11");
+  }, [mapStyle]);
 
   useEffect(() => {
     const map = mapRef.current;
