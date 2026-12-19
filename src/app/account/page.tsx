@@ -4,10 +4,10 @@ import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import AccountStatus from "@/components/account-status";
-import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { createSupabaseBrowserClient } from "@/lib/supabase/client";\nimport { useSyntheticData } from "@/components/synthetic-data-provider";
 
 export default function AccountPage() {
-  const router = useRouter();
+  const router = useRouter();\n  const { enabled: syntheticEnabled } = useSyntheticData();
   const [email, setEmail] = useState("");
   const [displayName, setDisplayName] = useState("");
   const [password, setPassword] = useState("");
@@ -36,7 +36,7 @@ export default function AccountPage() {
       }
     })();
     return () => { active = false; };
-  }, []);
+  }, [syntheticEnabled]);
 
   async function saveProfile(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -62,7 +62,7 @@ export default function AccountPage() {
     }
   }
 
-  async function signOut() {
+  async function signOut() {\n    if (syntheticEnabled) { setMessage("There is no signed-in account in simulation mode."); return; }
     const { error: signOutError } = await createSupabaseBrowserClient().auth.signOut();
     if (signOutError) { setError("Could not sign out. Please try again."); return; }
     router.replace("/login");
@@ -82,8 +82,8 @@ export default function AccountPage() {
         <div className="rail-spacer" /><Link className="rail-sos" href="/sos" aria-label="SOS">SOS</Link>
       </nav>
       <section className="saved-panel account-panel">
-        <header className="saved-header"><span className="section-kicker">ACCOUNT</span><h1>Profile & settings</h1><p>Manage the profile details attached to your SafePath sign-in.</p></header>
-        {loading ? <p className="saved-empty" role="status">Loading account…</p> : error && !email ? <div className="saved-empty" role="alert"><strong>Sign in required</strong><p>{error}</p><Link href="/login">Sign in</Link></div> : (
+        <header className="saved-header"><span className="section-kicker">ACCOUNT</span><h1>Profile & settings</h1><p>{syntheticEnabled ? "Practice profile preferences are stored only in this browser; no account is created." : "Manage the profile details attached to your SafePath sign-in."}</p></header>
+        {loading ? <p className="saved-empty" role="status">Loading account…</p> : error && !email ? <div className="saved-empty" role="alert"><strong>{syntheticEnabled ? "Simulation profile" : "Sign in required"}</strong><p>{error}</p><Link href="/login">Sign in</Link></div> : (
           <form className="account-form" onSubmit={saveProfile}>
             <label htmlFor="account-email">Email address</label>
             <input id="account-email" type="email" value={email} readOnly />
@@ -96,7 +96,7 @@ export default function AccountPage() {
             <button className="trip-primary" type="submit" disabled={saving}>{saving ? "Saving…" : "Save account details"}</button>
           </form>
         )}
-        <button className="trip-secondary" type="button" onClick={() => void signOut()}>Sign out</button>
+        {!syntheticEnabled && <button className="trip-secondary" type="button" onClick={() => void signOut()}>Sign out</button>}
         <p className="trip-offline-note">SafePath uses email and password authentication. Phone OTP and SMS are not used. Account deletion is not available in this screen.</p>
         <footer className="saved-footer"><span className="status-dot" /> <AccountStatus /></footer>
       </section>
