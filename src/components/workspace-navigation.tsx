@@ -6,18 +6,18 @@ import { useState } from "react";
 
 const primaryItems = [
   { href: "/", label: "Dashboard", symbol: "⌂", exact: true },
-  { href: "/safety-map", label: "Safety Map", symbol: "⌖" },
-  { href: "/explore", label: "Explore", symbol: "◎" },
-  { href: "/nearby", label: "Nearby facilities", symbol: "✚" },
-  { href: "/request-assistance", label: "Request help", symbol: "＋" },
-  { href: "/routes", label: "Plan Journey", symbol: "↗" },
-  { href: "/saved", label: "Saved", symbol: "☆" },
-  { href: "/trip", label: "My Trips", symbol: "◷" },
-  { href: "/my-reports", label: "Reports", symbol: "▤" },
+  { href: "/safety-map", label: "Explore Safety", symbol: "⌖" },
+  { href: "/routes", label: "Journeys", symbol: "↗" },
+  { href: "/nearby", label: "Get Help", symbol: "✚" },
+  { href: "/my-reports", label: "Community", symbol: "▤" },
 ];
 
 const moreItems = [
+  { href: "/saved", label: "Saved places", symbol: "☆" },
+  { href: "/trip", label: "My trips", symbol: "◷" },
+  { href: "/request-assistance", label: "Request assistance", symbol: "＋" },
   { href: "/my-assistance", label: "My assistance requests", symbol: "↗" },
+  { href: "/report", label: "Submit a community report", symbol: "▧" },
   { href: "/account", label: "Account", symbol: "◉" },
   { href: "/settings", label: "Settings", symbol: "⚙" },
   { href: "/notifications", label: "Notifications", symbol: "♧" },
@@ -29,6 +29,7 @@ export default function WorkspaceNavigation() {
   const pathname = usePathname();
   const [expanded, setExpanded] = useState(true);
   const active = (href: string, exact?: boolean) => exact ? pathname === href : pathname === href || pathname.startsWith(href + "/");
+  const moreActive = moreItems.some((item) => active(item.href));
 
   return (
     <nav className={expanded ? "nav-rail nav-horizontal is-expanded" : "nav-rail nav-horizontal is-collapsed"} aria-label="Main navigation">
@@ -39,8 +40,8 @@ export default function WorkspaceNavigation() {
             <span className="nav-link-symbol" aria-hidden="true">{item.symbol}</span><span className="nav-link-label">{item.label}</span>
           </Link>
         ))}
-        <details className="nav-more" open={pathname === "/help" || pathname === "/my-assistance"}>
-          <summary className="rail-item nav-link" aria-label="More navigation options" title="More">
+        <details className="nav-more" open={moreActive}>
+          <summary className={moreActive ? "rail-item nav-link active" : "rail-item nav-link"} aria-label="More navigation options" title="More">
             <span className="nav-link-symbol" aria-hidden="true">···</span><span className="nav-link-label">More</span><span className="nav-more-chevron" aria-hidden="true">⌄</span>
           </summary>
           <div className="nav-more-menu">
