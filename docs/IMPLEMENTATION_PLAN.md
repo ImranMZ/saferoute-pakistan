@@ -703,3 +703,16 @@ A future publication implementation must use a separate derived/publication tabl
 - [x] Verified the private SECURITY DEFINER functions and their tables are owned by `postgres`, with `BYPASSRLS` enabled for that role. Public RPC wrappers remain SECURITY INVOKER.
 - [x] Re-ran Supabase security advisor. The prior RLS-disabled findings are resolved; remaining findings are INFO-level `rls_enabled_no_policy` notices on these private tables, consistent with the deny-by-default design.
 - [ ] Test RPC success and denial paths with a real authorized moderator and an ordinary authenticated account. No moderator account is currently assigned, so end-to-end authorization testing remains blocked.
+
+
+## Production 6 — user report history — 19 December 2026
+
+- [x] Added a signed-in user's private `/my-reports` page, querying only that account's own report rows and displaying submission time, optional observation time, category, description, and current moderation status.
+- [x] Added plain-language explanations for pending, under-review, needs-information, approved, and rejected states. Approval is explicitly not presented as a public safety warning or guarantee.
+- [x] Added an entry from the map navigation rail and a link to submit another observation.
+- [x] Kept the page read-only; it does not expose reviewer notes, reviewer identities, evidence object paths, or other users' reports.
+- [ ] Confirm GitHub lint and production build for the three latest commits.
+- [ ] Browser-test signed-out, empty-history, and populated-history states with test accounts.
+- [ ] Deploy after Vercel Hobby deployment quota resets; no paid upgrade is planned.
+
+**Next action:** complete CI validation, then continue the remaining Figma-aligned desktop user workflows before the mobile pass.
