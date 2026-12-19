@@ -29,8 +29,8 @@ export default function SettingsPage() {
           <div className="synthetic-setting-copy">
             <span className="synthetic-setting-eyebrow">DATA DISPLAY</span>
             <h2 id="synthetic-setting-title">Illustrative dataset mode</h2>
-            <p>When ON, the Lahore and Punjab illustrative datasets appear across SafePath maps and relevant area views. When OFF, the site returns to the real-data view.</p>
-            <p className="synthetic-setting-note">Illustrative records are never inserted into real community reports, personal report histories, evidence storage, or moderator queues. They do not create verified safety scores or predictions. A site-wide notice remains visible while this mode is ON.</p>
+            <p>When ON, SafePath uses an isolated browser simulation for supported workflows: maps and area context, observation submission and history, saved places and routes, notifications, profile preferences, trusted contacts, and a practice moderation queue. When OFF, these workflows use the normal real-data and account-backed paths.</p>
+            <p className="synthetic-setting-note">Simulation submissions, contact details, profile preferences, review actions and evidence labels stay in this browser only. No evidence file is uploaded. The practice queue is separate from real moderation and uses no real or fabricated moderator account. Simulated entries never become verified incidents, safety scores or predictions. A site-wide notice remains visible while this mode is ON.</p>
           </div>
           <div className="synthetic-setting-control">
             <span className={ready && enabled ? "synthetic-status is-enabled" : "synthetic-status"} role="status">{!ready ? "Loading preference…" : enabled ? "Enabled" : "Disabled"}</span>
@@ -43,7 +43,7 @@ export default function SettingsPage() {
 
         <div className="synthetic-setting-actions">
           <Link className="trip-secondary" href="/">Return to map workspace</Link>
-          {enabled && <Link className="trip-secondary" href="/punjab-demo">Browse illustrative records</Link>}{enabled && <Link className="trip-secondary" href="/demo">Browse Lahore records</Link>}
+          {enabled && <Link className="trip-secondary" href="/punjab-demo">Browse illustrative records</Link>}{enabled && <Link className="trip-secondary" href="/demo">Browse Lahore records</Link>}{enabled && <Link className="trip-secondary" href="/simulation/moderation">Practice moderation</Link>}{enabled && <Link className="trip-secondary" href="/notifications">Notifications</Link>}
         </div>
         <p className="trip-offline-note">{enabled ? (dataLoading ? "Loading the illustrative dataset…" : dataError ? dataError : `${records.length} illustrative records loaded from the isolated dataset.`) : "This browser-level preference is saved on this device and synchronizes to other open SafePath tabs."} It changes what is displayed, not database contents or permissions.</p>
       </section>
