@@ -1,0 +1,243 @@
+# SafePath Product Overhaul v1
+
+> Working master plan and live progress log. Update this document in the same change set as each meaningful implementation milestone.
+
+- **Working branch:** `overhaul/safepath-product-v1`
+- **Baseline:** `master` at `f3873aabb0cd6a073d505338e658e05594875c2a`
+- **Status:** Planning and repository audit started
+- **Scope:** Public portal, administration portal, shared design system, content, navigation, accessibility, functional consistency and release readiness.
+
+## 1. Product goal
+
+Make SafePath one coherent platform with two clearly differentiated experiences:
+
+- **Public portal:** help people understand area-level safety information, plan journeys, find help and participate in community reporting.
+- **Operations portal:** give authorised staff clear, safe workflows to review reports, manage assistance operations, verify information and oversee the platform.
+
+Every page must have a clear purpose, plain-language wording, a predictable layout and only the controls needed for its task. A visual redesign must not weaken authentication, permissions, emergency safeguards, privacy or data integrity.
+
+## 2. Non-negotiable product principles
+
+1. Plain language before internal or technical terminology.
+2. One authoritative design system; no growing stack of corrective CSS overrides.
+3. Navigation reflects user tasks, not internal organisational jargon.
+4. Related pages share layouts, components, labels and interaction patterns.
+5. Every control has a real, understandable outcome; no decorative or dead controls.
+6. Loading, empty, error, success and permission-denied states are designed consistently.
+7. Synthetic Mode is clearly identified and safely isolated from production writes and real dispatch.
+8. Do not imply that illustrative or synthetic information is verified, live or predictive.
+9. Keep emergency access prominent and accessible.
+10. No deployment while the known Vercel build-rate limit blocks it; do not repeat failed deployment attempts.
+
+## 3. Proposed information architecture
+
+### 3.1 Public portal
+
+Primary navigation:
+
+| Destination | Purpose | Existing route candidates |
+|---|---|---|
+| Home | Starting point and key actions | `/` |
+| Safety map | Explore area-level safety information | `/safety-map` |
+| Plan journey | Compare routes and manage journeys | `/routes`, `/trip` |
+| Get help | Emergency guidance, nearby facilities and assistance | `/nearby`, `/request-assistance`, `/my-assistance` |
+| Community | Submit reports and track submissions | `/my-reports`, `/report` |
+
+Profile/account area:
+
+- Account and preferences: `/account`, `/settings`
+- Saved places: `/saved`
+- Notifications: `/notifications`
+- Ride safety: `/ride-safety`
+- Help and methodology: `/help`, `/data-methodology`
+- About and exhibition content: `/about`, `/exhibition` (review necessity and remove duplication, not content blindly)
+
+The final route mapping must be confirmed by a full repository inventory before moving, merging or deleting routes. Preserve existing deep links or provide redirects where routes are retired.
+
+### 3.2 Administration portal
+
+Proposed primary navigation:
+
+1. **Overview** — workload, important alerts and next actions.
+2. **Reports** — community report queue, review, verification and decisions.
+3. **Assistance** — assistance requests, patrol units and assignments.
+4. **Verification** — verification checks, evidence and re-review.
+5. **Staff and access** — staff, roles, permissions and access requests.
+6. **Platform** — data, system health, audit history, methodology and settings.
+
+Candidate existing routes:
+
+| Proposed section | Existing routes |
+|---|---|
+| Overview | `/admin` |
+| Reports | `/admin/reports` |
+| Assistance | `/admin/patrol` |
+| Verification | `/admin/verification` |
+| Staff and access | `/admin/team` |
+| Platform | `/admin/data`, `/admin/health`, `/admin/audit`, `/admin/scoring`, `/admin/settings` |
+
+Do not merge routes until their permissions, data sources and workflows have been inspected. Platform can use a secondary navigation or tabs where that improves clarity.
+
+## 4. Shared design foundation
+
+### 4.1 Visual direction
+
+Retain the existing navy and emerald identity unless the audit demonstrates a concrete accessibility or usability problem.
+
+| Token | Proposed value | Use |
+|---|---|---|
+| Deep navy | `#0B1930` | Navigation and strong structural surfaces |
+| Emerald | `#087A61` | Primary actions and selected states |
+| Cool mist | `#EEF3F7` | Main workspace background |
+| White | `#FFFFFF` | Cards and elevated surfaces |
+
+Public pages should feel welcoming and simple. Admin pages should be precise and information-dense without feeling crowded. Both use the same typography, spacing, controls, status semantics and interaction rules.
+
+### 4.2 Component standards
+
+Create or consolidate shared patterns for:
+
+- Application shell, header, sidebar and mobile navigation.
+- Page heading with title, short purpose statement and primary action.
+- Buttons, links, form fields, selects, filters and confirmation dialogs.
+- Cards, tables, queues, detail panels and pagination.
+- Status labels with text plus colour (never colour alone).
+- Alerts, notices, loading skeletons, empty states and errors.
+- Help text and progressive disclosure for technical detail.
+- Accessible focus states, keyboard interaction and reduced motion.
+
+### 4.3 CSS consolidation
+
+- Identify all global stylesheets, import order, token declarations and repeated selectors.
+- Select one authoritative token source.
+- Consolidate overlapping public/admin shell and component rules.
+- Remove obsolete declarations only after checking their consumers.
+- Avoid introducing new override files as a shortcut.
+- Preserve responsive and accessibility behaviour.
+
+## 5. Plain-language content standard
+
+Use short, task-oriented wording. Explain what a user can do and what happens next.
+
+| Avoid | Prefer |
+|---|---|
+| Command | Overview |
+| Governance | Platform management |
+| Data centre | Data |
+| Moderation | Review reports |
+| Escalation | Escalated request |
+| Synthetic read data | Sample data mode |
+| Capability matrix | Staff permissions |
+| Review due | Needs re-review |
+| Return to user workspace | Open public portal |
+
+Do not expose migration phases, schema names, implementation notes or unfinished engineering plans in ordinary product UI. Keep technical diagnostics in a restricted technical view.
+
+Each page should contain:
+1. A clear page title.
+2. One short sentence explaining its purpose.
+3. A visible primary action where applicable.
+4. The content needed for the task.
+5. Secondary explanations only when useful.
+
+## 6. Page-by-page overhaul requirements
+
+### Public
+
+- [ ] Home: clear start page, primary actions, relevant information and concise safety limitation.
+- [ ] Safety map: understandable legend, filters, map controls and selected-area details.
+- [ ] Journey planner: simple origin/destination, route comparison and clear route context.
+- [ ] Get help: distinguish emergency guidance, nearby facilities and assistance request.
+- [ ] Community: reporting guidance, submission flow and status tracking.
+- [ ] Account/settings: group personal details, preferences and notifications.
+- [ ] Supporting pages: audit help, methodology, about and exhibition pages for relevance and duplication.
+
+### Administration
+
+- [ ] Overview: prioritised work, meaningful counts, alerts and next steps.
+- [ ] Reports: coherent queue, filters, detail view, review checklist and decision history.
+- [ ] Assistance: requests, unit availability, assignments and status.
+- [ ] Verification: clear checks, evidence review and re-review requirements.
+- [ ] Staff/access: staff directory, role definitions, permission explanations and approvals.
+- [ ] Data: sources, freshness, dataset status and safe actions.
+- [ ] System health: understandable service state and actionable technical details.
+- [ ] Audit history: actor, action, affected record and timestamp.
+- [ ] Methodology: explain scoring/data limitations in plain language.
+- [ ] Settings: clear preferences, Synthetic Mode and only genuinely supported configuration.
+
+## 7. Functional and safety requirements
+
+- Keep authentication and server-side permission checks authoritative.
+- Do not grant elevated access through UI labels or client-side state.
+- Synthetic Mode must use coherent sample data across relevant public and admin views.
+- Synthetic actions must not mutate production records, dispatch real units or trigger real-world notifications.
+- Switching Synthetic Mode off must restore normal data sources predictably.
+- Do not represent sample data as live or verified.
+- Preserve privacy protections, evidence access controls, recusal rules, audit history and escalation safeguards.
+- Emergency access must remain easy to find and must not be represented as a guaranteed emergency response service.
+- Every form must explain required information, validation and submission result.
+- Every navigation item must resolve to a valid route and show the correct active state.
+
+## 8. Execution phases and exit criteria
+
+| Phase | Work | Exit criteria | Status |
+|---|---|---|---|
+| 1 | Repository and product audit | Complete route/component inventory, duplication and risk register | In progress |
+| 2 | Design foundation | One token system and reusable page/component patterns | Not started |
+| 3 | Public portal | All public journeys use the agreed IA and shared patterns | Not started |
+| 4 | Admin portal | All admin workflows use agreed navigation and page patterns | Not started |
+| 5 | Content and terminology | UI wording reviewed across all routes; internal jargon removed | Not started |
+| 6 | Functional consistency | Permissions, data, Synthetic Mode and actions remain correct | Not started |
+| 7 | Integration and release readiness | Changes integrated, CI passes, deployment availability confirmed | Not started |
+
+## 9. Repository audit register
+
+Initial source observations (baseline commit):
+
+- `src/app/layout.tsx` imports several global CSS files, including foundation and override layers.
+- `src/app/globals.css` contains an earlier set of global theme tokens.
+- `src/app/safepath-design-foundation.css` and `src/app/safepath-design-overrides.css` contain later design layers. Their overlapping responsibilities need a selector/token audit before consolidation.
+- `src/components/workspace-navigation.tsx` contains primary, personal and account destinations in one navigation component; the grouping and labels need simplification.
+- `src/components/admin-navigation.tsx` currently groups items under COMMAND, MANAGEMENT and GOVERNANCE, and includes a collapsible sidebar plus a second mobile navigation.
+- `src/app/page.tsx` is a four-card workspace launcher but presents itself as a dashboard; its actual user purpose needs to be made explicit.
+- `src/app/admin/page.tsx` presents moderation metrics and a restricted access check; retain the permission boundary while improving the overview.
+- `src/app/admin/settings/page.tsx` exposes implementation and migration language in its controls list; rewrite for administrator comprehension and distinguish implemented controls from pending/not-configured controls.
+- Existing admin pages use different permission RPCs and data loading patterns. Audit them before refactoring; do not weaken access checks to make the UI appear consistent.
+- Synthetic Mode provider and safeguards are established work and must be preserved.
+
+**Inventory still required:** all route directories, page components, shared components, CSS imports/selectors, route links, forms/actions, permission gates, data queries, loading/error/empty states, and mobile layouts. This list is not yet a claim of exhaustive coverage.
+
+## 10. Progress log
+
+### 2026-12-20 — Overhaul initiated
+
+- Created isolated working branch `overhaul/safepath-product-v1` from the validated master baseline.
+- Added this living Markdown plan and progress register.
+- Inspected initial public and admin entry points, navigation components, admin settings, and global stylesheet layers.
+- Confirmed the initial audit concerns: competing global style layers, over-grouped public navigation, abstract admin group labels, and implementation-facing settings copy.
+- No production deployment attempted.
+- No application code changed yet; next step is exhaustive route/component and interaction inventory, followed by implementation.
+
+### Progress update template
+
+For each subsequent milestone, record:
+- Date and phase.
+- Files/routes changed.
+- User-facing improvements.
+- Functional/security safeguards preserved.
+- Validation evidence (only checks actually run).
+- Remaining issues and next step.
+
+## 11. Definition of done
+
+The overhaul is complete only when:
+
+- Every user-facing route has an agreed purpose and belongs to the right navigation group.
+- Public and admin portals share a coherent visual language.
+- No unexplained internal engineering terminology remains in normal UI.
+- Duplicate or unnecessary content has been removed or consolidated with route compatibility considered.
+- Forms, buttons, filters and links have clear working behaviour.
+- Permissions and Synthetic Mode safeguards remain intact.
+- Responsive, keyboard and screen-reader basics are addressed.
+- GitHub CI passes on the overhaul changes.
+- Deployment is only attempted when the platform quota permits it, and successful deployment is verified rather than assumed.
