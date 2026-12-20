@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import mapboxgl from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
 import type { MapPoint } from "@/lib/mapbox/types";
@@ -29,7 +29,7 @@ export default function MapCanvas({ onLocationSelect, selectedPoint, mapStyle = 
   const initialMapStyleRef = useRef<"light" | "satellite">(mapStyle);
   const { enabled: syntheticEnabled, mapPoints: sharedSyntheticPoints } = useSyntheticData();
   const activeDemoPoints = sharedSyntheticPoints;
-  const visibleSyntheticPoints = syntheticEnabled ? activeDemoPoints : [];
+  const visibleSyntheticPoints = useMemo(() => syntheticEnabled ? activeDemoPoints : [], [syntheticEnabled, activeDemoPoints]);
   const [mapError, setMapError] = useState("");
   const [mapLoaded, setMapLoaded] = useState(false);
 

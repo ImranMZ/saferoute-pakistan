@@ -261,10 +261,11 @@ export default function RideSafetyPage() {
 
   useEffect(() => {
     if (!ride || ride.tracking !== "active" || !navigator.geolocation) return;
+    const activeRideId = ride.id;
     const id = navigator.geolocation.watchPosition(position => {
       const point: [number, number] = [position.coords.longitude, position.coords.latitude];
       setRide(current => {
-        if (!current || current.id !== ride.id || current.tracking !== "active") return current;
+        if (!current || current.id !== activeRideId || current.tracking !== "active") return current;
         const offRoute = distanceToRouteKm(point, current.route) > 0.75;
         const samples = offRoute ? current.deviationSamples + 1 : 0;
         const acknowledged = offRoute ? Boolean(current.deviationAcknowledged) : false;
@@ -283,7 +284,7 @@ export default function RideSafetyPage() {
       });
     }, () => {
       setRide(current => {
-        if (!current || current.id !== ride.id) return current;
+        if (!current || current.id !== activeRideId) return current;
         const next = { ...current, tracking: "unavailable" as const };
         persistRide(next);
         return next;
@@ -298,9 +299,10 @@ export default function RideSafetyPage() {
 
   useEffect(() => {
     if (!ride || ride.tracking !== "active" || ride.checkInStatus === "pending" || ride.checkInStatus === "unanswered") return;
+    const activeRideId = ride.id;
     const interval = window.setInterval(() => {
       setRide(current => {
-        if (!current || current.id !== ride.id || current.checkInStatus === "pending" || current.checkInStatus === "unanswered") return current;
+        if (!current || current.id !== activeRideId || current.checkInStatus === "pending" || current.checkInStatus === "unanswered") return current;
         const overdue = Date.now() > new Date(current.arrivalAt).getTime() + 10 * 60_000;
         if (!overdue || (current.checkInReason === "arrival_overdue" && current.checkInStatus === "confirmed")) return current;
         const next = { ...current, checkInAt: new Date().toISOString(), checkInReason: "arrival_overdue" as const, checkInStatus: "pending" as const };
@@ -313,14 +315,16 @@ export default function RideSafetyPage() {
 
   useEffect(() => {
     if (!ride || ride.checkInStatus !== "pending" || !ride.checkInAt) return;
+    const activeRideId = ride.id;
+    const checkInAt = ride.checkInAt;
     const timeout = window.setTimeout(() => {
       setRide(current => {
-        if (!current || current.id !== ride.id || current.checkInStatus !== "pending") return current;
+        if (!current || current.id !== activeRideId || current.checkInStatus !== "pending") return current;
         const next = { ...current, checkInStatus: "unanswered" as const };
         persistRide(next);
         return next;
       });
-    }, Math.max(0, 90_000 - (Date.now() - new Date(ride.checkInAt).getTime())));
+    }, Math.max(0, 90_000 - (Date.now() - new Date(checkInAt).getTime())));
     return () => window.clearTimeout(timeout);
   }, [ride?.id, ride?.checkInAt, ride?.checkInStatus]);
 

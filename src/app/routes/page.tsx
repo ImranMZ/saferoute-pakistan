@@ -74,7 +74,7 @@ async function photonSearch(query: string): Promise<PlaceResult[]> {
 }
 
 export default function RoutesPage() {
-  const { enabled: syntheticEnabled, records: syntheticRecords, dataLoading: syntheticLoading } = useSyntheticData();
+  const { enabled: syntheticEnabled } = useSyntheticData();
   const [city, setCity] = useState("Faisalabad");
   const [cityCenter, setCityCenter] = useState<[number, number]>([73.0791, 31.4504]);
   const [originQuery, setOriginQuery] = useState("");
