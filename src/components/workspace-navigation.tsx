@@ -15,19 +15,13 @@ const primary: Item[] = [
 const personal: Item[] = [
   { href: "/saved", label: "Saved places", icon: "bookmark" },
   { href: "/trip", label: "My trips", icon: "clock" },
-  { href: "/ride-safety", label: "Ride Safety", icon: "shield" },
-  { href: "/request-assistance", label: "Ask for assistance", icon: "hand" },
-  { href: "/my-assistance", label: "My assistance requests", icon: "history" },
-  { href: "/report", label: "Submit a report", icon: "file" },
+  { href: "/ride-safety", label: "Ride safety", icon: "shield" },
 ];
 const account: Item[] = [
   { href: "/notifications", label: "Notifications", icon: "bell" },
   { href: "/account", label: "Account", icon: "user" },
   { href: "/settings", label: "Settings", icon: "settings" },
-  { href: "/exhibition", label: "Demo and exhibition", icon: "info" },
-  { href: "/data-methodology", label: "How safety data works", icon: "info" },
   { href: "/help", label: "Help centre", icon: "help" },
-  { href: "/about", label: "About SafePath", icon: "user" },
 ];
 
 function Icon({ name }: { name: string }) {
