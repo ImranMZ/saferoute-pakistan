@@ -88,7 +88,7 @@ export default function ReportPage() {
     try {
       if (syntheticEnabled) {
         createSimulatedReport({ category, description: description.trim(), latitude: lat, longitude: lng, occurred_at: occurredAt ? new Date(occurredAt).toISOString() : null, evidence_name: evidence ? evidence.name : null, evidence_type: evidence ? evidence.type : null, evidence_size: evidence ? evidence.size : null });
-        setSuccess("Illustrative observation submitted to the local simulation queue. No real report or evidence file was created.");
+        setSuccess("Sample report saved to this browser. No real report or evidence file was created.");
         setDescription(""); setOccurredAt(""); setEvidence(null); setFileInputKey((key) => key + 1);
         return;
       }
@@ -148,9 +148,9 @@ export default function ReportPage() {
     <main id="main-content" className="report-page report-workspace" data-theme="cream-teal">
       <WorkspaceNavigation />
       <section className="report-card" aria-labelledby="report-title">
-        <p className="report-eyebrow">COMMUNITY CONTRIBUTION</p>
-        <h1 id="report-title">Submit an observation</h1>
-        <p className="report-intro">Share a time-stamped, location-based observation to help build a reviewed information base.</p>
+        <p className="report-eyebrow">COMMUNITY REPORT</p>
+        <h1 id="report-title">Submit a community report</h1>
+        <p className="report-intro">Describe what happened and where. Your report stays private while a moderator reviews it.</p>
         {syntheticEnabled && <p className="report-notice" role="status">Sample data mode is on. This submission is simulated and will not create a real report or upload a file.</p>}
 
         {authLoading ? (
