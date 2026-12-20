@@ -5,6 +5,7 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 import AccountStatus from "@/components/account-status";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { useSyntheticData } from "@/components/synthetic-data-provider";
+import WorkspaceNavigation from "@/components/workspace-navigation";
 
 type TrustedContact = {
   id: string;
@@ -156,6 +157,11 @@ export default function SosPage() {
     setError("");
     setMessage("");
     setSharePayload("");
+    if (syntheticEnabled) {
+      setSharePayload("Sample message preview only. No real location or contact is being shared.");
+      setMessage("Sample mode is on. Your device location was not accessed and no message will be sent.");
+      return;
+    }
     setSharing(true);
     if (!navigator.geolocation) {
       setError("Location sharing is not supported by this browser.");
@@ -184,6 +190,7 @@ export default function SosPage() {
   }
 
   function shareViaWhatsApp() {
+    if (syntheticEnabled) { setMessage("Sample mode is on. WhatsApp was not opened and no message was sent."); return; }
     const contact = getSelectedContact();
     if (!contact || !sharePayload.trim()) { setError("Choose a trusted contact and review the message first."); return; }
     window.open("https://wa.me/" + contactWhatsAppNumber(contact.phone) + "?text=" + encodeURIComponent(sharePayload.trim()), "_blank", "noopener,noreferrer");
@@ -191,6 +198,7 @@ export default function SosPage() {
   }
 
   function shareViaSms() {
+    if (syntheticEnabled) { setMessage("Sample mode is on. Your messaging app was not opened and no message was sent."); return; }
     const contact = getSelectedContact();
     if (!contact || !sharePayload.trim()) { setError("Choose a trusted contact and review the message first."); return; }
     const phoneNumber = contact.phone.replace(/[^+0-9]/g, "");
@@ -200,6 +208,7 @@ export default function SosPage() {
 
   async function sharePreparedLocation() {
     if (!sharePayload) return;
+    if (syntheticEnabled) { setMessage("Sample mode is on. The device share sheet was not opened."); return; }
     setError("");
     try {
       if (navigator.share) await navigator.share({ title: "SafePath location", text: sharePayload });
@@ -213,16 +222,15 @@ export default function SosPage() {
   }
 
   return (
-    <main id="main-content" className="sos-page" data-theme="cream-teal">
-      <header className="sos-header">
-        <Link className="sos-back" href="/">← SafePath map</Link>
-        <AccountStatus />
-      </header>
+    <main id="main-content" className="sos-page sos-workspace" data-theme="cream-teal">
+      <WorkspaceNavigation />
+      <div className="sos-workspace-main">
+      <header className="sos-header"><AccountStatus /></header>
       <div className="sos-content">
         <section className="sos-intro">
           <span className="sos-eyebrow">PERSONAL EMERGENCY TOOLS</span>
           <h1>Get help, stay connected.</h1>
-          <p>Share your current location yourself and keep trusted people one tap away.</p>
+          <p>Prepare a message for someone you trust. You choose the recipient and send it yourself.</p>
         </section>
 
         <section className="sos-alert-card" aria-labelledby="sos-share-title">
@@ -231,7 +239,7 @@ export default function SosPage() {
             <h2 id="sos-share-title">Prepare an SOS message</h2>
             <p>Get your current location, review or edit the message, choose a trusted contact and select a sharing method. SafePath never sends it automatically.</p>
             <button className="sos-primary" type="button" onClick={shareLocation} disabled={sharing}>
-              {sharing ? "Getting your location…" : sharePayload ? "Refresh my location" : "Get current location"}
+              {sharing ? "Getting your location…" : syntheticEnabled ? "Preview sample message" : sharePayload ? "Refresh my location" : "Get current location"}
             </button>
             {sharePayload && <div className="sos-share-review">
               <label htmlFor="sos-message-preview">Review your message</label>
@@ -242,11 +250,11 @@ export default function SosPage() {
                 {contacts.map((contact) => <option key={contact.id} value={contact.id}>{contact.name} · {contact.phone}</option>)}
               </select>
               <div className="sos-share-actions">
-                <button className="sos-secondary" type="button" onClick={shareViaWhatsApp} disabled={!selectedContactId}>WhatsApp</button>
-                <button className="sos-secondary" type="button" onClick={shareViaSms} disabled={!selectedContactId}>SMS</button>
-                <button className="sos-secondary" type="button" onClick={sharePreparedLocation}>Device share sheet</button>
+                <button className="sos-secondary" type="button" onClick={shareViaWhatsApp} disabled={syntheticEnabled || !selectedContactId}>WhatsApp</button>
+                <button className="sos-secondary" type="button" onClick={shareViaSms} disabled={syntheticEnabled || !selectedContactId}>SMS</button>
+                <button className="sos-secondary" type="button" onClick={sharePreparedLocation} disabled={syntheticEnabled}>Device share sheet</button>
               </div>
-              <p className="sos-share-disclaimer">No message is sent by SafePath. WhatsApp, SMS or your device share sheet opens with the draft; you must confirm and send it there.</p>
+              <p className="sos-share-disclaimer">{syntheticEnabled ? "Sample preview only. No device location is collected and no external messaging app is opened." : "No message is sent by SafePath. WhatsApp, SMS or your device share sheet opens with the draft; you must confirm and send it there."}</p>
             </div>}
           </div>
         </section>
@@ -264,7 +272,7 @@ export default function SosPage() {
                 <article className="sos-contact" key={contact.id}>
                   <div><strong>{contact.name}</strong><span>{contact.relationship || "Trusted contact"} · {contact.phone}</span></div>
                   <div className="sos-contact-actions">
-                    <a href={`tel:${contact.phone.replace(/[^+0-9]/g, "")}`}>Call</a>
+                    {syntheticEnabled ? <span>Sample contact</span> : <a href={`tel:${contact.phone.replace(/[^+0-9]/g, "")}`}>Call</a>}
                     <button type="button" onClick={() => editContact(contact)} disabled={saving || removingId === contact.id}>Edit</button>
                     <button type="button" onClick={() => void removeContact(contact.id)} disabled={removingId === contact.id} aria-label={`Remove ${contact.name}`}>{removingId === contact.id ? "Removing…" : "Remove"}</button>
                   </div>
@@ -294,6 +302,7 @@ export default function SosPage() {
           <strong>Important safety limitation</strong>
           <p>This first release does not automatically call emergency services, send SMS, or notify trusted contacts. Location is shared only after you press the button and choose a recipient. Do not rely on SafePath as an emergency dispatch service.</p>
         </aside>
+      </div>
       </div>
     </main>
   );
