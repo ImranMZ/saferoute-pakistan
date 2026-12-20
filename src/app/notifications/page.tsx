@@ -31,15 +31,15 @@ export default function NotificationsPage() {
           <span className="section-kicker">UPDATES</span>
           <h1>Notifications</h1>
           <p>{enabled
-            ? "Simulation notifications are stored only in this browser."
+            ? "Sample notifications are stored only in this browser."
             : "Notifications from real account workflows will appear here when available."}</p>
         </header>
 
         {!enabled ? (
           <div className="saved-empty notifications-empty">
-            <strong>Simulation is off</strong>
-            <p>Turn on Illustrative dataset mode in Settings to view the local notification walkthrough.</p>
-            <Link href="/settings">Open settings <span aria-hidden="true">→</span></Link>
+            <strong>Sample data mode is off</strong>
+            <p>Turn on Sample data mode in Settings to view sample notifications.</p>
+            <Link href="/settings">Open Settings <span aria-hidden="true">→</span></Link>
           </div>
         ) : items.length ? (
           <div className="saved-list notifications-list" aria-label="Your notifications">
@@ -62,8 +62,8 @@ export default function NotificationsPage() {
         ) : (
           <div className="saved-empty notifications-empty">
             <strong>No notifications yet</strong>
-            <p>Submit an illustrative observation or complete a simulated review to generate an update.</p>
-            <Link href="/report">Submit an observation <span aria-hidden="true">→</span></Link>
+            <p>Submit a sample report or complete a sample review to generate an update.</p>
+            <Link href="/report">Submit a sample report <span aria-hidden="true">→</span></Link>
           </div>
         )}
 
