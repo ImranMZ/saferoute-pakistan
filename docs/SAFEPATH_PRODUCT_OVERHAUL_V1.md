@@ -81,7 +81,7 @@ Do not merge routes until their permissions, data sources and workflows have bee
 
 ## 3.3 Route inventory — first pass
 
-The source-tree inventory contains 38 page routes, four API route handlers and one authentication callback handler. This table is the route-purpose baseline; “Initial pass” means a first review only, not completed page acceptance. Routes marked as supporting/internal must be checked for direct-entry behaviour, inbound links and whether they should remain in normal navigation.
+The source-tree inventory contains 38 page routes, four API route handlers and one authentication callback handler. The officer workspace is classified under field operations rather than the public portal. This table is the route-purpose baseline; “Initial pass” means a first review only, not completed page acceptance. Routes marked as supporting/internal must be checked for direct-entry behaviour, inbound links and whether they should remain in normal navigation.
 
 | Experience | Route | Initial classification | Audit state |
 |---|---|---|---|
@@ -186,7 +186,7 @@ Each page should contain:
 
 This is the working acceptance checklist. A route is checked only after its layout, copy, controls, states, responsive behaviour and permission/data boundaries have been reviewed. A wording-only change does not count as a completed page redesign.
 
-### Public portal — 28 routes
+### Public portal — 27 routes
 
 - [ ] `/` — Home: clear first steps, primary actions, concise safety limitations.
 - [ ] `/safety-map` — Map: legend, filters, map controls, selected-area details and mobile map behaviour.
