@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import WorkspaceNavigation from "@/components/workspace-navigation";
+import { useSyntheticData } from "@/components/synthetic-data-provider";
+import { createSimulatedAssistanceRequest } from "@/lib/synthetic/workspace";
 import { useState } from "react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
@@ -18,6 +20,7 @@ const categories = [
 ] as const;
 
 export default function RequestAssistancePage() {
+  const { enabled: syntheticMode } = useSyntheticData();
   const [service,setService]=useState("police");
   const [category,setCategory]=useState("feeling_unsafe");
   const [description,setDescription]=useState("");
@@ -42,6 +45,19 @@ export default function RequestAssistancePage() {
     if(!coords){setError("Confirm your current location before submitting.");return;}
     setSubmitting(true);
     try {
+      if (syntheticMode) {
+        const request = createSimulatedAssistanceRequest({
+          service_type: service,
+          category,
+          description: description.trim(),
+          latitude: coords.latitude,
+          longitude: coords.longitude,
+        });
+        setRequestId(request.id);
+        setSuccess("Sample request saved in this browser. No dispatcher was notified and no unit was assigned.");
+        setDescription("");
+        return;
+      }
       const supabase=createSupabaseBrowserClient();
       const {data:{user},error:authError}=await supabase.auth.getUser();
       if(authError) throw authError;
@@ -62,7 +78,7 @@ export default function RequestAssistancePage() {
     <WorkspaceNavigation />
     <div className="patrol-content">
     <header className="patrol-page-header"><span>ASSISTANCE</span><Link href="/my-assistance">My requests →</Link></header>
-    <section className="patrol-hero"><p className="patrol-eyebrow">REQUEST HUMAN ASSISTANCE</p><h1>Request assistance</h1><p>Tell us what help you need and share your location. An authorised dispatcher reviews each request before assigning an available service.</p></section>
+    <section className="patrol-hero"><p className="patrol-eyebrow">{syntheticMode ? "SAMPLE ASSISTANCE REQUEST" : "REQUEST HUMAN ASSISTANCE"}</p><h1>Request assistance</h1><p>Tell us what help you need and share your location. An authorised dispatcher reviews each request before assigning an available service.</p></section>
     {success ? <section className="patrol-confirmation" role="status"><span className="patrol-check">✓</span><h2>Request received</h2><p>{success}</p><strong>Reference: {requestId.slice(0,8).toUpperCase()}</strong><p><Link href="/my-assistance">Track your request →</Link></p><button className="patrol-button secondary" onClick={()=>{setSuccess("");setRequestId("");setCoords(null);}}>Make another request</button></section> :
     <form className="patrol-form" onSubmit={submit}>
       <section className="patrol-form-section"><span className="patrol-step">01</span><div><h2>What service do you need?</h2><p>Choose the service type. Availability depends on formal provider participation.</p></div>
@@ -72,13 +88,13 @@ export default function RequestAssistancePage() {
         <label className="patrol-field">Situation category<select value={category} onChange={e=>setCategory(e.target.value)}>{categories.map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></label>
         <label className="patrol-field">Additional details (optional)<textarea value={description} onChange={e=>setDescription(e.target.value)} maxLength={1200} rows={4} placeholder="Describe what is happening, landmarks or any important safety information…"/></label>
       </section>
-      <section className="patrol-form-section"><span className="patrol-step">03</span><div><h2>Confirm your location</h2><p>Your coordinates are shared with the authorized operations team only when you submit this request.</p></div>
+      <section className="patrol-form-section"><span className="patrol-step">03</span><div><h2>Confirm your location</h2><p>Your coordinates are shared with the authorised operations team only when you submit this request. {syntheticMode ? "In sample data mode, the request stays in this browser and is not sent to a dispatcher." : ""}</p></div>
         <button type="button" className="patrol-button secondary" onClick={locate} disabled={locating}>{locating?"Finding your location…":coords?"Refresh current location":"Use my current location"}</button>
         {coords&&<p className="patrol-location-confirmed">Location ready · {coords.latitude.toFixed(5)}, {coords.longitude.toFixed(5)}</p>}
       </section>
       {error&&<p className="patrol-error" role="alert">{error}</p>}
       <button className="patrol-button primary" type="submit" disabled={submitting||!coords}>{submitting?"Submitting request…":"Submit assistance request"}</button>
-      <p className="patrol-disclaimer">This is not an emergency dispatch guarantee. SafePath is not a police service. For immediate danger, contact the official emergency services directly. Do not wait for an in-app response.</p>
+      <p className="patrol-disclaimer">This is not an emergency dispatch guarantee. SafePath is not a police service. For immediate danger, contact official emergency services directly. Do not wait for an in-app response.</p>
     </form>}
     </div>
   </main>;
