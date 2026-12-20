@@ -279,7 +279,7 @@ export default function ModerationQueuePage() {
               <div><strong>{queueCounts.pending}</strong><span>Pending</span></div>
               <div><strong>{queueCounts.serious}</strong><span>Serious open</span></div>
               <div><strong>{queueCounts.escalated}</strong><span>Escalated</span></div>
-              <div><strong>{queueCounts.reviewDue}</strong><span>Review due</span></div>
+              <div><strong>{queueCounts.reviewDue}</strong><span>Needs re-review</span></div>
             </div>
             <label className="admin-queue-search"><span>Search reports</span><input type="search" value={queueSearch} onChange={(event) => setQueueSearch(event.target.value)} placeholder="Category, description, report ID or coordinates" /></label>
             <div className="admin-queue-tools">
@@ -296,7 +296,7 @@ export default function ModerationQueuePage() {
               <div className="admin-report-list">
                 {visibleReports.map((report) => <button type="button" key={report.id} onClick={() => { setSelectedId(report.id); setMessage(""); }} className={selectedId === report.id ? "admin-report selected" : "admin-report"}>
                   <span className="admin-report-copy"><strong>{label(report.category)}</strong><small>Submitted {date(report.created_at)}</small><small>Observed {date(report.occurred_at)}</small><small>{report.latitude.toFixed(4)}, {report.longitude.toFixed(4)}</small></span>
-                  <span className="admin-report-badges"><span className={"admin-status-pill " + report.status}>{report.status === "approved" && report.expires_at && new Date(report.expires_at).getTime() <= Date.now() ? "Review due" : label(report.status)}</span>{report.serious_case && <span className="admin-status-pill rejected">Serious</span>}{report.escalation_status !== "none" && <span className="admin-status-pill">{label(report.escalation_status)}</span>}</span>
+                  <span className="admin-report-badges"><span className={"admin-status-pill " + report.status}>{report.status === "approved" && report.expires_at && new Date(report.expires_at).getTime() <= Date.now() ? "Needs re-review" : label(report.status)}</span>{report.serious_case && <span className="admin-status-pill rejected">Serious</span>}{report.escalation_status !== "none" && <span className="admin-status-pill">{label(report.escalation_status)}</span>}</span>
                 </button>)}
               </div>
             )}
