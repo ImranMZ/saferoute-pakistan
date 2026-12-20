@@ -392,3 +392,19 @@ The overhaul is complete only when:
 - Kept these routes unchecked because a source read alone does not validate rendered layout, responsive breakpoints, keyboard/screen-reader behaviour or end-to-end actions.
 - The four retired/redirected route items remain the only completed route checkboxes. All remaining page and shared-component acceptance items are explicitly outstanding; no false completion claims were made.
 - Next required work: complete browser-based route-by-route acceptance, resolve any defects, rerun CI on the final head, then review release/deployment availability.
+
+
+## 9. Visual interaction milestone — shared foundation
+
+- [x] Added a product-wide visual interaction layer to the shared design overrides.
+- [x] Added distinct accent treatments for public task cards and admin workspace cards, including icon surfaces and hover feedback.
+- [x] Added clearer visual hierarchy to admin workload metrics, with differentiated metric accents.
+- [x] Standardised selected filter/tab states, form focus feedback, disabled-control affordances and semantic success/warning/error surfaces where the existing page classes expose those states.
+- [x] Preserved the existing navy/emerald identity and added supporting blue, purple and amber semantic accents.
+- [x] Respected reduced-motion preferences and avoided hover lift on touch-only devices.
+- [ ] Page-specific visual refinement and functional review remain open for all 38 routes.
+- [ ] Contrast, keyboard, responsive and real-browser verification remain open; CSS implementation is not acceptance evidence by itself.
+
+### Progress log
+
+- **2026-12-20 — Shared visual interaction layer:** Added differentiated colour, icon surfaces, interactive card feedback, admin metric hierarchy, semantic status surfaces and consistent control states in `src/app/safepath-design-overrides.css`. This is a shared foundation milestone, not completion of page-by-page redesign. The route checklist remains open pending page-specific implementation and end-of-project verification.
