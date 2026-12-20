@@ -144,7 +144,7 @@ export default function RideSafetyPage() {
       if (error) throw error;
       const safe = (data ?? []).filter(item => item.consent_confirmed && item.name && item.phone) as TrustedContact[];
       setContacts(safe);
-      setContactId(current => current || safe[0]?.id || "");
+      setContactId(current => safe.some(item => item.id === current) ? current : (safe[0]?.id ?? ""));
       setContactsError("");
     } catch (cause) {
       setContactsError(cause instanceof Error ? cause.message : "Trusted contacts could not be loaded.");
@@ -243,6 +243,7 @@ export default function RideSafetyPage() {
       setStatus("Expected arrival must be later than the departure time.");
       return;
     }
+    if (departure.getTime() > Date.now() + 5 * 60_000) { setStatus("Start Safe Arrival when you are ready to depart. Future scheduled background monitoring is not supported in this browser version."); return; }
     if (arrival.getTime() < Date.now() - 60_000) { setStatus("Choose an expected arrival time in the future."); return; }
     if (!navigator.geolocation) { setStatus("Location services are not available in this browser."); return; }
     navigator.geolocation.getCurrentPosition(position => {
@@ -325,10 +326,26 @@ export default function RideSafetyPage() {
     updateRide({ ...ride, checkInAt: null, checkInReason: null, checkInStatus: "confirmed", deviationSamples: 0 });
     setStatus("Safety confirmed. Your journey monitoring remains active.");
   }
-  function routeChanged() {
-    if (!ride) return;
-    updateRide({ ...ride, checkInAt: null, checkInReason: null, checkInStatus: "none", deviationSamples: 0 });
-    setStatus("Route change acknowledged. Monitoring continues against your original planned route; recalculate or end the ride if needed.");
+  async function routeChanged() {
+    if (!ride || !ride.lastPosition) return;
+    setStatus("Updating the planned route from your latest location…");
+    try {
+      const response = await fetch("/api/routes", { method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ origin: ride.lastPosition, destination: ride.destination.coordinates, mode: "driving" }) });
+      const payload = await response.json() as { routes?: Array<{ geometry?: { coordinates?: [number, number][] } }>; error?: string };
+      if (!response.ok || !payload.routes?.[0]?.geometry?.coordinates?.length) throw new Error(payload.error || "A revised route could not be calculated.");
+      updateRide({ ...ride, origin: { label: "Updated from current location", coordinates: ride.lastPosition }, route: payload.routes[0].geometry.coordinates, checkInAt: null, checkInReason: null, checkInStatus: "none", deviationSamples: 0 });
+      setStatus("Route updated from your latest location. Monitoring continues.");
+    } catch (cause) {
+      updateRide({ ...ride, checkInAt: null, checkInReason: null, checkInStatus: "none", deviationSamples: 0, tracking: "unavailable" });
+      setStatus((cause instanceof Error ? cause.message : "Route update failed.") + " Monitoring is paused to avoid repeated false deviation alerts. Resume after checking your route.");
+    }
+  }
+  function resumeMonitoring() {
+    if (!ride || !navigator.geolocation) return;
+    navigator.geolocation.getCurrentPosition(position => {
+      updateRide({ ...ride, tracking: "active", lastPosition: [position.coords.longitude, position.coords.latitude] });
+      setStatus("Location monitoring resumed.");
+    }, () => setStatus("Location permission is still unavailable. Check browser settings and try again."), { enableHighAccuracy: true, timeout: 15_000, maximumAge: 10_000 });
   }
   function finishRide() {
     if (!ride) return;
@@ -442,7 +459,7 @@ export default function RideSafetyPage() {
                 <div className="ride-active-meta"><div><small>EXPECTED ARRIVAL</small><strong>{formatTime(ride.arrivalAt)}</strong></div><div><small>TRUSTED CONTACT</small><strong>{ride.contact.name}</strong></div></div>
                 <div className="ride-monitor-status">
                   <span className={ride.tracking === "active" ? "ride-status-icon good" : "ride-status-icon warning"}>{ride.tracking === "active" ? "●" : "!"}</span>
-                  <div><strong>{ride.tracking === "active" ? "Location monitoring active" : "Location updates unavailable"}</strong><p>{ride.tracking === "active" ? "This browser is receiving foreground location updates. Keep this page open." : "SafePath cannot currently receive location updates. Check browser location permission and reopen monitoring."}</p></div>
+                  <div><strong>{ride.tracking === "active" ? "Location monitoring active" : "Location updates unavailable"}</strong><p>{ride.tracking === "active" ? "This browser is receiving foreground location updates. Keep this page open." : "SafePath cannot currently receive location updates. Check browser location permission and resume monitoring."}</p>{ride.tracking !== "active" && <button type="button" className="ride-secondary" onClick={resumeMonitoring}>Resume location monitoring</button>}</div>
                 </div>
                 {ride.checkInStatus === "pending" && <div className="ride-checkin warning"><strong>Are you safe?</strong><p>{ride.checkInReason === "arrival_overdue" ? "Your expected arrival time has passed." : "Your current location appears significantly away from the planned route."} Please confirm or tell SafePath the route has changed.</p><div><button type="button" className="ride-primary" onClick={confirmSafe}>I'm safe</button><button type="button" className="ride-secondary" onClick={routeChanged}>Route changed</button><Link href="/sos" className="ride-danger">I need help</Link></div></div>}
                 {ride.checkInStatus === "unanswered" && <div className="ride-checkin danger"><strong>Safety check unanswered</strong><p>SafePath has not received a confirmation. Notify your trusted contact now. The app cannot send a message automatically without a configured messaging service.</p><a className="ride-primary" href={whatsappUrl(ride.contact.phone, alertMessage)} target="_blank" rel="noreferrer">Open WhatsApp alert</a><a className="ride-secondary" href={"sms:" + ride.contact.phone + "?body=" + encodeURIComponent(alertMessage)}>Open SMS alert</a></div>}
