@@ -627,3 +627,50 @@ pre,code{max-width:100%;overflow-wrap:anywhere}
   .dashboard-overview-grid,.dashboard-workspace-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .exhibition-main{padding-inline:24px}
 }
+
+
+/* Shared page shells: keep public task pages on one responsive workspace grid. */
+.report-workspace,
+.patrol-workspace,
+.sos-workspace,
+.methodology-workspace {
+  display: grid;
+  grid-template-columns: 252px minmax(0, 1fr);
+  align-items: start;
+  justify-items: stretch;
+  gap: 16px;
+  min-height: 100vh;
+  padding: 16px;
+  background: var(--sp-bg);
+  color: var(--sp-text);
+}
+.report-workspace .report-card {
+  width: min(100%, 760px);
+  margin: 0 auto;
+}
+.patrol-workspace > .patrol-content,
+.sos-workspace > .sos-workspace-main {
+  min-width: 0;
+  width: min(100%, 1120px);
+  margin: 0 auto;
+}
+.methodology-workspace > .methodology-page {
+  min-width: 0;
+  width: 100%;
+  border: 1px solid var(--sp-hairline);
+  border-radius: var(--sp-radius-card);
+  overflow: hidden;
+  box-shadow: var(--sp-shadow-card);
+}
+@media (max-width: 760px) {
+  .report-workspace,
+  .patrol-workspace,
+  .sos-workspace,
+  .methodology-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+  }
+  .report-workspace .report-card { width: 100%; padding: 22px; }
+  .patrol-workspace > .patrol-content,
+  .sos-workspace > .sos-workspace-main { width: 100%; }
+}
