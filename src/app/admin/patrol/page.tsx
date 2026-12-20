@@ -9,7 +9,7 @@ import {createSupabaseBrowserClient} from "@/lib/supabase/client";
 
 type Unit={id:string;unit_code:string;call_sign:string;vehicle_type:string;agency_label:string;officer_user_id:string|null;on_duty:boolean;status:string;current_lat:number|null;current_lng:number|null;last_seen_at:string|null};
 type Request={id:string;service_type:string;category:string;description:string;latitude:number;longitude:number;status:string;created_at:string;assigned_unit_id:string|null};
-const displayLabel=(value:string)=>value.replaceAll("_"," ").replace(/\\b\\w/g,(letter)=>letter.toUpperCase());
+const displayLabel=(value:string)=>value.replaceAll("_"," ").replace(/\b\w/g,(letter)=>letter.toUpperCase());
 export default function AdminPatrolPage(){
  const { enabled: syntheticMode, adminReports: syntheticReports, dataLoading: syntheticLoading, dataError: syntheticError } = useSyntheticData();
  const [allowed,setAllowed]=useState<boolean|null>(null);const [units,setUnits]=useState<Unit[]>([]);const [requests,setRequests]=useState<Request[]>([]);
