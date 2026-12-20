@@ -37,8 +37,7 @@ export default function AdminPatrolPage(){
  if(!allowed)return <main className="admin-shell"><section className="admin-denied"><h1>Patrol dispatcher access required</h1><p>Exact fleet positions and assistance requests are restricted to authorized patrol operations staff.</p><Link href="/admin">Return to admin</Link></section></main>;
  const pending=requests.filter(r=>["pending","reviewing"].includes(r.status));const fresh=(u:Unit)=>!!u.last_seen_at&&Date.now()-new Date(u.last_seen_at).getTime()<180000;
  return <main className="admin-shell"><AdminNavigation/><section className="admin-main">
-      <aside className="admin-review-boundary" role="note"><strong>SYNTHETIC MODE AVAILABLE · PATROL OPERATIONS</strong><span>Use the isolated training workspace to operate fictional patrol operations data, test workflows and view simulated outcomes. These actions never modify real records or operational systems. <a href="/admin/demo?tab=patrol">Open synthetic patrol operations workspace →</a></span></aside>
-      
+
  <header className="admin-heading"><div><p className="admin-kicker">RESTRICTED OPERATIONS</p><h1>Patrol Operations</h1><p>Authorized fleet visibility, human-reviewed assistance requests and dispatcher-approved assignments.</p></div><button className="admin-button secondary" onClick={()=>void load()} disabled={loading}>Refresh</button></header>
  <aside className="admin-review-boundary"><strong>Police partnership required</strong><span>Only formally authorized and enrolled police units may be represented as police patrol. Do not register real officers or vehicles until written agency approval and operational protocols are in place. No response-time guarantee is made.</span></aside>
  {error&&<p className="patrol-error" role="alert">{error}</p>}{message&&<p className="patrol-notice" role="status">{message}</p>}
