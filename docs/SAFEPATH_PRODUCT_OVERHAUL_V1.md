@@ -209,7 +209,6 @@ This is the working acceptance checklist. A route is checked only after its layo
 - [x] `/exhibition` — Retired as a separate experience; redirects to Settings and the shared Sample data mode switch.
 - [ ] `/explore` — Legacy/secondary route: decide whether to redirect or keep and explain.
 - [ ] `/start` — Onboarding: clear steps, skip/back behaviour and responsive form controls.
-- [ ] `/officer` — Officer-facing route: verify audience, permissions and whether it belongs in the public portal.
 - [x] `/demo` — Retired as a separate experience; redirects to Settings and the shared Sample data mode switch.
 - [x] `/punjab-demo` — Retired as a separate experience; redirects to Settings and the shared Sample data mode switch.
 - [x] `/simulation/moderation` — Retired as a separate experience; redirects to the permission-protected admin Reports page.
@@ -217,7 +216,7 @@ This is the working acceptance checklist. A route is checked only after its layo
 - [ ] `/forgot-password` — Password recovery: clear request and confirmation states.
 - [ ] `/reset-password` — Password reset: validation and expired-link states.
 
-### Administration portal — 10 routes
+### Administration and field operations — 11 routes
 
 - [ ] `/admin` — Overview: prioritised work, useful counts, alerts and next steps.
 - [ ] `/admin/reports` — Reports: queue, filters, detail, review checklist and decision history.
@@ -229,6 +228,7 @@ This is the working acceptance checklist. A route is checked only after its layo
 - [ ] `/admin/audit` — Audit history: actor, action, affected record and timestamp.
 - [ ] `/admin/scoring` — Safety methodology: data limitations and publication requirements.
 - [ ] `/admin/settings` — Settings: supported preferences, Sample data mode and access boundaries.
+- [ ] `/officer` — Field officer workspace: shift controls, location sharing, assignment actions and role restrictions.
 
 ### Shared components and route handlers
 
@@ -338,6 +338,7 @@ Initial source observations (baseline commit):
 - Simplified the public navigation labels to “Safety map” and “Community”. Reduced the admin mobile navigation to three priority destinations plus an accessible “More” menu, keeping all existing destinations available. Reused the shared mobile menu control styling for consistent sizing and selected-state feedback.
 - Renamed the account page heading to “Account details” and clarified its purpose, removing the overlap with the separate Settings page.
 - Retired four standalone demonstration routes: `/exhibition`, `/demo` and `/punjab-demo` now redirect to Settings, while `/simulation/moderation` redirects to the permission-protected admin Reports page. Removed the three CSS files used only by those retired experiences; existing routes remain compatible through redirects.
+- Made the field officer workspace respect Sample data mode. It no longer loads live unit/assignment data, starts device-location sharing or allows shift/assignment updates while sample mode is enabled; the page explains how to return to live operations.
 
 ### 2026-12-20 — Route inventory, mobile navigation and duplicate demo retirement
 
