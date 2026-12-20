@@ -61,7 +61,15 @@ export type Database = {
           status?: string
           updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "assistance_requests_assigned_unit_id_fkey",
+            columns: ["assigned_unit_id"],
+            isOneToOne: false,
+            referencedRelation: "patrol_units",
+            referencedColumns: ["id"]
+          }
+        ]
       }
       community_report_evidence: {
         Row: {
@@ -401,7 +409,15 @@ export type Database = {
           accuracy_m?: number | null
           recorded_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "patrol_location_updates_unit_id_fkey",
+            columns: ["unit_id"],
+            isOneToOne: false,
+            referencedRelation: "patrol_units",
+            referencedColumns: ["id"]
+          }
+        ]
       }
       patrol_assignments: {
         Row: {
@@ -438,7 +454,22 @@ export type Database = {
           completed_at?: string | null
           status?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "patrol_assignments_request_id_fkey",
+            columns: ["request_id"],
+            isOneToOne: false,
+            referencedRelation: "assistance_requests",
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "patrol_assignments_unit_id_fkey",
+            columns: ["unit_id"],
+            isOneToOne: false,
+            referencedRelation: "patrol_units",
+            referencedColumns: ["id"]
+          }
+        ]
       }
       patrol_audit_events: {
         Row: {
@@ -469,7 +500,22 @@ export type Database = {
           details?: Json
           created_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "patrol_audit_events_request_id_fkey",
+            columns: ["request_id"],
+            isOneToOne: false,
+            referencedRelation: "assistance_requests",
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "patrol_audit_events_unit_id_fkey",
+            columns: ["unit_id"],
+            isOneToOne: false,
+            referencedRelation: "patrol_units",
+            referencedColumns: ["id"]
+          }
+        ]
       }
       safety_synthetic_records: {
         Row: {
