@@ -408,3 +408,14 @@ The overhaul is complete only when:
 ### Progress log
 
 - **2026-12-20 — Shared visual interaction layer:** Added differentiated colour, icon surfaces, interactive card feedback, admin metric hierarchy, semantic status surfaces and consistent control states in `src/app/safepath-design-overrides.css`. This is a shared foundation milestone, not completion of page-by-page redesign. The route checklist remains open pending page-specific implementation and end-of-project verification.
+
+
+### Page-family implementation pass
+
+- [x] Safety map: differentiated discovery controls, selected-place surfaces, map legend and synthetic-data indicator.
+- [x] Journey planning: origin/destination markers, route cards, mode controls and safety/context notes.
+- [x] Nearby help: category filters, facility result selection and source note.
+- [x] Report submission: form field hierarchy, privacy guidance, caution notice and feedback states.
+- [x] Settings: preference-group surfaces, jump navigation and sample-data mode panel.
+- [x] Admin reports: queue selection, status pills, detail metadata, evidence and review boundary surfaces.
+- [ ] These are visual implementation checks only; verify every state and control at final functional/accessibility QA.
