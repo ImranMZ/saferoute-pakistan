@@ -279,6 +279,7 @@ Initial source observations (baseline commit):
 - Centralised the new public report, assistance, SOS and methodology workspace frame rules in `safepath-design-overrides.css` and removed their separate layout additions from page-specific stylesheets.
 - Removed duplicate root/light-theme token blocks from `globals.css` and `safepath-design-foundation.css`. The final light-theme palette, typography, spacing, motion, status colours and compatibility aliases now live in the shared design override token block.
 - Rebuilt the methodology page's visual styling around the shared navy/emerald tokens, surfaces, spacing and typography instead of its previous independent green palette.
+- Removed the methodology page's duplicate internal footer; retained its data-integrity statement as a compact note and left the shared site footer as the single page footer.
 - Existing dark-theme selectors and legacy component-specific rules remain for the next cascade and accessibility review.
 
 ### 2026-12-20 — Sample-mode safety and functional consistency
