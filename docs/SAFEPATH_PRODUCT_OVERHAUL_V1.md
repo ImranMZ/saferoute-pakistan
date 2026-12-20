@@ -467,3 +467,13 @@ This checkpoint adds real local-only behaviour to previously read-only sample wo
 - Live authentication and server-side permission checks remain in place before admin/field operation pages are exposed; Sample data mode does not grant roles or permissions.
 
 Still outstanding: persist sample patrol unit/assignment changes across reloads; inspect and validate all remaining public/admin routes and their controls; run automated build/type/lint checks on the latest head; verify all live and sample-mode data boundaries; complete real-browser responsive, keyboard and screen-reader acceptance. No route has been marked complete based solely on these changes.
+
+
+### Cross-portal sample workflow integration
+
+- Public sample report submissions are now included in the restricted admin Reports queue.
+- Admin sample review decisions and notes are stored as local overrides and shown back in the public My Reports history.
+- Public sample assistance requests are now included in the admin Assistance Operations queue.
+- Sample assistance review/assignment status changes are stored locally and reflected in the user's My Assistance history.
+- Local sample review/escalation actions are included in the admin Audit history and generate sample notifications.
+- These integrations preserve the separation between sample and production records. They do not bypass the normal authentication or staff permission checks.
