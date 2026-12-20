@@ -5,13 +5,13 @@
 [data-theme="cream-teal"],
 [data-theme="daylight"] {
   color-scheme: light;
-  --sp-bg: #eef3f7;
+  --sp-bg: #f4f7fa;
   --sp-bg-elevated: #ffffff;
   --sp-surface: #e7eef3;
   --sp-surface-glass: rgb(255 255 255 / 94%);
   --sp-text: #17283b;
-  --sp-text-muted: #607286;
-  --sp-hairline: #dce5ec;
+  --sp-text-muted: #526579;
+  --sp-hairline: #d8e1e8;
   --sp-accent: #087a61;
   --sp-accent-strong: #06634f;
   --sp-on-accent: #ffffff;
@@ -20,8 +20,14 @@
   --sp-sage: #a7cbbd;
   --sp-lime: #c9e7d7;
   --sp-danger: #b42332;
+  --sp-warning: #8a5700;
+  --sp-success: #08634f;
+  --sp-font-ui: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --sp-font-display: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
   --sp-radius-card: 18px;
-  --sp-shadow-card: 0 12px 34px rgb(18 42 63 / 7%);
+  --sp-shadow-card: 0 10px 28px rgb(18 42 63 / 6%);
 }
 html, body { background: var(--sp-bg); color: var(--sp-text); }
 body { font-family: var(--sp-font-ui); }
@@ -290,31 +296,7 @@ body { font-family: var(--sp-font-ui); }
 }
 
 
-/* Consolidated from src/app/safepath-readability.css; original order preserved. */
-/* SafePath Readability & Visual Consistency Layer
-   Loaded after the existing feature styles so every workspace shares the same rules. */
-:root {
-  color-scheme: light;
-  --sp-bg: #f4f7fa;
-  --sp-bg-elevated: #ffffff;
-  --sp-surface: #eaf0f4;
-  --sp-text: #17283b;
-  --sp-text-muted: #526579;
-  --sp-hairline: #d8e1e8;
-  --sp-accent: #087a61;
-  --sp-accent-strong: #06634f;
-  --sp-on-accent: #ffffff;
-  --sp-forest: #0b1930;
-  --sp-danger: #b42332;
-  --sp-warning: #8a5700;
-  --sp-success: #08634f;
-  --sp-radius-card: 18px;
-  --sp-shadow-card: 0 10px 28px rgb(18 42 63 / 6%);
-  --sp-font-ui: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --sp-font-display: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-}
+/* Readability rules continue below; shared design tokens are defined once above. */
 
 html { font-size: 16px; scroll-behavior: smooth; }
 body {
