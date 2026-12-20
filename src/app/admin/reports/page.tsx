@@ -5,7 +5,7 @@ import AdminNavigation from "@/components/admin-navigation";
 import { useSyntheticData } from "@/components/synthetic-data-provider";
 import Link from "next/link";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
-import { updateSyntheticAdminReport } from "@/lib/synthetic/workspace";
+import { readSyntheticWorkspace, updateSyntheticAdminReport } from "@/lib/synthetic/workspace";
 
 type Status = "pending" | "under_review" | "needs_information" | "approved" | "rejected";
 type QueueFilter = Status | "all" | "review_due";
@@ -86,7 +86,7 @@ export default function ModerationQueuePage() {
       if (!access) { setAllowed(false); return; }
       accessVerified = true;
       setAllowed(true);
-      if (syntheticMode) { if (syntheticLoading) return; if (syntheticError) throw new Error(syntheticError); const rows: Report[] = syntheticReports.map((r) => ({ id:r.id,category:r.category,description:r.scenario,latitude:r.latitude,longitude:r.longitude,occurred_at:r.incident_date,created_at:r.incident_date,status:r.status,reviewed_at:r.reviewed_at,review_note:r.review_note,expires_at:r.expires_at,review_checklist:r.review_checklist as Checklist,serious_case:r.serious_case,escalation_status:r.escalation_status,escalation_reason:r.escalation_reason,escalated_at:r.escalated_at })); setReports(rows); setSelectedId((current) => current && rows.some((row) => row.id === current) ? current : rows[0]?.id ?? null); return; }
+      if (syntheticMode) { if (syntheticLoading) return; if (syntheticError) throw new Error(syntheticError); const rows: Report[] = syntheticReports.map((r) => ({ id:r.id,category:r.category,description:r.scenario,latitude:r.latitude,longitude:r.longitude,occurred_at:r.incident_date,created_at:r.incident_date,status:r.status,reviewed_at:r.reviewed_at,review_note:r.review_note,expires_at:r.expires_at,review_checklist:r.review_checklist as Checklist,serious_case:r.serious_case,escalation_status:r.escalation_status,escalation_reason:r.escalation_reason,escalated_at:r.escalated_at })); const workspace = readSyntheticWorkspace(); const localRows: Report[] = workspace.reports.map((r) => ({ id:r.id,category:r.category,description:r.description,latitude:r.latitude,longitude:r.longitude,occurred_at:r.occurred_at,created_at:r.created_at,status:r.status,reviewed_at:r.status==="pending"?null:r.created_at,review_note:r.review_note,expires_at:null,review_checklist:emptyChecklist,serious_case:false,escalation_status:"none",escalation_reason:null,escalated_at:null,...(workspace.adminReportOverrides[r.id]??{}) } as Report)); const allRows = [...localRows,...rows]; setReports(allRows); setSelectedId((current) => current && allRows.some((row) => row.id === current) ? current : allRows[0]?.id ?? null); return; }
       const { data, error: reportError } = await supabase
         .from("community_reports")
         .select("id,category,description,latitude,longitude,occurred_at,created_at,status,reviewed_at,review_note,expires_at,review_checklist,serious_case,escalation_status,escalation_reason,escalated_at")
