@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import WorkspaceNavigation from "@/components/workspace-navigation";
+import { useSyntheticData } from "@/components/synthetic-data-provider";
 import { useEffect, useState } from "react";
 import AccountStatus from "@/components/account-status";
 import { clearActiveTrip, readActiveTrip, saveActiveTrip, type ActiveTrip } from "@/lib/trips/storage";
@@ -15,6 +16,7 @@ function duration(seconds: number) {
 }
 
 export default function TripPage() {
+  const { enabled: syntheticMode } = useSyntheticData();
   const [trip, setTrip] = useState<ActiveTrip | null>(null);
   const [online, setOnline] = useState(true);
   const [offlineReady, setOfflineReady] = useState(false);
@@ -78,6 +80,7 @@ export default function TripPage() {
           <h1>Trip mode</h1>
           <p>Keep your selected route and journey details available on this device, including when the network drops.</p>
         </header>
+        {syntheticMode && <p className="saved-message" role="note">Sample data mode is on. This page still shows the journey saved on this device; it does not create a sample route.</p>}
         <div className={online ? "trip-connectivity online" : "trip-connectivity offline"} role="status">
           <span /> {online ? "Online · route refresh is available" : "Offline · using the route saved on this device"}
         </div>
