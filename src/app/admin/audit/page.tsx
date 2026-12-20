@@ -79,7 +79,7 @@ export default function AdminAuditPage() {
     <section className="admin-main">
 
       <header className="admin-heading">
-        <div><p className="admin-kicker">SAFEPATH GOVERNANCE · {syntheticMode ? "SYNTHETIC READ DATA" : "LIVE DATA"}</p><h1>Unified audit log</h1><p>Moderation decisions and restricted operational events in one permission-checked timeline.</p></div>
+        <div><p className="admin-kicker">PLATFORM RECORDS · {syntheticMode ? "SAMPLE DATA MODE" : "LIVE DATA"}</p><h1>Audit history</h1><p>Review report decisions and restricted operational events in one access-controlled timeline.</p></div>
         <button className="admin-button secondary" type="button" onClick={() => void load()} disabled={loading}>Refresh history</button>
       </header>
       <section className="admin-audit-notice"><strong>Audit scope</strong><p>{syntheticMode ? "This is a fictional training timeline. Events are generated from synthetic records and are not production audit events." : "This timeline combines moderation status changes, conflict declarations, escalation actions and private-evidence access metadata."} Sensitive rationale text and evidence identifiers are deliberately omitted from non-review events. Records for reports you are recused from are excluded.</p></section>
