@@ -72,3 +72,27 @@
   .founder-copy h2 { font-size: 27px; }
   .founder-copy p { font-size: 14px; }
 }
+
+
+/* Report form layout: keep the card, controls and coordinate fields fluid and
+   prevent global form styles from causing horizontal overflow. */
+.report-page { box-sizing:border-box; width:100%; min-width:0; align-items:start; justify-items:center; padding:clamp(18px,4vw,42px) 16px; }
+.report-card { box-sizing:border-box; width:min(100%,720px); min-width:0; margin:0 auto; padding:clamp(20px,4vw,36px); }
+.report-card > * { min-width:0; }
+.report-card h1 { font-size:clamp(26px,4vw,34px); overflow-wrap:anywhere; }
+.report-intro { max-width:62ch; }
+.report-form { width:100%; min-width:0; grid-template-columns:minmax(0,1fr); gap:10px; }
+.report-form > label { display:block; margin-top:8px; line-height:1.5; }
+.report-form input, .report-form select, .report-form textarea { box-sizing:border-box; width:100%; max-width:100%; min-width:0; }
+.report-form textarea { min-height:132px; }
+.report-coordinate-grid { grid-template-columns:repeat(2,minmax(0,1fr)); min-width:0; }
+.report-coordinate-grid > div { min-width:0; }
+.report-hint { line-height:1.5; overflow-wrap:anywhere; }
+.report-privacy, .report-notice, .report-feedback { overflow-wrap:anywhere; }
+.report-submit { width:100%; min-width:0; }
+@media(max-width:560px) {
+  .report-page { padding:12px 10px; }
+  .report-card { padding:20px 16px; border-radius:16px; }
+  .report-eyebrow { margin-top:22px; }
+  .report-coordinate-grid { grid-template-columns:minmax(0,1fr); gap:8px; }
+}
