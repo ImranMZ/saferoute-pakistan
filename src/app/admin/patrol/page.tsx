@@ -15,6 +15,7 @@ export default function AdminPatrolPage(){
  const [assigning,setAssigning]=useState("");
  const load=useCallback(async()=>{
   try{const db=createSupabaseBrowserClient();const {data:{user},error:ae}=await db.auth.getUser();if(ae||!user){setAllowed(false);return;}
+   // eslint-disable-next-line @typescript-eslint/no-explicit-any
    const {data:gate,error:ge}=await (db as any).rpc("has_permission",{p_permission:"patrol.manage"});if(ge)throw ge;if(!gate){setAllowed(false);return;}setAllowed(true);
    const [u,r]=await Promise.all([db.from("patrol_units").select("id,unit_code,call_sign,vehicle_type,agency_label,officer_user_id,on_duty,status,current_lat,current_lng,last_seen_at").order("unit_code"),db.from("assistance_requests").select("id,service_type,category,description,latitude,longitude,status,created_at,assigned_unit_id").order("created_at",{ascending:false}).limit(100)]);
    if(u.error)throw u.error;if(r.error)throw r.error;setUnits((u.data??[]) as Unit[]);setRequests((r.data??[]) as Request[]);
