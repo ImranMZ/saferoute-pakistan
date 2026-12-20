@@ -4,7 +4,7 @@
 
 - **Working branch:** `overhaul/safepath-product-v1`
 - **Baseline:** `master` at `f3873aabb0cd6a073d505338e658e05594875c2a`
-- **Status:** Audit in progress; first public/admin navigation and wording improvements committed
+- **Status:** Implementation in progress; public/admin navigation, content and sample-mode safety updates underway
 - **Draft PR:** [#10 — SafePath product-wide UX and design overhaul](https://github.com/ImranMZ/saferoute-pakistan/pull/10)
 - **Scope:** Public portal, administration portal, shared design system, content, navigation, accessibility, functional consistency and release readiness.
 
@@ -282,7 +282,7 @@ Initial source observations (baseline commit):
 - Aligned admin navigation groups to Operations, Management and Platform.
 - Kept all changes on the isolated overhaul branch and opened draft PR #10 as a review checkpoint; no production deployment was attempted.
 - These are the first content/navigation improvements, not completion of the full redesign. Route consolidation, page layouts, shared component work and stylesheet consolidation remain outstanding.
-- No production deployment attempted. GitHub Actions CI run `50659951053` completed successfully on commit `291466633d9f051d0a9a8352b98ac49acec9946d` (synthetic safeguards, Punjab fixture checks, accessibility baseline, lint and production build). This run predates the later assistance sample-mode changes and does not validate the current branch head. No manual tests or browser QA were run. Vercel continues to report the known build-rate-limit failure; no deployment was attempted.
+- No production deployment attempted. GitHub Actions CI run `50661326820` completed successfully on commit `1c072095a5ad96df494159be7de8e827f68723f0`. Synthetic fixture safeguards, Punjab fixture checks, accessibility baseline, lint and production build all passed for the application changes in that commit. The only subsequent change recorded here is this documentation update. No manual tests or browser QA were run. Vercel continues to report the known build-rate-limit failure; no deployment was attempted.
 
 ### Progress update template
 
