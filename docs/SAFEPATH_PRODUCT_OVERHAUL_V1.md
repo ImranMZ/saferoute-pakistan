@@ -4,7 +4,7 @@
 
 - **Working branch:** `overhaul/safepath-product-v1`
 - **Baseline:** `master` at `f3873aabb0cd6a073d505338e658e05594875c2a`
-- **Status:** Audit in progress; first navigation and wording changes committed
+- **Status:** Audit in progress; first public/admin navigation and wording improvements committed
 - **Scope:** Public portal, administration portal, shared design system, content, navigation, accessibility, functional consistency and release readiness.
 
 ## 1. Product goal
@@ -219,11 +219,15 @@ Initial source observations (baseline commit):
 - Inspected initial public and admin entry points, navigation components, admin settings, and global stylesheet layers.
 - Confirmed the initial audit concerns: competing global style layers, over-grouped public navigation, abstract admin group labels, and implementation-facing settings copy.
 - Simplified public navigation labels and section headings in `src/components/workspace-navigation.tsx` while preserving route targets and existing mobile/desktop behaviour.
+- Reduced the public sidebar's secondary links to remove duplicate entry points for report submission and assistance requests; those routes remain available through their task pages and existing links.
 - Reduced public sidebar clutter by removing secondary links that duplicate the primary Community and Get help destinations; retained saved places, trips, ride safety, notifications, account, settings and help as secondary destinations. Existing routes remain in the application.
 - Replaced abstract admin navigation labels with task-oriented names in `src/components/admin-navigation.tsx`; route targets and permission boundaries were not changed.
 - Rewrote administrator settings descriptions in `src/app/admin/settings/page.tsx` to remove internal migration-phase terminology and explain current safeguards and unavailable controls plainly.
 - Updated the public home page heading and four task descriptions in `src/app/page.tsx`.
 - Clarified the admin overview description and renamed its sample-data indicator to “SAMPLE DATA MODE” in `src/app/admin/page.tsx`.
+- Clarified sample-data language on the public safety map and journey planner so generated scenarios are not confused with verified incidents or live hazard alerts.
+- Simplified the admin Data, System health, Audit history, Safety methodology and Staff and access page headings and descriptions.
+- Kept all changes on the isolated overhaul branch; no production deployment was attempted.
 - These are the first content/navigation improvements, not completion of the full redesign. Route consolidation, page layouts, shared component work and stylesheet consolidation remain outstanding.
 - No production deployment attempted. No manual tests, lint, build or browser QA were run.
 
