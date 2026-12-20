@@ -419,3 +419,14 @@ The overhaul is complete only when:
 - [x] Settings: preference-group surfaces, jump navigation and sample-data mode panel.
 - [x] Admin reports: queue selection, status pills, detail metadata, evidence and review boundary surfaces.
 - [ ] These are visual implementation checks only; verify every state and control at final functional/accessibility QA.
+
+
+### Page-family implementation pass — assistance and operations
+
+- [x] Assistance request/history: request steps, confirmation, form sections, disclaimers and history cards.
+- [x] SOS: high-visibility emergency action treatment, calmer trusted-contact management and limitation notice.
+- [x] Community report history and notifications: scannable record cards and clear empty states.
+- [x] Ride safety: active-session, check-in, emergency, setup and privacy surfaces differentiated by state.
+- [x] Help centre: task-oriented topic cards and information notices.
+- [x] Admin patrol, verification and team: operational record panels, metrics and governance surfaces.
+- [ ] Final route-by-route interaction, keyboard, contrast and viewport checks remain outstanding.
