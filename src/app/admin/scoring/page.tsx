@@ -53,6 +53,7 @@ export default function ScoringLabPage() {
   return (
     <main className="admin-shell scoring-shell">
       <AdminNavigation />
+    <aside className="admin-review-boundary" role="note"><strong>SYNTHETIC MODE AVAILABLE · METHODOLOGY</strong><span>Test illustrative scoring weights and data gates without publishing scores or changing live methodology. <a href="/admin/demo?tab=scoring">Open synthetic scoring sandbox →</a></span></aside>
 
       <section className="admin-main scoring-main">
         <header className="admin-heading">
