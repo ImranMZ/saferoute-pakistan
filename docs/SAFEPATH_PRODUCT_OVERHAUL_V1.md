@@ -81,41 +81,41 @@ Do not merge routes until their permissions, data sources and workflows have bee
 
 ## 3.3 Route inventory — first pass
 
-The following routes were confirmed from current navigation references and source files. This is a working inventory, not a complete filesystem listing. Routes marked as supporting/internal must be checked for direct-entry behaviour, inbound links and whether they should remain in normal navigation.
+The source-tree inventory contains 38 page routes, four API route handlers and one authentication callback handler. This table is the route-purpose baseline; “Initial pass” means a first review only, not completed page acceptance. Routes marked as supporting/internal must be checked for direct-entry behaviour, inbound links and whether they should remain in normal navigation.
 
 | Experience | Route | Initial classification | Audit state |
 |---|---|---|---|
-| Public | `/` | Home | Reviewed |
-| Public | `/safety-map` | Safety map | Reviewed |
-| Public | `/routes` | Journey planning | Reviewed |
-| Public | `/nearby` | Nearby help/facilities | Reviewed |
-| Public | `/my-reports` | Community report history | Reviewed |
-| Public | `/report` | Submit a report | Reviewed |
-| Public | `/request-assistance` | Request assistance | Reviewed |
-| Public | `/my-assistance` | Assistance history | Reviewed |
+| Public | `/` | Home | Initial pass |
+| Public | `/safety-map` | Safety map | Initial pass |
+| Public | `/routes` | Journey planning | Initial pass |
+| Public | `/nearby` | Nearby help/facilities | Initial pass |
+| Public | `/my-reports` | Community report history | Initial pass |
+| Public | `/report` | Submit a report | Initial pass |
+| Public | `/request-assistance` | Request assistance | Initial pass |
+| Public | `/my-assistance` | Assistance history | Initial pass |
 | Public | `/saved` | Saved places | Route reference confirmed |
 | Public | `/trip` | Saved/current trips | Route reference confirmed |
-| Public | `/ride-safety` | Ride safety | Reviewed; live functions paused in sample mode |
+| Public | `/ride-safety` | Ride safety | Initial pass; live functions paused in sample mode |
 | Public | `/notifications` | Notifications | Route reference confirmed |
 | Public | `/account` | Account | Route reference confirmed |
-| Public | `/settings` | Settings and sample data mode | Reviewed |
+| Public | `/settings` | Settings and sample data mode | Initial pass |
 | Public/support | `/help` | Help centre | Route reference confirmed |
-| Public/support | `/data-methodology` | Data explanation | Reviewed |
+| Public/support | `/data-methodology` | Data explanation | Initial pass |
 | Public/support | `/about` | About SafePath | Route reference confirmed |
-| Public/support | `/sos` | Emergency options | Reviewed; external actions blocked in sample mode |
+| Public/support | `/sos` | Emergency options | Initial pass; external actions blocked in sample mode |
 | Public/support | `/exhibition` | Demonstration experience | Not promoted in primary navigation; review whether route can be retired |
 | Public/support | `/demo`, `/punjab-demo`, `/simulation/moderation` | Legacy sample/demo routes | Not promoted in Settings; route/link audit pending |
 | Public/auth | `/login`, `/forgot-password`, `/reset-password` | Authentication | Route reference confirmed |
-| Admin | `/admin` | Overview | Reviewed |
-| Admin | `/admin/reports` | Reports | Reviewed |
-| Admin | `/admin/patrol` | Assistance operations | Reviewed |
-| Admin | `/admin/verification` | Verification | Reviewed |
-| Admin | `/admin/team` | Staff and access | Reviewed |
-| Admin | `/admin/data` | Data | Reviewed |
-| Admin | `/admin/health` | System health | Reviewed |
-| Admin | `/admin/audit` | Audit history | Reviewed |
-| Admin | `/admin/scoring` | Safety methodology | Reviewed |
-| Admin | `/admin/settings` | Settings and sample data mode | Reviewed |
+| Admin | `/admin` | Overview | Initial pass |
+| Admin | `/admin/reports` | Reports | Initial pass |
+| Admin | `/admin/patrol` | Assistance operations | Initial pass |
+| Admin | `/admin/verification` | Verification | Initial pass |
+| Admin | `/admin/team` | Staff and access | Initial pass |
+| Admin | `/admin/data` | Data | Initial pass |
+| Admin | `/admin/health` | System health | Initial pass |
+| Admin | `/admin/audit` | Audit history | Initial pass |
+| Admin | `/admin/scoring` | Safety methodology | Initial pass |
+| Admin | `/admin/settings` | Settings and sample data mode | Initial pass |
 
 Next inventory pass must inspect every route's source, inbound links, form actions, permission gates, data queries, loading/error/empty states and responsive structure. A navigation reference alone does not prove that a route is complete or functional.
 
