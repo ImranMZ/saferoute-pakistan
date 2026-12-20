@@ -19,6 +19,7 @@ export default async function AdminSettingsPage() {
   const supabase = await createSupabaseServerClient();
   const { data: auth, error: authError } = await supabase.auth.getUser();
   if (authError || !auth.user) redirect("/login");
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { data: access, error: accessError } = await (supabase as any).rpc("has_permission", { p_permission: "settings.read" });
   if (accessError || !access) redirect("/admin");
 
