@@ -16,11 +16,11 @@ type ExhibitionRecord = {
 };
 const DISCLAIMER = "SYNTHETIC EXHIBITION DATA — NOT A REAL PERSON, EVENT, FACILITY, PATROL, REQUEST, OR LOCATION";
 const labels: Record<string, string> = {
-  journey: "Journeys", ride_safety: "Ride Safety", facility: "Facilities",
+  journey: "Journeys", ride_safety: "Ride Safety", sos: "SOS preview", facility: "Facilities",
   assistance: "Assistance", patrol: "Patrol", community: "Community",
   moderation: "Moderation", notification: "Notifications", admin: "Admin operations",
 };
-const featureOrder = ["journey","ride_safety","facility","assistance","patrol","community","moderation","notification","admin"];
+const featureOrder = ["journey","ride_safety","sos","facility","assistance","patrol","community","moderation","notification","admin"];
 
 export default function ExhibitionPage() {
   const { enabled, ready, setEnabled } = useSyntheticData();
