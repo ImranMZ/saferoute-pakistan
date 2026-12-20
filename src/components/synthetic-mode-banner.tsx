@@ -10,7 +10,7 @@ export default function SyntheticModeBanner() {
   if (!ready || !enabled) return null;
   return (
     <aside className="synthetic-mode-banner" role="status" aria-live="polite">
-      <strong>{isAdmin ? "Sample data mode is ON" : "Sample data mode is ON"}</strong>
+      <strong>Sample data mode is ON</strong>
       <span>{dataLoading ? "Loading sample data…" : dataError ? "Sample data is unavailable, so no sample records are being shown." : isAdmin ? `${records.length} sample records are shown across admin pages. Changes to real records and real dispatch are disabled.` : `${records.length} sample records are available across supported map and community views.`}</span>
       <span className="synthetic-mode-disclaimer">Sample information only. It is not verified incident data or a measure of real-world safety.</span>
     </aside>
