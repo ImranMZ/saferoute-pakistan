@@ -84,14 +84,14 @@ export default function AdminDataCentrePage() {
       <aside className="admin-review-boundary" role="note"><strong>Sample data is not real incident information</strong><span>Sample scenarios are separate from real community reports. Their number, map positions or severity do not show actual hazards, verified incidents or how safe an area is.</span></aside>
       {error && <p className="admin-alert error" role="alert">{error}</p>}
       <div className="admin-verification-metrics">
-        <article><span>{syntheticMode ? "Sample report examples" : "Community submissions"}</span><strong>{reports === null ? "—" : reports}</strong><small>{syntheticMode ? "Sample records for admin pages" : "Real report table · moderator-visible count"}</small></article>
+        <article><span>{syntheticMode ? "Sample report examples" : "Community submissions"}</span><strong>{reports === null ? "—" : reports}</strong><small>{syntheticMode ? "Sample records for admin pages" : "Real community reports visible to moderators"}</small></article>
         <article><span>Lahore sample scenarios</span><strong>{lahore.count === null ? "—" : lahore.count}</strong><small>Illustrative scenarios only</small></article>
         <article><span>Punjab sample scenarios</span><strong>{punjab.count === null ? "—" : punjab.count}</strong><small>Illustrative scenarios only</small></article>
         <article><span>Safety scenarios</span><strong>{safetySyntheticCount === null ? "—" : safetySyntheticCount}</strong><small>Generated sample examples</small></article>
         <article><span>{syntheticMode ? "Sample workflow examples" : "Sample workflows"}</span><strong>{exhibitionCount === null ? "—" : exhibitionCount}</strong><small>Illustrative workflow examples</small></article>
       </div>
-      {renderDataset("Lahore synthetic dataset", "Sample scenarios for Lahore", lahore)}
-      {renderDataset("Punjab synthetic dataset", "Sample scenarios for Punjab", punjab)}
+      {renderDataset("Lahore sample scenarios", "Sample scenarios for Lahore", lahore)}
+      {renderDataset("Punjab sample scenarios", "Sample scenarios for Punjab", punjab)}
       <section className="admin-panel admin-dataset-panel"><div className="admin-panel-heading"><div><h2>Sample data coverage</h2><p>Sample records show how SafePath pages work. They are not real operational records.</p></div><strong>{exhibitionCount === null ? "Unavailable" : exhibitionCount + " records"}</strong></div><p className="admin-note">Sample records show how journeys, ride safety, SOS, facilities, assistance, patrol, community reports and admin tools work. They are separate from real operational records and cannot be edited here.</p><Link className="admin-button secondary" href="/admin/settings">Manage sample data mode →</Link></section>
       <section className="admin-panel admin-source-readiness">
         <div className="admin-panel-heading"><h2>External data sources</h2><span>Not set up</span></div>
