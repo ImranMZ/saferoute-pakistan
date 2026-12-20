@@ -224,8 +224,8 @@ Each page should contain:
 |---|---|---|---|
 | 1 | Repository and product audit | Complete route/component inventory, duplication and risk register | In progress |
 | 2 | Design foundation | One token system and reusable page/component patterns | Audit in progress |
-| 3 | Public portal | All public journeys use the agreed IA and shared patterns | Not started |
-| 4 | Admin portal | All admin workflows use agreed navigation and page patterns | Not started |
+| 3 | Public portal | All public journeys use the agreed IA and shared patterns | In progress |
+| 4 | Admin portal | All admin workflows use agreed navigation and page patterns | In progress |
 | 5 | Content and terminology | UI wording reviewed across all routes; internal jargon removed | In progress |
 | 6 | Functional consistency | Permissions, data, Synthetic Mode and actions remain correct | Not started |
 | 7 | Integration and release readiness | Changes integrated, CI passes, deployment availability confirmed | Not started |
