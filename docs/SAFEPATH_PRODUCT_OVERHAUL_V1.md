@@ -228,7 +228,9 @@ Initial source observations (baseline commit):
 - Updated the public home page heading and four task descriptions in `src/app/page.tsx`.
 - Clarified the admin overview description and renamed its sample-data indicator to “SAMPLE DATA MODE” in `src/app/admin/page.tsx`.
 - Clarified sample-data language on the public safety map and journey planner so generated scenarios are not confused with verified incidents or live hazard alerts.
-- Simplified the admin Data, System health, Audit history, Safety methodology and Staff and access page headings and descriptions.
+- Simplified the admin Data, System health, Audit history, Safety methodology, Staff and access, Reports, Verification and Assistance operations page headings and descriptions.
+- Clarified that report approval is a publication decision rather than independent incident confirmation; this safety boundary is now stated in the report review page description.
+- Renamed the public report-history heading to “My community reports”.
 - Replaced “Migration pending” with “Planned” in the administrator-facing safeguard register; internal migration-phase language has been removed from the visible descriptions.
 - Aligned admin navigation groups to Operations, Management and Platform.
 - Kept all changes on the isolated overhaul branch; no production deployment was attempted.
