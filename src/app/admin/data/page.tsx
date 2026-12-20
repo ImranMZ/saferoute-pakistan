@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import AdminNavigation from "@/components/admin-navigation";
+import { useSyntheticData } from "@/components/synthetic-data-provider";
 import { useCallback, useEffect, useState } from "react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
@@ -10,6 +11,7 @@ type Snapshot = { count: number | null; rows: SourceRow[]; error: string };
 const blank = (): Snapshot => ({ count: null, rows: [], error: "" });
 
 export default function AdminDataCentrePage() {
+  const { enabled: syntheticMode, records: syntheticRecords, adminReports: syntheticReports, dataLoading: syntheticLoading, dataError: syntheticError } = useSyntheticData();
   const [allowed, setAllowed] = useState<boolean | null>(null);
   const [loading, setLoading] = useState(true);
   const [reports, setReports] = useState<number | null>(null);
@@ -31,6 +33,7 @@ export default function AdminDataCentrePage() {
       if (accessError) throw accessError;
       if (!access) { setAllowed(false); return; }
       setAllowed(true);
+      if (syntheticMode) { if (syntheticLoading) return; if (syntheticError) throw new Error(syntheticError); const toRow = (r: typeof syntheticRecords[number]): SourceRow => ({ id:r.id,evidence_tier:"synthetic_test",publication_status:"test_only",verification_status:"training_example",generated_by:"SafePath synthetic fixture",dataset_version:"synthetic-v1",synthetic:true,source_reference:"Synthetic fixture — no real source" }); const lahoreRows=syntheticRecords.filter(r=>r.city_code==="LHR").map(toRow); const punjabRows=syntheticRecords.filter(r=>r.city_code!=="LHR").map(toRow); setReports(syntheticReports.length); setLahore({count:lahoreRows.length,rows:lahoreRows,error:""}); setPunjab({count:punjabRows.length,rows:punjabRows,error:""}); setSafetySyntheticCount(syntheticReports.length); setExhibitionCount(24); return; }
 
       // These two read-only tables are created by migrations but are not yet in generated client types.
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -52,7 +55,7 @@ export default function AdminDataCentrePage() {
       setAllowed(false);
       setError(cause instanceof Error ? cause.message : "Data inventory could not be loaded.");
     } finally { setLoading(false); }
-  }, []);
+  }, [syntheticMode, syntheticRecords, syntheticReports, syntheticLoading, syntheticError]);
 
   useEffect(() => { void load(); }, [load]);
 
@@ -77,18 +80,18 @@ export default function AdminDataCentrePage() {
     <AdminNavigation />
     <section className="admin-main">
 
-      <header className="admin-heading"><div><p className="admin-kicker">DATA PROVENANCE</p><h1>Data Centre</h1><p>Inventory, provenance and readiness of the data currently stored by SafePath.</p></div><button className="admin-button secondary" type="button" onClick={() => void load()} disabled={loading}>Refresh inventory</button></header>
+      <header className="admin-heading"><div><p className="admin-kicker">DATA PROVENANCE · {syntheticMode ? "SYNTHETIC READ DATA" : "LIVE DATA"}</p><h1>Data Centre</h1><p>Inventory, provenance and readiness of the data currently stored by SafePath.</p></div><button className="admin-button secondary" type="button" onClick={() => void load()} disabled={loading}>Refresh inventory</button></header>
       <aside className="admin-review-boundary" role="note"><strong>Synthetic data is not live incident intelligence</strong><span>Generated safety scenarios are separate from genuine community submissions. Their volume, map positions or sample severity must not be interpreted as actual hazards, verified incidents, crime prevalence or area safety.</span></aside>
       {error && <p className="admin-alert error" role="alert">{error}</p>}
       <div className="admin-verification-metrics">
-        <article><span>Community submissions</span><strong>{reports === null ? "—" : reports}</strong><small>Real report table · moderator-visible count</small></article>
+        <article><span>{syntheticMode ? "Synthetic report examples" : "Community submissions"}</span><strong>{reports === null ? "—" : reports}</strong><small>{syntheticMode ? "Fictional admin read dataset" : "Real report table · moderator-visible count"}</small></article>
         <article><span>Lahore synthetic dataset</span><strong>{lahore.count === null ? "—" : lahore.count}</strong><small>Illustrative scenarios only</small></article>
         <article><span>Punjab synthetic dataset</span><strong>{punjab.count === null ? "—" : punjab.count}</strong><small>Illustrative scenarios only</small></article>
         <article><span>Safety scenarios</span><strong>{safetySyntheticCount === null ? "—" : safetySyntheticCount}</strong><small>Generated hazard examples · synthetic only</small></article>
-        <article><span>Exhibition workflows</span><strong>{exhibitionCount === null ? "—" : exhibitionCount}</strong><small>Interconnected examples · exhibition only</small></article>
+        <article><span>{syntheticMode ? "Synthetic workflow examples" : "Exhibition workflows"}</span><strong>{exhibitionCount === null ? "—" : exhibitionCount}</strong><small>Interconnected examples · exhibition only</small></article>
       </div>
-      {renderDataset("Lahore synthetic dataset", "Stored in demo_scenarios", lahore)}
-      {renderDataset("Punjab synthetic dataset", "Stored in punjab_demo_scenarios", punjab)}
+      {renderDataset("Lahore synthetic dataset", "Synthetic fixture: Lahore", lahore)}
+      {renderDataset("Punjab synthetic dataset", "Synthetic fixture: Punjab", punjab)}
       <section className="admin-panel admin-dataset-panel"><div className="admin-panel-heading"><div><h2>Interconnected Exhibition Mode</h2><p>Isolated synthetic workflows, not operational records.</p></div><strong>{exhibitionCount === null ? "Unavailable" : exhibitionCount + " records"}</strong></div><p className="admin-note">These records cover journey, Ride Safety, SOS preview, facilities, assistance, patrol, community, moderation, notifications and admin walkthroughs. They are read-only and remain separate from real operational tables.</p><Link className="admin-button secondary" href="/exhibition">Open Exhibition Mode →</Link></section>
       <section className="admin-panel admin-source-readiness">
         <div className="admin-panel-heading"><h2>External source readiness</h2><span>Not operational</span></div>
