@@ -119,7 +119,7 @@ export async function GET(request: Request) {
     // Photon is a secondary OpenStreetMap-based geocoder. Filter its results to
     // Pakistan so a common place name cannot silently select another country.
     if (results.length === 0) {
-      const photonParams = new URLSearchParams({ q: query, limit: "8", lang: "en" });
+      const photonParams = new URLSearchParams({ q: searchQuery, limit: "12", lang: "en" });
       const photonResponse = await fetch(`https://photon.komoot.io/api/?${photonParams}`, {
         headers: { Accept: "application/json" },
         cache: "no-store",
