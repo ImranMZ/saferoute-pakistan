@@ -227,7 +227,7 @@ Each page should contain:
 | 3 | Public portal | All public journeys use the agreed IA and shared patterns | In progress |
 | 4 | Admin portal | All admin workflows use agreed navigation and page patterns | In progress |
 | 5 | Content and terminology | UI wording reviewed across all routes; internal jargon removed | In progress |
-| 6 | Functional consistency | Permissions, data, Synthetic Mode and actions remain correct | Not started |
+| 6 | Functional consistency | Permissions, data, Synthetic Mode and actions remain correct | In progress |
 | 7 | Integration and release readiness | Changes integrated, CI passes, deployment availability confirmed | Not started |
 
 ## 9. Repository audit register
