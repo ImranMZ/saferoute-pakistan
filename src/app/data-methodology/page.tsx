@@ -73,10 +73,7 @@ export default function DataMethodologyPage() {
         </ul>
       </section>
 
-      <footer className="methodology-footer">
-        <div><strong>SafePath data integrity commitment</strong><p>We would rather show “data unavailable” than present invented information as fact. Missing data does not mean an area is safe.</p></div>
-        <Link href="/">Return to SafePath map →</Link>
-      </footer>
+      <p className="methodology-integrity-note"><strong>Data integrity commitment.</strong> We would rather show “data unavailable” than present invented information as fact. Missing data does not mean an area is safe.</p>
     </div>
     </main>
   );
