@@ -5,6 +5,7 @@ import AdminNavigation from "@/components/admin-navigation";
 import { useSyntheticData } from "@/components/synthetic-data-provider";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { readSyntheticWorkspace } from "@/lib/synthetic/workspace";
 
 type AuditEntry = {
   id: string;
@@ -45,7 +46,7 @@ export default function AdminAuditPage() {
       if (!access) { setAllowed(false); return; }
       accessVerified = true;
       setAllowed(true);
-      if (syntheticMode) { if (syntheticLoading) return; if (syntheticError) throw new Error(syntheticError); setEntries(syntheticReports.slice(0, 60).map((row, index) => ({ id: "synthetic-audit-" + row.id, report_id: row.id, reviewer_id: "synthetic-moderator-" + ((index % 4) + 1), event_type: "status_change", action: row.status, note: "Synthetic training event. No production action occurred.", created_at: row.reviewed_at ?? row.incident_date, checklist: row.review_checklist }))); return; }
+      if (syntheticMode) { if (syntheticLoading) return; if (syntheticError) throw new Error(syntheticError); const generated = syntheticReports.slice(0, 60).map((row, index) => ({ id: "synthetic-audit-" + row.id, report_id: row.id, reviewer_id: "synthetic-moderator-" + ((index % 4) + 1), event_type: "status_change", action: row.status, note: "Generated training event. No production action occurred.", created_at: row.reviewed_at ?? row.incident_date, checklist: row.review_checklist })); const local = readSyntheticWorkspace().audit.map(item => ({ id: item.id, report_id: item.report_id, reviewer_id: item.reviewer_label, event_type: item.action === "conflict_declared" ? "conflict_declared" : item.action.startsWith("escalation_") ? "escalation" : "status_change", action: item.action, note: item.note, created_at: item.created_at, checklist: null })); setEntries([...local, ...generated].sort((a,b)=>new Date(b.created_at).getTime()-new Date(a.created_at).getTime())); return; }
       // This RPC is deployed through the database migration and is not yet in generated client types.
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const { data, error: queryError } = await (supabase as any)
