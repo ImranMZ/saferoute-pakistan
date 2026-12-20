@@ -281,7 +281,7 @@ Initial source observations (baseline commit):
 - Aligned admin navigation groups to Operations, Management and Platform.
 - Kept all changes on the isolated overhaul branch and opened draft PR #10 as a review checkpoint; no production deployment was attempted.
 - These are the first content/navigation improvements, not completion of the full redesign. Route consolidation, page layouts, shared component work and stylesheet consolidation remain outstanding.
-- No production deployment attempted. No manual tests, lint, build or browser QA were run. A workflow-run lookup for the latest documentation commit returned no push-triggered run.
+- No production deployment attempted. GitHub Actions CI run `50659951053` completed successfully on commit `291466633d9f051d0a9a8352b98ac49acec9946d` (synthetic safeguards, Punjab fixture checks, accessibility baseline, lint and production build). This run predates the later assistance sample-mode changes and does not validate the current branch head. No manual tests or browser QA were run. Vercel continues to report the known build-rate-limit failure; no deployment was attempted.
 
 ### Progress update template
 
