@@ -182,32 +182,20 @@
   color: var(--sp-accent-strong);
   font-size: 12px;
 }
-.methodology-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 25px;
-  padding: 38px clamp(22px, 12vw, 180px);
-  background: var(--sp-surface);
-}
-.methodology-footer strong { color: var(--sp-text); }
-.methodology-footer p {
-  max-width: 650px;
-  margin: 8px 0 0;
+.methodology-integrity-note {
+  margin: 32px clamp(22px, 12vw, 180px);
+  padding: 18px 20px;
+  border: 1px solid var(--sp-hairline);
+  border-left: 4px solid var(--sp-accent);
+  border-radius: 12px;
+  background: var(--sp-bg-elevated);
   color: var(--sp-text-muted);
   font-size: 13px;
   line-height: 1.6;
 }
-.methodology-footer a {
-  color: var(--sp-accent);
-  font-size: 13px;
-  font-weight: 700;
-  text-decoration: none;
-  white-space: nowrap;
-}
+.methodology-integrity-note strong { color: var(--sp-text); }
 @media (max-width: 700px) {
   .methodology-hero { padding-top: 52px; }
   .methodology-principles { grid-template-columns: 1fr; }
   .methodology-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .methodology-footer { align-items: flex-start; flex-direction: column; }
 }
