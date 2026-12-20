@@ -55,7 +55,7 @@ export default function SyntheticAdminDemoPage() {
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("all");
   const [newCategory, setNewCategory] = useState("theft");
-  const [newCity, setNewCity] = useState("Faisalabad");
+  const [newCity, setNewCity] = useState(fixture.cities[1].city_label);
   const [newDescription, setNewDescription] = useState("");
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
