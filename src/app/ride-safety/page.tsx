@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import WorkspaceNavigation from "@/components/workspace-navigation";
+import { useSyntheticData } from "@/components/synthetic-data-provider";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import type { RouteMode, RoutePlace } from "@/lib/routes/types";
 import "./ride-safety.css";
@@ -99,6 +100,7 @@ function persistRide(value: SafeRide | null) {
 }
 
 export default function RideSafetyPage() {
+  const { enabled: syntheticMode } = useSyntheticData();
   const [tab, setTab] = useState<"arrival" | "report">("arrival");
   const [userId, setUserId] = useState<string | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
@@ -154,6 +156,15 @@ export default function RideSafetyPage() {
 
   useEffect(() => {
     let active = true;
+    if (syntheticMode) {
+      const storedRide = readStoredRide();
+      if (storedRide?.tracking === "active") persistRide({ ...storedRide, tracking: "unavailable" });
+      setUserId(null);
+      setContacts([]);
+      setRide(null);
+      setAuthLoading(false);
+      return () => { active = false; };
+    }
     try {
       void createSupabaseBrowserClient().auth.getUser().then(async ({ data, error }) => {
       if (!active) return;
@@ -176,7 +187,7 @@ export default function RideSafetyPage() {
       setAuthLoading(false);
     }
     return () => { active = false; };
-  }, [loadContacts]);
+  }, [loadContacts, syntheticMode]);
 
   async function searchPlace(field: "origin" | "destination") {
     const query = (field === "origin" ? originQuery : destinationQuery).trim();
@@ -235,6 +246,7 @@ export default function RideSafetyPage() {
   }
 
   function startSafeArrival() {
+    if (syntheticMode) { setStatus("Live Safe Arrival tracking is paused in sample data mode. Turn off sample data mode to use device location and trusted contacts."); return; }
     if (!userId) { setStatus("Sign in to use Safe Arrival."); return; }
     if (!selectedContact) { setStatus("Add and select a trusted contact before starting."); return; }
     if (!origin || !destination || route.length < 2) { setStatus("Choose pickup and destination, then calculate the route."); return; }
@@ -388,6 +400,7 @@ export default function RideSafetyPage() {
   }
 
   function useCurrentIncidentLocation() {
+    if (syntheticMode) { setReportError("Live location is not used in sample data mode. Turn off sample data mode to submit a real ride report."); return; }
     if (!navigator.geolocation) { setReportError("Location services are not available."); return; }
     navigator.geolocation.getCurrentPosition(position => {
       setIncidentPlace({ label: "Current location", coordinates: [position.coords.longitude, position.coords.latitude] });
@@ -398,6 +411,7 @@ export default function RideSafetyPage() {
 
   async function submitRideReport(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (syntheticMode) { setReportError("Real ride reports are paused in sample data mode. Turn it off to submit a real report."); return; }
     setReportError("");
     setReportMessage("");
     if (!userId) { setReportError("Sign in before submitting a ride report."); return; }
@@ -448,6 +462,8 @@ export default function RideSafetyPage() {
           </div>
           <span className="ride-safety-shield" aria-hidden="true">✦</span>
         </header>
+
+        {syntheticMode && <p className="ride-feedback" role="status">Sample data mode is on. Live ride tracking, trusted-contact access and real ride reports are paused. No device location is collected.</p>}
 
         <div className="ride-safety-tabs" role="tablist" aria-label="Ride safety actions">
           <button type="button" role="tab" aria-selected={tab === "arrival"} className={tab === "arrival" ? "active" : ""} onClick={() => setTab("arrival")}>Safe Arrival</button>
