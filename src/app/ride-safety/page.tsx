@@ -471,7 +471,7 @@ export default function RideSafetyPage() {
         </div>
 
         {status && tab === "arrival" && <p className="ride-feedback" role="status">{status}</p>}
-        {authLoading ? <p className="ride-feedback" role="status">Loading your account and trusted contacts…</p> : !userId ? (
+        {syntheticMode ? <div className="ride-auth-note"><strong>Live Ride Safety is paused</strong><p>Turn off sample data mode to access trusted contacts, start device-location tracking or submit a real ride report.</p></div> : authLoading ? <p className="ride-feedback" role="status">Loading your account and trusted contacts…</p> : !userId ? (
           <div className="ride-auth-note"><strong>Sign in to use Ride Safety</strong><p>Safe Arrival needs a trusted contact and Report Ride submits privately to your account.</p><Link href="/login">Sign in to SafePath →</Link></div>
         ) : tab === "arrival" ? (
           ride ? (
