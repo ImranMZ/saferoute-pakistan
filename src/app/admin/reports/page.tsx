@@ -256,8 +256,7 @@ export default function ModerationQueuePage() {
       <AdminNavigation />
 
       <section className="admin-main">
-      <aside className="admin-review-boundary" role="note"><strong>SYNTHETIC MODE AVAILABLE · MODERATION</strong><span>Use the isolated training workspace to operate fictional moderation data, test workflows and view simulated outcomes. These actions never modify real records or operational systems. <a href="/admin/demo?tab=reports">Open synthetic moderation workspace →</a></span></aside>
-      
+
         <header className="admin-heading">
           <div><p className="admin-kicker">COMMUNITY REVIEW</p><h1>Moderation queue</h1><p>Review private reports before any verified information is considered for publication.</p></div>
           <span className="admin-demo-badge">Live database · No demo records</span>
