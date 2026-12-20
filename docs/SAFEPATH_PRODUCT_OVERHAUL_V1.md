@@ -231,6 +231,7 @@ Initial source observations (baseline commit):
 - Clarified the admin overview description and renamed its sample-data indicator to “SAMPLE DATA MODE” in `src/app/admin/page.tsx`.
 - Clarified sample-data language on the public safety map and journey planner so generated scenarios are not confused with verified incidents or live hazard alerts.
 - Began the design-system audit. No stylesheet declarations have been removed yet because the overlapping theme and responsive scopes need a controlled consolidation plan to avoid regressions.
+- Added a public-only site chrome boundary so the public footer and floating SOS shortcut are not rendered inside the restricted admin workspace. The global synthetic-mode banner remains shared across both portals.
 - Simplified the admin Data, System health, Audit history, Safety methodology, Staff and access, Reports, Verification and Assistance operations page headings and descriptions.
 - Clarified that report approval is a publication decision rather than independent incident confirmation; this safety boundary is now stated in the report review page description.
 - Renamed the public report-history heading to “My community reports”.
