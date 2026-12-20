@@ -33,7 +33,7 @@
 }
 .ride-safety-tabs button {
   border: 0; border-radius: 10px; padding: 11px 19px; background: transparent;
-  color: #536a7d; font: 650 .92rem/1.2 inherit; cursor: pointer;
+  color: #536a7d; font-family: inherit; font-size: .92rem; font-weight: 650; line-height: 1.2; cursor: pointer;
 }
 .ride-safety-tabs button.active { background: #fff; color: #087a61; box-shadow: 0 1px 4px #10283b14; }
 .ride-feedback, .ride-auth-note {
@@ -59,7 +59,7 @@
 .ride-field { display: grid; gap: 7px; margin: 0 0 16px; color: #365268; font-size: .86rem; font-weight: 700; }
 .ride-field input, .ride-field select, .ride-field textarea, .ride-search-row input {
   width: 100%; min-width: 0; border: 1px solid #d8e2e9; border-radius: 10px;
-  padding: 12px 13px; background: #f8fafb; color: #17283b; font: 500 .93rem/1.4 inherit;
+  padding: 12px 13px; background: #f8fafb; color: #17283b; font-family: inherit; font-size: .93rem; font-weight: 500; line-height: 1.4;
   outline: none;
 }
 .ride-field textarea { resize: vertical; }
