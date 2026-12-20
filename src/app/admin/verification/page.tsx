@@ -55,6 +55,8 @@ export default function VerificationPage() {
   return <main className="admin-shell">
     <AdminNavigation />
     <section className="admin-main">
+      <aside className="admin-review-boundary" role="note"><strong>SYNTHETIC MODE AVAILABLE · VERIFICATION</strong><span>Use the isolated training workspace to operate fictional verification data, test workflows and view simulated outcomes. These actions never modify real records or operational systems. <a href="/admin/demo?tab=verification">Open synthetic verification workspace →</a></span></aside>
+      
       <header className="admin-heading">
         <div><p className="admin-kicker">EVIDENCE GOVERNANCE</p><h1>Verification workspace</h1><p>Track the state of human review without treating a moderation decision as independent incident confirmation.</p></div>
         <button className="admin-button secondary" type="button" onClick={() => void load()} disabled={loading}>Refresh records</button>
