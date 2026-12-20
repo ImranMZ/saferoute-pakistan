@@ -86,7 +86,7 @@ export default function MyReportsPage() {
       <section className="report-card" aria-labelledby="my-reports-title">
         <Link className="report-back" href="/">← Back to map</Link>
         <p className="report-eyebrow">YOUR CONTRIBUTIONS</p>
-        <h1 id="my-reports-title">My reports</h1>
+        <h1 id="my-reports-title">My community reports</h1>
         <p className="report-intro">Review the submission status of observations you have shared with SafePath.</p>
         {syntheticEnabled && <p className="report-notice">Simulation workspace · generated entries and your test submissions are illustrative only.</p>}
 
