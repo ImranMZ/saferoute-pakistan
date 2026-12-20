@@ -258,33 +258,49 @@ Initial source observations (baseline commit):
 
 ## 10. Progress log
 
-### 2026-12-20 — Overhaul initiated
+### 2026-12-20 — Audit and navigation/content baseline
 
-- Created isolated working branch `overhaul/safepath-product-v1` from the validated master baseline.
-- Added this living Markdown plan and progress register.
-- Inspected initial public and admin entry points, navigation components, admin settings, and global stylesheet layers.
-- Confirmed the initial audit concerns: competing global style layers, over-grouped public navigation, abstract admin group labels, and implementation-facing settings copy.
-- Simplified public navigation labels and section headings in `src/components/workspace-navigation.tsx` while preserving route targets and existing mobile/desktop behaviour.
-- Reduced the public sidebar's secondary links to remove duplicate entry points for report submission and assistance requests; those routes remain available through their task pages and existing links.
-- Reduced public sidebar clutter by removing secondary links that duplicate the primary Community and Get help destinations; retained saved places, trips, ride safety, notifications, account, settings and help as secondary destinations. Existing routes remain in the application.
-- Replaced abstract admin navigation labels with task-oriented names in `src/components/admin-navigation.tsx`; route targets and permission boundaries were not changed.
-- Rewrote administrator settings descriptions in `src/app/admin/settings/page.tsx` to remove internal migration-phase terminology and explain current safeguards and unavailable controls plainly.
-- Updated the public home page heading and four task descriptions in `src/app/page.tsx`; aligned card titles and actions with the primary navigation.
-- Clarified the admin overview description and renamed its sample-data indicator to “SAMPLE DATA MODE” in `src/app/admin/page.tsx`.
-- Clarified sample-data language on the public safety map and journey planner so generated scenarios are not confused with verified incidents or live hazard alerts.
-- Began the design-system audit. No stylesheet declarations have been removed yet because the overlapping theme and responsive scopes need a controlled consolidation plan to avoid regressions.
-- Added a public-only site chrome boundary so the public footer and floating SOS shortcut are not rendered inside the restricted admin workspace. The global synthetic-mode banner remains shared across both portals.
-- Simplified the admin Data, System health, Audit history, Safety methodology, Staff and access, Reports, Verification and Assistance operations page headings and descriptions.
-- Clarified that report approval is a publication decision rather than independent incident confirmation; this safety boundary is now stated in the report review page description.
-- Renamed the public report-history heading to “My community reports” and standardised submission/history copy around “community report” rather than switching between “observation” and “report”.
-- Removed the admin Data page's separate Exhibition Mode call-to-action and linked its sample-data coverage section to the existing global Sample data mode setting instead. This reinforces one shared switch rather than presenting a second demo workspace.
-- Rewrote the global sample-data banner and admin setting copy in plain language, removed the “Open Exhibition Mode” prompt from the banner and clarified that sample actions cannot change real records or dispatch real units.
-- Simplified staff-role descriptions and explicitly stated that only Moderator and Admin access is currently active; the other role descriptions are planned, not active permissions.
-- Replaced “Migration pending” with “Planned” in the administrator-facing safeguard register; internal migration-phase language has been removed from the visible descriptions.
-- Aligned admin navigation groups to Operations, Management and Platform.
-- Kept all changes on the isolated overhaul branch and opened draft PR #10 as a review checkpoint; no production deployment was attempted.
-- These are the first content/navigation improvements, not completion of the full redesign. Route consolidation, page layouts, shared component work and stylesheet consolidation remain outstanding.
-- No production deployment attempted. GitHub Actions CI run `50661326820` completed successfully on commit `1c072095a5ad96df494159be7de8e827f68723f0`. Synthetic fixture safeguards, Punjab fixture checks, accessibility baseline, lint and production build all passed for the application changes in that commit. Subsequent changes to sample-mode safeguards, public page shells and shared CSS consolidation are not covered by that run and still require CI validation. No manual tests or browser QA were run. Vercel continues to report the known build-rate-limit failure; no deployment was attempted.
+- Created isolated branch `overhaul/safepath-product-v1` from the validated master baseline and opened draft PR #10.
+- Added this living plan, first-pass public/admin route inventory and implementation checklist.
+- Simplified public navigation labels and removed duplicate sidebar entry points while preserving route destinations.
+- Replaced abstract admin navigation group names with Operations, Management and Platform; clarified the labels for reports, assistance, staff access, data, audit and methodology.
+- Rewrote public home, safety map and journey-planner copy so users can understand the main tasks and sample-data limitations.
+- Rewrote admin settings, staff-role, reports, verification, data, health, audit and methodology descriptions in plain language.
+- Clarified that approving a community report is a publication decision, not independent confirmation that an incident occurred.
+- Simplified report terminology so public submission and history pages consistently use “community report”.
+- Removed the separate Exhibition Mode entry point from admin Data and removed links to separate demo experiences from public Settings. The shared Sample data mode setting is the primary switch.
+
+### 2026-12-20 — Shared layouts and visual foundation
+
+- Added a public-only site chrome boundary so the public footer and floating SOS shortcut are not rendered inside the restricted admin workspace.
+- Replaced the data-methodology page's standalone navigation (including an outdated `/explore` link) with the shared public navigation and public workspace frame.
+- Aligned report submission, community report history, assistance requests, assistance history and SOS with the shared public navigation and responsive workspace layout.
+- Kept the parent Community and Get help navigation items selected while users open their related submission, SOS and assistance pages.
+- Centralised the new public report, assistance, SOS and methodology workspace frame rules in `safepath-design-overrides.css` and removed their separate layout additions from page-specific stylesheets.
+- Removed duplicate root/light-theme token blocks from `globals.css` and `safepath-design-foundation.css`. The final light-theme palette, typography, spacing, motion, status colours and compatibility aliases now live in the shared design override token block.
+- Rebuilt the methodology page's visual styling around the shared navy/emerald tokens, surfaces, spacing and typography instead of its previous independent green palette.
+- Existing dark-theme selectors and legacy component-specific rules remain for the next cascade and accessibility review.
+
+### 2026-12-20 — Sample-mode safety and functional consistency
+
+- Rewrote the global sample-data banner and admin setting copy in plain language. Both portals now use “Sample data mode” for the shared switch.
+- Extended the browser-only synthetic workspace with sample assistance requests. In sample mode, requests are saved locally, use a generated sample location without requesting device geolocation, and never call the live assistance-request insert.
+- Assistance history reads the local sample queue and hides external map links for sample locations. Switching modes clears the sample location from the request form, and the confirmation explicitly says “Sample request saved”.
+- Made Ride Safety respect Sample data mode: live trusted-contact reads, device-location tracking and real ride-report submission are paused. Any previously active local tracking is marked unavailable so it cannot silently resume after switching modes.
+- Aligned SOS with the shared public navigation. In sample mode, it uses local sample contacts and a message preview only; device location is not accessed, and call, SMS, WhatsApp and device-share actions are blocked.
+- Kept nearby emergency-facility listings on their public directory source rather than substituting fictional facilities, and clarified that listings are not confirmed as open or operational.
+- Clarified that Trip continues to show the journey saved on the user's device; Sample data mode does not invent or replace route directions.
+- Simplified admin Data inventory/source-readiness wording, system-health limitations, audit privacy explanations, verification empty states, safety-score readiness and assistance-operation labels.
+- Standardised report queue and overview wording (“All reports”, “Needs re-review”) and changed the administrator-facing safeguard status from “Enforced” to “Active”.
+- Explicitly stated that only Moderator and Admin access is currently active; other role descriptions are planned, not active permissions.
+
+### Validation and release status
+
+- GitHub Actions CI run `50661326820` completed successfully on commit `1c072095a5ad96df494159be7de8e827f68723f0`. Synthetic fixture safeguards, Punjab fixture checks, accessibility baseline, lint and production build passed for the application changes in that commit.
+- Subsequent sample-mode, public layout and CSS token consolidation changes are not covered by that run and still require CI validation.
+- No manual tests or browser QA were run.
+- Vercel continues to report the known build-rate-limit failure. No production deployment was attempted.
+- The draft PR is a work checkpoint, not a release-ready change. Route consolidation, the remaining page-by-page audit, legacy component CSS review, accessibility/responsive review and final validation remain outstanding.
 
 ### Progress update template
 
