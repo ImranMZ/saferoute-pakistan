@@ -25,7 +25,9 @@ export default function AdminDataCentrePage() {
       const supabase = createSupabaseBrowserClient();
       const { data: auth, error: authError } = await supabase.auth.getUser();
       if (authError || !auth.user) { setAllowed(false); return; }
-      const { data: access, error: accessError } = await supabase.rpc("has_permission", { p_permission: "data.read" });
+      // This permission RPC is deployed by the database migration but is not yet in generated client types.
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const { data: access, error: accessError } = await (supabase as any).rpc("has_permission", { p_permission: "data.read" });
       if (accessError) throw accessError;
       if (!access) { setAllowed(false); return; }
       setAllowed(true);
