@@ -32,12 +32,15 @@ export default function AdminDataCentrePage() {
       if (!access) { setAllowed(false); return; }
       setAllowed(true);
 
+      // These two read-only tables are created by migrations but are not yet in generated client types.
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const untypedSupabase = supabase as any;
       const [reportResult, lahoreResult, punjabResult, safetyResult, exhibitionResult] = await Promise.all([
         supabase.from("community_reports").select("id", { count: "exact", head: true }),
         supabase.from("demo_scenarios").select("id,evidence_tier,publication_status,verification_status,generated_by,dataset_version,synthetic,source_reference", { count: "exact" }).limit(250),
         supabase.from("punjab_demo_scenarios").select("id,evidence_tier,publication_status,verification_status,generated_by,dataset_version,synthetic,source_reference", { count: "exact" }).limit(500),
-        supabase.from("safety_synthetic_records").select("id", { count: "exact", head: true }).eq("synthetic", true).eq("publication_status", "synthetic_only"),
-        supabase.from("exhibition_synthetic_records").select("id", { count: "exact", head: true }).eq("synthetic", true).eq("publication_status", "exhibition_only"),
+        untypedSupabase.from("safety_synthetic_records").select("id", { count: "exact", head: true }).eq("synthetic", true).eq("publication_status", "synthetic_only"),
+        untypedSupabase.from("exhibition_synthetic_records").select("id", { count: "exact", head: true }).eq("synthetic", true).eq("publication_status", "exhibition_only"),
       ]);
       if (reportResult.error) setError("Community-report counts are unavailable: " + reportResult.error.message);
       setReports(reportResult.error ? null : reportResult.count ?? 0);
