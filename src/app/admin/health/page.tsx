@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import AdminNavigation from "@/components/admin-navigation";
+import { useSyntheticData } from "@/components/synthetic-data-provider";
 import { useCallback, useEffect, useState } from "react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 type Check = { label: string; state: "ok" | "warn" | "error" | "unknown"; detail: string };
 export default function AdminSystemHealthPage() {
+  const { enabled: syntheticMode, adminReports: syntheticReports, dataLoading: syntheticLoading, dataError: syntheticError } = useSyntheticData();
   const [allowed, setAllowed] = useState<boolean | null>(null);
   const [loading, setLoading] = useState(true);
   const [checks, setChecks] = useState<Check[]>([]);
@@ -25,6 +27,7 @@ export default function AdminSystemHealthPage() {
       if (gateError) throw gateError;
       if (!access) { setAllowed(false); return; }
       setAllowed(true);
+      if (syntheticMode) { if (syntheticLoading) return; const next: Check[] = [{label:"Synthetic fixture integrity",state:syntheticError?"error":"ok",detail:syntheticError||"Synthetic fixture loaded and validated; "+syntheticReports.length+" fictional admin records are available."},{label:"Synthetic read source",state:syntheticError?"error":"ok",detail:syntheticError||"Admin read views are using isolated fictional records."},{label:"Production database access",state:"unknown",detail:"Not probed in Synthetic Mode."},{label:"External map and routing providers",state:"unknown",detail:"Not probed in Synthetic Mode."},{label:"Dispatch integrations",state:"unknown",detail:"Not probed; no real dispatch operation is permitted in Synthetic Mode."}];setChecks(next);setCheckedAt(new Date().toISOString());return;}
 
       const [reports, demo, punjab] = await Promise.all([
         supabase.from("community_reports").select("id", { count: "exact", head: true }),
@@ -47,7 +50,7 @@ export default function AdminSystemHealthPage() {
       setAccessError(cause instanceof Error ? cause.message : "Health checks could not be completed.");
       setChecks([]);
     } finally { setLoading(false); }
-  }, []);
+  }, [syntheticMode, syntheticReports, syntheticLoading, syntheticError]);
 
   useEffect(() => { void runChecks(); }, [runChecks]);
 
@@ -59,7 +62,7 @@ export default function AdminSystemHealthPage() {
     <AdminNavigation />
     <section className="admin-main">
 
-      <header className="admin-heading"><div><p className="admin-kicker">PLATFORM OPERATIONS</p><h1>System Health</h1><p>Observable checks and explicit unknowns for the current SafePath environment.</p></div><button className="admin-button secondary" type="button" onClick={() => void runChecks()} disabled={loading}>Run checks</button></header>
+      <header className="admin-heading"><div><p className="admin-kicker">PLATFORM OPERATIONS · {syntheticMode ? "SYNTHETIC READ DATA" : "LIVE DATA"}</p><h1>System Health</h1><p>{syntheticMode ? "Synthetic fixture and simulated service-state checks. No live infrastructure is probed." : "Observable checks and explicit unknowns for the current SafePath environment."}</p></div><button className="admin-button secondary" type="button" onClick={() => void runChecks()} disabled={loading}>{syntheticMode ? "Refresh simulation" : "Run checks"}</button></header>
       <aside className="admin-review-boundary" role="note"><strong>Scope of these checks</strong><span>These are read-only checks initiated from this admin page. They are not continuous monitoring, uptime guarantees, provider SLAs or emergency-service monitoring.</span></aside>
       {accessError && <p className="admin-alert error" role="alert">{accessError}</p>}
       {checkedAt && <p className="admin-health-timestamp">Last checked {new Date(checkedAt).toLocaleString()}</p>}
