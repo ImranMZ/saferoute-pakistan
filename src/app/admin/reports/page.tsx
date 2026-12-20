@@ -265,7 +265,7 @@ export default function ModerationQueuePage() {
       <section className="admin-main">
 
         <header className="admin-heading">
-          <div><p className="admin-kicker">COMMUNITY REVIEW · {syntheticMode ? "SYNTHETIC READ DATA" : "LIVE DATA"}</p><h1>Moderation queue</h1><p>{syntheticMode ? "Explore fictional reports and simulated review history. Actions cannot change production records." : "Review private reports before any verified information is considered for publication."}</p></div>
+          <div><p className="admin-kicker">REPORTS · {syntheticMode ? "SAMPLE DATA MODE" : "LIVE DATA"}</p><h1>Reports</h1><p>{syntheticMode ? "Explore fictional reports and simulated review history. Actions cannot change production records." : "Review community submissions and decide whether they can be published. Approval does not independently confirm that an incident occurred."}</p></div>
           <span className="admin-demo-badge">{syntheticMode ? "Synthetic training records · read-only" : "Live database"}</span>
         </header>
 
