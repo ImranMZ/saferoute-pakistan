@@ -494,6 +494,6 @@ The following recent work is present on the canonical `master` branch; older ent
 - Safety Map place search with category support, including police stations and universities, plus map selection/pinning behavior.
 - Help Centre and community report responsive layout refinements.
 - Official workspace permission check correction.
-- Explore redirect accessibility validation correction. The follow-up CI run exposed a second validator bug: its regex incorrectly escaped the word-boundary token. Corrected that check in commit `fb57386b265305a22694cfd2c96b7a5bc07d7017`; the automatic CI run for that commit is the release gate and must pass before deployment.
+- Explore redirect accessibility validation correction. The follow-up CI run exposed a second validator bug: its regex incorrectly escaped the word-boundary token. Corrected that check in commit `0b44c4173453d449383bf9a7001a70f235a408b4`; the automatic CI run for that commit is the release gate and must pass before deployment.
 
 The source is synchronized on GitHub `master`; this does not automatically update a separate local working copy. To bring a local checkout up to date, fetch and fast-forward it from `origin/master`. Do not overwrite local uncommitted work.
