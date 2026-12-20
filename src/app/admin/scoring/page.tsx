@@ -65,12 +65,12 @@ export default function ScoringLabPage() {
 
         <section className="scoring-alert">
           <span aria-hidden="true">!</span>
-          <div><strong>No safety score is being calculated.</strong><p>This workspace is a methodology draft only. No city dataset, validated weights, area ranking, heatmap or public safety indicator is connected. An empty area must never be interpreted as safe.</p></div>
+          <div><strong>No safety score is available yet.</strong><p>SafePath is not currently calculating or publishing area safety scores. No approved city-level dataset or validated scoring method is connected. An area with no data must not be treated as safe.</p></div>
         </section>
 
         <div className="scoring-layout">
           <section className="admin-panel">
-            <div className="admin-panel-heading"><h2>Candidate evidence dimensions</h2><span>Proposed · unweighted</span></div>
+            <div className="admin-panel-heading"><h2>Information we would need to assess</h2><span>Not weighted yet</span></div>
             <p className="scoring-intro">These are possible evidence categories for future research, not approved scoring factors. Their inclusion, definitions and relative importance require validation.</p>
             <div className="scoring-dimensions">
               {dimensions.map((item, index) => <article className="scoring-dimension" key={item.title}>
@@ -82,20 +82,20 @@ export default function ScoringLabPage() {
 
           <aside className="scoring-side">
             <section className="admin-panel">
-              <div className="admin-panel-heading"><h2>Dataset readiness</h2><span>Current status</span></div>
+              <div className="admin-panel-heading"><h2>Data readiness</h2><span>Current status</span></div>
               <div className="scoring-readiness">
                 <div><span>Pakistan city dataset</span><strong>Not connected</strong></div>
                 <div><span>Source coverage audit</span><strong>Not assessed</strong></div>
                 <div><span>Validated methodology</span><strong>Not approved</strong></div>
                 <div><span>Independent review</span><strong>Not started</strong></div>
               </div>
-              <p className="admin-note">{syntheticMode ? syntheticLoading ? "Loading synthetic fixture…" : syntheticError ? "Synthetic fixture unavailable: " + syntheticError : syntheticRecords.length + " fictional records available for interface and methodology walkthroughs. These examples do not feed or validate a safety score." : "The city-level crime intelligence dataset is scheduled after core frontend and backend completion. No placeholder or synthetic records are used here."}</p>
+              <p className="admin-note">{syntheticMode ? syntheticLoading ? "Loading sample records…" : syntheticError ? "Sample records unavailable: " + syntheticError : syntheticRecords.length + " sample records are available for interface examples only. They are not used to calculate or validate a safety score." : "No verified city-level dataset is connected yet. Sample records are not used to calculate a public safety score."}</p>
             </section>
 
             <section className="admin-panel">
-              <div className="admin-panel-heading"><h2>Publication gates</h2><span>Required before scoring</span></div>
+              <div className="admin-panel-heading"><h2>Requirements before publishing</h2><span>Needed before a score can be published</span></div>
               <ul className="scoring-gates">{gates.map((gate) => <li key={gate}><span aria-hidden="true">○</span>{gate}</li>)}</ul>
-              <div className="scoring-disabled-actions"><button className="admin-button" type="button" disabled title="Scoring remains disabled until all methodology and data gates are met">Scoring disabled</button><p>Weight editing, preview maps and publication controls remain unavailable until a validated dataset and approved methodology exist.</p></div>
+              <div className="scoring-disabled-actions"><button className="admin-button" type="button" disabled title="Scoring remains disabled until all methodology and data gates are met">Scoring not available</button><p>Scoring controls will remain unavailable until SafePath has a suitable dataset and an approved, independently reviewed method.</p></div>
             </section>
           </aside>
         </div>
