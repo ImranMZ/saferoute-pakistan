@@ -15,19 +15,25 @@ export default function AdminPatrolPage(){
  const [assigning,setAssigning]=useState("");
  const load=useCallback(async()=>{
   try{
-   // Patrol tables and dispatcher RPCs are defined by migrations newer than the generated client schema.
+   // Patrol tables and dispatcher RPCs are newer than the generated client schema.
    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-   const db=createSupabaseBrowserClient() as any;const {data:{user},error:ae}=await db.auth.getUser();if(ae||!user){setAllowed(false);return;}
-   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-   const {data:gate,error:ge}=await (db as any).rpc("has_permission",{p_permission:"patrol.manage"});if(ge)throw ge;if(!gate){setAllowed(false);return;}setAllowed(true);
+   const db=createSupabaseBrowserClient() as any;
+   const {data:{user},error:ae}=await db.auth.getUser();if(ae||!user){setAllowed(false);return;}
+   const {data:gate,error:ge}=await db.rpc("has_permission",{p_permission:"patrol.manage"});if(ge)throw ge;if(!gate){setAllowed(false);return;}setAllowed(true);
    const [u,r]=await Promise.all([db.from("patrol_units").select("id,unit_code,call_sign,vehicle_type,agency_label,officer_user_id,on_duty,status,current_lat,current_lng,last_seen_at").order("unit_code"),db.from("assistance_requests").select("id,service_type,category,description,latitude,longitude,status,created_at,assigned_unit_id").order("created_at",{ascending:false}).limit(100)]);
    if(u.error)throw u.error;if(r.error)throw r.error;setUnits((u.data??[]) as Unit[]);setRequests((r.data??[]) as Request[]);
   }catch(e){setError(e instanceof Error?e.message:"Patrol operations could not be loaded.");}finally{setLoading(false);}
  },[]);
  useEffect(()=>{void load();const id=window.setInterval(()=>void load(),15000);return()=>window.clearInterval(id);},[load]);
- async function addUnit(e:React.FormEvent<HTMLFormElement>){e.preventDefault();setError("");setMessage("");try{const {data:{user}}=await createSupabaseBrowserClient().auth.getUser();if(!user)throw new Error("Sign in required.");const {error:e}=await (createSupabaseBrowserClient() as any).from("patrol_units").insert({unit_code:unitCode.trim(),call_sign:callSign.trim(),vehicle_type:vehicle,officer_user_id:officerId.trim()||null,created_by:user.id,agency_label:"Police — authorization required"});if(e)throw e;setUnitCode("");setCallSign("");setOfficerId("");setMessage("Unit registered. Confirm formal agency authorization before operational use.");await load();}catch(e){setError(e instanceof Error?e.message:"Could not register unit.");}}
- async function assign(requestId:string,unitId:string){setAssigning(requestId);setError("");try{const {error:e}=await (createSupabaseBrowserClient() as any).rpc("assign_patrol_request",{p_request_id:requestId,p_unit_id:unitId});if(e)throw e;setMessage("Unit assigned. Officer acceptance is still required.");await load();}catch(e){setError(e instanceof Error?e.message:"Assignment failed.");}finally{setAssigning("");}}
- async function markReview(id:string){try{const {error:e}=await (createSupabaseBrowserClient() as any).from("assistance_requests").update({status:"reviewing",updated_at:new Date().toISOString()}).eq("id",id).eq("status","pending");if(e)throw e;await load();}catch(e){setError(e instanceof Error?e.message:"Could not update request.");}}
+ async function addUnit(e:React.FormEvent<HTMLFormElement>){e.preventDefault();setError("");setMessage("");try{const {data:{user}}=await createSupabaseBrowserClient().auth.getUser();if(!user)throw new Error("Sign in required.");
+ // eslint-disable-next-line @typescript-eslint/no-explicit-any
+ const {error:e}=await (createSupabaseBrowserClient() as any).from("patrol_units").insert({unit_code:unitCode.trim(),call_sign:callSign.trim(),vehicle_type:vehicle,officer_user_id:officerId.trim()||null,created_by:user.id,agency_label:"Police — authorization required"});if(e)throw e;setUnitCode("");setCallSign("");setOfficerId("");setMessage("Unit registered. Confirm formal agency authorization before operational use.");await load();}catch(e){setError(e instanceof Error?e.message:"Could not register unit.");}}
+ async function assign(requestId:string,unitId:string){setAssigning(requestId);setError("");try{
+ // eslint-disable-next-line @typescript-eslint/no-explicit-any
+ const {error:e}=await (createSupabaseBrowserClient() as any).rpc("assign_patrol_request",{p_request_id:requestId,p_unit_id:unitId});if(e)throw e;setMessage("Unit assigned. Officer acceptance is still required.");await load();}catch(e){setError(e instanceof Error?e.message:"Assignment failed.");}finally{setAssigning("");}}
+ async function markReview(id:string){try{
+ // eslint-disable-next-line @typescript-eslint/no-explicit-any
+ const {error:e}=await (createSupabaseBrowserClient() as any).from("assistance_requests").update({status:"reviewing",updated_at:new Date().toISOString()}).eq("id",id).eq("status","pending");if(e)throw e;await load();}catch(e){setError(e instanceof Error?e.message:"Could not update request.");}}
  if(loading||allowed===null)return <main className="admin-shell"><p className="admin-state">Checking patrol operations access…</p></main>;
  if(!allowed)return <main className="admin-shell"><section className="admin-denied"><h1>Patrol dispatcher access required</h1><p>Exact fleet positions and assistance requests are restricted to authorized patrol operations staff.</p><Link href="/admin">Return to admin</Link></section></main>;
  const pending=requests.filter(r=>["pending","reviewing"].includes(r.status));const fresh=(u:Unit)=>!!u.last_seen_at&&Date.now()-new Date(u.last_seen_at).getTime()<180000;
