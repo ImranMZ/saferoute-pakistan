@@ -12,7 +12,6 @@ export default function AdminPatrolPage(){
  const [allowed,setAllowed]=useState<boolean|null>(null);const [units,setUnits]=useState<Unit[]>([]);const [requests,setRequests]=useState<Request[]>([]);
  const [loading,setLoading]=useState(true);const [error,setError]=useState("");const [message,setMessage]=useState("");
  const [unitCode,setUnitCode]=useState("");const [callSign,setCallSign]=useState("");const [vehicle,setVehicle]=useState("car");const [officerId,setOfficerId]=useState("");
- const [assigning,setAssigning]=useState("");
  const load=useCallback(async()=>{
   try{
    // Patrol tables and dispatcher RPCs are newer than the generated client schema.
