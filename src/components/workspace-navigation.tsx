@@ -24,6 +24,7 @@ const account: Item[] = [
   { href: "/notifications", label: "Notifications", icon: "bell" },
   { href: "/account", label: "Account", icon: "user" },
   { href: "/settings", label: "Settings", icon: "settings" },
+  { href: "/exhibition", label: "Exhibition Mode", icon: "info" },
   { href: "/data-methodology", label: "Data methodology", icon: "info" },
   { href: "/help", label: "Help centre", icon: "help" },
 ];
