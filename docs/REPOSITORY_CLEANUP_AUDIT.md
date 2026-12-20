@@ -4,6 +4,10 @@
 
 - Added the missing `npm run validate:demo` command for the existing Lahore fixture validator, matching the already exposed Punjab validation command.
 - Updated the README to describe the current consolidated feature set and correct the stale development-branch guidance.
+- Consolidated five global design stylesheets into two files while preserving their exact source order and their positions relative to feature stylesheets in the root layout:
+  - `safepath-fixes.css`, `voyager-desktop.css`, and `voyager-foundation.css` → `safepath-design-foundation.css`.
+  - `safepath-modern.css` and `safepath-readability.css` → `safepath-design-overrides.css`.
+- Updated the root layout imports and removed the five superseded source files after the consolidated files were created.
 
 - Extracted the duplicated synthetic-record category label and summary helpers into `src/lib/synthetic/formatters.ts`.
 - Updated both legacy demonstration pages to import the shared helpers:
@@ -22,7 +26,7 @@ The newer `/exhibition` experience is the preferred guided exhibition surface. A
 
 ### CSS
 
-The global layout imports several historical and newer stylesheets in a deliberate cascade. The Voyager foundation, Voyager desktop, Emerald Command, and readability layers contain overlapping tokens and selectors, but overlap alone does not prove that a file is unused. They should be consolidated only after selector and page coverage analysis; deleting one now could regress routes that still depend on legacy class names.
+The global design cascade is now organized into two files. The original stylesheet contents were concatenated in their original order, and the two consolidated imports retain the original positions relative to feature-specific stylesheets in the root layout. This reduces five global design files to two without intentionally changing selector order. It is a structural consolidation, not a visual redesign; browser-level visual verification remains outstanding.
 
 ### Supabase migrations
 
