@@ -182,30 +182,65 @@ Each page should contain:
 4. The content needed for the task.
 5. Secondary explanations only when useful.
 
-## 6. Page-by-page overhaul requirements
+## 6. Page-by-page overhaul checklist
 
-### Public
+This is the working acceptance checklist. A route is checked only after its layout, copy, controls, states, responsive behaviour and permission/data boundaries have been reviewed. A wording-only change does not count as a completed page redesign.
 
-- [ ] Home: clear start page, primary actions, relevant information and concise safety limitation.
-- [ ] Safety map: understandable legend, filters, map controls and selected-area details.
-- [ ] Journey planner: simple origin/destination, route comparison and clear route context.
-- [ ] Get help: distinguish emergency guidance, nearby facilities and assistance request.
-- [ ] Community: reporting guidance, submission flow and status tracking.
-- [ ] Account/settings: group personal details, preferences and notifications.
-- [ ] Supporting pages: audit help, methodology, about and exhibition pages for relevance and duplication.
+### Public portal — 28 routes
 
-### Administration
+- [ ] `/` — Home: clear first steps, primary actions, concise safety limitations.
+- [ ] `/safety-map` — Map: legend, filters, map controls, selected-area details and mobile map behaviour.
+- [ ] `/routes` — Journey planner: origin/destination, route comparison and clear route context.
+- [ ] `/trip` — Saved/current trips: clear trip status and actions.
+- [ ] `/nearby` — Nearby help: facility details, source limitations and clear next steps.
+- [ ] `/request-assistance` — Assistance form: fields, validation, privacy, confirmation and sample-mode isolation.
+- [ ] `/my-assistance` — Assistance history: understandable statuses and safe location links.
+- [ ] `/sos` — Emergency options: clear choices, safety boundaries and accessible actions.
+- [ ] `/report` — Report form: plain-language guidance, validation and submission result.
+- [ ] `/my-reports` — Community reports: status definitions, history and next actions.
+- [ ] `/ride-safety` — Ride safety: explain supported functions and sample-mode restrictions.
+- [ ] `/saved` — Saved places: empty state, saved items and removal behaviour.
+- [ ] `/notifications` — Notifications: read state, settings and empty/error states.
+- [ ] `/account` — Account details: profile data and account actions.
+- [ ] `/settings` — Preferences: clear groups and one shared Sample data mode control.
+- [ ] `/help` — Help centre: task-based guidance and working support links.
+- [ ] `/data-methodology` — Data explanation: source limits and one shared page frame.
+- [ ] `/about` — About: concise purpose and no duplicated marketing content.
+- [ ] `/exhibition` — Demonstration: prove unique value or retire safely with a redirect.
+- [ ] `/explore` — Legacy/secondary route: decide whether to redirect or keep and explain.
+- [ ] `/start` — Onboarding: clear steps, skip/back behaviour and responsive form controls.
+- [ ] `/officer` — Officer-facing route: verify audience, permissions and whether it belongs in the public portal.
+- [ ] `/demo` — Demo route: review links and remove/redirect if redundant.
+- [ ] `/punjab-demo` — Demo route: review links and remove/redirect if redundant.
+- [ ] `/simulation/moderation` — Simulation route: verify access and remove/redirect if redundant.
+- [ ] `/login` — Authentication: clear sign-in, guest and error states.
+- [ ] `/forgot-password` — Password recovery: clear request and confirmation states.
+- [ ] `/reset-password` — Password reset: validation and expired-link states.
 
-- [ ] Overview: prioritised work, meaningful counts, alerts and next steps.
-- [ ] Reports: coherent queue, filters, detail view, review checklist and decision history.
-- [ ] Assistance: requests, unit availability, assignments and status.
-- [ ] Verification: clear checks, evidence review and re-review requirements.
-- [ ] Staff/access: staff directory, role definitions, permission explanations and approvals.
-- [ ] Data: sources, freshness, dataset status and safe actions.
-- [ ] System health: understandable service state and actionable technical details.
-- [ ] Audit history: actor, action, affected record and timestamp.
-- [ ] Methodology: explain scoring/data limitations in plain language.
-- [ ] Settings: clear preferences, Synthetic Mode and only genuinely supported configuration.
+### Administration portal — 10 routes
+
+- [ ] `/admin` — Overview: prioritised work, useful counts, alerts and next steps.
+- [ ] `/admin/reports` — Reports: queue, filters, detail, review checklist and decision history.
+- [ ] `/admin/patrol` — Assistance: requests, unit availability, assignment and status.
+- [ ] `/admin/verification` — Verification: checks, evidence access and re-review.
+- [ ] `/admin/team` — Staff/access: roles, permissions and approvals.
+- [ ] `/admin/data` — Data: source ownership, freshness, sample data and safe actions.
+- [ ] `/admin/health` — System health: service state, limitations and actionable diagnostics.
+- [ ] `/admin/audit` — Audit history: actor, action, affected record and timestamp.
+- [ ] `/admin/scoring` — Safety methodology: data limitations and publication requirements.
+- [ ] `/admin/settings` — Settings: supported preferences, Sample data mode and access boundaries.
+
+### Shared components and route handlers
+
+- [ ] Public navigation: labels, active states, mobile overflow and deep links.
+- [ ] Admin navigation: labels, active states, mobile overflow and deep links.
+- [ ] Public/admin shells: consistent headings, content widths, page spacing and footers.
+- [ ] Shared controls: buttons, forms, filters, status labels, alerts and empty/error/loading states.
+- [ ] Maps: keyboard alternatives, readable legends and mobile interaction.
+- [ ] API route handlers: `/api/admin/reports/[reportId]/evidence/[evidenceId]`, `/api/emergency-facilities`, `/api/places`, `/api/routes`, and `/auth/callback`.
+- [ ] Authentication, role checks, evidence access, recusal, audit and emergency safeguards.
+- [ ] Sample data mode: shared persistence, coherent data and no live writes/dispatch/notifications.
+- [ ] Responsive, keyboard, screen-reader and reduced-motion review across all routes.
 
 ## 7. Functional and safety requirements
 
@@ -224,7 +259,7 @@ Each page should contain:
 
 | Phase | Work | Exit criteria | Status |
 |---|---|---|---|
-| 1 | Repository and product audit | Complete route/component inventory, duplication and risk register | In progress |
+| 1 | Repository and product audit | 38 page routes and 5 route handlers inventoried; source/action audit and risk register still to complete | Inventory captured; audit in progress |
 | 2 | Design foundation | One token system and reusable page/component patterns | Audit in progress |
 | 3 | Public portal | All public journeys use the agreed IA and shared patterns | In progress |
 | 4 | Admin portal | All admin workflows use agreed navigation and page patterns | In progress |
@@ -299,11 +334,20 @@ Initial source observations (baseline commit):
 
 - Removed the methodology page's duplicate internal footer, retaining one concise data-integrity note above the shared site footer.
 - Updated the sign-in experience to use the shared SafePath palette rather than a separate green/cream colour system.
+- Captured the complete source-tree inventory: 38 page routes, 4 API route handlers and the auth callback handler. Replaced broad portal checkboxes with route-level acceptance items so a page is not marked complete after a copy-only change.
+- Simplified the public navigation labels to “Safety map” and “Community”. Reduced the admin mobile navigation to three priority destinations plus an accessible “More” menu, keeping all existing destinations available.
+
+### 2026-12-20 — Route inventory and mobile navigation pass
+
+- Public routes and supporting/demo/authentication routes are now listed individually in the acceptance checklist; the ten admin routes are tracked separately.
+- Added shared-component and route-handler acceptance checks for permissions, sample-mode isolation, navigation, accessibility and responsive behaviour.
+- CI for the previous branch head passed. The current navigation and checklist commits are awaiting their own CI run; no browser-based manual QA has been run.
 
 ### Validation and release status
 
 - GitHub Actions CI run `50661326820` completed successfully on commit `1c072095a5ad96df494159be7de8e827f68723f0`. Synthetic fixture safeguards, Punjab fixture checks, accessibility baseline, lint and production build passed for the application changes in that commit.
-- GitHub Actions CI run `50662849063` completed successfully on the latest PR head `5591fb7858833f496fde3ee55fec06a2a125dc29`. The validate job passed after the subsequent sample-mode, public layout and CSS token consolidation changes.
+- GitHub Actions CI run `50662849063` passed on PR head `5591fb7858833f496fde3ee55fec06a2a125dc29`.
+- Navigation and checklist updates after that commit still require a fresh CI run.
 - No manual tests or browser QA were run.
 - Vercel continues to report the known build-rate-limit failure. No production deployment was attempted.
 - The draft PR is a work checkpoint, not a release-ready change. Route consolidation, the remaining page-by-page audit, legacy component CSS review, accessibility/responsive review and final validation remain outstanding.
