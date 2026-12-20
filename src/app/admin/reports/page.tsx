@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import AdminNavigation from "@/components/admin-navigation";
+import { useSyntheticData } from "@/components/synthetic-data-provider";
 import Link from "next/link";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
@@ -49,6 +50,7 @@ const label = (value: string) => value.replaceAll("_", " ").replace(/\b\w/g, (c)
 const date = (value: string | null) => value ? new Date(value).toLocaleString() : "Not provided";
 
 export default function ModerationQueuePage() {
+  const { enabled: syntheticMode, adminReports: syntheticReports, dataLoading: syntheticLoading, dataError: syntheticError } = useSyntheticData();
   const [allowed, setAllowed] = useState<boolean | null>(null);
   const [loading, setLoading] = useState(true);
   const [reports, setReports] = useState<Report[]>([]);
@@ -83,6 +85,7 @@ export default function ModerationQueuePage() {
       if (!access) { setAllowed(false); return; }
       accessVerified = true;
       setAllowed(true);
+      if (syntheticMode) { if (syntheticLoading) return; if (syntheticError) throw new Error(syntheticError); const rows: Report[] = syntheticReports.map((r) => ({ id:r.id,category:r.category,description:r.scenario,latitude:r.latitude,longitude:r.longitude,occurred_at:r.incident_date,created_at:r.incident_date,status:r.status,reviewed_at:r.reviewed_at,review_note:r.review_note,expires_at:r.expires_at,review_checklist:r.review_checklist as Checklist,serious_case:r.serious_case,escalation_status:r.escalation_status,escalation_reason:r.escalation_reason,escalated_at:r.escalated_at })); setReports(rows); setSelectedId((current) => current && rows.some((row) => row.id === current) ? current : rows[0]?.id ?? null); return; }
       const { data, error: reportError } = await supabase
         .from("community_reports")
         .select("id,category,description,latitude,longitude,occurred_at,created_at,status,reviewed_at,review_note,expires_at,review_checklist,serious_case,escalation_status,escalation_reason,escalated_at")
@@ -97,7 +100,7 @@ export default function ModerationQueuePage() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [syntheticMode, syntheticReports, syntheticLoading, syntheticError]);
 
   useEffect(() => { void load(); }, [load]);
 
@@ -107,6 +110,7 @@ export default function ModerationQueuePage() {
     setCanReviewSelected(false);
     setEvidenceLoadFailed(false);
     setMessage("");
+    if (syntheticMode) { setCanReviewSelected(true); setReviews([{id:"synthetic-review-"+selected.id,action:selected.status,note:"Synthetic training review history. No production record was changed.",created_at:selected.reviewed_at ?? selected.created_at,reviewer_id:"synthetic-moderator",checklist:selected.review_checklist}]); setEvidence([{id:"synthetic-evidence-"+selected.id,content_type:"synthetic/example",byte_size:2048,created_at:selected.created_at}]); setNote(selected.review_note ?? ""); setDecision(selected.status==="approved"||selected.status==="rejected"?"under_review":selected.status); setChecklist({...emptyChecklist,...(selected.review_checklist??{})}); return; }
     const supabase = createSupabaseBrowserClient();
     void (async () => {
       try {
@@ -156,7 +160,7 @@ export default function ModerationQueuePage() {
       }
     })();
     return () => { active = false; };
-  }, [selected, allowed]);
+  }, [selected, allowed, syntheticMode]);
 
   const queueCounts = useMemo(() => {
     const isDue = (report: Report) => report.status === "approved" && !!report.expires_at && new Date(report.expires_at).getTime() <= Date.now();
@@ -192,6 +196,7 @@ export default function ModerationQueuePage() {
 
   async function declareConflict() {
     if (!selected) return;
+    if (syntheticMode) { setMessage("Synthetic Mode is read-only. Conflict declaration was simulated; no production record changed."); return; }
     setBusy(true); setError(""); setMessage("");
     try {
       const supabase = createSupabaseBrowserClient();
@@ -208,6 +213,7 @@ export default function ModerationQueuePage() {
 
   async function updateEscalation(action: "escalate" | "acknowledge" | "resolve") {
     if (!selected) return;
+    if (syntheticMode) { setMessage("Synthetic Mode is read-only. Escalation action was simulated; no dispatch or production update occurred."); return; }
     setBusy(true); setError(""); setMessage("");
     try {
       const supabase = createSupabaseBrowserClient();
@@ -225,6 +231,7 @@ export default function ModerationQueuePage() {
 
   async function submitDecision(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (syntheticMode) { setMessage("Synthetic Mode is read-only. Review decision was simulated; no production record changed."); return; }
     if (!selected) return;
     if (evidenceLoadFailed) {
       setError("Review decision is unavailable until private evidence can be checked.");
@@ -258,8 +265,8 @@ export default function ModerationQueuePage() {
       <section className="admin-main">
 
         <header className="admin-heading">
-          <div><p className="admin-kicker">COMMUNITY REVIEW</p><h1>Moderation queue</h1><p>Review private reports before any verified information is considered for publication.</p></div>
-          <span className="admin-demo-badge">Live database · No demo records</span>
+          <div><p className="admin-kicker">COMMUNITY REVIEW · {syntheticMode ? "SYNTHETIC READ DATA" : "LIVE DATA"}</p><h1>Moderation queue</h1><p>Review private reports before any verified information is considered for publication.</p></div>
+          <span className="admin-demo-badge">{syntheticMode ? "Synthetic training records · read-only" : "Live database"}</span>
         </header>
 
         {error && <p className="admin-alert error" role="alert">{error}</p>}
