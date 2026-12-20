@@ -129,7 +129,8 @@ Retain the existing navy and emerald identity unless the audit demonstrates a co
 |---|---|---|
 | Deep navy | `#0B1930` | Navigation and strong structural surfaces |
 | Emerald | `#087A61` | Primary actions and selected states |
-| Cool mist | `#F4F7FA` | Main workspace background |\n| Soft surface | `#EAF0F4` | Secondary panels and controls |
+| Cool mist | `#F4F7FA` | Main workspace background |
+| Soft surface | `#EAF0F4` | Secondary panels and controls |
 | White | `#FFFFFF` | Cards and elevated surfaces |
 
 Public pages should feel welcoming and simple. Admin pages should be precise and information-dense without feeling crowded. Both use the same typography, spacing, controls, status semantics and interaction rules.
