@@ -4,7 +4,7 @@
 
 - **Working branch:** `overhaul/safepath-product-v1`
 - **Baseline:** `master` at `f3873aabb0cd6a073d505338e658e05594875c2a`
-- **Status:** Implementation in progress; public/admin navigation, content and sample-mode safety updates underway
+- **Status:** Implementation in progress; latest branch CI passes, but route acceptance and browser QA remain incomplete
 - **Draft PR:** [#10 — SafePath product-wide UX and design overhaul](https://github.com/ImranMZ/saferoute-pakistan/pull/10)
 - **Scope:** Public portal, administration portal, shared design system, content, navigation, accessibility, functional consistency and release readiness.
 
@@ -351,10 +351,12 @@ Initial source observations (baseline commit):
 
 ### Validation and release status
 
+- Latest GitHub Actions CI run `50664157359` passed on branch head `7cb302b4e47f0d8ba6ec65b68e126d7776e5cc65`. The current code passes the repository CI workflow, including synthetic fixture safeguards, Punjab fixture checks, accessibility baseline, lint and production build.
 - GitHub Actions CI run `50661326820` completed successfully on commit `1c072095a5ad96df494159be7de8e827f68723f0`. Synthetic fixture safeguards, Punjab fixture checks, accessibility baseline, lint and production build passed for the application changes in that commit.
 - GitHub Actions CI run `50662849063` passed on PR head `5591fb7858833f496fde3ee55fec06a2a125dc29`.
-- Navigation and checklist updates after that commit still require a fresh CI run.
-- No manual tests or browser QA were run.
+- The latest navigation, sample-mode and checklist changes are included in the passing head above.
+- Static source inspection has been extended to onboarding, help, SOS, saved-trip and supporting routes. This is not a substitute for browser-based interaction, responsive, keyboard or screen-reader testing.
+- No manual tests or browser QA were run; page acceptance checkboxes therefore remain open unless a route is explicitly retired or redirected.
 - Vercel continues to report the known build-rate-limit failure. No production deployment was attempted.
 - The draft PR is a work checkpoint, not a release-ready change. Route consolidation, the remaining page-by-page audit, legacy component CSS review, accessibility/responsive review and final validation remain outstanding.
 
@@ -381,3 +383,12 @@ The overhaul is complete only when:
 - Responsive, keyboard and screen-reader basics are addressed.
 - GitHub CI passes on the overhaul changes.
 - Deployment is only attempted when the platform quota permits it, and successful deployment is verified rather than assumed.
+
+
+### 2026-12-20 — Latest checklist validation checkpoint
+
+- Rechecked the draft PR head and confirmed the latest CI run (`50664157359`) completed successfully on `7cb302b4e47f0d8ba6ec65b68e126d7776e5cc65`.
+- Reviewed source for onboarding (`/start`), help (`/help`), SOS (`/sos`) and saved-trip (`/trip`) behaviour, including official-access verification, local trip storage, sample-mode boundaries and user-initiated sharing.
+- Kept these routes unchecked because a source read alone does not validate rendered layout, responsive breakpoints, keyboard/screen-reader behaviour or end-to-end actions.
+- The four retired/redirected route items remain the only completed route checkboxes. All remaining page and shared-component acceptance items are explicitly outstanding; no false completion claims were made.
+- Next required work: complete browser-based route-by-route acceptance, resolve any defects, rerun CI on the final head, then review release/deployment availability.
