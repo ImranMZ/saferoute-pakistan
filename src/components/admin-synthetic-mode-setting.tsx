@@ -8,7 +8,7 @@ export default function AdminSyntheticModeSetting() {
     <section className="admin-panel admin-synthetic-mode-setting" aria-labelledby="admin-synthetic-mode-title">
       <div className="admin-panel-heading">
         <div><p className="admin-kicker">SHARED DATA DISPLAY</p><h2 id="admin-synthetic-mode-title">Synthetic Mode</h2></div>
-        <span className={enabled ? "admin-governance-state enforced" : "admin-governance-state pending"}>{!ready ? "Loading" : enabled ? "ON · SYNTHETIC" : "OFF · LIVE DATA"}</span>
+        <span className={enabled ? "admin-governance-state enforced" : "admin-governance-state pending"}>{!ready ? "Loading" : enabled ? "ON · SAMPLE DATA" : "OFF · LIVE DATA"}</span>
       </div>
       <p>When enabled, supported admin pages show clearly labelled sample records. When disabled, pages return to their normal data sources.</p>
       <label className="admin-synthetic-mode-toggle">
