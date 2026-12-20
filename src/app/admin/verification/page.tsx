@@ -21,7 +21,9 @@ export default function VerificationPage() {
       const supabase = createSupabaseBrowserClient();
       const { data: auth, error: authError } = await supabase.auth.getUser();
       if (authError || !auth.user) { setAllowed(false); return; }
-      const { data: access, error: accessError } = await supabase.rpc("has_permission", { p_permission: "verification.review" });
+      // The permission RPC is newer than the generated client schema.
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const { data: access, error: accessError } = await (supabase as any).rpc("has_permission", { p_permission: "verification.review" });
       if (accessError) throw accessError;
       if (!access) { setAllowed(false); return; }
       setAllowed(true);
