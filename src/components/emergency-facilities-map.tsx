@@ -25,12 +25,13 @@ export default function EmergencyFacilitiesMap({ center, facilities, selectedId,
   const mapRef = useRef<mapboxgl.Map | null>(null);
   const markersRef = useRef<mapboxgl.Marker[]>([]);
   const [mapReady, setMapReady] = useState(false);
+  const initialCenterRef = useRef(center);
 
   useEffect(() => {
     const token = process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN;
     if (!token || !containerRef.current) return;
     mapboxgl.accessToken = token;
-    const map = new mapboxgl.Map({ container: containerRef.current, style: "mapbox://styles/mapbox/light-v11", center, zoom: 12, attributionControl: true });
+    const map = new mapboxgl.Map({ container: containerRef.current, style: "mapbox://styles/mapbox/light-v11", center: initialCenterRef.current, zoom: 12, attributionControl: true });
     mapRef.current = map;
     map.on("load", () => setMapReady(true));
     map.addControl(new mapboxgl.NavigationControl({ showCompass: false }), "bottom-right");
