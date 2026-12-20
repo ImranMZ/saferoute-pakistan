@@ -88,7 +88,7 @@ export default function MyReportsPage() {
       <section className="report-card" aria-labelledby="my-reports-title">
         <p className="report-eyebrow">YOUR CONTRIBUTIONS</p>
         <h1 id="my-reports-title">My community reports</h1>
-        <p className="report-intro">Review the submission status of observations you have shared with SafePath.</p>
+        <p className="report-intro">Track the review status of reports you have submitted to SafePath.</p>
         {syntheticEnabled && <p className="report-notice">Sample data mode is on. These entries are examples, not real submissions.</p>}
 
         {loading ? <p className="report-notice" role="status">Loading your reports…</p> : !signedIn && !syntheticEnabled ? (
@@ -100,15 +100,15 @@ export default function MyReportsPage() {
           <div className="report-notice" role="alert">{error}<button className="report-submit" type="button" onClick={() => void loadReports()}>Try again</button></div>
         ) : reports.length === 0 ? (
           <div className="report-notice">
-            <p>You have not submitted any observations yet.</p>
-            <Link className="report-submit" href="/report">Submit an observation</Link>
+            <p>You have not submitted any reports yet.</p>
+            <Link className="report-submit" href="/report">Submit a report</Link>
           </div>
         ) : (
           <div className="my-reports-list">
             {reports.map((report) => (
               <article className="my-report-item" key={report.id}>
                 <div className="my-report-heading">
-                  <strong>{categoryLabels[report.category] ?? "Community observation"}</strong>
+                  <strong>{categoryLabels[report.category] ?? "Community report"}</strong>
                   <span className={`my-report-status status-${report.status}`}>{report.status.replaceAll("_", " ")}</span>
                 </div>
                 <p>{report.description}</p>
