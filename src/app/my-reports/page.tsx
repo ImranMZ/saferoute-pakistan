@@ -52,7 +52,7 @@ export default function MyReportsPage() {
     try {
       if (syntheticEnabled) {
         setSignedIn(true);
-        setReports(readSyntheticWorkspace().reports);
+        const workspace = readSyntheticWorkspace(); setReports(workspace.reports.map((report) => ({ ...report, ...(workspace.adminReportOverrides[report.id] ?? {}) })) as Report[]);
         setDatasetExamples(syntheticFeed(syntheticRecords).slice(0, 12));
         return;
       }
