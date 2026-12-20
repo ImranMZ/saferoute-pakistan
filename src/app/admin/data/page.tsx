@@ -80,7 +80,7 @@ export default function AdminDataCentrePage() {
     <AdminNavigation />
     <section className="admin-main">
 
-      <header className="admin-heading"><div><p className="admin-kicker">DATA PROVENANCE · {syntheticMode ? "SYNTHETIC READ DATA" : "LIVE DATA"}</p><h1>Data Centre</h1><p>Inventory, provenance and readiness of the data currently stored by SafePath.</p></div><button className="admin-button secondary" type="button" onClick={() => void load()} disabled={loading}>Refresh inventory</button></header>
+      <header className="admin-heading"><div><p className="admin-kicker">DATA PROVENANCE · {syntheticMode ? "SAMPLE DATA MODE" : "LIVE DATA"}</p><h1>Data</h1><p>Review the information stored by SafePath, where it comes from and whether it is ready to use.</p></div><button className="admin-button secondary" type="button" onClick={() => void load()} disabled={loading}>Refresh data</button></header>
       <aside className="admin-review-boundary" role="note"><strong>Synthetic data is not live incident intelligence</strong><span>Generated safety scenarios are separate from genuine community submissions. Their volume, map positions or sample severity must not be interpreted as actual hazards, verified incidents, crime prevalence or area safety.</span></aside>
       {error && <p className="admin-alert error" role="alert">{error}</p>}
       <div className="admin-verification-metrics">
@@ -92,7 +92,7 @@ export default function AdminDataCentrePage() {
       </div>
       {renderDataset("Lahore synthetic dataset", "Synthetic fixture: Lahore", lahore)}
       {renderDataset("Punjab synthetic dataset", "Synthetic fixture: Punjab", punjab)}
-      <section className="admin-panel admin-dataset-panel"><div className="admin-panel-heading"><div><h2>Interconnected Exhibition Mode</h2><p>Isolated synthetic workflows, not operational records.</p></div><strong>{exhibitionCount === null ? "Unavailable" : exhibitionCount + " records"}</strong></div><p className="admin-note">These records cover journey, Ride Safety, SOS preview, facilities, assistance, patrol, community, moderation, notifications and admin walkthroughs. They are read-only and remain separate from real operational tables.</p><Link className="admin-button secondary" href="/exhibition">Open Exhibition Mode →</Link></section>
+      <section className="admin-panel admin-dataset-panel"><div className="admin-panel-heading"><div><h2>Sample data coverage</h2><p>Illustrative records used to demonstrate platform workflows. They are not operational records.</p></div><strong>{exhibitionCount === null ? "Unavailable" : exhibitionCount + " records"}</strong></div><p className="admin-note">These records cover journey, Ride Safety, SOS preview, facilities, assistance, patrol, community, moderation, notifications and admin walkthroughs. They are read-only and remain separate from real operational tables.</p><Link className="admin-button secondary" href="/exhibition">Open Exhibition Mode →</Link></section>
       <section className="admin-panel admin-source-readiness">
         <div className="admin-panel-heading"><h2>External source readiness</h2><span>Not operational</span></div>
         <p>No dedicated external-source registry or live incident-feed table was found in the current database schema. SafePath therefore cannot yet report source owners, licences, refresh schedules, ingestion freshness or independent source verification from a central register.</p>
