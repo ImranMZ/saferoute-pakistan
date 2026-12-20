@@ -94,8 +94,8 @@ The following routes were confirmed from current navigation references and sourc
 | Public | `/request-assistance` | Request assistance | Reviewed |
 | Public | `/my-assistance` | Assistance history | Reviewed |
 | Public | `/saved` | Saved places | Route reference confirmed |
-| Public | `/trip` | Saved/current trips | Route reference confirmed |\n| Public | `/ride-safety` | Ride safety | Reviewed; live functions paused in sample mode |
-| Public | `/ride-safety` | Ride safety | Route reference confirmed |
+| Public | `/trip` | Saved/current trips | Route reference confirmed |
+| Public | `/ride-safety` | Ride safety | Reviewed; live functions paused in sample mode |
 | Public | `/notifications` | Notifications | Route reference confirmed |
 | Public | `/account` | Account | Route reference confirmed |
 | Public | `/settings` | Settings and sample data mode | Reviewed |
