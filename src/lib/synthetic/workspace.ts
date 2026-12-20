@@ -116,6 +116,16 @@ export function createSimulatedAssistanceRequest(input: Omit<SimulatedAssistance
   return request;
 }
 
+export function updateSimulatedAssistanceRequest(id: string, patch: Partial<SimulatedAssistanceRequest> & { assigned_unit_id?: string | null }): void {
+  const workspace = readSyntheticWorkspace();
+  const request = workspace.assistanceRequests.find((item) => item.id === id);
+  if (!request) return;
+  Object.assign(request, patch);
+  const created_at = new Date().toISOString();
+  workspace.notifications.unshift({ id: crypto.randomUUID(), title: "Sample assistance request updated", message: `The local sample request is now ${request.status.replaceAll("_", " ")}. No dispatcher was notified.`, created_at, read: false });
+  writeSyntheticWorkspace(workspace);
+}
+
 export function createSimulatedSavedItem(input: Omit<SimulatedSavedItem, "id" | "created_at">): SimulatedSavedItem {
   const workspace = readSyntheticWorkspace();
   const item = { ...input, id: crypto.randomUUID(), created_at: new Date().toISOString() };
