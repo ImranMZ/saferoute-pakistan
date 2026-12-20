@@ -336,6 +336,7 @@ Initial source observations (baseline commit):
 - Updated the sign-in experience to use the shared SafePath palette rather than a separate green/cream colour system.
 - Captured the complete source-tree inventory: 38 page routes, 4 API route handlers and the auth callback handler. Replaced broad portal checkboxes with route-level acceptance items so a page is not marked complete after a copy-only change.
 - Simplified the public navigation labels to “Safety map” and “Community”. Reduced the admin mobile navigation to three priority destinations plus an accessible “More” menu, keeping all existing destinations available. Reused the shared mobile menu control styling for consistent sizing and selected-state feedback.
+- Renamed the account page heading to “Account details” and clarified its purpose, removing the overlap with the separate Settings page.
 
 ### 2026-12-20 — Route inventory and mobile navigation pass
 
