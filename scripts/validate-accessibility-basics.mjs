@@ -27,7 +27,7 @@ const pages = [
 ];
 const explore = read("src/app/explore/page.tsx");
 const safetyMap = read("src/app/safety-map/page.tsx");
-assert(explore.includes('redirect("/safety-map")') && /<main\\b[^>]*id="main-content"/.test(safetyMap), "Explore redirect must lead to the canonical Safety Map main-content target.");
+assert(explore.includes('redirect("/safety-map")') && /<main\b[^>]*id="main-content"/.test(safetyMap), "Explore redirect must lead to the canonical Safety Map main-content target.");
 
 for (const path of pages) {
   const source = read(path);
