@@ -4,7 +4,7 @@ import Link from "next/link";
 import WorkspaceNavigation from "@/components/workspace-navigation";
 import { useSyntheticData } from "@/components/synthetic-data-provider";
 import { createSimulatedAssistanceRequest } from "@/lib/synthetic/workspace";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 const serviceOptions = [
@@ -30,6 +30,12 @@ export default function RequestAssistancePage() {
   const [error,setError]=useState("");
   const [success,setSuccess]=useState("");
   const [requestId,setRequestId]=useState("");
+
+  useEffect(() => {
+    setCoords(null);
+    setSuccess("");
+    setError("");
+  }, [syntheticMode]);
 
   function locate() {
     setError(""); setSuccess("");
