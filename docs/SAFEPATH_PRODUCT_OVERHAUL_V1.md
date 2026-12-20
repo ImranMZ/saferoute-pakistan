@@ -227,7 +227,7 @@ Initial source observations (baseline commit):
 - Reduced public sidebar clutter by removing secondary links that duplicate the primary Community and Get help destinations; retained saved places, trips, ride safety, notifications, account, settings and help as secondary destinations. Existing routes remain in the application.
 - Replaced abstract admin navigation labels with task-oriented names in `src/components/admin-navigation.tsx`; route targets and permission boundaries were not changed.
 - Rewrote administrator settings descriptions in `src/app/admin/settings/page.tsx` to remove internal migration-phase terminology and explain current safeguards and unavailable controls plainly.
-- Updated the public home page heading and four task descriptions in `src/app/page.tsx`.
+- Updated the public home page heading and four task descriptions in `src/app/page.tsx`; aligned card titles and actions with the primary navigation.
 - Clarified the admin overview description and renamed its sample-data indicator to “SAMPLE DATA MODE” in `src/app/admin/page.tsx`.
 - Clarified sample-data language on the public safety map and journey planner so generated scenarios are not confused with verified incidents or live hazard alerts.
 - Began the design-system audit. No stylesheet declarations have been removed yet because the overlapping theme and responsive scopes need a controlled consolidation plan to avoid regressions.
