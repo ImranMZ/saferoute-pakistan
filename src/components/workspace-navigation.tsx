@@ -27,6 +27,7 @@ const account: Item[] = [
   { href: "/exhibition", label: "Exhibition Mode", icon: "info" },
   { href: "/data-methodology", label: "Data methodology", icon: "info" },
   { href: "/help", label: "Help centre", icon: "help" },
+  { href: "/about", label: "About the founder", icon: "user" },
 ];
 
 function Icon({ name }: { name: string }) {
