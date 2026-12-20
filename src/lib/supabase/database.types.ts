@@ -14,6 +14,69 @@ export type Database = {
   }
   public: {
     Tables: {
+      assistance_requests: {
+        Row: {
+          assigned_by: string | null
+          assigned_unit_id: string | null
+          category: string
+          created_at: string
+          description: string
+          id: string
+          latitude: number
+          longitude: number
+          requester_id: string
+          resolved_at: string | null
+          service_type: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          assigned_by?: string | null
+          assigned_unit_id?: string | null
+          category: string
+          created_at?: string
+          description?: string
+          id?: string
+          latitude: number
+          longitude: number
+          requester_id: string
+          resolved_at?: string | null
+          service_type: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          assigned_by?: string | null
+          assigned_unit_id?: string | null
+          category?: string
+          created_at?: string
+          description?: string
+          id?: string
+          latitude?: number
+          longitude?: number
+          requester_id?: string
+          resolved_at?: string | null
+          service_type?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "assistance_requests_assigned_unit_id_fkey"
+            columns: ["assigned_unit_id"]
+            isOneToOne: false
+            referencedRelation: "patrol_units"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "assistance_requests_requester_id_fkey"
+            columns: ["requester_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          }
+        ]
+      }
       community_report_evidence: {
         Row: {
           byte_size: number
