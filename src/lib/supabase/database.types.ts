@@ -320,6 +320,291 @@ export type Database = {
         }
         Relationships: []
       }
+      patrol_units: {
+        Row: {
+          id: string
+          unit_code: string
+          call_sign: string
+          vehicle_type: string
+          agency_label: string
+          officer_user_id: string | null
+          on_duty: boolean
+          status: string
+          current_lat: number | null
+          current_lng: number | null
+          location_accuracy_m: number | null
+          last_seen_at: string | null
+          created_by: string | null
+          created_at: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          unit_code: string
+          call_sign: string
+          vehicle_type: string
+          agency_label?: string
+          officer_user_id?: string | null
+          on_duty?: boolean
+          status?: string
+          current_lat?: number | null
+          current_lng?: number | null
+          location_accuracy_m?: number | null
+          last_seen_at?: string | null
+          created_by?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          unit_code?: string
+          call_sign?: string
+          vehicle_type?: string
+          agency_label?: string
+          officer_user_id?: string | null
+          on_duty?: boolean
+          status?: string
+          current_lat?: number | null
+          current_lng?: number | null
+          location_accuracy_m?: number | null
+          last_seen_at?: string | null
+          created_by?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      patrol_location_updates: {
+        Row: {
+          id: string
+          unit_id: string
+          latitude: number
+          longitude: number
+          accuracy_m: number | null
+          recorded_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          unit_id: string
+          latitude: number
+          longitude: number
+          accuracy_m?: number | null
+          recorded_at?: string
+        }
+        Update: {
+          id?: string
+          unit_id?: string
+          latitude?: number
+          longitude?: number
+          accuracy_m?: number | null
+          recorded_at?: string
+        }
+        Relationships: []
+      }
+      patrol_assignments: {
+        Row: {
+          id: string
+          request_id: string
+          unit_id: string
+          assigned_by: string
+          assigned_at: string
+          accepted_at: string | null
+          declined_at: string | null
+          completed_at: string | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          request_id: string
+          unit_id: string
+          assigned_by: string
+          assigned_at?: string
+          accepted_at?: string | null
+          declined_at?: string | null
+          completed_at?: string | null
+          status?: string
+        }
+        Update: {
+          id?: string
+          request_id?: string
+          unit_id?: string
+          assigned_by?: string
+          assigned_at?: string
+          accepted_at?: string | null
+          declined_at?: string | null
+          completed_at?: string | null
+          status?: string
+        }
+        Relationships: []
+      }
+      patrol_audit_events: {
+        Row: {
+          id: number
+          actor_id: string | null
+          unit_id: string | null
+          request_id: string | null
+          action: string
+          details: Json
+          created_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id: number
+          actor_id?: string | null
+          unit_id?: string | null
+          request_id?: string | null
+          action: string
+          details?: Json
+          created_at?: string
+        }
+        Update: {
+          id?: number
+          actor_id?: string | null
+          unit_id?: string | null
+          request_id?: string | null
+          action?: string
+          details?: Json
+          created_at?: string
+        }
+        Relationships: []
+      }
+      safety_synthetic_records: {
+        Row: {
+          id: string
+          dataset_version: string
+          synthetic: boolean
+          record_origin: string
+          publication_status: string
+          verification_status: string
+          category: string
+          title: string
+          description: string
+          severity: string
+          city_code: string
+          city_label: string
+          fictional_zone: string
+          latitude: number
+          longitude: number
+          sample_date: string
+          time_window: string
+          source_label: string
+          disclaimer: string
+          created_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id: string
+          dataset_version?: string
+          synthetic?: boolean
+          record_origin?: string
+          publication_status?: string
+          verification_status?: string
+          category: string
+          title: string
+          description: string
+          severity: string
+          city_code: string
+          city_label: string
+          fictional_zone: string
+          latitude: number
+          longitude: number
+          sample_date: string
+          time_window: string
+          source_label?: string
+          disclaimer?: string
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          dataset_version?: string
+          synthetic?: boolean
+          record_origin?: string
+          publication_status?: string
+          verification_status?: string
+          category?: string
+          title?: string
+          description?: string
+          severity?: string
+          city_code?: string
+          city_label?: string
+          fictional_zone?: string
+          latitude?: number
+          longitude?: number
+          sample_date?: string
+          time_window?: string
+          source_label?: string
+          disclaimer?: string
+          created_at?: string
+        }
+        Relationships: []
+      }
+      exhibition_synthetic_records: {
+        Row: {
+          id: string
+          scenario_id: string
+          workflow_group: string
+          feature: string
+          record_type: string
+          title: string
+          status: string
+          city_label: string
+          fictional_zone: string
+          occurred_at: string
+          summary: string
+          related_ids: string[]
+          payload: Json
+          synthetic: boolean
+          publication_status: string
+          disclaimer: string
+          dataset_version: string
+          created_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id: string
+          scenario_id: string
+          workflow_group: string
+          feature: string
+          record_type: string
+          title: string
+          status: string
+          city_label: string
+          fictional_zone: string
+          occurred_at: string
+          summary: string
+          related_ids?: string[]
+          payload?: Json
+          synthetic?: boolean
+          publication_status?: string
+          disclaimer?: string
+          dataset_version?: string
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          scenario_id?: string
+          workflow_group?: string
+          feature?: string
+          record_type?: string
+          title?: string
+          status?: string
+          city_label?: string
+          fictional_zone?: string
+          occurred_at?: string
+          summary?: string
+          related_ids?: string[]
+          payload?: Json
+          synthetic?: boolean
+          publication_status?: string
+          disclaimer?: string
+          dataset_version?: string
+          created_at?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string
