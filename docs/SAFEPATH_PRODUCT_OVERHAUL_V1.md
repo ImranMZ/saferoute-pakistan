@@ -340,6 +340,7 @@ Initial source observations (baseline commit):
 - Retired four standalone demonstration routes: `/exhibition`, `/demo` and `/punjab-demo` now redirect to Settings, while `/simulation/moderation` redirects to the permission-protected admin Reports page. Removed the three CSS files used only by those retired experiences; existing routes remain compatible through redirects.
 - Made the field officer workspace respect Sample data mode. It no longer loads live unit/assignment data, starts device-location sharing or allows shift/assignment updates while sample mode is enabled; the page explains how to return to live operations.
 - Removed notification preference switches that were not connected to a live notification service, removed duplicate Account/Emergency links in Settings and rewrote the Notifications page to consistently say “Sample data mode”. The UI now states clearly that live account, SMS, email and push notifications are not available.
+- Changed the sample-mode off label from “Live data” to “Normal data” so pages are not presented as live when their data source may be unavailable; clarified that sample mode blocks live dispatch and location updates.
 
 ### 2026-12-20 — Route inventory, mobile navigation and duplicate demo retirement
 
