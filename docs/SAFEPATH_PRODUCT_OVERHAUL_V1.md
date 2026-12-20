@@ -477,3 +477,14 @@ Still outstanding: persist sample patrol unit/assignment changes across reloads;
 - Sample assistance review/assignment status changes are stored locally and reflected in the user's My Assistance history.
 - Local sample review/escalation actions are included in the admin Audit history and generate sample notifications.
 - These integrations preserve the separation between sample and production records. They do not bypass the normal authentication or staff permission checks.
+
+
+## Shared design consistency milestone — 20 December 2026
+
+- Added shared semantic colour tokens for navy, emerald, blue, purple, amber, red and green surfaces, plus shared card, control, focus, spacing, radius and typography tokens.
+- Standardised heading hierarchy, supporting copy, card surfaces, border radii and shadows across the public and admin page families.
+- Standardised form-control minimum heights, borders, backgrounds, focus rings and disabled states.
+- Standardised primary action dimensions and selected states while retaining semantic error/success treatments.
+- Added shared responsive workspace spacing and typography rules for narrow viewports and reduced-motion handling.
+- This is a shared consistency implementation milestone, not evidence that all legacy one-off colours or duplicate declarations have been removed. Page-specific overrides remain and will be consolidated in the next cleanup pass.
+- Testing is intentionally deferred at the user's direction. No build, lint, browser, contrast or responsive acceptance is claimed.
