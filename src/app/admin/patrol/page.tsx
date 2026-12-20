@@ -10,7 +10,7 @@ type Unit={id:string;unit_code:string;call_sign:string;vehicle_type:string;agenc
 type Request={id:string;service_type:string;category:string;description:string;latitude:number;longitude:number;status:string;created_at:string;assigned_unit_id:string|null};
 export default function AdminPatrolPage(){
  const [allowed,setAllowed]=useState<boolean|null>(null);const [units,setUnits]=useState<Unit[]>([]);const [requests,setRequests]=useState<Request[]>([]);
- const [loading,setLoading]=useState(true);const [error,setError]=useState("");const [message,setMessage]=useState("");
+ const [loading,setLoading]=useState(true);const [error,setError]=useState("");const [message,setMessage]=useState("");const [,setAssigning]=useState("");
  const [unitCode,setUnitCode]=useState("");const [callSign,setCallSign]=useState("");const [vehicle,setVehicle]=useState("car");const [officerId,setOfficerId]=useState("");
  const load=useCallback(async()=>{
   try{
