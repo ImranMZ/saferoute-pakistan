@@ -12,7 +12,7 @@ export default function OfficerPortalPage(){
  const [loading,setLoading]=useState(true);const [busy,setBusy]=useState(false);const [error,setError]=useState("");const [message,setMessage]=useState("");
  const watchId=useRef<number|null>(null);const lastSent=useRef(0);
  const load=useCallback(async()=>{
-  try{const db=createSupabaseBrowserClient();const {data:{user},error:ae}=await db.auth.getUser();if(ae)throw ae;if(!user)throw new Error("Sign in with your enrolled officer account.");
+  try{\n   // Patrol tables are introduced by migrations newer than the generated Supabase client schema.\n   // eslint-disable-next-line @typescript-eslint/no-explicit-any\n   const db=createSupabaseBrowserClient() as any;const {data:{user},error:ae}=await db.auth.getUser();if(ae)throw ae;if(!user)throw new Error("Sign in with your enrolled officer account.");
    const {data:u,error:ue}=await db.from("patrol_units").select("id,unit_code,call_sign,vehicle_type,on_duty,status,last_seen_at").eq("officer_user_id",user.id).maybeSingle();if(ue)throw ue;setUnit(u as Unit|null);
    if(u){const {data:a,error:qe}=await db.from("patrol_assignments").select("id,status,request_id,unit_id,assistance_requests(category,service_type,description,latitude,longitude,status)").eq("unit_id",u.id).in("status",["offered","accepted","responding"]).order("assigned_at",{ascending:false});if(qe)throw qe;setAssignments((a??[]) as unknown as Assignment[]);}
   }catch(e){setError(e instanceof Error?e.message:"Could not load officer workspace.");}finally{setLoading(false);}
