@@ -62,7 +62,7 @@ export default function AdminSystemHealthPage() {
     <AdminNavigation />
     <section className="admin-main">
 
-      <header className="admin-heading"><div><p className="admin-kicker">PLATFORM OPERATIONS · {syntheticMode ? "SAMPLE DATA MODE" : "LIVE DATA"}</p><h1>System health</h1><p>{syntheticMode ? "Synthetic fixture and simulated service-state checks. No live infrastructure is probed." : "View the service checks available for this environment. Items that are not monitored are listed below."}</p></div><button className="admin-button secondary" type="button" onClick={() => void runChecks()} disabled={loading}>{syntheticMode ? "Refresh sample checks" : "Run checks"}</button></header>
+      <header className="admin-heading"><div><p className="admin-kicker">PLATFORM OPERATIONS · {syntheticMode ? "SAMPLE DATA MODE" : "LIVE DATA"}</p><h1>System health</h1><p>{syntheticMode ? "Sample checks are shown. No live services are contacted." : "View the service checks available for this environment. Items that are not monitored are listed below."}</p></div><button className="admin-button secondary" type="button" onClick={() => void runChecks()} disabled={loading}>{syntheticMode ? "Refresh sample checks" : "Run checks"}</button></header>
       <aside className="admin-review-boundary" role="note"><strong>Scope of these checks</strong><span>These are read-only checks initiated from this admin page. They are not continuous monitoring, uptime guarantees, provider SLAs or emergency-service monitoring.</span></aside>
       {accessError && <p className="admin-alert error" role="alert">{accessError}</p>}
       {checkedAt && <p className="admin-health-timestamp">Last checked {new Date(checkedAt).toLocaleString()}</p>}
@@ -74,7 +74,7 @@ export default function AdminSystemHealthPage() {
           <span className={"admin-health-state " + check.state}>{check.state === "ok" ? "Responding" : check.state === "error" ? "Error" : check.state === "warn" ? "Attention" : "Not checked"}</span>
         </article>)}</div>
       </section>
-      <section className="admin-panel admin-health-footnote"><h2>Not currently monitored</h2><p>Background-job cadence, email delivery, SMS delivery, storage availability, production deployment health, database saturation and external provider latency are not exposed by these checks. No automatic alerts or on-call escalation are configured by this page.</p></section>
+      <section className="admin-panel admin-health-footnote"><h2>Not currently monitored</h2><p>This page does not currently check background jobs, email or SMS delivery, file storage, deployment status, database load or external service response times. It does not send automatic alerts.</p></section>
       <footer className="admin-audit-footer"><span>Manual snapshot only · no system configuration changed.</span><Link href="/admin/data">Open Data Centre →</Link></footer>
     </section>
   </main>;
