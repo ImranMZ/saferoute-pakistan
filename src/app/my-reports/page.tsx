@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import WorkspaceNavigation from "@/components/workspace-navigation";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { useSyntheticData } from "@/components/synthetic-data-provider";
 import { readSyntheticWorkspace, syntheticFeed } from "@/lib/synthetic/workspace";
@@ -82,13 +83,13 @@ export default function MyReportsPage() {
   useEffect(() => { void loadReports(); }, [loadReports]);
 
   return (
-    <main id="main-content" className="report-page" data-theme="cream-teal">
+    <main id="main-content" className="report-page report-workspace" data-theme="cream-teal">
+      <WorkspaceNavigation />
       <section className="report-card" aria-labelledby="my-reports-title">
-        <Link className="report-back" href="/">← Back to map</Link>
         <p className="report-eyebrow">YOUR CONTRIBUTIONS</p>
         <h1 id="my-reports-title">My community reports</h1>
         <p className="report-intro">Review the submission status of observations you have shared with SafePath.</p>
-        {syntheticEnabled && <p className="report-notice">Simulation workspace · generated entries and your test submissions are illustrative only.</p>}
+        {syntheticEnabled && <p className="report-notice">Sample data mode is on. These entries are examples, not real submissions.</p>}
 
         {loading ? <p className="report-notice" role="status">Loading your reports…</p> : !signedIn && !syntheticEnabled ? (
           <div className="report-notice">
@@ -118,7 +119,7 @@ export default function MyReportsPage() {
           </div>
         )}
 
-        {syntheticEnabled && datasetExamples.length > 0 && <section className="my-reports-list" aria-labelledby="dataset-examples-title"><h2 id="dataset-examples-title">Illustrative dataset examples</h2><p className="report-notice">These generated examples are not your submissions and have not passed moderation.</p>{datasetExamples.map((example) => <article className="my-report-item" key={example.id}><strong>{categoryLabels[example.category] ?? "Illustrative observation"}</strong><p>{example.description}</p><p className="my-report-meta">Generated example · {formatDate(example.created_at)}</p></article>)}</section>}
+        {syntheticEnabled && datasetExamples.length > 0 && <section className="my-reports-list" aria-labelledby="dataset-examples-title"><h2 id="dataset-examples-title">Sample data examples</h2><p className="report-notice">These generated examples are not your submissions and have not passed moderation.</p>{datasetExamples.map((example) => <article className="my-report-item" key={example.id}><strong>{categoryLabels[example.category] ?? "Illustrative observation"}</strong><p>{example.description}</p><p className="my-report-meta">Generated example · {formatDate(example.created_at)}</p></article>)}</section>}
         <p className="report-privacy">Your reports are private to your account and authorized moderators. Approval is a moderation outcome, not a public safety score or guarantee.</p>
         <Link className="report-location-link" href="/report">Submit another observation</Link>
       </section>
