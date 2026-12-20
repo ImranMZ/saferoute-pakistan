@@ -100,10 +100,10 @@ The following routes were confirmed from current navigation references and sourc
 | Public | `/account` | Account | Route reference confirmed |
 | Public | `/settings` | Settings and sample data mode | Reviewed |
 | Public/support | `/help` | Help centre | Route reference confirmed |
-| Public/support | `/data-methodology` | Data explanation | Route reference confirmed |
+| Public/support | `/data-methodology` | Data explanation | Reviewed |
 | Public/support | `/about` | About SafePath | Route reference confirmed |
-| Public/support | `/sos` | Emergency options | Route reference confirmed |
-| Public/support | `/exhibition` | Demonstration experience | Review whether still needed beside global sample data mode |
+| Public/support | `/sos` | Emergency options | Reviewed; external actions blocked in sample mode |
+| Public/support | `/exhibition` | Demonstration experience | Not promoted in primary navigation; review whether route can be retired |\n| Public/support | `/demo`, `/punjab-demo`, `/simulation/moderation` | Legacy sample/demo routes | Not promoted in Settings; route/link audit pending |
 | Public/auth | `/login`, `/forgot-password`, `/reset-password` | Authentication | Route reference confirmed |
 | Admin | `/admin` | Overview | Reviewed |
 | Admin | `/admin/reports` | Reports | Reviewed |
