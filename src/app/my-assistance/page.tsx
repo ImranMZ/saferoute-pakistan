@@ -6,8 +6,8 @@ import { readSyntheticWorkspace } from "@/lib/synthetic/workspace";
 import {useCallback,useEffect,useState} from "react";
 import {createSupabaseBrowserClient} from "@/lib/supabase/client";
 type Request={id:string;service_type:string;category:string;description:string;status:string;created_at:string;latitude:number;longitude:number};
-const categoryLabel=(value:string)=>value.replaceAll("_"," ").replace(/\\b\\w/g,(letter)=>letter.toUpperCase());
-const serviceLabel=(value:string)=>({police:"Police patrol",security:"Security assistance",roadside:"Roadside assistance",general:"General emergency"}[value]??value);
+const categoryLabel=(value:string)=>value.replaceAll("_"," ").replace(/\b\w/g,(letter)=>letter.toUpperCase());
+const serviceLabel=(value:string)=>(({police:"Police patrol",security:"Security assistance",roadside:"Roadside assistance",general:"General emergency"} as Record<string,string>)[value]??value);
 export default function MyAssistancePage(){
  const { enabled: syntheticMode } = useSyntheticData();
  const [rows,setRows]=useState<Request[]>([]);const [loading,setLoading]=useState(true);const [error,setError]=useState("");
