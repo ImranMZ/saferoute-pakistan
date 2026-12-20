@@ -2,6 +2,9 @@
 
 ## Changes made in this cleanup branch
 
+- Added the missing `npm run validate:demo` command for the existing Lahore fixture validator, matching the already exposed Punjab validation command.
+- Updated the README to describe the current consolidated feature set and correct the stale development-branch guidance.
+
 - Extracted the duplicated synthetic-record category label and summary helpers into `src/lib/synthetic/formatters.ts`.
 - Updated both legacy demonstration pages to import the shared helpers:
   - `src/app/demo/page.tsx`
@@ -28,6 +31,10 @@ Keep all applied migrations, including corrective and security-hardening migrati
 ### Documentation
 
 The large implementation-plan and current-status documents contain historical context. Archive or replace them only after extracting current operational guidance and checking references. Do not discard them as part of a size-only cleanup.
+
+## Repository branch caution
+
+At the time of this audit, `master` and `feat/safety-data-map` have diverged: the feature branch is 190 commits ahead and 4 commits behind the default branch. Do not force-push, reset, or merge this large divergence blindly. First inspect the four commits unique to `master`, identify any security/configuration fixes, and reconcile them deliberately. The cleanup PR targets `feat/safety-data-map`, not `master`.
 
 ## Recommended next cleanup phases
 
