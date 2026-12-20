@@ -103,8 +103,8 @@ The source-tree inventory contains 38 page routes, four API route handlers and o
 | Public/support | `/data-methodology` | Data explanation | Initial pass |
 | Public/support | `/about` | About SafePath | Route reference confirmed |
 | Public/support | `/sos` | Emergency options | Initial pass; external actions blocked in sample mode |
-| Public/support | `/exhibition` | Demonstration experience | Not promoted in primary navigation; review whether route can be retired |
-| Public/support | `/demo`, `/punjab-demo`, `/simulation/moderation` | Legacy sample/demo routes | Not promoted in Settings; route/link audit pending |
+| Public/support | `/exhibition` | Legacy demonstration route | Redirects to `/settings` |
+| Public/support/admin | `/demo`, `/punjab-demo`, `/simulation/moderation` | Legacy demonstration routes | Redirect to shared Sample data mode or protected admin reports |
 | Public/auth | `/login`, `/forgot-password`, `/reset-password` | Authentication | Route reference confirmed |
 | Admin | `/admin` | Overview | Initial pass |
 | Admin | `/admin/reports` | Reports | Initial pass |
@@ -206,13 +206,13 @@ This is the working acceptance checklist. A route is checked only after its layo
 - [ ] `/help` — Help centre: task-based guidance and working support links.
 - [ ] `/data-methodology` — Data explanation: source limits and one shared page frame.
 - [ ] `/about` — About: concise purpose and no duplicated marketing content.
-- [ ] `/exhibition` — Demonstration: prove unique value or retire safely with a redirect.
+- [x] `/exhibition` — Retired as a separate experience; redirects to Settings and the shared Sample data mode switch.
 - [ ] `/explore` — Legacy/secondary route: decide whether to redirect or keep and explain.
 - [ ] `/start` — Onboarding: clear steps, skip/back behaviour and responsive form controls.
 - [ ] `/officer` — Officer-facing route: verify audience, permissions and whether it belongs in the public portal.
-- [ ] `/demo` — Demo route: review links and remove/redirect if redundant.
-- [ ] `/punjab-demo` — Demo route: review links and remove/redirect if redundant.
-- [ ] `/simulation/moderation` — Simulation route: verify access and remove/redirect if redundant.
+- [x] `/demo` — Retired as a separate experience; redirects to Settings and the shared Sample data mode switch.
+- [x] `/punjab-demo` — Retired as a separate experience; redirects to Settings and the shared Sample data mode switch.
+- [x] `/simulation/moderation` — Retired as a separate experience; redirects to the permission-protected admin Reports page.
 - [ ] `/login` — Authentication: clear sign-in, guest and error states.
 - [ ] `/forgot-password` — Password recovery: clear request and confirmation states.
 - [ ] `/reset-password` — Password reset: validation and expired-link states.
@@ -337,8 +337,10 @@ Initial source observations (baseline commit):
 - Captured the complete source-tree inventory: 38 page routes, 4 API route handlers and the auth callback handler. Replaced broad portal checkboxes with route-level acceptance items so a page is not marked complete after a copy-only change.
 - Simplified the public navigation labels to “Safety map” and “Community”. Reduced the admin mobile navigation to three priority destinations plus an accessible “More” menu, keeping all existing destinations available. Reused the shared mobile menu control styling for consistent sizing and selected-state feedback.
 - Renamed the account page heading to “Account details” and clarified its purpose, removing the overlap with the separate Settings page.
+- Retired four standalone demonstration routes: `/exhibition`, `/demo` and `/punjab-demo` now redirect to Settings, while `/simulation/moderation` redirects to the permission-protected admin Reports page. Removed the three CSS files used only by those retired experiences; existing routes remain compatible through redirects.
 
-### 2026-12-20 — Route inventory and mobile navigation pass
+### 2026-12-20 — Route inventory, mobile navigation and duplicate demo retirement
+
 
 - Public routes and supporting/demo/authentication routes are now listed individually in the acceptance checklist; the ten admin routes are tracked separately.
 - Added shared-component and route-handler acceptance checks for permissions, sample-mode isolation, navigation, accessibility and responsive behaviour.
