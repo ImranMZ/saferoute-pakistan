@@ -28,6 +28,17 @@ export type SimulatedSavedItem = {
   created_at: string;
 };
 
+export type SimulatedAssistanceRequest = {
+  id: string;
+  service_type: string;
+  category: string;
+  description: string;
+  status: "pending" | "reviewing" | "assigned" | "closed";
+  created_at: string;
+  latitude: number;
+  longitude: number;
+};
+
 export type SimulatedNotification = {
   id: string;
   title: string;
@@ -49,10 +60,11 @@ export type SyntheticWorkspace = {
   reports: SimulatedReport[];
   savedItems: SimulatedSavedItem[];
   notifications: SimulatedNotification[];
+  assistanceRequests: SimulatedAssistanceRequest[];
   audit: SyntheticAuditEntry[];
 };
 
-const emptyWorkspace = (): SyntheticWorkspace => ({ reports: [], savedItems: [], notifications: [], audit: [] });
+const emptyWorkspace = (): SyntheticWorkspace => ({ reports: [], savedItems: [], notifications: [], assistanceRequests: [], audit: [] });
 
 export function readSyntheticWorkspace(): SyntheticWorkspace {
   if (typeof window === "undefined") return emptyWorkspace();
@@ -64,6 +76,7 @@ export function readSyntheticWorkspace(): SyntheticWorkspace {
       reports: Array.isArray(value.reports) ? value.reports : [],
       savedItems: Array.isArray(value.savedItems) ? value.savedItems : [],
       notifications: Array.isArray(value.notifications) ? value.notifications : [],
+      assistanceRequests: Array.isArray(value.assistanceRequests) ? value.assistanceRequests : [],
       audit: Array.isArray(value.audit) ? value.audit : [],
     };
   } catch {
@@ -84,6 +97,21 @@ export function createSimulatedReport(input: Omit<SimulatedReport, "id" | "creat
   workspace.notifications.unshift({ id: crypto.randomUUID(), title: "Observation submitted", message: "Your illustrative observation is in the simulated review queue.", created_at: report.created_at, read: false });
   writeSyntheticWorkspace(workspace);
   return report;
+}
+
+export function createSimulatedAssistanceRequest(input: Omit<SimulatedAssistanceRequest, "id" | "created_at" | "status">): SimulatedAssistanceRequest {
+  const workspace = readSyntheticWorkspace();
+  const request: SimulatedAssistanceRequest = { ...input, id: crypto.randomUUID(), created_at: new Date().toISOString(), status: "pending" };
+  workspace.assistanceRequests.unshift(request);
+  workspace.notifications.unshift({
+    id: crypto.randomUUID(),
+    title: "Sample assistance request saved",
+    message: "This request is stored in the local sample workflow. No dispatcher was notified and no unit was assigned.",
+    created_at: request.created_at,
+    read: false,
+  });
+  writeSyntheticWorkspace(workspace);
+  return request;
 }
 
 export function createSimulatedSavedItem(input: Omit<SimulatedSavedItem, "id" | "created_at">): SimulatedSavedItem {
