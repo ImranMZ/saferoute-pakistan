@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import AdminNavigation from "@/components/admin-navigation";
+import { useSyntheticData } from "@/components/synthetic-data-provider";
 import { useCallback, useEffect, useState } from "react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
@@ -23,6 +24,7 @@ const gates = [
 ];
 
 export default function ScoringLabPage() {
+  const { enabled: syntheticMode, records: syntheticRecords, dataLoading: syntheticLoading, dataError: syntheticError } = useSyntheticData();
   const [allowed, setAllowed] = useState<boolean | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -56,8 +58,8 @@ export default function ScoringLabPage() {
 
       <section className="admin-main scoring-main">
         <header className="admin-heading">
-          <div><p className="admin-kicker">SAFEPATH METHODOLOGY</p><h1>Scoring Lab</h1><p>Define evidence standards and data-quality gates before any area-level indicator is considered.</p></div>
-          <span className="scoring-state-pill">Not published · scoring disabled</span>
+          <div><p className="admin-kicker">SAFEPATH METHODOLOGY · {syntheticMode ? "SYNTHETIC READ DATA" : "LIVE DATA"}</p><h1>Scoring Lab</h1><p>Define evidence standards and data-quality gates before any area-level indicator is considered.</p></div>
+          <span className="scoring-state-pill">{syntheticMode ? "Synthetic examples · scoring disabled" : "Not published · scoring disabled"}</span>
         </header>
         {error && <p className="admin-alert error" role="alert">{error}</p>}
 
@@ -87,7 +89,7 @@ export default function ScoringLabPage() {
                 <div><span>Validated methodology</span><strong>Not approved</strong></div>
                 <div><span>Independent review</span><strong>Not started</strong></div>
               </div>
-              <p className="admin-note">The city-level crime intelligence dataset is scheduled after core frontend and backend completion. No placeholder or synthetic records are used here.</p>
+              <p className="admin-note">{syntheticMode ? syntheticLoading ? "Loading synthetic fixture…" : syntheticError ? "Synthetic fixture unavailable: " + syntheticError : syntheticRecords.length + " fictional records available for interface and methodology walkthroughs. These examples do not feed or validate a safety score." : "The city-level crime intelligence dataset is scheduled after core frontend and backend completion. No placeholder or synthetic records are used here."}</p>
             </section>
 
             <section className="admin-panel">
