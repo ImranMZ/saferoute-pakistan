@@ -64,7 +64,7 @@ export default function AdminDataCentrePage() {
         <small>{row.synthetic ? "Synthetic record" : "Synthetic flag not set"}</small>
       </article>)}
       {!snapshot.rows.length && <p className="admin-empty">No records returned for this dataset.</p>}
-    </div>
+    </div>}
     <p className="admin-note">Showing up to 8 metadata records from a bounded query. This is an inventory preview, not an incident feed.</p>
   </section>;
 
