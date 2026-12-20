@@ -45,6 +45,7 @@ export default function SafetyMapPage(){
   const mapRef=useRef<mapboxgl.Map|null>(null);
   const markersRef=useRef<mapboxgl.Marker[]>([]);
   const cityInfo=cities.find(item=>item.code===city)??cities[0];
+  const initialMapCenter=useRef(cityInfo.center);
 
   const loadRecords=useCallback(async()=>{
     setLoading(true);setError("");setSelected(null);
@@ -68,7 +69,7 @@ export default function SafetyMapPage(){
     const token=process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN;
     if(!token||!mapContainer.current)return;
     mapboxgl.accessToken=token;
-    const map=new mapboxgl.Map({container:mapContainer.current,style:"mapbox://styles/mapbox/light-v11",center:cityInfo.center,zoom:12,attributionControl:true});
+    const map=new mapboxgl.Map({container:mapContainer.current,style:"mapbox://styles/mapbox/light-v11",center:initialMapCenter.current,zoom:12,attributionControl:true});
     mapRef.current=map;
     map.on("load",()=>setMapReady(true));
     map.on("error",()=>setMapError("Map tiles could not be loaded. Check the Mapbox public token and network connection."));
