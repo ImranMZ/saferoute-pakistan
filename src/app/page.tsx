@@ -3,10 +3,10 @@ import WorkspaceNavigation from "@/components/workspace-navigation";
 import AccountStatus from "@/components/account-status";
 
 const workspaces = [
-  { href: "/safety-map", number: "01", title: "Explore Safety", description: "View area-level safety information and understand the context around places.", action: "Open Safety Map", symbol: "⌖" },
+  { href: "/safety-map", number: "01", title: "Safety map", description: "View area-level safety information and understand the context around places.", action: "Open Safety Map", symbol: "⌖" },
   { href: "/routes", number: "02", title: "Plan a journey", description: "Compare available routes and organise your saved journeys.", action: "Plan journey", symbol: "↗" },
   { href: "/nearby", number: "03", title: "Get help", description: "Find nearby help, view emergency options or request assistance.", action: "Find help", symbol: "✚" },
-  { href: "/my-reports", number: "04", title: "Community", description: "Submit a community report and check the status of your submissions.", action: "Open community", symbol: "▤" },
+  { href: "/my-reports", number: "04", title: "Community reports", description: "Submit a community report and check the status of your submissions.", action: "View my reports", symbol: "▤" },
 ];
 
 export default function Home() {
