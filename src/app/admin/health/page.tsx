@@ -19,7 +19,9 @@ export default function AdminSystemHealthPage() {
       const supabase = createSupabaseBrowserClient();
       const { data: auth, error: authError } = await supabase.auth.getUser();
       if (authError || !auth.user) { setAllowed(false); return; }
-      const { data: access, error: gateError } = await supabase.rpc("has_permission", { p_permission: "system_health.read" });
+      // The permission RPC is newer than the generated client schema.
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const { data: access, error: gateError } = await (supabase as any).rpc("has_permission", { p_permission: "system_health.read" });
       if (gateError) throw gateError;
       if (!access) { setAllowed(false); return; }
       setAllowed(true);
