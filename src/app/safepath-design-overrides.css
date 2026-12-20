@@ -7,7 +7,7 @@
   color-scheme: light;
   --sp-bg: #f4f7fa;
   --sp-bg-elevated: #ffffff;
-  --sp-surface: #e7eef3;
+  --sp-surface: #eaf0f4;
   --sp-surface-glass: rgb(255 255 255 / 94%);
   --sp-text: #17283b;
   --sp-text-muted: #526579;
@@ -27,6 +27,26 @@
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   --sp-radius-card: 18px;
+  --sp-radius-pill: 999px;
+  --sp-motion-fast: 120ms;
+  --sp-motion-base: 200ms;
+  --sp-motion-slow: 360ms;
+  --sp-motion-hero: 900ms;
+  --sp-font-urdu: "Noto Nastaliq Urdu", serif;
+  --sp-safer: #247348;
+  --sp-moderate: #a56a00;
+  --sp-elevated: #c25a1b;
+  --sp-high: #b3263a;
+  --sp-sos: #c43f4b;
+  --sp-warn-bg: #fff5e4;
+  --sp-warn-border: #e8c98d;
+  --sp-warn-text: #76500b;
+  --sp-danger-bg: #fbeaec;
+  --sp-danger-border: #efc8cd;
+  --sp-danger-text: #963642;
+  --sp-ok-bg: #e7f4eb;
+  --sp-ok-border: #c9e5d1;
+  --sp-ok-text: #246b43;
   --sp-shadow-card: 0 10px 28px rgb(18 42 63 / 6%);
 }
 html, body { background: var(--sp-bg); color: var(--sp-text); }
@@ -296,7 +316,7 @@ body { font-family: var(--sp-font-ui); }
 }
 
 
-/* Readability rules continue below; shared design tokens are defined once above. */
+/* Readability rules continue below; the final light-theme token values are centralised above. */
 
 html { font-size: 16px; scroll-behavior: smooth; }
 body {
