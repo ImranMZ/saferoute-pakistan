@@ -48,7 +48,7 @@ export default function AdminNavigation() {
     </div>
     <nav className="sp-mobile-nav" aria-label="Administration quick navigation">
       {groups[0].items.slice(0, 3).map(item => <Link key={item.href} href={item.href} className={active(item.href,item.exact) ? "sp-nav-link is-active" : "sp-nav-link"} aria-current={active(item.href,item.exact) ? "page" : undefined}><span className="sp-admin-nav-monogram" aria-hidden="true">{item.icon}</span><span>{item.label}</span></Link>)}
-      <button type="button" className={groups.flatMap(group => group.items).slice(3).some(item => active(item.href,item.exact)) || moreOpen ? "sp-nav-link is-active" : "sp-nav-link"} onClick={() => setMoreOpen(value => !value)} aria-expanded={moreOpen}><span className="sp-admin-nav-monogram" aria-hidden="true">···</span><span>More</span></button>
+      <button type="button" className={groups.flatMap(group => group.items).slice(3).some(item => active(item.href,item.exact)) || moreOpen ? "sp-mobile-more is-active" : "sp-mobile-more"} onClick={() => setMoreOpen(value => !value)} aria-expanded={moreOpen}><span className="sp-admin-nav-monogram" aria-hidden="true">···</span><span>More</span></button>
       {moreOpen && <div className="sp-mobile-more-menu">{groups.flatMap(group => group.items).slice(3).map(item => <Link key={item.href} href={item.href} className={active(item.href,item.exact) ? "sp-nav-link is-active" : "sp-nav-link"} aria-current={active(item.href,item.exact) ? "page" : undefined}><span className="sp-admin-nav-monogram" aria-hidden="true">{item.icon}</span><span>{item.label}</span></Link>)}<Link href="/" className="sp-admin-mobile-return">Open public portal</Link></div>}
     </nav>
   </aside>;
