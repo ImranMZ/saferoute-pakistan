@@ -7,16 +7,16 @@ export default function AdminSyntheticModeSetting() {
   return (
     <section className="admin-panel admin-synthetic-mode-setting" aria-labelledby="admin-synthetic-mode-title">
       <div className="admin-panel-heading">
-        <div><p className="admin-kicker">GLOBAL ADMIN DATA SOURCE</p><h2 id="admin-synthetic-mode-title">Synthetic Mode</h2></div>
+        <div><p className="admin-kicker">SHARED DATA DISPLAY</p><h2 id="admin-synthetic-mode-title">Synthetic Mode</h2></div>
         <span className={enabled ? "admin-governance-state enforced" : "admin-governance-state pending"}>{!ready ? "Loading" : enabled ? "ON · SYNTHETIC" : "OFF · LIVE DATA"}</span>
       </div>
-      <p>When enabled, admin pages must use clearly labelled fictional records for their read views. When disabled, pages use their normal authorised live-data sources.</p>
+      <p>When enabled, supported admin pages show clearly labelled sample records. When disabled, pages return to their normal data sources.</p>
       <label className="admin-synthetic-mode-toggle">
-        <span><strong>Use synthetic data across the admin portal</strong><small>Shared with the public Synthetic Mode preference on this browser.</small></span>
+        <span><strong>Show sample data across the admin portal</strong><small>Uses the same saved preference as the public portal on this browser.</small></span>
         <input type="checkbox" role="switch" checked={enabled} disabled={!ready} onChange={(event) => setEnabled(event.target.checked)} />
       </label>
-      <p className="admin-note" role="status">{!ready ? "Loading saved preference…" : enabled ? dataLoading ? "Loading and validating synthetic datasets…" : dataError ? "Synthetic data unavailable: " + dataError : records.length + " fictional records and " + mapPoints.length + " synthetic map points loaded. No production writes or dispatches are permitted in this mode." : "Live-data mode is active. Normal role and database permissions remain enforced."}</p>
-      <p className="admin-note">Synthetic Mode is a read-source preference, not a permission grant. Synthetic records must never be published as real incidents, and actions must remain simulated while this mode is on.</p>
+      <p className="admin-note" role="status">{!ready ? "Loading saved setting…" : enabled ? dataLoading ? "Loading and checking sample data…" : dataError ? "Sample data unavailable: " + dataError : records.length + " sample records and " + mapPoints.length + " sample map points loaded. Changes to real records and real dispatch are disabled." : "Live data is active. Your normal staff permissions still apply."}</p>
+      <p className="admin-note">This setting changes which information is displayed; it does not grant extra staff access. Sample records must never be published as real incidents. Actions remain simulated while sample data mode is on.</p>
     </section>
   );
 }
