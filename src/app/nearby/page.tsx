@@ -21,6 +21,7 @@ function distanceBetween(lat1: number, lon1: number, lat2: number, lon2: number)
 function formatDistance(meters: number) { return meters >= 1000 ? `${(meters / 1000).toFixed(1)} km` : `${Math.round(meters)} m`; }
 
 export default function NearbyFacilitiesPage() {
+  const { enabled: syntheticMode } = useSyntheticData();
   const [center, setCenter] = useState<[number, number]>(DEFAULT_CENTER);
   const [facilities, setFacilities] = useState<FacilityWithDistance[]>([]);
   const [category, setCategory] = useState<Category>("all");
