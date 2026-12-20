@@ -76,9 +76,9 @@ export default function TripPage() {
       <WorkspaceNavigation />
       <section className="saved-panel">
         <header className="saved-header">
-          <div className="section-kicker">ACTIVE JOURNEY</div>
-          <h1>Trip mode</h1>
-          <p>Keep your selected route and journey details available on this device, including when the network drops.</p>
+          <div className="section-kicker">JOURNEY DETAILS</div>
+          <h1>My journey</h1>
+          <p>Keep your current route and journey details on this device, even when the network drops.</p>
         </header>
         {syntheticMode && <p className="saved-message" role="note">Sample data mode is on. This page still shows the journey saved on this device; it does not create a sample route.</p>}
         <div className={online ? "trip-connectivity online" : "trip-connectivity offline"} role="status">
