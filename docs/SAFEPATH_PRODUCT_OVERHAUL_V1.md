@@ -4,7 +4,7 @@
 
 - **Working branch:** `overhaul/safepath-product-v1`
 - **Baseline:** `master` at `f3873aabb0cd6a073d505338e658e05594875c2a`
-- **Status:** Planning and repository audit started
+- **Status:** Audit in progress; first navigation and wording changes committed
 - **Scope:** Public portal, administration portal, shared design system, content, navigation, accessibility, functional consistency and release readiness.
 
 ## 1. Product goal
@@ -186,7 +186,7 @@ Each page should contain:
 | 2 | Design foundation | One token system and reusable page/component patterns | Not started |
 | 3 | Public portal | All public journeys use the agreed IA and shared patterns | Not started |
 | 4 | Admin portal | All admin workflows use agreed navigation and page patterns | Not started |
-| 5 | Content and terminology | UI wording reviewed across all routes; internal jargon removed | Not started |
+| 5 | Content and terminology | UI wording reviewed across all routes; internal jargon removed | In progress |
 | 6 | Functional consistency | Permissions, data, Synthetic Mode and actions remain correct | Not started |
 | 7 | Integration and release readiness | Changes integrated, CI passes, deployment availability confirmed | Not started |
 
@@ -204,6 +204,9 @@ Initial source observations (baseline commit):
 - `src/app/admin/settings/page.tsx` exposes implementation and migration language in its controls list; rewrite for administrator comprehension and distinguish implemented controls from pending/not-configured controls.
 - Existing admin pages use different permission RPCs and data loading patterns. Audit them before refactoring; do not weaken access checks to make the UI appear consistent.
 - Synthetic Mode provider and safeguards are established work and must be preserved.
+- Initial public and admin navigation wording has been simplified, but the underlying number and grouping of destinations has not yet been structurally reduced.
+- Public home copy now describes the four primary tasks rather than referring to an abstract set of workspaces.
+- Admin settings copy now describes controls and their availability in plain language. Existing technical/security boundaries remain visible without exposing internal migration phase names.
 
 **Inventory still required:** all route directories, page components, shared components, CSS imports/selectors, route links, forms/actions, permission gates, data queries, loading/error/empty states, and mobile layouts. This list is not yet a claim of exhaustive coverage.
 
@@ -215,8 +218,12 @@ Initial source observations (baseline commit):
 - Added this living Markdown plan and progress register.
 - Inspected initial public and admin entry points, navigation components, admin settings, and global stylesheet layers.
 - Confirmed the initial audit concerns: competing global style layers, over-grouped public navigation, abstract admin group labels, and implementation-facing settings copy.
-- No production deployment attempted.
-- No application code changed yet; next step is exhaustive route/component and interaction inventory, followed by implementation.
+- Simplified public navigation labels and section headings in `src/components/workspace-navigation.tsx` while preserving route targets and existing mobile/desktop behaviour.
+- Replaced abstract admin navigation labels with task-oriented names in `src/components/admin-navigation.tsx`; route targets and permission boundaries were not changed.
+- Rewrote administrator settings descriptions in `src/app/admin/settings/page.tsx` to remove internal migration-phase terminology and explain current safeguards and unavailable controls plainly.
+- Updated the public home page heading and four task descriptions in `src/app/page.tsx`.
+- These are the first content/navigation improvements, not completion of the full redesign. Route consolidation, page layouts, shared component work and stylesheet consolidation remain outstanding.
+- No production deployment attempted. No manual tests, lint, build or browser QA were run.
 
 ### Progress update template
 
