@@ -44,3 +44,40 @@ The product uses a cool, high-clarity palette built around Deep Navy and Emerald
 
 ## Scope
 This is a visual-system and navigation change only. It does not alter authentication, permissions, synthetic-data semantics, patrol dispatch rules, report moderation, or emergency behaviour.
+
+
+## Readability and consistency refinement
+The application-wide refinement is implemented in `src/app/safepath-readability.css`, imported after the existing feature styles from the root layout.
+
+### Refined tokens
+- App background: `#F4F7FA`
+- Raised surfaces: `#FFFFFF`
+- Secondary surfaces: `#EAF0F4`
+- Primary text: `#17283B`
+- Secondary text: `#526579`
+- Borders: `#D8E1E8`
+- Primary action: `#087A61`
+- Primary action hover: `#06634F`
+- Emergency red: `#B42332`
+- Warning text: `#8A5700`
+
+### Typography and layout
+- Base text is 16px with a comfortable 1.58 line-height.
+- Main page headings scale from 30px to 38px; section headings from 20px to 24px.
+- Labels and supporting information use a readable 14px baseline.
+- Main content has a consistent maximum width and responsive horizontal padding.
+- Cards use consistent borders, radii, surfaces and restrained shadows.
+- Form controls use a 46px minimum height; primary touch actions use a 44px minimum height.
+- Navigation labels, section labels and mobile navigation labels have larger, higher-contrast type.
+- Tables use consistent padding, alignment, readable text and horizontal overflow on narrow screens.
+
+### Accessibility and interaction
+- Focus indicators are visible and consistent.
+- Placeholder text is darkened for legibility.
+- Status surfaces use both text and colour, rather than colour alone.
+- SOS remains visually distinct and red is not used as a general accent.
+- Reduced-motion preferences are respected.
+- Responsive page padding and touch targets are reinforced on mobile.
+
+### Coverage
+The global layer applies to public workspaces, admin workspaces, dashboards, forms, cards, tables, notifications, help, patrol, reporting, authentication, maps and emergency surfaces. Existing feature-specific layouts and behaviour remain in place; this layer standardises their visual presentation without replacing functional components.
