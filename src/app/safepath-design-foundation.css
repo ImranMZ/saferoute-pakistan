@@ -1,31 +1,6 @@
 /* Consolidated from src/app/safepath-fixes.css; original order preserved. */
-/* 1. One token block, plus status colours so components stop hardcoding hex */
-:root {
-  --sp-font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --sp-font-ui: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
-  --sp-font-urdu: "Noto Nastaliq Urdu", serif;
-  --sp-radius-card: 14px;
-  --sp-radius-pill: 999px;
-  --sp-motion-fast: 120ms;
-  --sp-motion-base: 200ms;
-  --sp-motion-slow: 360ms;
+/* Legacy component fixes; shared design tokens are defined in safepath-design-overrides.css. */
 
-  /* Severity: red means danger. Always keep a text label next to the colour. */
-  --sp-safer: #247348;
-  --sp-moderate: #a56a00;
-  --sp-elevated: #c25a1b;
-  --sp-high: #b3263a;
-  --sp-sos: #c43f4b;
-
-  --sp-warn-bg: #fff5e4;   --sp-warn-border: #e8c98d;   --sp-warn-text: #76500b;
-  --sp-danger-bg: #fbeaec; --sp-danger-border: #efc8cd; --sp-danger-text: #963642;
-  --sp-ok-bg: #e7f4eb;     --sp-ok-border: #c9e5d1;     --sp-ok-text: #246b43;
-
-  /* Aliases: older components read these and were falling back to dark-mode colours */
-  --text: var(--sp-text);
-  --text-muted: var(--sp-text-muted);
-  --line: var(--sp-hairline);
-}
 
 /* 2. Guest button and auth leftovers (were near-white on a white card) */
 .auth-guest-divider { color: var(--sp-text-muted); }
@@ -73,18 +48,7 @@
 /* Voyager-inspired desktop design system for SafePath.
    Deliberately scoped to desktop so existing responsive/mobile layouts remain intact. */
 @media (min-width: 761px) {
-  :root {
-    --sp-bg: #eef2ee;
-    --sp-bg-elevated: #ffffff;
-    --sp-surface: #f2f3f1;
-    --sp-text: #151a17;
-    --sp-text-muted: #69756d;
-    --sp-accent: #315f4e;
-    --sp-accent-strong: #244c3d;
-    --sp-hairline: #e4e9e4;
-    --sp-radius-card: 26px;
-    --sp-shadow-card: 0 18px 55px rgba(28, 54, 42, .07);
-  }
+  
 
   body { background: #edf1ed; color: var(--sp-text); }
   button, input, select, textarea { font-family: var(--sp-font-ui); }
@@ -959,27 +923,7 @@
 
 /* Consolidated from src/app/voyager-foundation.css; original order preserved. */
 /* SafePath Voyager foundation — shared tokens and first reference screens. */
-:root {
-  --sp-bg: #f4f1e8;
-  --sp-bg-elevated: #fffefa;
-  --sp-surface: #e8eee5;
-  --sp-surface-glass: rgba(255, 254, 250, .86);
-  --sp-text: #1b3025;
-  --sp-text-muted: #68776b;
-  --sp-hairline: rgba(34, 64, 45, .13);
-  --sp-accent: #37664b;
-  --sp-on-accent: #fffefa;
-  --sp-forest: #173b2b;
-  --sp-forest-deep: #102b20;
-  --sp-sage: #a9bea8;
-  --sp-lime: #d8e5bd;
-  --sp-shadow-card: 0 18px 54px rgba(30, 53, 37, .075);
-  --sp-radius-card: 24px;
-  --sp-radius-pill: 999px;
-  --sp-motion-fast: 140ms;
-  --sp-motion-base: 240ms;
-  --sp-motion-slow: 520ms;
-}
+
 html { background: var(--sp-bg); }
 body { background: var(--sp-bg); color: var(--sp-text); }
 :where(button, input, select, textarea, a):focus-visible {

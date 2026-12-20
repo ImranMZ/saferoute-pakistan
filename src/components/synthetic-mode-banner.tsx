@@ -10,9 +10,9 @@ export default function SyntheticModeBanner() {
   if (!ready || !enabled) return null;
   return (
     <aside className="synthetic-mode-banner" role="status" aria-live="polite">
-      <strong>{isAdmin ? "Admin Synthetic Mode is ON" : "Illustrative data mode is ON"}</strong>
-      <span>{dataLoading ? "Loading synthetic datasets…" : dataError ? "Dataset unavailable — no synthetic records are being shown." : isAdmin ? `${records.length} fictional records are active across admin read views. Production mutations and dispatch are blocked.` : `${records.length} map and community examples are active. Open Exhibition Mode for connected workflows.`}</span>
-      <span className="synthetic-mode-disclaimer">Generated examples, not verified real incidents or measured safety conditions.</span>
+      <strong>Sample data mode is ON</strong>
+      <span>{dataLoading ? "Loading sample data…" : dataError ? "Sample data is unavailable, so no sample records are being shown." : isAdmin ? `${records.length} sample records are shown across admin pages. Changes to real records and real dispatch are disabled.` : `${records.length} sample records are available across supported map and community views.`}</span>
+      <span className="synthetic-mode-disclaimer">Sample information only. It is not verified incident data or a measure of real-world safety.</span>
     </aside>
   );
 }

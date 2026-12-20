@@ -1,29 +1,201 @@
-
-/* Synthetic data transparency page */
-.methodology-page{min-height:100vh;background:#f6f7f4;color:#172b2b;font-family:inherit}
-.methodology-nav{height:76px;padding:0 clamp(22px,6vw,96px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #dfe6e1;background:#fbfcfa}
-.methodology-brand{display:flex;gap:11px;align-items:center;color:#173c3a;text-decoration:none;font-weight:750;font-size:18px}
-.methodology-brand span{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#173c3a;color:white}
-.methodology-nav nav{display:flex;gap:25px;align-items:center}.methodology-nav nav a{color:#536765;text-decoration:none;font-size:13px}.methodology-nav nav a[aria-current=page]{color:#176b61;font-weight:700}
-.methodology-hero{padding:76px clamp(22px,12vw,180px) 66px;background:linear-gradient(135deg,#e7f0eb,#f6f7f4 68%);border-bottom:1px solid #dce7e0}
-.methodology-eyebrow,.methodology-section-heading>span{font-size:10px;letter-spacing:2px;font-weight:800;color:#3b8275}
-.methodology-alert{display:flex;gap:10px;align-items:center;margin:27px 0 23px;padding:13px 16px;border:1px solid #e6c77f;background:#fff6df;color:#775319;border-radius:10px;font-size:11px;letter-spacing:.55px;width:fit-content}
-.methodology-hero h1{font-size:clamp(36px,5vw,58px);line-height:1.05;letter-spacing:-2.4px;max-width:780px;margin:0 0 20px;color:#163b38}
-.methodology-hero>p{font-size:17px;line-height:1.7;color:#536966;max-width:720px;margin:0}
-.methodology-meta{display:flex;flex-wrap:wrap;gap:11px;margin-top:27px;color:#56736e;font-size:12px}
-.methodology-section{padding:66px clamp(22px,12vw,180px);border-bottom:1px solid #e0e7e2}
-.methodology-section-heading{margin-bottom:29px}.methodology-section-heading h2{font-size:clamp(25px,3vw,35px);letter-spacing:-1px;color:#183c38;margin:10px 0 0}
-.methodology-principles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.methodology-principle{display:flex;gap:17px;padding:22px;border:1px solid #e0e8e2;border-radius:13px;background:#fff}
-.methodology-principle>span{font-size:12px;font-weight:800;color:#5a9a8d}.methodology-principle h3,.methodology-tiers h3{font-size:16px;margin:0 0 8px;color:#1d3d39}.methodology-principle p,.methodology-tiers p{font-size:13px;line-height:1.65;color:#63736f;margin:0}
-.methodology-dark{background:#173b38;color:#edf6f1}.methodology-dark .methodology-section-heading h2{color:#f3faf5}.methodology-dark .methodology-section-heading>span{color:#a5d5c7}
-.methodology-section-intro{max-width:780px;color:#c5d8d0;font-size:14px;line-height:1.75}
-.methodology-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:32px 0}
-.methodology-stats>div{padding:18px;border:1px solid #42615a;border-radius:12px;background:#214842;display:flex;flex-direction:column;gap:6px}
-.methodology-stats strong{font-size:30px;color:#fff}.methodology-stats span{font-size:11px;color:#c3d9d0}
-.methodology-category-list{max-width:580px}.methodology-category-list>div{display:flex;justify-content:space-between;padding:12px 2px;border-bottom:1px solid #42615a;color:#e3eee8;font-size:13px}.methodology-category-list strong{color:#b6ddcf}
-.methodology-footnote{font-size:11px;line-height:1.6;color:#afc8be;margin-top:18px}
-.methodology-tiers{display:grid;gap:0}.methodology-tiers article{display:flex;gap:22px;padding:22px 0;border-bottom:1px solid #e0e7e2}.tier-number{font-size:12px;font-weight:800;color:#58978b;padding-top:3px}.methodology-tiers article>div{max-width:760px}.methodology-tiers small{display:block;margin-top:9px;color:#65847b;font-size:11px}.methodology-tiers .tier-synthetic{background:#edf5ef;margin:0 -18px;padding:22px 18px;border-radius:12px;border:1px solid #c9ded0}
-.methodology-boundary ul{padding-left:20px;max-width:850px}.methodology-boundary li{padding:8px 0;color:#536966;font-size:14px;line-height:1.65}.methodology-boundary code{background:#e7eeea;border-radius:4px;padding:2px 5px;color:#24594f;font-size:12px}
-.methodology-footer{padding:38px clamp(22px,12vw,180px);display:flex;justify-content:space-between;align-items:center;gap:25px;background:#eaf0eb}.methodology-footer strong{color:#1c423d}.methodology-footer p{max-width:650px;color:#63736f;font-size:13px;line-height:1.6;margin:8px 0 0}.methodology-footer a{color:#176b61;font-weight:700;text-decoration:none;font-size:13px;white-space:nowrap}
-@media(max-width:700px){.methodology-nav{height:auto;min-height:70px;gap:15px;align-items:flex-start;padding-top:18px;padding-bottom:18px;flex-direction:column}.methodology-nav nav{gap:16px;flex-wrap:wrap}.methodology-hero{padding-top:52px}.methodology-principles{grid-template-columns:1fr}.methodology-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.methodology-footer{align-items:flex-start;flex-direction:column}}
+/* SafePath methodology page — uses the shared public design tokens. */
+.methodology-page {
+  min-height: 100vh;
+  background: var(--sp-bg);
+  color: var(--sp-text);
+  font-family: inherit;
+}
+.methodology-hero {
+  padding: 76px clamp(22px, 12vw, 180px) 66px;
+  background: linear-gradient(135deg, var(--sp-surface), var(--sp-bg) 68%);
+  border-bottom: 1px solid var(--sp-hairline);
+}
+.methodology-eyebrow,
+.methodology-section-heading > span {
+  color: var(--sp-accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+.methodology-alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  margin: 27px 0 23px;
+  padding: 13px 16px;
+  border: 1px solid var(--sp-warn-border);
+  border-radius: 10px;
+  background: var(--sp-warn-bg);
+  color: var(--sp-warn-text);
+  font-size: 11px;
+  letter-spacing: .55px;
+}
+.methodology-hero h1 {
+  max-width: 780px;
+  margin: 0 0 20px;
+  color: var(--sp-text);
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 1.05;
+  letter-spacing: -2.4px;
+}
+.methodology-hero > p {
+  max-width: 720px;
+  margin: 0;
+  color: var(--sp-text-muted);
+  font-size: 17px;
+  line-height: 1.7;
+}
+.methodology-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin-top: 27px;
+  color: var(--sp-text-muted);
+  font-size: 12px;
+}
+.methodology-section {
+  padding: 66px clamp(22px, 12vw, 180px);
+  border-bottom: 1px solid var(--sp-hairline);
+}
+.methodology-section-heading { margin-bottom: 29px; }
+.methodology-section-heading h2 {
+  margin: 10px 0 0;
+  color: var(--sp-text);
+  font-size: clamp(25px, 3vw, 35px);
+  letter-spacing: -1px;
+}
+.methodology-principles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.methodology-principle {
+  display: flex;
+  gap: 17px;
+  padding: 22px;
+  border: 1px solid var(--sp-hairline);
+  border-radius: var(--sp-radius-card);
+  background: var(--sp-bg-elevated);
+}
+.methodology-principle > span {
+  color: var(--sp-accent);
+  font-size: 12px;
+  font-weight: 800;
+}
+.methodology-principle h3,
+.methodology-tiers h3 {
+  margin: 0 0 8px;
+  color: var(--sp-text);
+  font-size: 16px;
+}
+.methodology-principle p,
+.methodology-tiers p {
+  margin: 0;
+  color: var(--sp-text-muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.methodology-dark {
+  background: var(--sp-forest);
+  color: var(--sp-on-accent);
+}
+.methodology-dark .methodology-section-heading h2 { color: #ffffff; }
+.methodology-dark .methodology-section-heading > span { color: var(--sp-sage); }
+.methodology-section-intro {
+  max-width: 780px;
+  color: var(--sp-sage);
+  font-size: 14px;
+  line-height: 1.75;
+}
+.methodology-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 32px 0;
+}
+.methodology-stats > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px;
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 12px;
+  background: var(--sp-forest-deep);
+}
+.methodology-stats strong { color: #ffffff; font-size: 30px; }
+.methodology-stats span { color: var(--sp-sage); font-size: 11px; }
+.methodology-category-list { max-width: 580px; }
+.methodology-category-list > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 2px;
+  border-bottom: 1px solid rgb(255 255 255 / 16%);
+  color: #e3eee8;
+  font-size: 13px;
+}
+.methodology-category-list strong { color: var(--sp-sage); }
+.methodology-footnote {
+  margin-top: 18px;
+  color: var(--sp-sage);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.methodology-tiers { display: grid; gap: 0; }
+.methodology-tiers article {
+  display: flex;
+  gap: 22px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--sp-hairline);
+}
+.tier-number {
+  padding-top: 3px;
+  color: var(--sp-accent);
+  font-size: 12px;
+  font-weight: 800;
+}
+.methodology-tiers article > div { max-width: 760px; }
+.methodology-tiers small {
+  display: block;
+  margin-top: 9px;
+  color: var(--sp-text-muted);
+  font-size: 11px;
+}
+.methodology-tiers .tier-synthetic {
+  margin: 0 -18px;
+  padding: 22px 18px;
+  border: 1px solid var(--sp-hairline);
+  border-radius: 12px;
+  background: var(--sp-surface);
+}
+.methodology-boundary ul { max-width: 850px; padding-left: 20px; }
+.methodology-boundary li {
+  padding: 8px 0;
+  color: var(--sp-text-muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.methodology-boundary code {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: var(--sp-surface);
+  color: var(--sp-accent-strong);
+  font-size: 12px;
+}
+.methodology-integrity-note {
+  margin: 32px clamp(22px, 12vw, 180px);
+  padding: 18px 20px;
+  border: 1px solid var(--sp-hairline);
+  border-left: 4px solid var(--sp-accent);
+  border-radius: 12px;
+  background: var(--sp-bg-elevated);
+  color: var(--sp-text-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.methodology-integrity-note strong { color: var(--sp-text); }
+@media (max-width: 700px) {
+  .methodology-hero { padding-top: 52px; }
+  .methodology-principles { grid-template-columns: 1fr; }
+  .methodology-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

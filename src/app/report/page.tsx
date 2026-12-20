@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
+import WorkspaceNavigation from "@/components/workspace-navigation";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { useSyntheticData } from "@/components/synthetic-data-provider";
 import { createSimulatedReport } from "@/lib/synthetic/workspace";
@@ -87,7 +88,7 @@ export default function ReportPage() {
     try {
       if (syntheticEnabled) {
         createSimulatedReport({ category, description: description.trim(), latitude: lat, longitude: lng, occurred_at: occurredAt ? new Date(occurredAt).toISOString() : null, evidence_name: evidence ? evidence.name : null, evidence_type: evidence ? evidence.type : null, evidence_size: evidence ? evidence.size : null });
-        setSuccess("Illustrative observation submitted to the local simulation queue. No real report or evidence file was created.");
+        setSuccess("Sample report saved to this browser. No real report or evidence file was created.");
         setDescription(""); setOccurredAt(""); setEvidence(null); setFileInputKey((key) => key + 1);
         return;
       }
@@ -144,13 +145,13 @@ export default function ReportPage() {
   }
 
   return (
-    <main id="main-content" className="report-page" data-theme="cream-teal">
+    <main id="main-content" className="report-page report-workspace" data-theme="cream-teal">
+      <WorkspaceNavigation />
       <section className="report-card" aria-labelledby="report-title">
-        <Link className="report-back" href="/">← Back to map</Link>
-        <p className="report-eyebrow">COMMUNITY CONTRIBUTION</p>
-        <h1 id="report-title">Submit an observation</h1>
-        <p className="report-intro">Share a time-stamped, location-based observation to help build a reviewed information base.</p>
-        {syntheticEnabled && <p className="report-notice" role="status">Illustrative mode is active. Submissions and evidence labels stay in this browser-only simulation and never enter real reports or storage.</p>}
+        <p className="report-eyebrow">COMMUNITY REPORT</p>
+        <h1 id="report-title">Submit a community report</h1>
+        <p className="report-intro">Describe what happened and where. Your report stays private while a moderator reviews it.</p>
+        {syntheticEnabled && <p className="report-notice" role="status">Sample data mode is on. This submission is simulated and will not create a real report or upload a file.</p>}
 
         {authLoading ? (
           <p className="report-notice" role="status">Checking your account…</p>

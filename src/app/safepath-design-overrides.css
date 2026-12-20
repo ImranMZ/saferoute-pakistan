@@ -1,17 +1,17 @@
 /* Consolidated from src/app/safepath-modern.css; original order preserved. */
-/* SafePath Emerald Command design system
-   Shared visual language: deep navy shell, cool mist workspace, emerald actions. */
+/* SafePath shared design system
+   Shared visual language: deep navy structure, cool mist surfaces and emerald actions. */
 :root,
 [data-theme="cream-teal"],
 [data-theme="daylight"] {
   color-scheme: light;
-  --sp-bg: #eef3f7;
+  --sp-bg: #f4f7fa;
   --sp-bg-elevated: #ffffff;
-  --sp-surface: #e7eef3;
+  --sp-surface: #eaf0f4;
   --sp-surface-glass: rgb(255 255 255 / 94%);
   --sp-text: #17283b;
-  --sp-text-muted: #607286;
-  --sp-hairline: #dce5ec;
+  --sp-text-muted: #526579;
+  --sp-hairline: #d8e1e8;
   --sp-accent: #087a61;
   --sp-accent-strong: #06634f;
   --sp-on-accent: #ffffff;
@@ -20,8 +20,38 @@
   --sp-sage: #a7cbbd;
   --sp-lime: #c9e7d7;
   --sp-danger: #b42332;
+  --sp-warning: #8a5700;
+  --sp-success: #08634f;
+  --sp-font-ui: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --sp-font-display: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
   --sp-radius-card: 18px;
-  --sp-shadow-card: 0 12px 34px rgb(18 42 63 / 7%);
+  --sp-radius-pill: 999px;
+  --sp-motion-fast: 120ms;
+  --sp-motion-base: 200ms;
+  --sp-motion-slow: 360ms;
+  --sp-motion-hero: 900ms;
+  --sp-font-urdu: "Noto Nastaliq Urdu", serif;
+  --sp-safer: #247348;
+  --sp-moderate: #a56a00;
+  --sp-elevated: #c25a1b;
+  --sp-high: #b3263a;
+  --sp-sos: #c43f4b;
+  --sp-warn-bg: #fff5e4;
+  --sp-warn-border: #e8c98d;
+  --sp-warn-text: #76500b;
+  --sp-danger-bg: #fbeaec;
+  --sp-danger-border: #efc8cd;
+  --sp-danger-text: #963642;
+  --sp-ok-bg: #e7f4eb;
+  --sp-ok-border: #c9e5d1;
+  --sp-ok-text: #246b43;
+  --sp-shadow-card: 0 10px 28px rgb(18 42 63 / 6%);
+  --text: var(--sp-text);
+  --text-muted: var(--sp-text-muted);
+  --line: var(--sp-hairline);
+  --border-subtle: var(--sp-hairline);
 }
 html, body { background: var(--sp-bg); color: var(--sp-text); }
 body { font-family: var(--sp-font-ui); }
@@ -290,31 +320,7 @@ body { font-family: var(--sp-font-ui); }
 }
 
 
-/* Consolidated from src/app/safepath-readability.css; original order preserved. */
-/* SafePath Readability & Visual Consistency Layer
-   Loaded after the existing feature styles so every workspace shares the same rules. */
-:root {
-  color-scheme: light;
-  --sp-bg: #f4f7fa;
-  --sp-bg-elevated: #ffffff;
-  --sp-surface: #eaf0f4;
-  --sp-text: #17283b;
-  --sp-text-muted: #526579;
-  --sp-hairline: #d8e1e8;
-  --sp-accent: #087a61;
-  --sp-accent-strong: #06634f;
-  --sp-on-accent: #ffffff;
-  --sp-forest: #0b1930;
-  --sp-danger: #b42332;
-  --sp-warning: #8a5700;
-  --sp-success: #08634f;
-  --sp-radius-card: 18px;
-  --sp-shadow-card: 0 10px 28px rgb(18 42 63 / 6%);
-  --sp-font-ui: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --sp-font-display: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-}
+/* Readability rules continue below; the final light-theme token values are centralised above. */
 
 html { font-size: 16px; scroll-behavior: smooth; }
 body {
@@ -626,4 +632,835 @@ pre,code{max-width:100%;overflow-wrap:anywhere}
   .dashboard-overview,.admin-main{padding:22px 18px 36px}
   .dashboard-overview-grid,.dashboard-workspace-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .exhibition-main{padding-inline:24px}
+}
+
+
+/* Shared page shells: keep public task pages on one responsive workspace grid. */
+.report-workspace,
+.patrol-workspace,
+.sos-workspace,
+.methodology-workspace {
+  display: grid;
+  grid-template-columns: 252px minmax(0, 1fr);
+  align-items: start;
+  justify-items: stretch;
+  gap: 16px;
+  min-height: 100vh;
+  padding: 16px;
+  background: var(--sp-bg);
+  color: var(--sp-text);
+}
+.report-workspace .report-card {
+  width: min(100%, 760px);
+  margin: 0 auto;
+}
+.patrol-workspace > .patrol-content,
+.sos-workspace > .sos-workspace-main {
+  min-width: 0;
+  width: min(100%, 1120px);
+  margin: 0 auto;
+}
+.methodology-workspace > .methodology-page {
+  min-width: 0;
+  width: 100%;
+  border: 1px solid var(--sp-hairline);
+  border-radius: var(--sp-radius-card);
+  overflow: hidden;
+  box-shadow: var(--sp-shadow-card);
+}
+@media (max-width: 760px) {
+  .report-workspace,
+  .patrol-workspace,
+  .sos-workspace,
+  .methodology-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+  }
+  .report-workspace .report-card { width: 100%; padding: 22px; }
+  .patrol-workspace > .patrol-content,
+  .sos-workspace > .sos-workspace-main { width: 100%; }
+}
+
+
+/* Product-wide visual interaction layer — colour communicates task and state. */
+:root {
+  --sp-blue: #245f9b;
+  --sp-blue-soft: #eaf2fb;
+  --sp-teal-soft: #e7f5f1;
+  --sp-purple: #7351a6;
+  --sp-purple-soft: #f1ecfa;
+  --sp-amber: #98620b;
+  --sp-amber-soft: #fff4df;
+  --sp-red-soft: #fff0f0;
+  --sp-card-border: #dce6ed;
+  --sp-card-hover: 0 16px 36px rgb(18 42 63 / 11%);
+}
+/* Stronger visual hierarchy without changing page content or workflow semantics. */
+:where(.dashboard-workspace-card,.admin-entry-card,.admin-metric-card,.area-panel,
+.explore-panel,.route-panel,.settings-panel,.saved-panel,.report-card,.sos-card,
+.ride-safety-card,.ride-panel,.ride-card,.help-topic-card,.help-card,
+.nearby-card,.facility-card,.notification-card,.saved-place-card,.trip-card,
+.assistance-card,.verification-card,.patrol-card,.data-card,.health-card,
+.audit-card,.scoring-card,.team-card) {
+  position: relative;
+  border-color: var(--sp-card-border);
+  box-shadow: 0 8px 24px rgb(18 42 63 / 5%);
+  transition: border-color var(--sp-motion-base) ease, box-shadow var(--sp-motion-base) ease, transform var(--sp-motion-base) ease;
+}
+:where(a.dashboard-workspace-card,a.admin-entry-card,.help-topic-card a,.nearby-card a):hover {
+  border-color: #9acbbb;
+  box-shadow: var(--sp-card-hover);
+  transform: translateY(-3px);
+}
+:where(.dashboard-workspace-card,.admin-entry-card) {
+  overflow: hidden;
+  background: linear-gradient(145deg,#fff 0%,#f8fbfc 100%);
+}
+:where(.dashboard-workspace-card,.admin-entry-card)::before {
+  position: absolute; inset: 0 auto 0 0; width: 4px; border-radius: 4px 0 0 4px;
+  background: var(--sp-accent); content: "";
+}
+.dashboard-workspace-card:nth-child(2)::before,.admin-entry-card:nth-child(4n+2)::before { background: var(--sp-blue); }
+.dashboard-workspace-card:nth-child(3)::before,.admin-entry-card:nth-child(4n+3)::before { background: var(--sp-purple); }
+.dashboard-workspace-card:nth-child(4)::before,.admin-entry-card:nth-child(4n)::before { background: var(--sp-amber); }
+.dashboard-workspace-card .dashboard-workspace-symbol,
+.admin-entry-card .admin-entry-icon {
+  display: inline-grid; place-items: center; width: 46px; height: 46px; margin-bottom: 12px;
+  border-radius: 15px; background: var(--sp-teal-soft); color: var(--sp-accent);
+  font-size: 22px; font-weight: 750;
+}
+.dashboard-workspace-card:nth-child(2) .dashboard-workspace-symbol,
+.admin-entry-card:nth-child(4n+2) .admin-entry-icon { background: var(--sp-blue-soft); color: var(--sp-blue); }
+.dashboard-workspace-card:nth-child(3) .dashboard-workspace-symbol,
+.admin-entry-card:nth-child(4n+3) .admin-entry-icon { background: var(--sp-purple-soft); color: var(--sp-purple); }
+.dashboard-workspace-card:nth-child(4) .dashboard-workspace-symbol,
+.admin-entry-card:nth-child(4n) .admin-entry-icon { background: var(--sp-amber-soft); color: var(--sp-amber); }
+:where(.dashboard-workspace-card h2,.admin-entry-card strong,.admin-panel-heading h2,
+.area-panel h2,.explore-panel h2,.route-panel h2,.settings-panel h2,.saved-panel h2) {
+  letter-spacing: -.025em;
+}
+:where(.dashboard-workspace-card p,.admin-entry-card p,.area-panel p,.explore-panel p,
+.route-panel p,.settings-panel p,.saved-panel p) { line-height: 1.65; }
+.dashboard-workspace-action,.admin-entry-link {
+  display: inline-flex; align-items: center; gap: 7px; font-weight: 800;
+}
+:where(.admin-metric-card) {
+  overflow: hidden; padding: 19px !important;
+  background: linear-gradient(145deg,#fff,#f7fafc) !important;
+}
+.admin-metric-card::after {
+  position: absolute; top: 0; right: 0; width: 58px; height: 58px;
+  border-radius: 0 0 0 58px; background: var(--sp-teal-soft); content: "";
+}
+.admin-metric-card:nth-child(2)::after { background: var(--sp-blue-soft); }
+.admin-metric-card:nth-child(3)::after { background: var(--sp-amber-soft); }
+.admin-metric-card:nth-child(4)::after { background: var(--sp-purple-soft); }
+.admin-metric-card strong { position: relative; z-index: 1; display: block; margin: 7px 0; color: var(--sp-forest); font-size: clamp(27px,3vw,36px); font-weight: 800; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+:where(.admin-metric-card:nth-child(2) strong) { color: var(--sp-blue); }
+:where(.admin-metric-card:nth-child(3) strong) { color: var(--sp-amber); }
+:where(.admin-metric-card:nth-child(4) strong) { color: var(--sp-purple); }
+/* Clear, consistent interactive controls across forms, filters and action groups. */
+:where(button,a[role="button"],.admin-button,.sos-primary,.sos-secondary,
+.auth-submit,.start-continue,.report-submit,.form-submit) {
+  transition: background-color var(--sp-motion-fast) ease, border-color var(--sp-motion-fast) ease,
+    box-shadow var(--sp-motion-fast) ease, transform var(--sp-motion-fast) ease;
+}
+:where(button:not(:disabled),a[role="button"],.admin-button,.sos-primary,.sos-secondary):hover {
+  box-shadow: 0 5px 14px rgb(11 25 48 / 10%);
+}
+:where(button:disabled,input:disabled,select:disabled,textarea:disabled) { cursor: not-allowed; }
+:where(input,select,textarea) {
+  accent-color: var(--sp-accent);
+}
+:where(input:not([type="checkbox"]):not([type="radio"]),select,textarea):focus-visible {
+  border-color: var(--sp-accent) !important;
+  box-shadow: 0 0 0 3px rgb(8 122 97 / 13%);
+}
+:where(.admin-filters button,.safety-view-tabs button,.route-mode-tabs button,
+.auth-tabs button,[role="tab"]) {
+  border-radius: 11px;
+  transition: background-color var(--sp-motion-fast) ease,color var(--sp-motion-fast) ease,border-color var(--sp-motion-fast) ease;
+}
+:where(.admin-filters button.selected,.safety-view-tabs button[aria-selected="true"],
+.route-mode-tabs button[aria-pressed="true"],[role="tab"][aria-selected="true"]) {
+  border-color: #8dcbb8 !important; background: var(--sp-teal-soft) !important; color: #075f4d !important;
+  box-shadow: inset 0 0 0 1px rgb(8 122 97 / 8%);
+}
+/* Coloured status surfaces remain paired with their visible text labels. */
+:where(.admin-demo-badge,.sample-mode-badge,.synthetic-mode-badge) {
+  border: 1px solid #a8d8c8; border-radius: 999px; background: var(--sp-teal-soft); color: #08634f;
+}
+:where(.admin-alert.error,.form-error,.field-error,.sos-feedback.error) {
+  border-color: var(--sp-danger-border); background: var(--sp-danger-bg); color: var(--sp-danger-text);
+}
+:where(.admin-alert.warning,.form-warning,.safety-notice.warning) {
+  border-color: var(--sp-warn-border); background: var(--sp-warn-bg); color: var(--sp-warn-text);
+}
+:where(.admin-alert.success,.form-success,.sos-feedback.success) {
+  border-color: var(--sp-ok-border); background: var(--sp-ok-bg); color: var(--sp-ok-text);
+}
+:where(.dashboard-safety-note,.admin-policy-note,.methodology-note,.data-disclaimer) {
+  border-radius: 16px;
+  background: linear-gradient(135deg,#edf5f3,#f5f8fa);
+}
+:where(.dashboard-safety-note,.admin-policy-note,.methodology-note,.data-disclaimer) strong {
+  color: #174b40;
+}
+:where(.dashboard-safety-note,.admin-policy-note,.methodology-note,.data-disclaimer) p {
+  color: #526b68; line-height: 1.65;
+}
+:where(.page-kicker,.section-kicker,.admin-kicker) {
+  font-weight: 850; letter-spacing: .13em;
+}
+:where(.page-heading,.page-header,.area-heading,.route-heading,.settings-heading) {
+  margin-bottom: 22px;
+}
+:where(.page-heading h1,.page-header h1,.area-heading h1,.route-heading h1,.settings-heading h1) {
+  letter-spacing: -.045em; line-height: 1.12;
+}
+:where(.empty-state,.admin-empty,.saved-empty,.notification-empty) {
+  border: 1px dashed #cbd9e2; border-radius: 16px; background: #f8fbfc; color: var(--sp-text-muted);
+}
+:where(.empty-state,.admin-empty,.saved-empty,.notification-empty) strong { color: var(--sp-text); }
+@media (hover:none) {
+  :where(a.dashboard-workspace-card,a.admin-entry-card):hover { transform: none; }
+}
+@media (prefers-reduced-motion:reduce) {
+  :where(.dashboard-workspace-card,.admin-entry-card,.admin-metric-card,button,a[role="button"]) { transition: none !important; }
+}
+
+
+/* Page-family visual refinements: map, journey, nearby, reporting, settings and review. */
+/* Safety map — separate discovery controls from map context and selected-place details. */
+.safety-map-sidebar {
+  background: linear-gradient(180deg,#fff 0%,#fbfdfd 100%) !important;
+}
+.safety-map-header { padding-bottom: 15px; border-bottom: 1px solid var(--sp-hairline); }
+.safety-view-tabs {
+  display: flex; gap: 6px; padding: 5px; border: 1px solid #e1e9ed;
+  border-radius: 14px; background: #f1f5f7;
+}
+.safety-view-tabs button { min-height: 39px; padding-inline: 12px; }
+.safety-place-search,.safety-field {
+  border-color: #d5e1e7; border-radius: 12px; background: #f9fbfc;
+}
+.safety-place-results,.safety-record-list { display: grid; gap: 8px; }
+.safety-place-selected,.safety-selected-card {
+  border: 1px solid #b8ddcf; border-radius: 15px; background: linear-gradient(135deg,#eaf6f1,#f8fbfa);
+}
+.safety-feature-card {
+  border: 1px solid #d9e7e2; border-radius: 15px; background: #f5faf8;
+}
+.safety-map-count,.safety-synthetic-pill {
+  border: 1px solid #c6e4d8; border-radius: 999px; background: var(--sp-teal-soft); color: #075f4d;
+}
+.safety-map-legend {
+  border: 1px solid #dce6ed; border-radius: 14px; background: rgb(255 255 255 / 96%);
+  box-shadow: 0 8px 24px rgb(18 42 63 / 9%);
+}
+.safety-map-legend .low { color: #247348; }
+.safety-map-legend .medium { color: #98620b; }
+.safety-map-legend .high { color: #b42332; }
+/* Journey planning — make route options scannable and mode selection obvious. */
+.route-panel { background: linear-gradient(180deg,#fff,#fbfcfd) !important; }
+.route-heading { padding-bottom: 15px; border-bottom: 1px solid var(--sp-hairline); }
+.journey-place-card {
+  border: 1px solid #dce6ed; border-radius: 15px; background: #f8fafc;
+}
+.journey-marker-start { background: var(--sp-teal-soft); color: var(--sp-accent); }
+.journey-marker-end { background: var(--sp-red-soft); color: #b42332; }
+.route-mode-row {
+  padding: 5px; border: 1px solid #dce6ed; border-radius: 14px; background: #f2f6f8;
+}
+.route-results { margin-top: 18px; }
+.route-cards { display: grid; gap: 11px; }
+.route-card {
+  border: 1px solid #dce6ed; border-radius: 16px; background: #fff;
+  box-shadow: 0 5px 18px rgb(18 42 63 / 4%);
+  transition: border-color var(--sp-motion-base) ease,box-shadow var(--sp-motion-base) ease,transform var(--sp-motion-base) ease;
+}
+.route-card:hover { border-color: #9acbbb; box-shadow: var(--sp-card-hover); transform: translateY(-2px); }
+.route-card-top { color: var(--sp-text); }
+.route-card-meta { color: var(--sp-text-muted); }
+.route-safety-note,.route-synthetic-context {
+  border: 1px solid #d6e7e1; border-radius: 15px; background: #f0f7f4;
+}
+.route-empty,.route-synthetic-empty {
+  border: 1px dashed #cbd9e2; border-radius: 15px; background: #f8fbfc;
+}
+/* Nearby facilities — category chips and result cards should be distinct and readable. */
+.nearby-panel { background: linear-gradient(180deg,#fff,#fbfcfd) !important; }
+.nearby-header { padding-bottom: 14px; border-bottom: 1px solid var(--sp-hairline); }
+.nearby-category-filters { display: flex; flex-wrap: wrap; gap: 7px; }
+.nearby-category-filters button {
+  min-height: 37px; padding: 0 13px; border: 1px solid #dce6ed;
+  border-radius: 999px; background: #f5f8fa; color: #40566a; font-weight: 700;
+}
+.nearby-category-filters button[aria-pressed="true"],
+.nearby-category-filters button.selected { border-color: #9acbbb; background: var(--sp-teal-soft); color: #075f4d; }
+.nearby-list { display: grid; gap: 10px; }
+.nearby-facility-select {
+  border: 1px solid #dce6ed; border-radius: 15px; background: #fff;
+  transition: border-color var(--sp-motion-fast) ease,background var(--sp-motion-fast) ease;
+}
+.nearby-facility-select:hover,.nearby-facility-select[aria-pressed="true"] {
+  border-color: #9acbbb; background: #f5faf8;
+}
+.nearby-source-note { border-left: 3px solid var(--sp-blue); border-radius: 0 12px 12px 0; background: var(--sp-blue-soft); }
+/* Report submission — guide users through the form without hiding privacy context. */
+.report-card {
+  background: linear-gradient(180deg,#fff,#fcfdfd) !important;
+}
+.report-eyebrow { color: var(--sp-accent); font-weight: 850; letter-spacing: .12em; }
+.report-intro { color: var(--sp-text-muted); line-height: 1.7; }
+.report-notice {
+  border: 1px solid #e8d5a8; border-left: 4px solid #b27b1b;
+  border-radius: 13px; background: #fff8e9; color: #71500e;
+}
+.report-form { gap: 15px; }
+.report-form label { color: #30485c; font-weight: 700; }
+.report-form input,.report-form select,.report-form textarea {
+  border: 1px solid #d5e1e7; border-radius: 11px; background: #fbfcfd;
+}
+.report-hint,.report-privacy { color: var(--sp-text-muted); line-height: 1.6; }
+.report-feedback {
+  padding: 13px 15px; border-radius: 13px; font-weight: 650;
+}
+.report-submit { min-height: 48px; border-radius: 12px; }
+/* Settings — distinct preference groups and a clearly identifiable sample-data control. */
+.settings-hero { padding-bottom: 18px; border-bottom: 1px solid var(--sp-hairline); }
+.settings-jump-nav {
+  display: flex; flex-wrap: wrap; gap: 7px; padding: 8px;
+  border: 1px solid #dce6ed; border-radius: 15px; background: #f3f7f9;
+}
+.settings-jump-nav a {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px;
+  border-radius: 10px; color: #40566a; font-size: 12px; font-weight: 700; text-decoration: none;
+}
+.settings-jump-nav a:hover { background: #e4f3ed; color: #075f4d; }
+.settings-section {
+  padding: 19px; border: 1px solid #dce6ed; border-radius: 17px;
+  background: linear-gradient(145deg,#fff,#fbfcfd); box-shadow: 0 6px 20px rgb(18 42 63 / 4%);
+}
+.settings-section h2 { color: var(--sp-text); }
+.settings-control-grid { gap: 12px; }
+.settings-field,.settings-toggle-row {
+  border: 1px solid #e0e8ed; border-radius: 13px; background: #f8fafb;
+}
+.settings-toggle-row { padding: 13px 14px; }
+.settings-toggle-track { background: #c8d5dc; }
+.settings-toggle-row[aria-checked="true"] .settings-toggle-track { background: var(--sp-accent); }
+.settings-synthetic-card {
+  border: 1px solid #b9dfd1; border-radius: 17px;
+  background: linear-gradient(135deg,#eaf6f1,#f7fbf9);
+}
+.settings-synthetic-action { box-shadow: 0 6px 16px rgb(8 122 97 / 14%); }
+/* Admin review queue — distinguish queue, selected record and decision controls. */
+.queue-panel { background: linear-gradient(180deg,#fff,#fbfcfd) !important; }
+.admin-queue-summary {
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+.admin-queue-summary>* {
+  border: 1px solid #dce6ed; border-radius: 12px; background: #f5f8fa;
+}
+.admin-queue-search input,.admin-queue-sort select {
+  border: 1px solid #d5e1e7; border-radius: 11px; background: #fbfcfd;
+}
+.admin-report {
+  border: 1px solid #dce6ed !important; border-radius: 14px !important;
+  background: #fff !important; transition: border-color var(--sp-motion-fast) ease,background var(--sp-motion-fast) ease;
+}
+.admin-report:hover { border-color: #9acbbb !important; background: #f7fbf9 !important; }
+.admin-report.selected { border-color: #78bda5 !important; background: #edf7f2 !important; box-shadow: inset 3px 0 0 var(--sp-accent); }
+.admin-status-pill { border: 1px solid #d7e1e7; border-radius: 999px; background: #f1f5f7; color: #40566a; }
+.admin-status-pill.rejected { border-color: #efc8cd; background: var(--sp-danger-bg); color: var(--sp-danger-text); }
+.admin-review-boundary { border: 1px solid #e8d5a8; border-radius: 13px; background: #fff8e9; color: #71500e; }
+.admin-detail-grid { gap: 10px; }
+.admin-detail-grid>* { border: 1px solid #e0e8ed; border-radius: 12px; background: #f8fafb; }
+.admin-evidence { border: 1px solid #dce6ed; border-radius: 14px; background: #f7fafb; }
+.admin-review-form { border: 1px solid #dce6ed; border-radius: 15px; background: #f6f9fa; }
+.admin-history-item { border-left: 3px solid #8dcbb8; background: #f7faf9; }
+@media (max-width:760px) {
+  .settings-section { padding: 15px; }
+  .settings-jump-nav { overflow-x: auto; flex-wrap: nowrap; }
+  .nearby-category-filters { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 5px; }
+  .nearby-category-filters button { flex: 0 0 auto; }
+}
+
+
+/* Page-family visual refinements: assistance, SOS, community, ride safety and admin operations. */
+/* Assistance requests and history — make the request path and status progression scannable. */
+.patrol-content { display: grid; gap: 18px; }
+.patrol-page-header { margin-bottom: 3px; }
+.patrol-hero {
+  border: 1px solid #cfe4dc; border-radius: 19px;
+  background: linear-gradient(135deg,#eaf6f1 0%,#f5faf8 65%,#eef4f8 100%);
+}
+.patrol-eyebrow { color: #087a61; font-weight: 850; letter-spacing: .12em; }
+.patrol-confirmation {
+  border: 1px solid #b9dfcb; border-radius: 15px; background: var(--sp-ok-bg); color: var(--sp-ok-text);
+}
+.patrol-form-section {
+  padding: 17px; border: 1px solid #dce6ed; border-radius: 15px; background: #fbfcfd;
+}
+.patrol-step {
+  display: inline-grid; place-items: center; width: 28px; height: 28px;
+  border-radius: 9px; background: var(--sp-teal-soft); color: var(--sp-accent); font-weight: 850;
+}
+.patrol-service-grid { gap: 9px; }
+.patrol-service-grid>* {
+  border: 1px solid #dce6ed; border-radius: 13px; background: #fff;
+}
+.patrol-location-confirmed { border: 1px solid #b9dfcb; border-radius: 12px; background: #eff8f2; }
+.patrol-disclaimer {
+  border: 1px solid #e8d5a8; border-radius: 14px; background: #fff8e9; color: #71500e;
+}
+.patrol-request-list { display: grid; gap: 11px; }
+.patrol-request-list>* {
+  border: 1px solid #dce6ed; border-radius: 15px; background: #fff;
+  box-shadow: 0 5px 18px rgb(18 42 63 / 4%);
+}
+.patrol-empty { border: 1px dashed #cbd9e2; border-radius: 15px; background: #f8fbfc; }
+/* SOS — emergency action is visually unmistakable while contact management stays calm. */
+.sos-intro { padding-bottom: 15px; border-bottom: 1px solid var(--sp-hairline); }
+.sos-alert-card {
+  border-color: #efc8cd !important;
+  background: linear-gradient(135deg,#fff1f1,#fffafa) !important;
+}
+.sos-alert-mark { background: #b42332 !important; color: #fff !important; box-shadow: 0 6px 16px rgb(180 35 50 / 18%); }
+.sos-primary { border-color: #a51f2d !important; background: #b42332 !important; color: #fff !important; }
+.sos-primary:hover:not(:disabled) { background: #941d2a !important; }
+.sos-secondary { border-color: #cbd9e2 !important; background: #f5f8fa !important; color: #30485c !important; }
+.sos-contacts-section,.sos-add-form { border-color: #dce6ed !important; background: #fff !important; }
+.sos-contact { border-color: #dce6ed !important; background: #f8fafb !important; }
+.sos-limits { border-color: #e8d5a8 !important; background: #fff8e9 !important; }
+/* Community report history and notifications. */
+.my-reports-list,.notifications-list { display: grid; gap: 11px; }
+.my-report-item,.notifications-list>* {
+  border: 1px solid #dce6ed; border-radius: 15px; background: #fff;
+  box-shadow: 0 5px 18px rgb(18 42 63 / 4%);
+}
+.my-report-heading { color: var(--sp-text); }
+.my-report-meta { color: var(--sp-text-muted); }
+.my-report-status-copy { border-radius: 10px; background: #f1f6f8; color: #40566a; }
+.notifications-panel { background: linear-gradient(180deg,#fff,#fbfcfd) !important; }
+.notifications-header { padding-bottom: 15px; border-bottom: 1px solid var(--sp-hairline); }
+.notifications-empty { border: 1px dashed #cbd9e2; border-radius: 15px; background: #f8fbfc; }
+/* Ride safety — active monitoring and emergency controls need unmistakable states. */
+.ride-safety-panel { background: linear-gradient(180deg,#fff,#f9fbfc) !important; }
+.ride-safety-hero { padding-bottom: 17px; border-bottom: 1px solid var(--sp-hairline); }
+.ride-safety-shield { background: var(--sp-teal-soft); color: var(--sp-accent); }
+.ride-active-card {
+  border: 1px solid #b9dfcb; border-radius: 17px;
+  background: linear-gradient(145deg,#eff8f2,#fff);
+}
+.ride-live-dot { background: #17844f; box-shadow: 0 0 0 5px rgb(23 132 79 / 12%); }
+.ride-checkin.warning { border-color: #e8d5a8; background: var(--sp-warn-bg); color: var(--sp-warn-text); }
+.ride-checkin.danger,.ride-danger { border-color: #efc8cd; background: var(--sp-danger-bg); color: var(--sp-danger-text); }
+.ride-confirmed,.ride-success { border: 1px solid #b9dfcb; border-radius: 13px; background: var(--sp-ok-bg); color: var(--sp-ok-text); }
+.ride-setup-card,.ride-report-card {
+  border: 1px solid #dce6ed; border-radius: 16px; background: #fff;
+  box-shadow: 0 6px 20px rgb(18 42 63 / 4%);
+}
+.ride-step-heading { color: var(--sp-text); }
+.ride-step-heading:not(.second) .ride-step-number { background: var(--sp-teal-soft); color: var(--sp-accent); }
+.ride-selected-place,.ride-route-ready { border: 1px solid #b9dfcb; border-radius: 13px; background: #eff8f2; }
+.ride-privacy-note,.ride-limit-note { border: 1px solid #dce6ed; border-radius: 13px; background: #f4f7f9; color: #526579; }
+/* Help centre — topic cards read as navigable tasks, not plain text blocks. */
+.help-panel { background: linear-gradient(180deg,#fff,#fbfcfd) !important; }
+.help-hero { padding: 21px; border: 1px solid #d7e8e1; border-radius: 18px; background: linear-gradient(135deg,#eaf6f1,#f6faf8); }
+.help-topic-grid { gap: 12px; }
+.help-topic-card {
+  border: 1px solid #dce6ed; border-radius: 15px; background: #fff;
+  box-shadow: 0 5px 18px rgb(18 42 63 / 4%);
+  transition: border-color var(--sp-motion-base) ease,box-shadow var(--sp-motion-base) ease,transform var(--sp-motion-base) ease;
+}
+.help-topic-card:hover { border-color: #9acbbb; box-shadow: var(--sp-card-hover); transform: translateY(-2px); }
+.help-topic-arrow { color: var(--sp-accent); }
+.help-question { border: 1px solid #e0e8ed; border-radius: 12px; background: #f8fafb; }
+.help-notice { border: 1px solid #d8e5ed; border-radius: 14px; background: var(--sp-blue-soft); color: #254f7a; }
+/* Admin patrol, verification and team — preserve operational density with clearer panels. */
+.patrol-map-panel { overflow: hidden; }
+.patrol-unit-list,.patrol-request-list,.admin-verification-list,.admin-team-grid { display: grid; gap: 10px; }
+.patrol-unit-list>*,.patrol-request-list>*,.admin-verification-list>*,
+.admin-team-grid>* {
+  border: 1px solid #dce6ed; border-radius: 14px; background: #fff;
+}
+.patrol-request-main { min-width: 0; }
+.patrol-request-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.patrol-notice { border: 1px solid #d8e5ed; border-radius: 13px; background: var(--sp-blue-soft); color: #254f7a; }
+.admin-verification-metrics>* {
+  border: 1px solid #dce6ed; border-radius: 13px; background: #f7fafb;
+}
+.admin-verification-panel { background: linear-gradient(180deg,#fff,#fbfcfd) !important; }
+.admin-verification-list>* { padding: 14px; }
+.admin-verification-meta { color: var(--sp-text-muted); }
+.admin-team-role-catalog {
+  border: 1px solid #dce6ed; border-radius: 15px; background: #f7fafb;
+}
+.admin-team-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); }
+.admin-team-grid .admin-panel { box-shadow: 0 5px 18px rgb(18 42 63 / 4%); }
+@media (max-width:760px) {
+  .patrol-form-section { padding: 13px; }
+  .sos-alert-card { align-items: flex-start; }
+  .ride-safety-hero { align-items: flex-start; }
+  .patrol-request-actions { display: grid; grid-template-columns: 1fr; }
+}
+
+
+/* Page-family visual refinements: platform governance, methodology, account and trip. */
+/* Admin platform data and health — communicate readiness without implying live guarantees. */
+.admin-dataset-panel,.admin-source-readiness,.admin-health-panel,.admin-health-footnote,
+.admin-audit-panel,.admin-governance-panel {
+  background: linear-gradient(180deg,#fff,#fbfcfd) !important;
+}
+.admin-dataset-list,.admin-health-list,.admin-governance-list,.admin-audit-list {
+  display: grid; gap: 9px;
+}
+.admin-dataset-list>*,.admin-health-list>*,.admin-governance-list>* {
+  border: 1px solid #dce6ed; border-radius: 13px; background: #f8fafb;
+}
+.admin-health-timestamp { color: var(--sp-text-muted); font-variant-numeric: tabular-nums; }
+.admin-health-list>* { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; }
+.admin-health-list>* [data-status="ok"] { color: #247348; }
+.admin-health-list>* [data-status="warning"] { color: #98620b; }
+.admin-health-list>* [data-status="error"] { color: #b42332; }
+/* Audit log — records and rationale have a calm timeline treatment. */
+.admin-audit-notice {
+  border: 1px solid #d8e5ed; border-radius: 14px; background: var(--sp-blue-soft); color: #254f7a;
+}
+.admin-audit-toolbar { display: flex; flex-wrap: wrap; gap: 9px; }
+.admin-audit-search,.admin-audit-filter {
+  border: 1px solid #d5e1e7; border-radius: 11px; background: #fbfcfd;
+}
+.admin-audit-entry {
+  padding: 15px; border: 1px solid #dce6ed; border-left: 3px solid #8dcbb8;
+  border-radius: 13px; background: #fff;
+}
+.admin-audit-entry-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.admin-audit-id { color: var(--sp-accent); font-weight: 800; font-variant-numeric: tabular-nums; }
+.admin-audit-meta { color: var(--sp-text-muted); }
+.admin-audit-rationale,.admin-audit-details { border-radius: 11px; background: #f5f8fa; color: #40566a; }
+/* Scoring/methodology screens — clearly show that readiness is not a published safety score. */
+.scoring-shell { background: var(--sp-bg) !important; }
+.scoring-state-pill,.scoring-unset {
+  border: 1px solid #e8d5a8; border-radius: 999px; background: var(--sp-warn-bg); color: var(--sp-warn-text);
+}
+.scoring-alert,.scoring-readiness {
+  border: 1px solid #e8d5a8; border-radius: 14px; background: #fff8e9; color: #71500e;
+}
+.scoring-layout { gap: 15px; }
+.scoring-dimensions { display: grid; gap: 10px; }
+.scoring-dimension {
+  padding: 15px; border: 1px solid #dce6ed; border-radius: 14px; background: #fff;
+}
+.scoring-index {
+  display: inline-grid; place-items: center; width: 30px; height: 30px;
+  border-radius: 9px; background: var(--sp-blue-soft); color: var(--sp-blue); font-weight: 850;
+}
+.scoring-requirement { border-left: 3px solid #d5a64c; background: #fff8e9; }
+.scoring-gates>* { border: 1px solid #dce6ed; border-radius: 13px; background: #f7fafb; }
+.scoring-disabled-actions { opacity: .82; }
+/* Data methodology — use distinct principle and boundary sections to support comprehension. */
+.methodology-page { background: #fff; }
+.methodology-hero {
+  background: linear-gradient(135deg,#eaf6f1 0%,#f6faf8 60%,#edf3f8 100%);
+}
+.methodology-eyebrow { color: var(--sp-accent); font-weight: 850; letter-spacing: .13em; }
+.methodology-alert {
+  border: 1px solid #e8d5a8; border-left: 4px solid #b27b1b;
+  border-radius: 13px; background: #fff8e9; color: #71500e;
+}
+.methodology-section { border-bottom: 1px solid #e4ebef; }
+.methodology-principles { gap: 11px; }
+.methodology-principle {
+  border: 1px solid #dce6ed; border-radius: 14px; background: #f8fafb;
+}
+.methodology-section.methodology-dark {
+  border-radius: 17px; background: #0b1930; color: #eef5f8;
+}
+.methodology-section.methodology-dark h2,.methodology-section.methodology-dark p { color: inherit; }
+.methodology-stats>* {
+  border: 1px solid rgb(255 255 255 / 14%); border-radius: 13px; background: rgb(255 255 255 / 7%);
+}
+.methodology-category-list>* { border-bottom: 1px solid #e4ebef; }
+.methodology-tiers>* {
+  border: 1px solid #dce6ed; border-radius: 13px; background: #f8fafb;
+}
+.tier-synthetic { border-color: #b9dfcb !important; background: #eff8f2 !important; color: #246b43; }
+.methodology-integrity-note { border: 1px solid #b9dfcb; border-radius: 14px; background: #eff8f2; color: #246b43; }
+/* About and account — profile content stays warm; account fields stay task-oriented. */
+.profile-hero {
+  border: 1px solid #d7e8e1; border-radius: 20px;
+  background: linear-gradient(135deg,#eaf6f1,#f7faf9);
+}
+.founder-card,.profile-principles>* {
+  border: 1px solid #dce6ed; border-radius: 15px; background: #fff;
+}
+.founder-monogram { background: var(--sp-forest); color: #fff; }
+.profile-disclaimer { border-left: 3px solid #d2a24b; border-radius: 0 12px 12px 0; background: #fff8e9; }
+.account-panel { background: linear-gradient(180deg,#fff,#fbfcfd) !important; }
+.account-form {
+  padding: 17px; border: 1px solid #dce6ed; border-radius: 15px; background: #f8fafb;
+}
+.account-form label { color: #30485c; font-weight: 700; }
+.account-form input { border: 1px solid #d5e1e7; border-radius: 11px; background: #fff; }
+.saved-list { display: grid; gap: 10px; }
+.saved-card,.trip-card {
+  border: 1px solid #dce6ed; border-radius: 15px; background: #fff;
+  box-shadow: 0 5px 18px rgb(18 42 63 / 4%);
+}
+.saved-card-icon { background: var(--sp-teal-soft); color: var(--sp-accent); }
+.trip-card-top { border-bottom: 1px solid #e4ebef; }
+.trip-stops>* { border-left: 2px solid #9acbbb; }
+.trip-progress { accent-color: var(--sp-accent); }
+.trip-metrics>* { border: 1px solid #dce6ed; border-radius: 12px; background: #f7fafb; }
+.trip-disclaimer,.trip-offline-note {
+  border: 1px solid #d8e5ed; border-radius: 13px; background: var(--sp-blue-soft); color: #254f7a;
+}
+.saved-empty { border: 1px dashed #cbd9e2; border-radius: 15px; background: #f8fbfc; }
+/* Authentication — keep the existing map-led identity, add crisp form interaction. */
+.auth-panel { background: linear-gradient(135deg,#f5f8fa,#fff) !important; }
+.auth-form-heading h2 { letter-spacing: -.045em; }
+.auth-tabs { padding: 4px; border: 1px solid #dce6ed; border-radius: 13px; }
+.auth-form input { min-height: 47px; border-radius: 11px; }
+.auth-feedback.error { border: 1px solid #efc8cd; border-radius: 12px; background: var(--sp-danger-bg); color: var(--sp-danger-text); }
+.auth-feedback.success { border: 1px solid #b9dfcb; border-radius: 12px; background: var(--sp-ok-bg); color: var(--sp-ok-text); }
+.auth-submit { min-height: 49px; border-radius: 12px; box-shadow: 0 7px 18px rgb(8 122 97 / 18%); }
+.auth-guest { min-height: 47px; border-radius: 12px; }
+@media (max-width:760px) {
+  .methodology-hero { padding: 18px; }
+  .admin-audit-entry-head { flex-direction: column; }
+  .account-form { padding: 14px; }
+  .profile-hero { padding: 19px; }
+}
+
+
+/* Final page-family styling: onboarding, auth recovery, admin overview and officer. */
+.auth-page { background: radial-gradient(circle at 15% 10%,#e7f5f0 0,transparent 32%),#f3f7f9 !important; }
+.auth-card {
+  border: 1px solid #dce6ed !important; border-radius: 20px !important;
+  background: linear-gradient(145deg,#fff,#fbfcfd) !important;
+  box-shadow: 0 18px 48px rgb(18 42 63 / 10%) !important;
+}
+.auth-brand-mark { box-shadow: 0 7px 18px rgb(8 122 97 / 18%); }
+.auth-description { color: var(--sp-text-muted); line-height: 1.65; }
+.auth-form { gap: 13px; }
+.auth-form label { color: #30485c; font-weight: 700; }
+.auth-form input { min-height: 47px; border: 1px solid #d5e1e7; border-radius: 11px; background: #fff; }
+.auth-privacy { border-radius: 11px; background: #f1f6f8; color: #526579; }
+.auth-back { color: var(--sp-accent); font-weight: 750; }
+/* Start/onboarding wizard — visual progress, step and choice states. */
+.start-page { background: radial-gradient(circle at 90% 0%,#e8f4f0 0,transparent 28%),var(--sp-bg) !important; }
+.start-header { border-bottom: 1px solid #dce6ed; }
+.start-shell {
+  border: 1px solid #dce6ed; border-radius: 21px;
+  background: linear-gradient(145deg,#fff,#fbfcfd); box-shadow: 0 14px 38px rgb(18 42 63 / 7%);
+}
+.start-intro { color: var(--sp-text-muted); line-height: 1.65; }
+.start-wizard-progress { gap: 7px; }
+.start-wizard-progress>* { border-radius: 999px; background: #dce6ed; }
+.start-wizard-progress>*.active,.start-wizard-progress>*.complete { background: var(--sp-accent); }
+.start-wizard-stage { border: 1px solid #dce6ed; border-radius: 16px; background: #f8fafb; }
+.start-step-heading { letter-spacing: -.025em; }
+.start-wizard-grid { gap: 10px; }
+.start-wizard-check {
+  border: 1px solid #dce6ed; border-radius: 14px; background: #fff;
+  transition: border-color var(--sp-motion-fast) ease,background var(--sp-motion-fast) ease,box-shadow var(--sp-motion-fast) ease;
+}
+.start-wizard-check:has(input:checked) {
+  border-color: #8dcbb8; background: #edf7f2; box-shadow: inset 0 0 0 1px rgb(8 122 97 / 8%);
+}
+.start-wizard-symbol { display: inline-grid; place-items: center; border-radius: 12px; background: var(--sp-teal-soft); color: var(--sp-accent); }
+.start-city-hint,.start-wizard-note,.start-footnote { color: var(--sp-text-muted); line-height: 1.6; }
+.start-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+.start-continue { min-height: 48px; border-radius: 12px; box-shadow: 0 7px 18px rgb(8 122 97 / 16%); }
+.start-error { border: 1px solid #efc8cd; border-radius: 12px; background: var(--sp-danger-bg); color: var(--sp-danger-text); }
+/* Admin overview — give KPI and destination cards a consistent dashboard rhythm. */
+.admin-overview-section { display: grid; gap: 16px; }
+.admin-metric-grid { gap: 12px; }
+.admin-entry-grid { gap: 13px; }
+.admin-entry-card {
+  min-height: 170px; padding: 19px !important;
+  border: 1px solid var(--sp-card-border) !important; border-radius: 17px !important;
+  background: linear-gradient(145deg,#fff,#f8fbfc) !important;
+}
+.admin-entry-card .admin-entry-icon { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--sp-teal-soft); color: var(--sp-accent); }
+.admin-entry-card:nth-child(4n+2) .admin-entry-icon { background: var(--sp-blue-soft); color: var(--sp-blue); }
+.admin-entry-card:nth-child(4n+3) .admin-entry-icon { background: var(--sp-purple-soft); color: var(--sp-purple); }
+.admin-entry-card:nth-child(4n) .admin-entry-icon { background: var(--sp-amber-soft); color: var(--sp-amber); }
+.admin-entry-link { color: var(--sp-accent); }
+.admin-policy-note { border: 1px solid #d6e7e1; }
+/* Officer field workspace — operational assignments and synthetic-mode notices. */
+.patrol-unit-card,.patrol-assignment {
+  border: 1px solid #dce6ed; border-radius: 15px; background: #fff;
+  box-shadow: 0 5px 18px rgb(18 42 63 / 4%);
+}
+.patrol-assignment { border-left: 4px solid var(--sp-accent); }
+.patrol-assignment-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.patrol-muted { color: var(--sp-text-muted); line-height: 1.6; }
+.patrol-notice { border-left: 4px solid var(--sp-blue); }
+@media (max-width:760px) {
+  .start-shell { padding: 16px; border-radius: 16px; }
+  .start-wizard-grid { grid-template-columns: 1fr; }
+  .admin-entry-card { min-height: auto; }
+  .patrol-assignment-actions { display: grid; grid-template-columns: 1fr; }
+}
+
+
+/* Product consistency layer — shared tokens and primitives for public + admin portals. */
+:root,
+[data-theme="cream-teal"],
+[data-theme="daylight"] {
+  --sp-navy-950: #081426;
+  --sp-navy-900: #0b1930;
+  --sp-navy-800: #17283b;
+  --sp-emerald-700: #06634f;
+  --sp-emerald-600: #087a61;
+  --sp-emerald-100: #e4f2ec;
+  --sp-blue-700: #245b87;
+  --sp-blue-100: #eaf2f8;
+  --sp-purple-700: #684a91;
+  --sp-purple-100: #f0ebf7;
+  --sp-amber-800: #76500b;
+  --sp-amber-100: #fff5e4;
+  --sp-red-700: #963642;
+  --sp-red-100: #fbeaec;
+  --sp-green-700: #246b43;
+  --sp-green-100: #e7f4eb;
+  --sp-card-bg: var(--sp-bg-elevated);
+  --sp-card-border: var(--sp-hairline);
+  --sp-control-bg: #f7f9fb;
+  --sp-control-border: #cfdbe4;
+  --sp-focus-ring: #087a61;
+  --sp-space-1: 4px;
+  --sp-space-2: 8px;
+  --sp-space-3: 12px;
+  --sp-space-4: 16px;
+  --sp-space-5: 20px;
+  --sp-space-6: 24px;
+  --sp-space-8: 32px;
+  --sp-radius-control: 11px;
+  --sp-radius-panel: 17px;
+  --sp-radius-shell: 21px;
+  --sp-text-xs: 11px;
+  --sp-text-sm: 13px;
+  --sp-text-base: 15px;
+  --sp-text-lg: 18px;
+  --sp-text-xl: 24px;
+  --sp-text-2xl: 32px;
+}
+
+/* Shared typography and page rhythm. */
+:where(.admin-main,.dashboard-overview,.settings-panel,.route-panel,.explore-panel,.saved-panel,.area-panel,.safety-map-sidebar,.help-centre-page,.patrol-page,.report-page,.profile-page,.methodology-page) {
+  min-width: 0;
+}
+:where(.admin-heading h1,.dashboard-overview-header h1,.settings-panel h1,.route-panel h1,.explore-panel h1,.saved-panel h1,.area-panel h1,.safety-map-header h1) {
+  color: var(--sp-text);
+  font-family: var(--sp-font-display);
+  font-weight: 700;
+  letter-spacing: -.04em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+:where(.admin-heading p:not(.admin-kicker),.dashboard-overview-header p,.settings-hero p,.route-heading p,.explore-heading p,.saved-header p,.safety-map-header p) {
+  color: var(--sp-text-muted);
+  line-height: 1.65;
+}
+:where(.admin-panel,.admin-metric-card,.admin-entry-card,.admin-policy-note,.admin-denied,.dashboard-workspace-card,.settings-card,.route-card,.explore-card,.saved-card,.trip-card,.safety-record,.patrol-unit-card,.patrol-assignment,.help-topic-card,.methodology-principle,.founder-card) {
+  min-width: 0;
+  border-color: var(--sp-card-border);
+  border-radius: var(--sp-radius-panel);
+  background: var(--sp-card-bg);
+}
+:where(.admin-panel,.dashboard-workspace-card,.settings-card,.route-card,.explore-card,.saved-card,.trip-card,.safety-record,.patrol-unit-card,.patrol-assignment) {
+  box-shadow: var(--sp-shadow-card);
+}
+:where(.admin-panel,.settings-card,.route-card,.explore-card,.saved-card,.trip-card,.patrol-assignment) {
+  padding: var(--sp-space-4);
+}
+:where(.admin-kicker,.section-kicker,.route-heading .section-kicker,.explore-heading .section-kicker,.saved-header .section-kicker,.settings-eyebrow) {
+  color: var(--sp-accent);
+  font-size: var(--sp-text-xs);
+  font-weight: 800;
+  letter-spacing: .13em;
+}
+
+/* Inputs share dimensions, focus feedback and disabled semantics. */
+:where(.route-form input,.route-form select,.route-form textarea,.settings-field input,.settings-field select,.settings-field textarea,.account-form input,.account-form select,.account-form textarea,.report-form input,.report-form select,.report-form textarea,.admin-review-form input,.admin-review-form select,.admin-review-form textarea,.sos-add-form input,.safety-place-search input) {
+  min-height: 44px;
+  border: 1px solid var(--sp-control-border);
+  border-radius: var(--sp-radius-control);
+  background: var(--sp-control-bg);
+  color: var(--sp-text);
+  font: inherit;
+}
+:where(.route-form input,.route-form select,.route-form textarea,.settings-field input,.settings-field select,.settings-field textarea,.account-form input,.account-form select,.account-form textarea,.report-form input,.report-form select,.report-form textarea,.admin-review-form input,.admin-review-form select,.admin-review-form textarea,.sos-add-form input,.safety-place-search input):focus {
+  border-color: var(--sp-focus-ring);
+  outline: 0;
+  box-shadow: 0 0 0 3px color-mix(in srgb,var(--sp-focus-ring) 16%,transparent);
+}
+:where(button,a,[role="button"],input,select,textarea):focus-visible {
+  outline: 3px solid var(--sp-focus-ring);
+  outline-offset: 3px;
+}
+:where(button:disabled,input:disabled,select:disabled,textarea:disabled,[aria-disabled="true"]) {
+  cursor: not-allowed;
+}
+:where(button:disabled,input:disabled,select:disabled,textarea:disabled) {
+  opacity: .62;
+}
+
+/* Buttons and selected states are consistent without flattening semantic variants. */
+:where(.route-submit,.route-save-button,.trip-start-button,.settings-synthetic-action,.report-submit,.auth-submit,.safety-place-search button[type="submit"],.admin-button:not(.secondary),.patrol-button.primary,.start-continue) {
+  min-height: 44px;
+  border-radius: 12px;
+  background: var(--sp-accent);
+  color: var(--sp-on-accent);
+  font-weight: 750;
+  transition: background var(--sp-motion-fast) ease,transform var(--sp-motion-fast) ease,box-shadow var(--sp-motion-fast) ease;
+}
+:where(.route-submit,.route-save-button,.trip-start-button,.settings-synthetic-action,.report-submit,.auth-submit,.safety-place-search button[type="submit"],.admin-button:not(.secondary),.patrol-button.primary,.start-continue):hover:not(:disabled) {
+  background: var(--sp-accent-strong);
+}
+:where(.admin-filters button.selected,.admin-report.selected,.safety-record.selected,.safety-view-tabs button.active,.route-mode-row button[aria-pressed="true"],.route-mode-row button.active,.start-wizard-card.is-selected) {
+  border-color: color-mix(in srgb,var(--sp-accent) 45%,var(--sp-hairline));
+  background: var(--sp-emerald-100);
+  color: var(--sp-emerald-700);
+}
+:where(.admin-alert.error,.auth-feedback.error,.report-feedback.error,.sos-feedback.error,.start-error) {
+  border-color: var(--sp-danger-border);
+  background: var(--sp-danger-bg);
+  color: var(--sp-danger-text);
+}
+:where(.admin-alert.success,.auth-feedback.success,.report-feedback.success) {
+  border-color: var(--sp-ok-border);
+  background: var(--sp-ok-bg);
+  color: var(--sp-ok-text);
+}
+
+/* Responsive shell rules keep all workspace panels within the viewport. */
+@media (max-width: 1100px) {
+  .admin-main,.dashboard-overview { padding-inline: 20px; }
+  .safety-map-workspace { grid-template-columns: 220px minmax(0,1fr) !important; }
+}
+@media (max-width: 760px) {
+  :where(.admin-shell,.dashboard-overview-page,.safety-map-workspace,.settings-workspace,.route-workspace,.explore-workspace,.saved-workspace) {
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 12px !important;
+    padding: 10px !important;
+  }
+  .admin-main,.dashboard-overview { padding: 16px 12px 28px; }
+  :where(.admin-panel,.settings-card,.route-card,.explore-card,.saved-card,.trip-card,.patrol-unit-card,.patrol-assignment) { padding: 13px; }
+  :where(.admin-heading h1,.dashboard-overview-header h1,.settings-panel h1,.route-panel h1,.explore-panel h1,.saved-panel h1,.area-panel h1,.safety-map-header h1) {
+    font-size: clamp(25px,7vw,34px);
+  }
+  :where(.admin-heading p:not(.admin-kicker),.dashboard-overview-header p,.settings-hero p,.route-heading p,.explore-heading p,.saved-header p) {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.route-submit,.route-save-button,.trip-start-button,.settings-synthetic-action,.report-submit,.auth-submit,.admin-button,.patrol-button,.start-continue) {
+    transition: none;
+  }
 }

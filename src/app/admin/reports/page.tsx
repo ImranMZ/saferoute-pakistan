@@ -5,6 +5,7 @@ import AdminNavigation from "@/components/admin-navigation";
 import { useSyntheticData } from "@/components/synthetic-data-provider";
 import Link from "next/link";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { readSyntheticWorkspace, updateSyntheticAdminReport } from "@/lib/synthetic/workspace";
 
 type Status = "pending" | "under_review" | "needs_information" | "approved" | "rejected";
 type QueueFilter = Status | "all" | "review_due";
@@ -32,8 +33,8 @@ type Review = { id: string; action: string; note: string | null; created_at: str
 type Evidence = { id: string; content_type: string; byte_size: number; created_at: string };
 
 const statuses: { value: QueueFilter; label: string }[] = [
-  { value: "all", label: "All waiting" },
-  { value: "review_due", label: "Expired · re-review" },
+  { value: "all", label: "All reports" },
+  { value: "review_due", label: "Needs re-review" },
   { value: "pending", label: "Pending" },
   { value: "under_review", label: "Under review" },
   { value: "needs_information", label: "Needs information" },
@@ -85,7 +86,7 @@ export default function ModerationQueuePage() {
       if (!access) { setAllowed(false); return; }
       accessVerified = true;
       setAllowed(true);
-      if (syntheticMode) { if (syntheticLoading) return; if (syntheticError) throw new Error(syntheticError); const rows: Report[] = syntheticReports.map((r) => ({ id:r.id,category:r.category,description:r.scenario,latitude:r.latitude,longitude:r.longitude,occurred_at:r.incident_date,created_at:r.incident_date,status:r.status,reviewed_at:r.reviewed_at,review_note:r.review_note,expires_at:r.expires_at,review_checklist:r.review_checklist as Checklist,serious_case:r.serious_case,escalation_status:r.escalation_status,escalation_reason:r.escalation_reason,escalated_at:r.escalated_at })); setReports(rows); setSelectedId((current) => current && rows.some((row) => row.id === current) ? current : rows[0]?.id ?? null); return; }
+      if (syntheticMode) { if (syntheticLoading) return; if (syntheticError) throw new Error(syntheticError); const rows: Report[] = syntheticReports.map((r) => ({ id:r.id,category:r.category,description:r.scenario,latitude:r.latitude,longitude:r.longitude,occurred_at:r.incident_date,created_at:r.incident_date,status:r.status,reviewed_at:r.reviewed_at,review_note:r.review_note,expires_at:r.expires_at,review_checklist:r.review_checklist as Checklist,serious_case:r.serious_case,escalation_status:r.escalation_status,escalation_reason:r.escalation_reason,escalated_at:r.escalated_at })); const workspace = readSyntheticWorkspace(); const localRows: Report[] = workspace.reports.map((r) => ({ id:r.id,category:r.category,description:r.description,latitude:r.latitude,longitude:r.longitude,occurred_at:r.occurred_at,created_at:r.created_at,status:r.status,reviewed_at:r.status==="pending"?null:r.created_at,review_note:r.review_note,expires_at:null,review_checklist:emptyChecklist,serious_case:false,escalation_status:"none",escalation_reason:null,escalated_at:null,...(workspace.adminReportOverrides[r.id]??{}) } as Report)); const allRows = [...localRows,...rows]; setReports(allRows); setSelectedId((current) => current && allRows.some((row) => row.id === current) ? current : allRows[0]?.id ?? null); return; }
       const { data, error: reportError } = await supabase
         .from("community_reports")
         .select("id,category,description,latitude,longitude,occurred_at,created_at,status,reviewed_at,review_note,expires_at,review_checklist,serious_case,escalation_status,escalation_reason,escalated_at")
@@ -196,7 +197,7 @@ export default function ModerationQueuePage() {
 
   async function declareConflict() {
     if (!selected) return;
-    if (syntheticMode) { setMessage("Synthetic Mode is read-only. Conflict declaration was simulated; no production record changed."); return; }
+    if (syntheticMode) { updateSyntheticAdminReport(selected.id, { review_note: `Conflict declared in sample workflow: ${conflictReason.trim()}` }, "conflict_declared", conflictReason.trim()); setCanReviewSelected(false); setMessage("Sample conflict recorded. This report is now marked recused in the local simulation; no production record changed."); return; }
     setBusy(true); setError(""); setMessage("");
     try {
       const supabase = createSupabaseBrowserClient();
@@ -213,7 +214,7 @@ export default function ModerationQueuePage() {
 
   async function updateEscalation(action: "escalate" | "acknowledge" | "resolve") {
     if (!selected) return;
-    if (syntheticMode) { setMessage("Synthetic Mode is read-only. Escalation action was simulated; no dispatch or production update occurred."); return; }
+    if (syntheticMode) { const nextStatus = action === "escalate" ? "open" : action === "acknowledge" ? "acknowledged" : "resolved"; const patch = { escalation_status: nextStatus, escalation_reason: action === "escalate" ? escalationReason.trim() || "Sample escalation for workflow testing." : selected.escalation_reason, escalated_at: action === "escalate" ? new Date().toISOString() : selected.escalated_at }; updateSyntheticAdminReport(selected.id, patch, `escalation_${action}`, escalationReason.trim() || null); setReports(current => current.map(row => row.id === selected.id ? { ...row, ...patch } : row)); setEscalationReason(""); setMessage(`Sample escalation ${action} recorded. No dispatch or production update occurred.`); return; }
     setBusy(true); setError(""); setMessage("");
     try {
       const supabase = createSupabaseBrowserClient();
@@ -231,7 +232,7 @@ export default function ModerationQueuePage() {
 
   async function submitDecision(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (syntheticMode) { setMessage("Synthetic Mode is read-only. Review decision was simulated; no production record changed."); return; }
+    if (syntheticMode) { if (!selected) return; const reviewedAt = new Date().toISOString(); const patch = { status: decision, review_note: note.trim() || null, reviewed_at: reviewedAt, expires_at: decision === "approved" ? new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString() : null, review_checklist: checklist }; updateSyntheticAdminReport(selected.id, patch, decision, note.trim() || null); setReports(current => current.map(row => row.id === selected.id ? { ...row, ...patch } as Report : row)); setReviews(current => [{ id: `local-${Date.now()}`, action: decision, note: note.trim() || null, created_at: reviewedAt, reviewer_id: "local-sample-moderator", checklist }, ...current]); setMessage("Sample review decision saved locally and added to the simulated audit trail. No production record changed."); return; }
     if (!selected) return;
     if (evidenceLoadFailed) {
       setError("Review decision is unavailable until private evidence can be checked.");
@@ -265,7 +266,7 @@ export default function ModerationQueuePage() {
       <section className="admin-main">
 
         <header className="admin-heading">
-          <div><p className="admin-kicker">COMMUNITY REVIEW · {syntheticMode ? "SYNTHETIC READ DATA" : "LIVE DATA"}</p><h1>Moderation queue</h1><p>{syntheticMode ? "Explore fictional reports and simulated review history. Actions cannot change production records." : "Review private reports before any verified information is considered for publication."}</p></div>
+          <div><p className="admin-kicker">REPORTS · {syntheticMode ? "SAMPLE DATA MODE" : "LIVE DATA"}</p><h1>Reports</h1><p>{syntheticMode ? "Explore fictional reports and simulated review history. Actions cannot change production records." : "Review community submissions and decide whether they can be published. Approval does not independently confirm that an incident occurred."}</p></div>
           <span className="admin-demo-badge">{syntheticMode ? "Synthetic training records · read-only" : "Live database"}</span>
         </header>
 
@@ -279,7 +280,7 @@ export default function ModerationQueuePage() {
               <div><strong>{queueCounts.pending}</strong><span>Pending</span></div>
               <div><strong>{queueCounts.serious}</strong><span>Serious open</span></div>
               <div><strong>{queueCounts.escalated}</strong><span>Escalated</span></div>
-              <div><strong>{queueCounts.reviewDue}</strong><span>Review due</span></div>
+              <div><strong>{queueCounts.reviewDue}</strong><span>Needs re-review</span></div>
             </div>
             <label className="admin-queue-search"><span>Search reports</span><input type="search" value={queueSearch} onChange={(event) => setQueueSearch(event.target.value)} placeholder="Category, description, report ID or coordinates" /></label>
             <div className="admin-queue-tools">
@@ -296,7 +297,7 @@ export default function ModerationQueuePage() {
               <div className="admin-report-list">
                 {visibleReports.map((report) => <button type="button" key={report.id} onClick={() => { setSelectedId(report.id); setMessage(""); }} className={selectedId === report.id ? "admin-report selected" : "admin-report"}>
                   <span className="admin-report-copy"><strong>{label(report.category)}</strong><small>Submitted {date(report.created_at)}</small><small>Observed {date(report.occurred_at)}</small><small>{report.latitude.toFixed(4)}, {report.longitude.toFixed(4)}</small></span>
-                  <span className="admin-report-badges"><span className={"admin-status-pill " + report.status}>{report.status === "approved" && report.expires_at && new Date(report.expires_at).getTime() <= Date.now() ? "Review due" : label(report.status)}</span>{report.serious_case && <span className="admin-status-pill rejected">Serious</span>}{report.escalation_status !== "none" && <span className="admin-status-pill">{label(report.escalation_status)}</span>}</span>
+                  <span className="admin-report-badges"><span className={"admin-status-pill " + report.status}>{report.status === "approved" && report.expires_at && new Date(report.expires_at).getTime() <= Date.now() ? "Needs re-review" : label(report.status)}</span>{report.serious_case && <span className="admin-status-pill rejected">Serious</span>}{report.escalation_status !== "none" && <span className="admin-status-pill">{label(report.escalation_status)}</span>}</span>
                 </button>)}
               </div>
             )}

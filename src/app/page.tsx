@@ -3,10 +3,10 @@ import WorkspaceNavigation from "@/components/workspace-navigation";
 import AccountStatus from "@/components/account-status";
 
 const workspaces = [
-  { href: "/safety-map", number: "01", title: "Explore Safety", description: "Explore the unified safety map, generated scenarios, nearby context and community information.", action: "Open Safety Map", symbol: "⌖" },
-  { href: "/routes", number: "02", title: "Plan a journey", description: "Compare routes, review journey context and manage saved places and trips.", action: "Plan journey", symbol: "↗" },
-  { href: "/nearby", number: "03", title: "Get help", description: "Find nearby emergency facilities, open SOS or request assistance.", action: "Find help", symbol: "✚" },
-  { href: "/my-reports", number: "04", title: "Community", description: "Track your submissions and access community reporting tools.", action: "Open community", symbol: "▤" },
+  { href: "/safety-map", number: "01", title: "Safety map", description: "View area-level safety information and understand the context around places.", action: "Open Safety Map", symbol: "⌖" },
+  { href: "/routes", number: "02", title: "Plan a journey", description: "Compare available routes and organise your saved journeys.", action: "Plan journey", symbol: "↗" },
+  { href: "/nearby", number: "03", title: "Get help", description: "Find nearby help, view emergency options or request assistance.", action: "Find help", symbol: "✚" },
+  { href: "/my-reports", number: "04", title: "Community reports", description: "Submit a community report and check the status of your submissions.", action: "View my reports", symbol: "▤" },
 ];
 
 export default function Home() {
@@ -16,9 +16,9 @@ export default function Home() {
       <section className="dashboard-overview">
         <header className="dashboard-overview-header">
           <div>
-            <span className="section-kicker">SAFEPATH · YOUR SAFETY WORKSPACE</span>
-            <h1>Good to have you here.</h1>
-            <p>Choose what you need to do. Your key safety tools are organised into four clear workspaces.</p>
+            <span className="section-kicker">SAFEPATH · YOUR STARTING POINT</span>
+            <h1>What would you like to do?</h1>
+            <p>Start with a map, plan a journey, find help or take part in community reporting.</p>
           </div>
           <AccountStatus />
         </header>
@@ -39,7 +39,7 @@ export default function Home() {
           <Link href="/data-methodology">Understand SafePath data and limitations →</Link>
         </section>
         <footer className="dashboard-overview-footer">
-          <span>SafePath · Explore, plan and get help</span>
+          <span>SafePath · Explore, plan and find help</span>
           <Link href="/help">Help Centre</Link>
         </footer>
       </section>

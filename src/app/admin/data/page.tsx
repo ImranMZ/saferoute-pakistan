@@ -64,42 +64,42 @@ export default function AdminDataCentrePage() {
 
   const renderDataset = (title: string, detail: string, snapshot: Snapshot) => <section className="admin-panel admin-dataset-panel">
     <div className="admin-panel-heading"><div><h2>{title}</h2><p>{detail}</p></div><strong>{snapshot.count === null ? "Unavailable" : snapshot.count + " records"}</strong></div>
-    {snapshot.error ? <p className="admin-alert error" role="alert">Dataset query unavailable: {snapshot.error}</p> : <div className="admin-dataset-list">
+    {snapshot.error ? <p className="admin-alert error" role="alert">Could not load sample records: {snapshot.error}</p> : <div className="admin-dataset-list">
       {snapshot.rows.slice(0, 8).map((row) => <article key={row.id}>
-        <div><strong>{row.id}</strong><small>Version {row.dataset_version ?? "Not recorded"} · Generator {row.generated_by ?? "Not recorded"}</small></div>
-        <span>{row.evidence_tier ?? "Tier not recorded"}</span>
-        <small>{row.publication_status ?? "Publication state not recorded"} · {row.verification_status ?? "Verification state not recorded"}</small>
-        <small>{row.synthetic ? "Synthetic record" : "Synthetic flag not set"}</small>
+        <div><strong>{row.id}</strong></div>
+        <span>Sample data</span>
+        <small>Not for real incident reporting or safety decisions</small>
+        
       </article>)}
-      {!snapshot.rows.length && <p className="admin-empty">No records returned for this dataset.</p>}
+      {!snapshot.rows.length && <p className="admin-empty">No sample records are available.</p>}
     </div>}
-    <p className="admin-note">Showing up to 8 metadata records from a bounded query. This is an inventory preview, not an incident feed.</p>
+    <p className="admin-note">Showing a small selection of sample records. These are not real incidents.</p>
   </section>;
 
   return <main className="admin-shell">
     <AdminNavigation />
     <section className="admin-main">
 
-      <header className="admin-heading"><div><p className="admin-kicker">DATA PROVENANCE · {syntheticMode ? "SYNTHETIC READ DATA" : "LIVE DATA"}</p><h1>Data Centre</h1><p>Inventory, provenance and readiness of the data currently stored by SafePath.</p></div><button className="admin-button secondary" type="button" onClick={() => void load()} disabled={loading}>Refresh inventory</button></header>
-      <aside className="admin-review-boundary" role="note"><strong>Synthetic data is not live incident intelligence</strong><span>Generated safety scenarios are separate from genuine community submissions. Their volume, map positions or sample severity must not be interpreted as actual hazards, verified incidents, crime prevalence or area safety.</span></aside>
+      <header className="admin-heading"><div><p className="admin-kicker">DATA SOURCES · {syntheticMode ? "SAMPLE DATA MODE" : "LIVE DATA"}</p><h1>Data</h1><p>Review the information stored by SafePath, where it comes from and whether it is ready to use.</p></div><button className="admin-button secondary" type="button" onClick={() => void load()} disabled={loading}>Refresh data</button></header>
+      <aside className="admin-review-boundary" role="note"><strong>Sample data is not real incident information</strong><span>Sample scenarios are separate from real community reports. Their number, map positions or severity do not show actual hazards, verified incidents or how safe an area is.</span></aside>
       {error && <p className="admin-alert error" role="alert">{error}</p>}
       <div className="admin-verification-metrics">
-        <article><span>{syntheticMode ? "Synthetic report examples" : "Community submissions"}</span><strong>{reports === null ? "—" : reports}</strong><small>{syntheticMode ? "Fictional admin read dataset" : "Real report table · moderator-visible count"}</small></article>
-        <article><span>Lahore synthetic dataset</span><strong>{lahore.count === null ? "—" : lahore.count}</strong><small>Illustrative scenarios only</small></article>
-        <article><span>Punjab synthetic dataset</span><strong>{punjab.count === null ? "—" : punjab.count}</strong><small>Illustrative scenarios only</small></article>
-        <article><span>Safety scenarios</span><strong>{safetySyntheticCount === null ? "—" : safetySyntheticCount}</strong><small>Generated hazard examples · synthetic only</small></article>
-        <article><span>{syntheticMode ? "Synthetic workflow examples" : "Exhibition workflows"}</span><strong>{exhibitionCount === null ? "—" : exhibitionCount}</strong><small>Interconnected examples · exhibition only</small></article>
+        <article><span>{syntheticMode ? "Sample report examples" : "Community submissions"}</span><strong>{reports === null ? "—" : reports}</strong><small>{syntheticMode ? "Sample records for admin pages" : "Real community reports visible to moderators"}</small></article>
+        <article><span>Lahore sample scenarios</span><strong>{lahore.count === null ? "—" : lahore.count}</strong><small>Illustrative scenarios only</small></article>
+        <article><span>Punjab sample scenarios</span><strong>{punjab.count === null ? "—" : punjab.count}</strong><small>Illustrative scenarios only</small></article>
+        <article><span>Safety scenarios</span><strong>{safetySyntheticCount === null ? "—" : safetySyntheticCount}</strong><small>Generated sample examples</small></article>
+        <article><span>{syntheticMode ? "Sample workflow examples" : "Sample workflows"}</span><strong>{exhibitionCount === null ? "—" : exhibitionCount}</strong><small>Illustrative workflow examples</small></article>
       </div>
-      {renderDataset("Lahore synthetic dataset", "Synthetic fixture: Lahore", lahore)}
-      {renderDataset("Punjab synthetic dataset", "Synthetic fixture: Punjab", punjab)}
-      <section className="admin-panel admin-dataset-panel"><div className="admin-panel-heading"><div><h2>Interconnected Exhibition Mode</h2><p>Isolated synthetic workflows, not operational records.</p></div><strong>{exhibitionCount === null ? "Unavailable" : exhibitionCount + " records"}</strong></div><p className="admin-note">These records cover journey, Ride Safety, SOS preview, facilities, assistance, patrol, community, moderation, notifications and admin walkthroughs. They are read-only and remain separate from real operational tables.</p><Link className="admin-button secondary" href="/exhibition">Open Exhibition Mode →</Link></section>
+      {renderDataset("Lahore sample scenarios", "Sample scenarios for Lahore", lahore)}
+      {renderDataset("Punjab sample scenarios", "Sample scenarios for Punjab", punjab)}
+      <section className="admin-panel admin-dataset-panel"><div className="admin-panel-heading"><div><h2>Sample data coverage</h2><p>Sample records show how SafePath pages work. They are not real operational records.</p></div><strong>{exhibitionCount === null ? "Unavailable" : exhibitionCount + " records"}</strong></div><p className="admin-note">Sample records show how journeys, ride safety, SOS, facilities, assistance, patrol, community reports and admin tools work. They are separate from real operational records and cannot be edited here.</p><Link className="admin-button secondary" href="/admin/settings">Manage sample data mode →</Link></section>
       <section className="admin-panel admin-source-readiness">
-        <div className="admin-panel-heading"><h2>External source readiness</h2><span>Not operational</span></div>
-        <p>No dedicated external-source registry or live incident-feed table was found in the current database schema. SafePath therefore cannot yet report source owners, licences, refresh schedules, ingestion freshness or independent source verification from a central register.</p>
-        <ul><li>Official source catalogue and accountable source owner</li><li>Licensing, collection period and geographic coverage</li><li>Automated ingestion status and last successful refresh</li><li>Data quality, duplicate handling and revision history</li><li>Privacy review and public-release approval</li></ul>
-        <p className="admin-note">Safety scenarios are generated and isolated from the real community_reports table.</p>
+        <div className="admin-panel-heading"><h2>External data sources</h2><span>Not set up</span></div>
+        <p>SafePath does not yet have a central list of external incident sources. It cannot confirm who provides them, their usage permissions, how often they update or whether each source has been independently checked.</p>
+        <ul><li>List each source and who is responsible for it</li><li>Record usage permissions, dates and coverage areas</li><li>Show when each source was last updated</li><li>Check data quality, duplicates and corrections</li><li>Review privacy before information is published</li></ul>
+        <p className="admin-note">Sample safety scenarios are kept separate from real community reports.</p>
       </section>
-      <footer className="admin-audit-footer"><span>Read-only inventory · no source records modified.</span><Link href="/admin/scoring">Open methodology gates →</Link></footer>
+      <footer className="admin-audit-footer"><span>No source records were changed on this page.</span><Link href="/admin/scoring">View safety methodology →</Link></footer>
     </section>
   </main>;
 }

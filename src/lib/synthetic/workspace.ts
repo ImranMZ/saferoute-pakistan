@@ -28,6 +28,17 @@ export type SimulatedSavedItem = {
   created_at: string;
 };
 
+export type SimulatedAssistanceRequest = {
+  id: string;
+  service_type: string;
+  category: string;
+  description: string;
+  status: "pending" | "reviewing" | "assigned" | "closed";
+  created_at: string;
+  latitude: number;
+  longitude: number;
+};
+
 export type SimulatedNotification = {
   id: string;
   title: string;
@@ -49,10 +60,12 @@ export type SyntheticWorkspace = {
   reports: SimulatedReport[];
   savedItems: SimulatedSavedItem[];
   notifications: SimulatedNotification[];
+  assistanceRequests: SimulatedAssistanceRequest[];
   audit: SyntheticAuditEntry[];
+  adminReportOverrides: Record<string, Record<string, unknown>>;
 };
 
-const emptyWorkspace = (): SyntheticWorkspace => ({ reports: [], savedItems: [], notifications: [], audit: [] });
+const emptyWorkspace = (): SyntheticWorkspace => ({ reports: [], savedItems: [], notifications: [], assistanceRequests: [], audit: [], adminReportOverrides: {} });
 
 export function readSyntheticWorkspace(): SyntheticWorkspace {
   if (typeof window === "undefined") return emptyWorkspace();
@@ -64,7 +77,9 @@ export function readSyntheticWorkspace(): SyntheticWorkspace {
       reports: Array.isArray(value.reports) ? value.reports : [],
       savedItems: Array.isArray(value.savedItems) ? value.savedItems : [],
       notifications: Array.isArray(value.notifications) ? value.notifications : [],
+      assistanceRequests: Array.isArray(value.assistanceRequests) ? value.assistanceRequests : [],
       audit: Array.isArray(value.audit) ? value.audit : [],
+      adminReportOverrides: value.adminReportOverrides && typeof value.adminReportOverrides === "object" ? value.adminReportOverrides : {},
     };
   } catch {
     return emptyWorkspace();
@@ -84,6 +99,31 @@ export function createSimulatedReport(input: Omit<SimulatedReport, "id" | "creat
   workspace.notifications.unshift({ id: crypto.randomUUID(), title: "Observation submitted", message: "Your illustrative observation is in the simulated review queue.", created_at: report.created_at, read: false });
   writeSyntheticWorkspace(workspace);
   return report;
+}
+
+export function createSimulatedAssistanceRequest(input: Omit<SimulatedAssistanceRequest, "id" | "created_at" | "status">): SimulatedAssistanceRequest {
+  const workspace = readSyntheticWorkspace();
+  const request: SimulatedAssistanceRequest = { ...input, id: crypto.randomUUID(), created_at: new Date().toISOString(), status: "pending" };
+  workspace.assistanceRequests.unshift(request);
+  workspace.notifications.unshift({
+    id: crypto.randomUUID(),
+    title: "Sample assistance request saved",
+    message: "This request is stored in the local sample workflow. No dispatcher was notified and no unit was assigned.",
+    created_at: request.created_at,
+    read: false,
+  });
+  writeSyntheticWorkspace(workspace);
+  return request;
+}
+
+export function updateSimulatedAssistanceRequest(id: string, patch: Partial<SimulatedAssistanceRequest> & { assigned_unit_id?: string | null }): void {
+  const workspace = readSyntheticWorkspace();
+  const request = workspace.assistanceRequests.find((item) => item.id === id);
+  if (!request) return;
+  Object.assign(request, patch);
+  const created_at = new Date().toISOString();
+  workspace.notifications.unshift({ id: crypto.randomUUID(), title: "Sample assistance request updated", message: `The local sample request is now ${request.status.replaceAll("_", " ")}. No dispatcher was notified.`, created_at, read: false });
+  writeSyntheticWorkspace(workspace);
 }
 
 export function createSimulatedSavedItem(input: Omit<SimulatedSavedItem, "id" | "created_at">): SimulatedSavedItem {
@@ -126,6 +166,15 @@ export function removeSimulatedSavedItem(id: string): void {
 export function markSyntheticNotificationRead(id: string): void {
   const workspace = readSyntheticWorkspace();
   workspace.notifications = workspace.notifications.map((item) => item.id === id ? { ...item, read: true } : item);
+  writeSyntheticWorkspace(workspace);
+}
+
+export function updateSyntheticAdminReport(id: string, patch: Record<string, unknown>, action: string, note: string | null = null): void {
+  const workspace = readSyntheticWorkspace();
+  workspace.adminReportOverrides[id] = { ...(workspace.adminReportOverrides[id] ?? {}), ...patch };
+  const created_at = new Date().toISOString();
+  workspace.audit.unshift({ id: crypto.randomUUID(), report_id: id, action, note, created_at, reviewer_label: "Local simulation workflow" });
+  workspace.notifications.unshift({ id: crypto.randomUUID(), title: "Sample report workflow updated", message: `A sample report action was recorded: ${action.replaceAll("_", " ")}. No production record was changed.`, created_at, read: false });
   writeSyntheticWorkspace(workspace);
 }
 
