@@ -3,7 +3,7 @@ import WorkspaceNavigation from "@/components/workspace-navigation";
 import "../methodology.css";
 
 const principles = [
-  ["Not real incidents", "Every row is generated for software testing and product walkthroughs. No row describes a known or alleged real-world event."],
+  ["Not real incidents", "Every row is generated for software testing and demonstrations. No row describes a known or alleged real-world event."],
   ["Not a crime map", "When sample data mode is ON, generated records and map points appear across SafePath map and area views. They remain visibly identified as illustrative and are never treated as verified safety information."],
   ["Never mixed with live data", "Sample records remain stored in separate, read-only datasets. When the global sample data mode is ON, they appear in map and area views for product walkthroughs. They are never inserted into real community reports, personal report histories, evidence storage, or moderator queues."],
   ["Not for prediction", "Do not train, validate, or publish real-world crime predictions from this artificial dataset."],
@@ -33,7 +33,7 @@ export default function DataMethodologyPage() {
         <span className="methodology-eyebrow">TRANSPARENCY · DATA INTEGRITY</span>
         <div className="methodology-alert"><span aria-hidden="true">ⓘ</span><strong>SAMPLE DATA — NOT REAL INCIDENT DATA</strong></div>
         <h1>SafePath data declaration</h1>
-        <p>SafePath provides an optional illustrative dataset mode. When enabled in Settings, generated records appear across maps and relevant area views so visitors can experience the interface with populated examples. These examples are not real incidents, community submissions, or measured safety conditions. They remain stored separately from real user-submitted reports and verified evidence; where verified evidence is unavailable, the interface does not claim an area is safe.</p>
+        <p>SafePath provides an optional sample data mode. When enabled in Settings, generated records appear across maps and relevant area views so visitors can experience the interface with populated examples. These examples are not real incidents, community submissions, or measured safety conditions. They remain stored separately from real user-submitted reports and verified evidence; where verified evidence is unavailable, the interface does not claim an area is safe.</p>
         <div className="methodology-meta"><span>Optional sample data mode</span><span>·</span><span>Lahore and Punjab sample datasets</span><span>·</span><span>192 sample records across 12 Punjab city contexts</span></div>
       </section>
 
@@ -47,9 +47,9 @@ export default function DataMethodologyPage() {
       <section className="methodology-section methodology-dark">
         <div className="methodology-section-heading"><span>02 / GENERATION APPROACH</span><h2>Controlled, reproducible test scenarios</h2></div>
         <p className="methodology-section-intro">Sample test records are generated in a repeatable way for software checks. Their dates, labels, coordinates and category distributions are artificial and must never be interpreted as incident frequency or geographic risk.</p>
-        <div className="methodology-stats"><div><strong>192</strong><span>illustrative records across Lahore and Punjab</span></div><div><strong>12</strong><span>city / district contexts</span></div><div><strong>192</strong><span>sample map points</span></div><div><strong>0</strong><span>source articles</span></div></div>
+        <div className="methodology-stats"><div><strong>192</strong><span>illustrative records across Lahore and Punjab</span></div><div><strong>12</strong><span>city / district contexts</span></div><div><strong>192</strong><span>sample map points</span></div><div><strong>0</strong><span>real incidents</span></div></div>
         <div className="methodology-category-list">{categories.map(([name, count]) => <div key={name}><span>{name}</span><strong>{count}</strong></div>)}</div>
-        <p className="methodology-footnote">Category counts combine the Lahore and Punjab illustrative fixtures. They are design choices only and must never be interpreted as incident totals, prevalence, trends, or comparative risk.</p>
+        <p className="methodology-footnote">Category counts combine the Lahore and Punjab sample records. They are design choices only and must never be interpreted as incident totals, prevalence, trends, or comparative risk.</p>
       </section>
 
       <section className="methodology-section">
