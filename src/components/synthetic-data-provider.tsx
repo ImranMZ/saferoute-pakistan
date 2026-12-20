@@ -15,6 +15,9 @@ export type SyntheticRecord = {
   category: string;
   scenario: string;
   incident_date: string;
+};
+
+export type SyntheticAdminReport = SyntheticRecord & {
   latitude: number;
   longitude: number;
   status: "pending" | "under_review" | "needs_information" | "approved" | "rejected";
@@ -34,7 +37,7 @@ type SyntheticDataContextValue = {
   setEnabled: (enabled: boolean) => void;
   records: SyntheticRecord[];
   mapPoints: SyntheticMapPoint[];
-  adminReports: SyntheticRecord[];
+  adminReports: SyntheticAdminReport[];
   dataLoading: boolean;
   dataError: string;
 };
@@ -51,7 +54,7 @@ export function SyntheticDataProvider({ children }: { children: ReactNode }) {
   const [mapPoints, setMapPoints] = useState<SyntheticMapPoint[]>([]);
   const [dataLoading, setDataLoading] = useState(false);
   const [dataError, setDataError] = useState("");
-  const [adminReports, setAdminReports] = useState<SyntheticRecord[]>([]);
+  const [adminReports, setAdminReports] = useState<SyntheticAdminReport[]>([]);
 
   useEffect(() => {
     try {
