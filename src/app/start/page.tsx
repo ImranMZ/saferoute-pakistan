@@ -86,11 +86,33 @@ export default function StartWizardPage() {
     }, reducedMotion ? 250 : 280);
   }
 
-  function finish() {
+  async function finish() {
     if (!savePreferences()) return;
     if (role === "official") {
-      setError("Official workspace access is restricted. Selecting this role does not grant admin permissions. An approved moderator account is required.");
-      return;
+      setError("");
+      setIsAdvancing(true);
+      try {
+        const supabase = createSupabaseBrowserClient();
+        const { data: auth, error: authError } = await supabase.auth.getUser();
+        if (authError) throw authError;
+        if (!auth.user) {
+          router.push("/login?next=%2Fstart");
+          return;
+        }
+        const { data: hasAccess, error: accessError } = await supabase.rpc("has_moderator_access");
+        if (accessError) throw accessError;
+        if (!hasAccess) {
+          setError("This account is not assigned moderator or administrator permissions. Contact an approved SafePath administrator.");
+          return;
+        }
+        router.push("/admin");
+        return;
+      } catch (cause) {
+        setError(cause instanceof Error ? cause.message : "Could not verify official access. Please try again.");
+        return;
+      } finally {
+        setIsAdvancing(false);
+      }
     }
     router.push(destination === "route" ? "/routes" : "/");
   }
