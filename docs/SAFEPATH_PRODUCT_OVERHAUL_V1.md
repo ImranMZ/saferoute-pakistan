@@ -5,6 +5,7 @@
 - **Working branch:** `overhaul/safepath-product-v1`
 - **Baseline:** `master` at `f3873aabb0cd6a073d505338e658e05594875c2a`
 - **Status:** Audit in progress; first public/admin navigation and wording improvements committed
+- **Draft PR:** [#10 — SafePath product-wide UX and design overhaul](https://github.com/ImranMZ/saferoute-pakistan/pull/10)
 - **Scope:** Public portal, administration portal, shared design system, content, navigation, accessibility, functional consistency and release readiness.
 
 ## 1. Product goal
@@ -237,7 +238,7 @@ Initial source observations (baseline commit):
 - Rewrote the global sample-data banner and admin setting copy in plain language, removed the “Open Exhibition Mode” prompt from the banner and clarified that sample actions cannot change real records or dispatch real units.
 - Replaced “Migration pending” with “Planned” in the administrator-facing safeguard register; internal migration-phase language has been removed from the visible descriptions.
 - Aligned admin navigation groups to Operations, Management and Platform.
-- Kept all changes on the isolated overhaul branch; no production deployment was attempted.
+- Kept all changes on the isolated overhaul branch and opened draft PR #10 as a review checkpoint; no production deployment was attempted.
 - These are the first content/navigation improvements, not completion of the full redesign. Route consolidation, page layouts, shared component work and stylesheet consolidation remain outstanding.
 - No production deployment attempted. No manual tests, lint, build or browser QA were run. A workflow-run lookup for the latest documentation commit returned no push-triggered run.
 
