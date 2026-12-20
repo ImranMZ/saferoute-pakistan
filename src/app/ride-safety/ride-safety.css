@@ -19,7 +19,7 @@
 .ride-safety-hero h1 {
   margin: 8px 0 7px;
   color: var(--sp-text, #17283b);
-  font: 700 clamp(2rem, 3vw, 2.8rem)/1.1 var(--sp-font-display, inherit);
+  font-family: var(--sp-font-display, sans-serif); font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 700; line-height: 1.1;
   letter-spacing: -.035em;
 }
 .ride-safety-hero p { max-width: 680px; margin: 0; color: var(--sp-text-muted, #607286); line-height: 1.65; }
