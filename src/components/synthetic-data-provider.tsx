@@ -148,12 +148,34 @@ export function SyntheticDataProvider({ children }: { children: ReactNode }) {
               incident_date: row.incident_date,
             })),
           ]);
+          const allRows = [
+            ...rows.map((row) => ({ id: row.id, city_code: row.city_code, city_label: row.city_label.replace(" (synthetic demonstration context)", ""), district_label: row.district_label.replace(" (demo context)", ""), locality_label: row.locality_label, category: row.category, scenario: row.scenario, incident_date: row.incident_date })),
+            ...lahoreRows.map((row) => ({ id: row.id, city_code: "LHR", city_label: row.city_label, district_label: "Lahore", locality_label: "Lahore", category: row.category, scenario: row.scenario, incident_date: row.incident_date })),
+          ];
+          const pointById = new Map<string, { latitude: number; longitude: number }>();
+          for (const point of [...points, ...lahorePoints]) pointById.set(point.scenario_id, { latitude: point.latitude, longitude: point.longitude });
+          const statuses = ["pending", "under_review", "needs_information", "approved", "rejected"] as const;
+          setAdminReports(allRows.map((row, index) => {
+            const point = pointById.get(row.id);
+            const status = statuses[index % statuses.length];
+            const serious = index % 7 === 0;
+            return { ...row, latitude: point?.latitude ?? 31.5204, longitude: point?.longitude ?? 74.3587, status, serious_case: serious,
+              escalation_status: serious ? (index % 3 === 0 ? "open" : "acknowledged") : "none",
+              escalation_reason: serious ? "Synthetic training escalation — no real-world response requested." : null,
+              escalated_at: serious ? new Date(Date.now() - (index + 1) * 3600000).toISOString() : null,
+              reviewed_at: status === "pending" ? null : new Date(Date.now() - (index + 2) * 86400000).toISOString(),
+              review_note: status === "pending" ? null : "Synthetic training review note.",
+              expires_at: status === "approved" ? new Date(Date.now() - (index % 4 === 0 ? 86400000 : -86400000)).toISOString() : null,
+              review_checklist: { first_hand_basis: "direct_witness", time_checked: true, time_verified: index % 2 === 0, location_checked: true, location_verified: index % 3 !== 0, corroboration: index % 4 === 0 ? "independent" : "single_source", privacy_reviewed: true, evidence_reviewed: true, rationale: "Synthetic example for interface training only." },
+            };
+          }));
           setMapPoints([...mapped, ...mappedLahore]);
         }
       } catch (cause) {
         if (active) {
           setRecords([]);
           setMapPoints([]);
+          setAdminReports([]);
           setDataError(cause instanceof Error ? cause.message : "The illustrative dataset could not be loaded.");
         }
       } finally {
