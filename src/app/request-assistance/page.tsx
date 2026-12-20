@@ -95,9 +95,9 @@ export default function RequestAssistancePage() {
         <label className="patrol-field">Situation category<select value={category} onChange={e=>setCategory(e.target.value)}>{categories.map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></label>
         <label className="patrol-field">Additional details (optional)<textarea value={description} onChange={e=>setDescription(e.target.value)} maxLength={1200} rows={4} placeholder="Describe what is happening, landmarks or any important safety information…"/></label>
       </section>
-      <section className="patrol-form-section"><span className="patrol-step">03</span><div><h2>Confirm your location</h2><p>Your coordinates are shared with the authorised operations team only when you submit this request. {syntheticMode ? "In sample data mode, the request stays in this browser and is not sent to a dispatcher." : ""}</p></div>
+      <section className="patrol-form-section"><span className="patrol-step">03</span><div><h2>Confirm your location</h2><p>{syntheticMode ? "A generated sample location is used. Your device location is not accessed." : "Your coordinates are shared with the authorised operations team only when you submit this request."}</p></div>
         <button type="button" className="patrol-button secondary" onClick={locate} disabled={locating}>{locating?"Finding your location…":coords?(syntheticMode?"Use sample location":"Refresh current location"):(syntheticMode?"Use sample location":"Use my current location")}</button>
-        {coords&&<p className="patrol-location-confirmed">Location ready · {coords.latitude.toFixed(5)}, {coords.longitude.toFixed(5)}</p>}
+        {coords&&<p className="patrol-location-confirmed">{syntheticMode ? "Sample location ready" : `Location ready · ${coords.latitude.toFixed(5)}, ${coords.longitude.toFixed(5)}`}</p>}
       </section>
       {error&&<p className="patrol-error" role="alert">{error}</p>}
       <button className="patrol-button primary" type="submit" disabled={submitting||!coords}>{submitting?"Submitting request…":"Submit assistance request"}</button>
