@@ -62,6 +62,7 @@ export default function SafetyMapPage(){
   const [mapError,setMapError]=useState("");
   const [mapReady,setMapReady]=useState(false);
   const [placeQuery,setPlaceQuery]=useState("");
+  const [placeKind,setPlaceKind]=useState<"all"|"police"|"university"|"hospital"|"fire_station"|"clinic"|"pharmacy"|"school"|"bus_station">("all");
   const [placeResults,setPlaceResults]=useState<PlaceResult[]>([]);
   const [placeSearchStatus,setPlaceSearchStatus]=useState("");
   const [placeSearching,setPlaceSearching]=useState(false);
@@ -69,6 +70,7 @@ export default function SafetyMapPage(){
   const mapContainer=useRef<HTMLDivElement>(null);
   const mapRef=useRef<mapboxgl.Map|null>(null);
   const markersRef=useRef<mapboxgl.Marker[]>([]);
+  const selectedPlaceMarkerRef=useRef<mapboxgl.Marker|null>(null);
   const cityInfo=cities.find(item=>item.code===city)??cities[0];
   const initialMapCenter=useRef(cityInfo.center);
 
@@ -99,7 +101,7 @@ export default function SafetyMapPage(){
     map.on("load",()=>setMapReady(true));
     map.on("error",()=>setMapError("Map tiles could not be loaded. Check the Mapbox public token and network connection."));
     map.addControl(new mapboxgl.NavigationControl({showCompass:false}),"bottom-right");
-    return()=>{markersRef.current.forEach(marker=>marker.remove());markersRef.current=[];mapRef.current=null;map.remove();};
+    return()=>{markersRef.current.forEach(marker=>marker.remove());markersRef.current=[];selectedPlaceMarkerRef.current?.remove();selectedPlaceMarkerRef.current=null;mapRef.current=null;map.remove();};
   },[]);
 
   useEffect(()=>{const map=mapRef.current;if(!map||!mapReady)return;map.flyTo({center:cityInfo.center,zoom:12,essential:true});},[city,cityInfo.center,mapReady]);
@@ -126,18 +128,29 @@ export default function SafetyMapPage(){
     if(query.length<2){setPlaceSearchStatus("Enter at least two characters to search.");setPlaceResults([]);return;}
     setPlaceSearching(true);setPlaceSearchStatus("");setPlaceResults([]);
     try{
-      const response=await fetch("/api/places?q="+encodeURIComponent(query),{cache:"no-store"});
+      const params=new URLSearchParams({q:query,kind:placeKind});
+      const response=await fetch("/api/places?"+params.toString(),{cache:"no-store"});
       const payload=(await response.json()) as {results?:PlaceResult[];error?:string};
       if(!response.ok)throw new Error(payload.error||"Place search is unavailable.");
       const results=payload.results??[];setPlaceResults(results);
-      if(!results.length)setPlaceSearchStatus("No matching places found in Pakistan.");
+      if(!results.length)setPlaceSearchStatus("No matching places found in Pakistan. Try a nearby city or another category.");
     }catch(cause){setPlaceSearchStatus(cause instanceof Error?cause.message:"Place search is unavailable right now.");}
     finally{setPlaceSearching(false);}
   }
   function choosePlace(place:PlaceResult){
     const coordinates:[number,number]=[Number(place.lon),Number(place.lat)];
     setSelectedPlace(place);setPlaceQuery(place.display_name);setPlaceResults([]);setPlaceSearchStatus("");
-    mapRef.current?.flyTo({center:coordinates,zoom:15,essential:true});
+    mapRef.current?.flyTo({center:coordinates,zoom:16,essential:true});
+    selectedPlaceMarkerRef.current?.remove();
+    if(mapRef.current){
+      const markerElement=document.createElement("div");
+      markerElement.className="safety-place-marker";
+      markerElement.setAttribute("aria-hidden","true");
+      const popup=new mapboxgl.Popup({offset:18,closeButton:true,maxWidth:"280px"}).setText(place.display_name+" · OpenStreetMap place result. Check current details before travelling.");
+      selectedPlaceMarkerRef.current=new mapboxgl.Marker({element:markerElement,anchor:"center"})
+        .setLngLat(coordinates).setPopup(popup).addTo(mapRef.current);
+      selectedPlaceMarkerRef.current.togglePopup();
+    }
   }
 
   const hasToken=Boolean(process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN);
@@ -153,9 +166,13 @@ export default function SafetyMapPage(){
       {view==="map"&&<>
         <form className="safety-place-search" onSubmit={searchPlaces}>
           <label htmlFor="safety-place-query">Find a place or address</label>
-          <div><input id="safety-place-query" value={placeQuery} onChange={event=>setPlaceQuery(event.target.value)} placeholder="Search a neighbourhood or address"/><button type="submit" disabled={placeSearching}>{placeSearching?"…":"Search"}</button></div>
+          <div><input id="safety-place-query" value={placeQuery} onChange={event=>setPlaceQuery(event.target.value)} placeholder="Enter a city, area or neighbourhood"/><button type="submit" disabled={placeSearching}>{placeSearching?"Searching…":"Search"}</button></div>
+          <label htmlFor="safety-place-kind">Place category</label>
+          <select id="safety-place-kind" value={placeKind} onChange={event=>setPlaceKind(event.target.value as typeof placeKind)}>
+            <option value="all">All places</option><option value="police">Police stations</option><option value="university">Universities & colleges</option><option value="hospital">Hospitals</option><option value="fire_station">Fire stations</option><option value="clinic">Clinics</option><option value="pharmacy">Pharmacies</option><option value="school">Schools</option><option value="bus_station">Bus stations</option>
+          </select>
           {placeSearchStatus&&<p role="status">{placeSearchStatus}</p>}
-          {placeResults.length>0&&<div className="safety-place-results" role="listbox" aria-label="Place search results">{placeResults.map(place=><button type="button" role="option" aria-selected={selectedPlace?.place_id===place.place_id} key={place.place_id} onClick={()=>choosePlace(place)}>{place.display_name}</button>)}<small>Search results © OpenStreetMap contributors</small></div>}
+          {placeResults.length>0&&<div className="safety-place-results" role="listbox" aria-label="Place search results">{placeResults.map(place=><button type="button" role="option" aria-selected={selectedPlace?.place_id===place.place_id} key={place.place_id} onClick={()=>choosePlace(place)}><span>{place.display_name}</span><small>View on map ↗</small></button>)}<small>Search results © OpenStreetMap contributors</small></div>}
           {selectedPlace&&<div className="safety-place-selected"><strong>{selectedPlace.display_name}</strong><Link href={"/report?lat="+selectedPlace.lat+"&lng="+selectedPlace.lon}>Report an observation here →</Link></div>}
         </form>
         <label className="safety-field">City<select value={city} onChange={event=>setCity(event.target.value as CityCode)}>{cities.map(item=><option key={item.code} value={item.code}>{item.label}</option>)}</select></label>
