@@ -72,12 +72,12 @@ export default function VerificationPage() {
         <article><span>Still in review</span><strong>{metrics.unresolved}</strong><small>Pending, active or awaiting information</small></article>
       </div>
       <section className="admin-panel admin-verification-panel">
-        <div className="admin-panel-heading"><h2>Recent verification records</h2><span>{rows.length} loaded · maximum 250</span></div>
+        <div className="admin-panel-heading"><h2>Recent checks</h2><span>{rows.length} most recent records</span></div>
         {rows.length ? <div className="admin-verification-list">{rows.map((row) => <article key={row.id}>
           <div><strong>Report {shortId(row.id)}</strong><small>{row.serious_case ? "Serious case" : "Standard case"} · Reviewed {date(row.reviewed_at)}</small></div>
           <span className={"admin-status-pill " + row.status}>{row.status.replaceAll("_", " ")}</span>
           <div className="admin-verification-meta"><span>Source basis <strong>{String(row.review_checklist?.first_hand_basis ?? "Not recorded").replaceAll("_", " ")}</strong></span><span>Corroboration <strong>{String(row.review_checklist?.corroboration ?? "Not recorded").replaceAll("_", " ")}</strong></span><span>Expiry <strong>{date(row.expires_at)}</strong></span></div>
-        </article>)}</div> : <div className="admin-empty"><strong>{error ? "Records unavailable" : "No verification records yet"}</strong><p>{syntheticMode ? "Fictional training records only. Review decisions are disabled in Synthetic Mode." : "Only real community-report records are shown."}</p></div>}
+        </article>)}</div> : <div className="admin-empty"><strong>{error ? "Records unavailable" : "No verification records yet"}</strong><p>{syntheticMode ? "Sample records only. Report decisions cannot be changed in sample data mode." : "Only real community reports are shown."}</p></div>}
       </section>
       <footer className="admin-audit-footer"><span>Checklist fields are moderator-recorded metadata, not external verification.</span><Link href="/admin/reports">Open moderation queue →</Link></footer>
     </section>
