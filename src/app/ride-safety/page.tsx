@@ -48,7 +48,10 @@ function formatTime(value: string) {
   return new Date(value).toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
 }
 function phoneDigits(value: string) {
-  return value.replace(/[^0-9]/g, "");
+  let digits = value.replace(/[^0-9]/g, "");
+  if (digits.startsWith("00")) digits = digits.slice(2);
+  if (digits.startsWith("0")) digits = "92" + digits.slice(1);
+  return digits;
 }
 function whatsappUrl(phone: string, message: string) {
   return "https://wa.me/" + phoneDigits(phone) + "?text=" + encodeURIComponent(message);
@@ -498,7 +501,7 @@ export default function RideSafetyPage() {
               <label className="ride-field">What happened?<select value={reportIssue} onChange={event => setReportIssue(event.target.value)}>{issues.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
               <label className="ride-field">Incident date and time<input type="datetime-local" value={incidentAt} onChange={event => setIncidentAt(event.target.value)} required/></label>
               <div className="ride-field"><span>Incident location</span><div className="ride-search-row"><input value={incidentPlaceQuery} onChange={event => { setIncidentPlaceQuery(event.target.value); setIncidentPlace(null); }} placeholder="Search the incident location"/><button type="button" onClick={() => void searchIncidentPlace()} disabled={incidentSearching}>{incidentSearching ? "…" : "Find"}</button></div><button type="button" className="ride-text-button" onClick={useCurrentIncidentLocation}>Use my current location</button>{incidentPlace && <p className="ride-selected-place">✓ {incidentPlace.label}</p>}{incidentResults.length > 0 && <div className="ride-place-results">{incidentResults.map(item => <button type="button" key={item.place_id + item.display_name} onClick={() => { setIncidentPlace({ label: item.display_name, coordinates: [Number(item.lon), Number(item.lat)] }); setIncidentPlaceQuery(item.display_name); setIncidentResults([]); }}>{item.display_name}</button>)}</div>}</div>
-              <label className="ride-field">Describe what happened<textarea value={reportDescription} onChange={event => setReportDescription(event.target.value)} minLength={10} maxLength={1800} rows={5} placeholder="Describe what you personally experienced. Avoid public accusations or unnecessary personal details." required/></label>
+              <label className="ride-field">Describe what happened<textarea value={reportDescription} onChange={event => setReportDescription(event.target.value)} minLength={10} maxLength={1500} rows={5} placeholder="Describe what you personally experienced. Avoid public accusations or unnecessary personal details." required/></label>
               {reportError && <p className="ride-error" role="alert">{reportError}</p>}
               {reportMessage && <p className="ride-success" role="status">{reportMessage}</p>}
               <p className="ride-privacy-note">Reports are private and pending human review. They are not public driver ratings, verified findings or a driver blacklist.</p>
