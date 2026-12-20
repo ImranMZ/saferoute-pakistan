@@ -128,7 +128,8 @@ export default function SettingsPage() {
           <div><span className="synthetic-setting-eyebrow">SHARED SETTING</span><h3>Sample data mode</h3><p>When on, supported public and admin pages show clearly labelled sample records. When off, pages use their normal data sources. Sample actions do not create real reports or assistance requests.</p></div>
           <div className="settings-synthetic-action"><strong className={enabled ? "settings-enabled" : ""}>{!ready ? "Loading…" : enabled ? "ON · Sample data" : "OFF · Live data"}</strong><button type="button" role="switch" aria-checked={enabled} aria-label="Sample data mode" className={"synthetic-switch" + (enabled ? " is-on" : "")} disabled={!ready} onClick={() => setEnabled(!enabled)}><span /></button></div>
         </div>
-        <p className="settings-inline-note">{enabled ? dataLoading ? "Loading illustrative records…" : dataError || `${records.length} illustrative records loaded.` : "Illustrative data is currently disabled."} The preference is stored on this device and does not change database permissions.</p>
+        <p className="settings-inline-note">{enabled ? dataLoading ? "Loading illustrative records…" : dataError || `${records.length} illustrative records loaded.` : "Sample data mode is off."} This setting is saved on this device and does not change your account permissions.</p>
+        {enabled && <p className="settings-inline-note">Live ride tracking is paused in sample data mode. Nearby facility listings still use public directory information and are not confirmed as available.</p>}
         <div className="settings-link-grid"><Link href="/data-methodology">How SafePath uses sample data and its limits <span>→</span></Link></div>
       </Section>
 
