@@ -57,7 +57,7 @@ export default function VerificationPage() {
         <div><p className="admin-kicker">EVIDENCE GOVERNANCE</p><h1>Verification workspace</h1><p>Track the state of human review without treating a moderation decision as independent incident confirmation.</p></div>
         <button className="admin-button secondary" type="button" onClick={() => void load()} disabled={loading}>Refresh records</button>
       </header>
-      <aside className="admin-review-boundary" role="note"><strong>Two distinct decisions</strong><span>Moderation determines whether a community submission meets the platform's review requirements. Independent incident verification requires separately traceable corroboration. This workspace reports checklist metadata only; it does not certify an incident or publish a safety claim.</span></aside>
+      <aside className="admin-review-boundary" role="note"><strong>Two distinct decisions</strong><span>Moderation determines whether a community submission meets the platform&apos;s review requirements. Independent incident verification requires separately traceable corroboration. This workspace reports checklist metadata only; it does not certify an incident or publish a safety claim.</span></aside>
       {error && <p className="admin-alert error" role="alert">{error}</p>}
       <div className="admin-verification-metrics">
         <article><span>Final moderation decisions</span><strong>{metrics.finalised}</strong><small>Approved or rejected</small></article>
