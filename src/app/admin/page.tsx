@@ -15,7 +15,7 @@ export default function AdminOverviewPage(){
  useEffect(()=>{void load();},[load]);
  if(loading||allowed===null)return <main id="main-content" className="admin-shell"><p className="admin-state">Checking moderator access…</p></main>;
  if(!allowed)return <main id="main-content" className="admin-shell"><section className="admin-denied"><h1>Moderator access required</h1><p>This workspace is restricted to assigned moderators and administrators.</p>{error&&<p role="alert">{error}</p>}<Link href="/" className="admin-button secondary">Return to map</Link></section></main>;
- const cards=[{label:"Pending",value:metrics?.pending,note:"Awaiting first review"},{label:"Under review",value:metrics?.underReview,note:"Currently being assessed"},{label:"Needs information",value:metrics?.needsInformation,note:"Awaiting clarification"},{label:"Review due",value:metrics?.reviewDue,note:"Expired approvals"}];
+ const cards=[{label:"Pending",value:metrics?.pending,note:"Awaiting first review"},{label:"Under review",value:metrics?.underReview,note:"Currently being assessed"},{label:"Needs information",value:metrics?.needsInformation,note:"Awaiting clarification"},{label:"Needs re-review",value:metrics?.reviewDue,note:"Approved reports past their review date"}];
  return <main id="main-content" className="admin-shell"><AdminNavigation/><section className="admin-main">
 
  <header className="admin-heading"><div><p className="admin-kicker">SAFEPATH OPERATIONS · {syntheticMode ? "SAMPLE DATA MODE" : "LIVE DATA"}</p><h1>Overview</h1><p>See the reports waiting for review and open the tools you need.</p></div><button className="admin-button secondary" onClick={()=>void load()} disabled={loading}>Refresh</button></header>
