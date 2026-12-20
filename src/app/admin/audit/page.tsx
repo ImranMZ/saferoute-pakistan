@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import AdminNavigation from "@/components/admin-navigation";
+import { useSyntheticData } from "@/components/synthetic-data-provider";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
@@ -22,6 +23,7 @@ const formatDate = (value: string) => new Date(value).toLocaleString(undefined, 
 const shortId = (value: string) => value.slice(0, 8);
 
 export default function AdminAuditPage() {
+  const { enabled: syntheticMode, adminReports: syntheticReports, dataLoading: syntheticLoading, dataError: syntheticError } = useSyntheticData();
   const [allowed, setAllowed] = useState<boolean | null>(null);
   const [loading, setLoading] = useState(true);
   const [entries, setEntries] = useState<AuditEntry[]>([]);
@@ -43,6 +45,7 @@ export default function AdminAuditPage() {
       if (!access) { setAllowed(false); return; }
       accessVerified = true;
       setAllowed(true);
+      if (syntheticMode) { if (syntheticLoading) return; if (syntheticError) throw new Error(syntheticError); setEntries(syntheticReports.slice(0, 60).map((row, index) => ({ id: "synthetic-audit-" + row.id, report_id: row.id, reviewer_id: "synthetic-moderator-" + ((index % 4) + 1), event_type: "status_change", action: row.status, note: "Synthetic training event. No production action occurred.", created_at: row.reviewed_at ?? row.incident_date, checklist: row.review_checklist }))); return; }
       // This RPC is deployed through the database migration and is not yet in generated client types.
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const { data, error: queryError } = await (supabase as any)
@@ -54,7 +57,7 @@ export default function AdminAuditPage() {
       setError(cause instanceof Error ? cause.message : "Could not load the audit history.");
       setEntries([]);
     } finally { setLoading(false); }
-  }, []);
+  }, [syntheticMode, syntheticReports, syntheticLoading, syntheticError]);
 
   useEffect(() => { void load(); }, [load]);
 
@@ -76,10 +79,10 @@ export default function AdminAuditPage() {
     <section className="admin-main">
 
       <header className="admin-heading">
-        <div><p className="admin-kicker">SAFEPATH GOVERNANCE</p><h1>Unified audit log</h1><p>Moderation decisions and restricted operational events in one permission-checked timeline.</p></div>
+        <div><p className="admin-kicker">SAFEPATH GOVERNANCE · {syntheticMode ? "SYNTHETIC READ DATA" : "LIVE DATA"}</p><h1>Unified audit log</h1><p>Moderation decisions and restricted operational events in one permission-checked timeline.</p></div>
         <button className="admin-button secondary" type="button" onClick={() => void load()} disabled={loading}>Refresh history</button>
       </header>
-      <section className="admin-audit-notice"><strong>Audit scope</strong><p>This timeline combines moderation status changes, conflict declarations, escalation actions and private-evidence access metadata. Sensitive rationale text and evidence identifiers are deliberately omitted from non-review events. Records for reports you are recused from are excluded.</p></section>
+      <section className="admin-audit-notice"><strong>Audit scope</strong><p>{syntheticMode ? "This is a fictional training timeline. Events are generated from synthetic records and are not production audit events." : "This timeline combines moderation status changes, conflict declarations, escalation actions and private-evidence access metadata."} Sensitive rationale text and evidence identifiers are deliberately omitted from non-review events. Records for reports you are recused from are excluded.</p></section>
       {error && <p className="admin-alert error" role="alert">{error}</p>}
       <section className="admin-panel admin-audit-panel">
         <div className="admin-panel-heading"><h2>Accountability events</h2><span>{entries.length} loaded · newest first</span></div>
