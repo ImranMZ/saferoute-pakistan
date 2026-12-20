@@ -1306,3 +1306,161 @@ pre,code{max-width:100%;overflow-wrap:anywhere}
   .admin-entry-card { min-height: auto; }
   .patrol-assignment-actions { display: grid; grid-template-columns: 1fr; }
 }
+
+
+/* Product consistency layer — shared tokens and primitives for public + admin portals. */
+:root,
+[data-theme="cream-teal"],
+[data-theme="daylight"] {
+  --sp-navy-950: #081426;
+  --sp-navy-900: #0b1930;
+  --sp-navy-800: #17283b;
+  --sp-emerald-700: #06634f;
+  --sp-emerald-600: #087a61;
+  --sp-emerald-100: #e4f2ec;
+  --sp-blue-700: #245b87;
+  --sp-blue-100: #eaf2f8;
+  --sp-purple-700: #684a91;
+  --sp-purple-100: #f0ebf7;
+  --sp-amber-800: #76500b;
+  --sp-amber-100: #fff5e4;
+  --sp-red-700: #963642;
+  --sp-red-100: #fbeaec;
+  --sp-green-700: #246b43;
+  --sp-green-100: #e7f4eb;
+  --sp-card-bg: var(--sp-bg-elevated);
+  --sp-card-border: var(--sp-hairline);
+  --sp-control-bg: #f7f9fb;
+  --sp-control-border: #cfdbe4;
+  --sp-focus-ring: #087a61;
+  --sp-space-1: 4px;
+  --sp-space-2: 8px;
+  --sp-space-3: 12px;
+  --sp-space-4: 16px;
+  --sp-space-5: 20px;
+  --sp-space-6: 24px;
+  --sp-space-8: 32px;
+  --sp-radius-control: 11px;
+  --sp-radius-panel: 17px;
+  --sp-radius-shell: 21px;
+  --sp-text-xs: 11px;
+  --sp-text-sm: 13px;
+  --sp-text-base: 15px;
+  --sp-text-lg: 18px;
+  --sp-text-xl: 24px;
+  --sp-text-2xl: 32px;
+}
+
+/* Shared typography and page rhythm. */
+:where(.admin-main,.dashboard-overview,.settings-panel,.route-panel,.explore-panel,.saved-panel,.area-panel,.safety-map-sidebar,.help-centre-page,.patrol-page,.report-page,.profile-page,.methodology-page) {
+  min-width: 0;
+}
+:where(.admin-heading h1,.dashboard-overview-header h1,.settings-panel h1,.route-panel h1,.explore-panel h1,.saved-panel h1,.area-panel h1,.safety-map-header h1) {
+  color: var(--sp-text);
+  font-family: var(--sp-font-display);
+  font-weight: 700;
+  letter-spacing: -.04em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+:where(.admin-heading p:not(.admin-kicker),.dashboard-overview-header p,.settings-hero p,.route-heading p,.explore-heading p,.saved-header p,.safety-map-header p) {
+  color: var(--sp-text-muted);
+  line-height: 1.65;
+}
+:where(.admin-panel,.admin-metric-card,.admin-entry-card,.admin-policy-note,.admin-denied,.dashboard-workspace-card,.settings-card,.route-card,.explore-card,.saved-card,.trip-card,.safety-record,.patrol-unit-card,.patrol-assignment,.help-topic-card,.methodology-principle,.founder-card) {
+  min-width: 0;
+  border-color: var(--sp-card-border);
+  border-radius: var(--sp-radius-panel);
+  background: var(--sp-card-bg);
+}
+:where(.admin-panel,.dashboard-workspace-card,.settings-card,.route-card,.explore-card,.saved-card,.trip-card,.safety-record,.patrol-unit-card,.patrol-assignment) {
+  box-shadow: var(--sp-shadow-card);
+}
+:where(.admin-panel,.settings-card,.route-card,.explore-card,.saved-card,.trip-card,.patrol-assignment) {
+  padding: var(--sp-space-4);
+}
+:where(.admin-kicker,.section-kicker,.route-heading .section-kicker,.explore-heading .section-kicker,.saved-header .section-kicker,.settings-eyebrow) {
+  color: var(--sp-accent);
+  font-size: var(--sp-text-xs);
+  font-weight: 800;
+  letter-spacing: .13em;
+}
+
+/* Inputs share dimensions, focus feedback and disabled semantics. */
+:where(.route-form input,.route-form select,.route-form textarea,.settings-field input,.settings-field select,.settings-field textarea,.account-form input,.account-form select,.account-form textarea,.report-form input,.report-form select,.report-form textarea,.admin-review-form input,.admin-review-form select,.admin-review-form textarea,.sos-add-form input,.safety-place-search input) {
+  min-height: 44px;
+  border: 1px solid var(--sp-control-border);
+  border-radius: var(--sp-radius-control);
+  background: var(--sp-control-bg);
+  color: var(--sp-text);
+  font: inherit;
+}
+:where(.route-form input,.route-form select,.route-form textarea,.settings-field input,.settings-field select,.settings-field textarea,.account-form input,.account-form select,.account-form textarea,.report-form input,.report-form select,.report-form textarea,.admin-review-form input,.admin-review-form select,.admin-review-form textarea,.sos-add-form input,.safety-place-search input):focus {
+  border-color: var(--sp-focus-ring);
+  outline: 0;
+  box-shadow: 0 0 0 3px color-mix(in srgb,var(--sp-focus-ring) 16%,transparent);
+}
+:where(button,a,[role="button"],input,select,textarea):focus-visible {
+  outline: 3px solid var(--sp-focus-ring);
+  outline-offset: 3px;
+}
+:where(button:disabled,input:disabled,select:disabled,textarea:disabled,[aria-disabled="true"]) {
+  cursor: not-allowed;
+}
+:where(button:disabled,input:disabled,select:disabled,textarea:disabled) {
+  opacity: .62;
+}
+
+/* Buttons and selected states are consistent without flattening semantic variants. */
+:where(.route-submit,.route-save-button,.trip-start-button,.settings-synthetic-action,.report-submit,.auth-submit,.safety-place-search button[type="submit"],.admin-button:not(.secondary),.patrol-button.primary,.start-continue) {
+  min-height: 44px;
+  border-radius: 12px;
+  background: var(--sp-accent);
+  color: var(--sp-on-accent);
+  font-weight: 750;
+  transition: background var(--sp-motion-fast) ease,transform var(--sp-motion-fast) ease,box-shadow var(--sp-motion-fast) ease;
+}
+:where(.route-submit,.route-save-button,.trip-start-button,.settings-synthetic-action,.report-submit,.auth-submit,.safety-place-search button[type="submit"],.admin-button:not(.secondary),.patrol-button.primary,.start-continue):hover:not(:disabled) {
+  background: var(--sp-accent-strong);
+}
+:where(.admin-filters button.selected,.admin-report.selected,.safety-record.selected,.safety-view-tabs button.active,.route-mode-row button[aria-pressed="true"],.route-mode-row button.active,.start-wizard-card.is-selected) {
+  border-color: color-mix(in srgb,var(--sp-accent) 45%,var(--sp-hairline));
+  background: var(--sp-emerald-100);
+  color: var(--sp-emerald-700);
+}
+:where(.admin-alert.error,.auth-feedback.error,.report-feedback.error,.sos-feedback.error,.start-error) {
+  border-color: var(--sp-danger-border);
+  background: var(--sp-danger-bg);
+  color: var(--sp-danger-text);
+}
+:where(.admin-alert.success,.auth-feedback.success,.report-feedback.success) {
+  border-color: var(--sp-ok-border);
+  background: var(--sp-ok-bg);
+  color: var(--sp-ok-text);
+}
+
+/* Responsive shell rules keep all workspace panels within the viewport. */
+@media (max-width: 1100px) {
+  .admin-main,.dashboard-overview { padding-inline: 20px; }
+  .safety-map-workspace { grid-template-columns: 220px minmax(0,1fr) !important; }
+}
+@media (max-width: 760px) {
+  :where(.admin-shell,.dashboard-overview-page,.safety-map-workspace,.settings-workspace,.route-workspace,.explore-workspace,.saved-workspace) {
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 12px !important;
+    padding: 10px !important;
+  }
+  .admin-main,.dashboard-overview { padding: 16px 12px 28px; }
+  :where(.admin-panel,.settings-card,.route-card,.explore-card,.saved-card,.trip-card,.patrol-unit-card,.patrol-assignment) { padding: 13px; }
+  :where(.admin-heading h1,.dashboard-overview-header h1,.settings-panel h1,.route-panel h1,.explore-panel h1,.saved-panel h1,.area-panel h1,.safety-map-header h1) {
+    font-size: clamp(25px,7vw,34px);
+  }
+  :where(.admin-heading p:not(.admin-kicker),.dashboard-overview-header p,.settings-hero p,.route-heading p,.explore-heading p,.saved-header p) {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.route-submit,.route-save-button,.trip-start-button,.settings-synthetic-action,.report-submit,.auth-submit,.admin-button,.patrol-button,.start-continue) {
+    transition: none;
+  }
+}
