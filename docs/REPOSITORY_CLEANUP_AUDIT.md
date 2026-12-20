@@ -8,13 +8,9 @@
   - `safepath-fixes.css`, `voyager-desktop.css`, and `voyager-foundation.css` → `safepath-design-foundation.css`.
   - `safepath-modern.css` and `safepath-readability.css` → `safepath-design-overrides.css`.
 - Updated the root layout imports and removed the five superseded source files after the consolidated files were created.
-
-- Extracted the duplicated synthetic-record category label and summary helpers into `src/lib/synthetic/formatters.ts`.
-- Updated both legacy demonstration pages to import the shared helpers:
-  - `src/app/demo/page.tsx`
-  - `src/app/punjab-demo/page.tsx`
-
-This removes duplicated formatting logic without changing the dataset or page behaviour.
+- Extracted duplicated synthetic-record category label and summary helpers into `src/lib/synthetic/formatters.ts`, then reused them from both legacy demonstration pages.
+- Extracted the shared synthetic map-point join and display mapping into `src/lib/synthetic/map-points.ts`. The site-wide provider now uses that single mapper for both Punjab and Lahore demo datasets instead of maintaining two near-identical transformations.
+- Kept the existing dataset integrity checks, expected record counts, local-storage preference, and provider context contract unchanged.
 
 ## Files deliberately retained
 
@@ -22,7 +18,7 @@ This removes duplicated formatting logic without changing the dataset or page be
 
 The `/demo` and `/punjab-demo` routes are older experiences, but they are not currently dead code. The global synthetic-data provider still reads both the Lahore demo tables and Punjab demo tables, and the settings/map experience consumes that provider. Removing the routes, fixtures, seed scripts, or tables without first redesigning those dependencies could break existing synthetic-data workflows.
 
-The newer `/exhibition` experience is the preferred guided exhibition surface. A future retirement should migrate any still-needed map examples and settings behaviour to the newer data model before removing the older tables and routes.
+The newer `/exhibition` experience is the preferred guided exhibition surface, but it uses a separate isolated dataset. The shared map mapper is only a code-level consolidation; it does not merge the underlying data models or move Exhibition Mode records into the operational synthetic map provider. A future retirement should first migrate any still-needed map examples and settings behaviour to an explicitly chosen source, then remove old tables and routes only after all consumers are accounted for.
 
 ### CSS
 
@@ -42,8 +38,8 @@ At the time of this audit, `master` and `feat/safety-data-map` have diverged: th
 
 ## Recommended next cleanup phases
 
-1. Consolidate the synthetic-data provider so one current synthetic source supports settings, map examples, and Exhibition Mode; then retire the old demo routes/tables and their seed scripts in a coordinated change.
-2. Audit CSS selectors and route coverage, then merge the historical style layers while preserving cascade order and responsive behaviour.
+1. Inventory all consumers of the legacy Lahore and Punjab demo tables, routes, fixtures, and seed scripts. Decide whether each remains needed, should read the newer safety synthetic dataset, or belongs only in Exhibition Mode. Retire old assets only after each consumer is migrated.
+2. Audit CSS selectors and route coverage, then merge historical style layers only where cascade order and responsive behaviour can be preserved.
 3. Review route and component imports for genuinely unreachable UI, duplicate components, and dead exports.
 4. Review package dependencies against actual imports before removing any dependency.
 5. Archive historical documentation after writing a concise current architecture and operational guide.
@@ -51,4 +47,4 @@ At the time of this audit, `master` and `feat/safety-data-map` have diverged: th
 
 ## Verification status
 
-No tests, lint, build, CI, or browser checks were run as part of this change. The branch was checked through GitHub file readback and commit comparison only. Run the project's agreed release checks before merging or deploying.
+No tests, lint, build, CI, or browser checks were run as part of this change. The branch was checked through GitHub file readback and commit metadata only. Run the project's agreed release checks before merging or deploying.
