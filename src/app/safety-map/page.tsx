@@ -55,7 +55,7 @@ export default function SafetyMapPage(){
         .eq("city_code",city).eq("synthetic",true).eq("publication_status","synthetic_only")
         .order("sample_date",{ascending:false});
       if(queryError)throw queryError;
-      const safe=(data??[]).filter((row:any)=>row.synthetic===true&&row.publication_status==="synthetic_only"&&row.verification_status==="not_applicable_synthetic"&&row.disclaimer==="SYNTHETIC DATA — NOT A REAL HAZARD, REPORT, OR INCIDENT LOCATION"&&Number.isFinite(row.latitude)&&Number.isFinite(row.longitude)) as SafetyRecord[];
+      const safe=(data??[]).filter((row: SafetyRecord)=>row.synthetic===true&&row.publication_status==="synthetic_only"&&row.verification_status==="not_applicable_synthetic"&&row.disclaimer==="SYNTHETIC DATA — NOT A REAL HAZARD, REPORT, OR INCIDENT LOCATION"&&Number.isFinite(row.latitude)&&Number.isFinite(row.longitude)) as SafetyRecord[];
       setRecords(safe);
       if(safe.length===0)setError("No synthetic records were returned for this city. The dataset may not be installed.");
     }catch(cause){setRecords([]);setError(cause instanceof Error?cause.message:"Safety dataset could not be loaded.");}
