@@ -986,3 +986,123 @@ pre,code{max-width:100%;overflow-wrap:anywhere}
   .nearby-category-filters { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 5px; }
   .nearby-category-filters button { flex: 0 0 auto; }
 }
+
+
+/* Page-family visual refinements: assistance, SOS, community, ride safety and admin operations. */
+/* Assistance requests and history — make the request path and status progression scannable. */
+.patrol-content { display: grid; gap: 18px; }
+.patrol-page-header { margin-bottom: 3px; }
+.patrol-hero {
+  border: 1px solid #cfe4dc; border-radius: 19px;
+  background: linear-gradient(135deg,#eaf6f1 0%,#f5faf8 65%,#eef4f8 100%);
+}
+.patrol-eyebrow { color: #087a61; font-weight: 850; letter-spacing: .12em; }
+.patrol-confirmation {
+  border: 1px solid #b9dfcb; border-radius: 15px; background: var(--sp-ok-bg); color: var(--sp-ok-text);
+}
+.patrol-form-section {
+  padding: 17px; border: 1px solid #dce6ed; border-radius: 15px; background: #fbfcfd;
+}
+.patrol-step {
+  display: inline-grid; place-items: center; width: 28px; height: 28px;
+  border-radius: 9px; background: var(--sp-teal-soft); color: var(--sp-accent); font-weight: 850;
+}
+.patrol-service-grid { gap: 9px; }
+.patrol-service-grid>* {
+  border: 1px solid #dce6ed; border-radius: 13px; background: #fff;
+}
+.patrol-location-confirmed { border: 1px solid #b9dfcb; border-radius: 12px; background: #eff8f2; }
+.patrol-disclaimer {
+  border: 1px solid #e8d5a8; border-radius: 14px; background: #fff8e9; color: #71500e;
+}
+.patrol-request-list { display: grid; gap: 11px; }
+.patrol-request-list>* {
+  border: 1px solid #dce6ed; border-radius: 15px; background: #fff;
+  box-shadow: 0 5px 18px rgb(18 42 63 / 4%);
+}
+.patrol-empty { border: 1px dashed #cbd9e2; border-radius: 15px; background: #f8fbfc; }
+/* SOS — emergency action is visually unmistakable while contact management stays calm. */
+.sos-intro { padding-bottom: 15px; border-bottom: 1px solid var(--sp-hairline); }
+.sos-alert-card {
+  border-color: #efc8cd !important;
+  background: linear-gradient(135deg,#fff1f1,#fffafa) !important;
+}
+.sos-alert-mark { background: #b42332 !important; color: #fff !important; box-shadow: 0 6px 16px rgb(180 35 50 / 18%); }
+.sos-primary { border-color: #a51f2d !important; background: #b42332 !important; color: #fff !important; }
+.sos-primary:hover:not(:disabled) { background: #941d2a !important; }
+.sos-secondary { border-color: #cbd9e2 !important; background: #f5f8fa !important; color: #30485c !important; }
+.sos-contacts-section,.sos-add-form { border-color: #dce6ed !important; background: #fff !important; }
+.sos-contact { border-color: #dce6ed !important; background: #f8fafb !important; }
+.sos-limits { border-color: #e8d5a8 !important; background: #fff8e9 !important; }
+/* Community report history and notifications. */
+.my-reports-list,.notifications-list { display: grid; gap: 11px; }
+.my-report-item,.notifications-list>* {
+  border: 1px solid #dce6ed; border-radius: 15px; background: #fff;
+  box-shadow: 0 5px 18px rgb(18 42 63 / 4%);
+}
+.my-report-heading { color: var(--sp-text); }
+.my-report-meta { color: var(--sp-text-muted); }
+.my-report-status-copy { border-radius: 10px; background: #f1f6f8; color: #40566a; }
+.notifications-panel { background: linear-gradient(180deg,#fff,#fbfcfd) !important; }
+.notifications-header { padding-bottom: 15px; border-bottom: 1px solid var(--sp-hairline); }
+.notifications-empty { border: 1px dashed #cbd9e2; border-radius: 15px; background: #f8fbfc; }
+/* Ride safety — active monitoring and emergency controls need unmistakable states. */
+.ride-safety-panel { background: linear-gradient(180deg,#fff,#f9fbfc) !important; }
+.ride-safety-hero { padding-bottom: 17px; border-bottom: 1px solid var(--sp-hairline); }
+.ride-safety-shield { background: var(--sp-teal-soft); color: var(--sp-accent); }
+.ride-active-card {
+  border: 1px solid #b9dfcb; border-radius: 17px;
+  background: linear-gradient(145deg,#eff8f2,#fff);
+}
+.ride-live-dot { background: #17844f; box-shadow: 0 0 0 5px rgb(23 132 79 / 12%); }
+.ride-checkin.warning { border-color: #e8d5a8; background: var(--sp-warn-bg); color: var(--sp-warn-text); }
+.ride-checkin.danger,.ride-danger { border-color: #efc8cd; background: var(--sp-danger-bg); color: var(--sp-danger-text); }
+.ride-confirmed,.ride-success { border: 1px solid #b9dfcb; border-radius: 13px; background: var(--sp-ok-bg); color: var(--sp-ok-text); }
+.ride-setup-card,.ride-report-card {
+  border: 1px solid #dce6ed; border-radius: 16px; background: #fff;
+  box-shadow: 0 6px 20px rgb(18 42 63 / 4%);
+}
+.ride-step-heading { color: var(--sp-text); }
+.ride-step-heading:not(.second) .ride-step-number { background: var(--sp-teal-soft); color: var(--sp-accent); }
+.ride-selected-place,.ride-route-ready { border: 1px solid #b9dfcb; border-radius: 13px; background: #eff8f2; }
+.ride-privacy-note,.ride-limit-note { border: 1px solid #dce6ed; border-radius: 13px; background: #f4f7f9; color: #526579; }
+/* Help centre — topic cards read as navigable tasks, not plain text blocks. */
+.help-panel { background: linear-gradient(180deg,#fff,#fbfcfd) !important; }
+.help-hero { padding: 21px; border: 1px solid #d7e8e1; border-radius: 18px; background: linear-gradient(135deg,#eaf6f1,#f6faf8); }
+.help-topic-grid { gap: 12px; }
+.help-topic-card {
+  border: 1px solid #dce6ed; border-radius: 15px; background: #fff;
+  box-shadow: 0 5px 18px rgb(18 42 63 / 4%);
+  transition: border-color var(--sp-motion-base) ease,box-shadow var(--sp-motion-base) ease,transform var(--sp-motion-base) ease;
+}
+.help-topic-card:hover { border-color: #9acbbb; box-shadow: var(--sp-card-hover); transform: translateY(-2px); }
+.help-topic-arrow { color: var(--sp-accent); }
+.help-question { border: 1px solid #e0e8ed; border-radius: 12px; background: #f8fafb; }
+.help-notice { border: 1px solid #d8e5ed; border-radius: 14px; background: var(--sp-blue-soft); color: #254f7a; }
+/* Admin patrol, verification and team — preserve operational density with clearer panels. */
+.patrol-map-panel { overflow: hidden; }
+.patrol-unit-list,.patrol-request-list,.admin-verification-list,.admin-team-grid { display: grid; gap: 10px; }
+.patrol-unit-list>*,.patrol-request-list>*,.admin-verification-list>*,
+.admin-team-grid>* {
+  border: 1px solid #dce6ed; border-radius: 14px; background: #fff;
+}
+.patrol-request-main { min-width: 0; }
+.patrol-request-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.patrol-notice { border: 1px solid #d8e5ed; border-radius: 13px; background: var(--sp-blue-soft); color: #254f7a; }
+.admin-verification-metrics>* {
+  border: 1px solid #dce6ed; border-radius: 13px; background: #f7fafb;
+}
+.admin-verification-panel { background: linear-gradient(180deg,#fff,#fbfcfd) !important; }
+.admin-verification-list>* { padding: 14px; }
+.admin-verification-meta { color: var(--sp-text-muted); }
+.admin-team-role-catalog {
+  border: 1px solid #dce6ed; border-radius: 15px; background: #f7fafb;
+}
+.admin-team-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); }
+.admin-team-grid .admin-panel { box-shadow: 0 5px 18px rgb(18 42 63 / 4%); }
+@media (max-width:760px) {
+  .patrol-form-section { padding: 13px; }
+  .sos-alert-card { align-items: flex-start; }
+  .ride-safety-hero { align-items: flex-start; }
+  .patrol-request-actions { display: grid; grid-template-columns: 1fr; }
+}
