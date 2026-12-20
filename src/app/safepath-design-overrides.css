@@ -48,6 +48,10 @@
   --sp-ok-border: #c9e5d1;
   --sp-ok-text: #246b43;
   --sp-shadow-card: 0 10px 28px rgb(18 42 63 / 6%);
+  --text: var(--sp-text);
+  --text-muted: var(--sp-text-muted);
+  --line: var(--sp-hairline);
+  --border-subtle: var(--sp-hairline);
 }
 html, body { background: var(--sp-bg); color: var(--sp-text); }
 body { font-family: var(--sp-font-ui); }
