@@ -2,6 +2,7 @@ import Link from "next/link";
 import AdminNavigation from "@/components/admin-navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
+import AdminSyntheticModeSetting from "@/components/admin-synthetic-mode-setting";
 
 export const dynamic = "force-dynamic";
 
@@ -31,12 +32,12 @@ export default async function AdminSettingsPage() {
   return <main className="admin-shell">
     <AdminNavigation />
     <section className="admin-main">
-      <aside className="admin-review-boundary" role="note"><strong>SYNTHETIC MODE AVAILABLE · SETTINGS</strong><span>Use the isolated training workspace to operate fictional settings data, test workflows and view simulated outcomes. These actions never modify real records or operational systems. <a href="/admin/demo?tab=settings">Open synthetic settings workspace →</a></span></aside>
-      
+
       <header className="admin-heading">
         <div><p className="admin-kicker">SAFEPATH GOVERNANCE</p><h1>Settings & governance</h1><p>Visibility into the controls that currently govern the platform, and the safeguards still to be built.</p></div>
       </header>
       <aside className="admin-review-boundary" role="note"><strong>Read-only governance register</strong><span>This workspace documents existing controls. It does not change permissions, retention, provider configuration or platform behavior. No editable controls are exposed until their server-side authorization and audit workflows exist.</span></aside>
+      <AdminSyntheticModeSetting />
       <section className="admin-verification-metrics">
         <article><span>Controls enforced</span><strong>{enforced}</strong><small>Observed in the current source/database design</small></article>
         <article><span>Controls not configured</span><strong>{pending}</strong><small>Gaps requiring a separate implementation</small></article>
