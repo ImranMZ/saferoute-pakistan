@@ -5,6 +5,7 @@ import AdminNavigation from "@/components/admin-navigation";
 import { useSyntheticData } from "@/components/synthetic-data-provider";
 import Link from "next/link";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { updateSyntheticAdminReport } from "@/lib/synthetic/workspace";
 
 type Status = "pending" | "under_review" | "needs_information" | "approved" | "rejected";
 type QueueFilter = Status | "all" | "review_due";
@@ -196,7 +197,7 @@ export default function ModerationQueuePage() {
 
   async function declareConflict() {
     if (!selected) return;
-    if (syntheticMode) { setMessage("Synthetic Mode is read-only. Conflict declaration was simulated; no production record changed."); return; }
+    if (syntheticMode) { updateSyntheticAdminReport(selected.id, { review_note: `Conflict declared in sample workflow: ${conflictReason.trim()}` }, "conflict_declared", conflictReason.trim()); setCanReviewSelected(false); setMessage("Sample conflict recorded. This report is now marked recused in the local simulation; no production record changed."); return; }
     setBusy(true); setError(""); setMessage("");
     try {
       const supabase = createSupabaseBrowserClient();
@@ -213,7 +214,7 @@ export default function ModerationQueuePage() {
 
   async function updateEscalation(action: "escalate" | "acknowledge" | "resolve") {
     if (!selected) return;
-    if (syntheticMode) { setMessage("Synthetic Mode is read-only. Escalation action was simulated; no dispatch or production update occurred."); return; }
+    if (syntheticMode) { const nextStatus = action === "escalate" ? "open" : action === "acknowledge" ? "acknowledged" : "resolved"; const patch = { escalation_status: nextStatus, escalation_reason: action === "escalate" ? escalationReason.trim() || "Sample escalation for workflow testing." : selected.escalation_reason, escalated_at: action === "escalate" ? new Date().toISOString() : selected.escalated_at }; updateSyntheticAdminReport(selected.id, patch, `escalation_${action}`, escalationReason.trim() || null); setReports(current => current.map(row => row.id === selected.id ? { ...row, ...patch } : row)); setEscalationReason(""); setMessage(`Sample escalation ${action} recorded. No dispatch or production update occurred.`); return; }
     setBusy(true); setError(""); setMessage("");
     try {
       const supabase = createSupabaseBrowserClient();
@@ -231,7 +232,7 @@ export default function ModerationQueuePage() {
 
   async function submitDecision(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (syntheticMode) { setMessage("Synthetic Mode is read-only. Review decision was simulated; no production record changed."); return; }
+    if (syntheticMode) { if (!selected) return; const reviewedAt = new Date().toISOString(); const patch = { status: decision, review_note: note.trim() || null, reviewed_at: reviewedAt, expires_at: decision === "approved" ? new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString() : null, review_checklist: checklist }; updateSyntheticAdminReport(selected.id, patch, decision, note.trim() || null); setReports(current => current.map(row => row.id === selected.id ? { ...row, ...patch } as Report : row)); setReviews(current => [{ id: `local-${Date.now()}`, action: decision, note: note.trim() || null, created_at: reviewedAt, reviewer_id: "local-sample-moderator", checklist }, ...current]); setMessage("Sample review decision saved locally and added to the simulated audit trail. No production record changed."); return; }
     if (!selected) return;
     if (evidenceLoadFailed) {
       setError("Review decision is unavailable until private evidence can be checked.");
