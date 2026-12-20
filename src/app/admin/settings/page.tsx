@@ -31,6 +31,8 @@ export default async function AdminSettingsPage() {
   return <main className="admin-shell">
     <AdminNavigation />
     <section className="admin-main">
+      <aside className="admin-review-boundary" role="note"><strong>SYNTHETIC MODE AVAILABLE · SETTINGS</strong><span>Use the isolated training workspace to operate fictional settings data, test workflows and view simulated outcomes. These actions never modify real records or operational systems. <a href="/admin/demo?tab=settings">Open synthetic settings workspace →</a></span></aside>
+      
       <header className="admin-heading">
         <div><p className="admin-kicker">SAFEPATH GOVERNANCE</p><h1>Settings & governance</h1><p>Visibility into the controls that currently govern the platform, and the safeguards still to be built.</p></div>
       </header>
