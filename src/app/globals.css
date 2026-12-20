@@ -1135,3 +1135,25 @@ body[data-sp-theme="light"]{color-scheme:light}
 @media(max-width:420px){.auth-panel{padding:24px 18px}.auth-mobile-brand{margin-bottom:28px}.auth-form-heading h2{font-size:29px}.auth-form-heading>p:last-child{margin-bottom:20px}}
 @media(prefers-reduced-motion:reduce){.auth-route-line,.auth-map-pulse{animation:none}.auth-submit,.auth-guest{transition:none}}
 @media(forced-colors:active){.auth-submit,.auth-guest,.auth-tabs button.selected{border:1px solid ButtonText}.auth-route-line{stroke:Highlight}}
+
+
+/* Community report history uses the same public workspace shell as other tasks. */
+.report-workspace {
+  display: grid;
+  grid-template-columns: 252px minmax(0, 1fr);
+  place-items: stretch;
+  align-items: start;
+  gap: 16px;
+  min-height: 100vh;
+  padding: 16px;
+  background: var(--sp-bg);
+  color: var(--sp-text);
+}
+.report-workspace .report-card {
+  width: min(100%, 1000px);
+  margin: 0 auto;
+}
+@media (max-width: 760px) {
+  .report-workspace { grid-template-columns: minmax(0, 1fr); padding: 12px; }
+  .report-workspace .report-card { width: 100%; padding: 22px; }
+}
