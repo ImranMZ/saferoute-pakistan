@@ -828,3 +828,161 @@ pre,code{max-width:100%;overflow-wrap:anywhere}
 @media (prefers-reduced-motion:reduce) {
   :where(.dashboard-workspace-card,.admin-entry-card,.admin-metric-card,button,a[role="button"]) { transition: none !important; }
 }
+
+
+/* Page-family visual refinements: map, journey, nearby, reporting, settings and review. */
+/* Safety map — separate discovery controls from map context and selected-place details. */
+.safety-map-sidebar {
+  background: linear-gradient(180deg,#fff 0%,#fbfdfd 100%) !important;
+}
+.safety-map-header { padding-bottom: 15px; border-bottom: 1px solid var(--sp-hairline); }
+.safety-view-tabs {
+  display: flex; gap: 6px; padding: 5px; border: 1px solid #e1e9ed;
+  border-radius: 14px; background: #f1f5f7;
+}
+.safety-view-tabs button { min-height: 39px; padding-inline: 12px; }
+.safety-place-search,.safety-field {
+  border-color: #d5e1e7; border-radius: 12px; background: #f9fbfc;
+}
+.safety-place-results,.safety-record-list { display: grid; gap: 8px; }
+.safety-place-selected,.safety-selected-card {
+  border: 1px solid #b8ddcf; border-radius: 15px; background: linear-gradient(135deg,#eaf6f1,#f8fbfa);
+}
+.safety-feature-card {
+  border: 1px solid #d9e7e2; border-radius: 15px; background: #f5faf8;
+}
+.safety-map-count,.safety-synthetic-pill {
+  border: 1px solid #c6e4d8; border-radius: 999px; background: var(--sp-teal-soft); color: #075f4d;
+}
+.safety-map-legend {
+  border: 1px solid #dce6ed; border-radius: 14px; background: rgb(255 255 255 / 96%);
+  box-shadow: 0 8px 24px rgb(18 42 63 / 9%);
+}
+.safety-map-legend .low { color: #247348; }
+.safety-map-legend .medium { color: #98620b; }
+.safety-map-legend .high { color: #b42332; }
+/* Journey planning — make route options scannable and mode selection obvious. */
+.route-panel { background: linear-gradient(180deg,#fff,#fbfcfd) !important; }
+.route-heading { padding-bottom: 15px; border-bottom: 1px solid var(--sp-hairline); }
+.journey-place-card {
+  border: 1px solid #dce6ed; border-radius: 15px; background: #f8fafc;
+}
+.journey-marker-start { background: var(--sp-teal-soft); color: var(--sp-accent); }
+.journey-marker-end { background: var(--sp-red-soft); color: #b42332; }
+.route-mode-row {
+  padding: 5px; border: 1px solid #dce6ed; border-radius: 14px; background: #f2f6f8;
+}
+.route-results { margin-top: 18px; }
+.route-cards { display: grid; gap: 11px; }
+.route-card {
+  border: 1px solid #dce6ed; border-radius: 16px; background: #fff;
+  box-shadow: 0 5px 18px rgb(18 42 63 / 4%);
+  transition: border-color var(--sp-motion-base) ease,box-shadow var(--sp-motion-base) ease,transform var(--sp-motion-base) ease;
+}
+.route-card:hover { border-color: #9acbbb; box-shadow: var(--sp-card-hover); transform: translateY(-2px); }
+.route-card-top { color: var(--sp-text); }
+.route-card-meta { color: var(--sp-text-muted); }
+.route-safety-note,.route-synthetic-context {
+  border: 1px solid #d6e7e1; border-radius: 15px; background: #f0f7f4;
+}
+.route-empty,.route-synthetic-empty {
+  border: 1px dashed #cbd9e2; border-radius: 15px; background: #f8fbfc;
+}
+/* Nearby facilities — category chips and result cards should be distinct and readable. */
+.nearby-panel { background: linear-gradient(180deg,#fff,#fbfcfd) !important; }
+.nearby-header { padding-bottom: 14px; border-bottom: 1px solid var(--sp-hairline); }
+.nearby-category-filters { display: flex; flex-wrap: wrap; gap: 7px; }
+.nearby-category-filters button {
+  min-height: 37px; padding: 0 13px; border: 1px solid #dce6ed;
+  border-radius: 999px; background: #f5f8fa; color: #40566a; font-weight: 700;
+}
+.nearby-category-filters button[aria-pressed="true"],
+.nearby-category-filters button.selected { border-color: #9acbbb; background: var(--sp-teal-soft); color: #075f4d; }
+.nearby-list { display: grid; gap: 10px; }
+.nearby-facility-select {
+  border: 1px solid #dce6ed; border-radius: 15px; background: #fff;
+  transition: border-color var(--sp-motion-fast) ease,background var(--sp-motion-fast) ease;
+}
+.nearby-facility-select:hover,.nearby-facility-select[aria-pressed="true"] {
+  border-color: #9acbbb; background: #f5faf8;
+}
+.nearby-source-note { border-left: 3px solid var(--sp-blue); border-radius: 0 12px 12px 0; background: var(--sp-blue-soft); }
+/* Report submission — guide users through the form without hiding privacy context. */
+.report-card {
+  background: linear-gradient(180deg,#fff,#fcfdfd) !important;
+}
+.report-eyebrow { color: var(--sp-accent); font-weight: 850; letter-spacing: .12em; }
+.report-intro { color: var(--sp-text-muted); line-height: 1.7; }
+.report-notice {
+  border: 1px solid #e8d5a8; border-left: 4px solid #b27b1b;
+  border-radius: 13px; background: #fff8e9; color: #71500e;
+}
+.report-form { gap: 15px; }
+.report-form label { color: #30485c; font-weight: 700; }
+.report-form input,.report-form select,.report-form textarea {
+  border: 1px solid #d5e1e7; border-radius: 11px; background: #fbfcfd;
+}
+.report-hint,.report-privacy { color: var(--sp-text-muted); line-height: 1.6; }
+.report-feedback {
+  padding: 13px 15px; border-radius: 13px; font-weight: 650;
+}
+.report-submit { min-height: 48px; border-radius: 12px; }
+/* Settings — distinct preference groups and a clearly identifiable sample-data control. */
+.settings-hero { padding-bottom: 18px; border-bottom: 1px solid var(--sp-hairline); }
+.settings-jump-nav {
+  display: flex; flex-wrap: wrap; gap: 7px; padding: 8px;
+  border: 1px solid #dce6ed; border-radius: 15px; background: #f3f7f9;
+}
+.settings-jump-nav a {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px;
+  border-radius: 10px; color: #40566a; font-size: 12px; font-weight: 700; text-decoration: none;
+}
+.settings-jump-nav a:hover { background: #e4f3ed; color: #075f4d; }
+.settings-section {
+  padding: 19px; border: 1px solid #dce6ed; border-radius: 17px;
+  background: linear-gradient(145deg,#fff,#fbfcfd); box-shadow: 0 6px 20px rgb(18 42 63 / 4%);
+}
+.settings-section h2 { color: var(--sp-text); }
+.settings-control-grid { gap: 12px; }
+.settings-field,.settings-toggle-row {
+  border: 1px solid #e0e8ed; border-radius: 13px; background: #f8fafb;
+}
+.settings-toggle-row { padding: 13px 14px; }
+.settings-toggle-track { background: #c8d5dc; }
+.settings-toggle-row[aria-checked="true"] .settings-toggle-track { background: var(--sp-accent); }
+.settings-synthetic-card {
+  border: 1px solid #b9dfd1; border-radius: 17px;
+  background: linear-gradient(135deg,#eaf6f1,#f7fbf9);
+}
+.settings-synthetic-action { box-shadow: 0 6px 16px rgb(8 122 97 / 14%); }
+/* Admin review queue — distinguish queue, selected record and decision controls. */
+.queue-panel { background: linear-gradient(180deg,#fff,#fbfcfd) !important; }
+.admin-queue-summary {
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+.admin-queue-summary>* {
+  border: 1px solid #dce6ed; border-radius: 12px; background: #f5f8fa;
+}
+.admin-queue-search input,.admin-queue-sort select {
+  border: 1px solid #d5e1e7; border-radius: 11px; background: #fbfcfd;
+}
+.admin-report {
+  border: 1px solid #dce6ed !important; border-radius: 14px !important;
+  background: #fff !important; transition: border-color var(--sp-motion-fast) ease,background var(--sp-motion-fast) ease;
+}
+.admin-report:hover { border-color: #9acbbb !important; background: #f7fbf9 !important; }
+.admin-report.selected { border-color: #78bda5 !important; background: #edf7f2 !important; box-shadow: inset 3px 0 0 var(--sp-accent); }
+.admin-status-pill { border: 1px solid #d7e1e7; border-radius: 999px; background: #f1f5f7; color: #40566a; }
+.admin-status-pill.rejected { border-color: #efc8cd; background: var(--sp-danger-bg); color: var(--sp-danger-text); }
+.admin-review-boundary { border: 1px solid #e8d5a8; border-radius: 13px; background: #fff8e9; color: #71500e; }
+.admin-detail-grid { gap: 10px; }
+.admin-detail-grid>* { border: 1px solid #e0e8ed; border-radius: 12px; background: #f8fafb; }
+.admin-evidence { border: 1px solid #dce6ed; border-radius: 14px; background: #f7fafb; }
+.admin-review-form { border: 1px solid #dce6ed; border-radius: 15px; background: #f6f9fa; }
+.admin-history-item { border-left: 3px solid #8dcbb8; background: #f7faf9; }
+@media (max-width:760px) {
+  .settings-section { padding: 15px; }
+  .settings-jump-nav { overflow-x: auto; flex-wrap: nowrap; }
+  .nearby-category-filters { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 5px; }
+  .nearby-category-filters button { flex: 0 0 auto; }
+}
