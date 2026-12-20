@@ -90,9 +90,9 @@ The following routes were confirmed from current navigation references and sourc
 | Public | `/routes` | Journey planning | Reviewed |
 | Public | `/nearby` | Nearby help/facilities | Reviewed |
 | Public | `/my-reports` | Community report history | Reviewed |
-| Public | `/report` | Submit a report | Route reference confirmed |
-| Public | `/request-assistance` | Request assistance | Route reference confirmed |
-| Public | `/my-assistance` | Assistance history | Route reference confirmed |
+| Public | `/report` | Submit a report | Reviewed |
+| Public | `/request-assistance` | Request assistance | Reviewed |
+| Public | `/my-assistance` | Assistance history | Reviewed |
 | Public | `/saved` | Saved places | Route reference confirmed |
 | Public | `/trip` | Saved/current trips | Route reference confirmed |\n| Public | `/ride-safety` | Ride safety | Reviewed; live functions paused in sample mode |
 | Public | `/ride-safety` | Ride safety | Route reference confirmed |
