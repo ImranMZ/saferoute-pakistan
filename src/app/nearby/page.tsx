@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import WorkspaceNavigation from "@/components/workspace-navigation";
 import AccountStatus from "@/components/account-status";
+import { useSyntheticData } from "@/components/synthetic-data-provider";
 import EmergencyFacilitiesMap, { type EmergencyFacility } from "@/components/emergency-facilities-map";
 
 type Category = "all" | "hospital" | "police" | "pharmacy" | "rescue";
@@ -67,7 +68,7 @@ export default function NearbyFacilitiesPage() {
     <section className="nearby-panel">
       <header className="nearby-header"><div><span className="section-kicker">LOCAL SERVICES · PAKISTAN</span><h1>Nearby emergency facilities</h1><p>Find nearby hospitals, police stations, pharmacies and rescue services. Distances are straight-line estimates.</p></div><AccountStatus /></header>
       <div className="nearby-location-row"><div><span>Searching around</span><strong>{locationLabel}</strong></div><button type="button" onClick={useMyLocation} disabled={locating}>{locating ? "Finding you…" : "Use my location"}</button></div>
-      <div className="nearby-source-note"><strong>Directory information, not live availability.</strong> Listings are sourced from OpenStreetMap. Opening hours, staffing, services and operational status are not confirmed.</div>
+      <div className="nearby-source-note"><strong>Directory information, not live availability.</strong> Listings are sourced from OpenStreetMap. Opening hours, staffing, services and operational status are not confirmed. {syntheticMode ? "Sample data mode does not replace these public facility listings." : ""}</div>
       <div className="nearby-category-filters" aria-label="Filter facilities by category">
         {(Object.keys(categoryLabels) as Category[]).map((key) => <button key={key} type="button" className={category === key ? "selected" : ""} onClick={() => { setCategory(key); setShowAll(false); }}>{categoryLabels[key]}</button>)}
       </div>
