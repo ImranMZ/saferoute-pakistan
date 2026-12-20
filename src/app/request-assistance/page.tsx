@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import WorkspaceNavigation from "@/components/workspace-navigation";
 import { useState } from "react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
@@ -57,9 +58,11 @@ export default function RequestAssistancePage() {
     finally {setSubmitting(false);}
   }
 
-  return <main id="main-content" className="patrol-page">
-    <header className="patrol-page-header"><Link href="/">← SafePath</Link><span>ASSISTANCE NETWORK</span><Link href="/my-assistance">My requests →</Link></header>
-    <section className="patrol-hero"><p className="patrol-eyebrow">REQUEST HUMAN ASSISTANCE</p><h1>Help is a request away.</h1><p>Share your location and tell the operations team what kind of help you need. A dispatcher reviews every request before assigning an available service.</p></section>
+  return <main id="main-content" className="patrol-page patrol-workspace">
+    <WorkspaceNavigation />
+    <div className="patrol-content">
+    <header className="patrol-page-header"><span>ASSISTANCE</span><Link href="/my-assistance">My requests →</Link></header>
+    <section className="patrol-hero"><p className="patrol-eyebrow">REQUEST HUMAN ASSISTANCE</p><h1>Request assistance</h1><p>Tell us what help you need and share your location. An authorised dispatcher reviews each request before assigning an available service.</p></section>
     {success ? <section className="patrol-confirmation" role="status"><span className="patrol-check">✓</span><h2>Request received</h2><p>{success}</p><strong>Reference: {requestId.slice(0,8).toUpperCase()}</strong><p><Link href="/my-assistance">Track your request →</Link></p><button className="patrol-button secondary" onClick={()=>{setSuccess("");setRequestId("");setCoords(null);}}>Make another request</button></section> :
     <form className="patrol-form" onSubmit={submit}>
       <section className="patrol-form-section"><span className="patrol-step">01</span><div><h2>What service do you need?</h2><p>Choose the service type. Availability depends on formal provider participation.</p></div>
@@ -77,5 +80,6 @@ export default function RequestAssistancePage() {
       <button className="patrol-button primary" type="submit" disabled={submitting||!coords}>{submitting?"Submitting request…":"Submit assistance request"}</button>
       <p className="patrol-disclaimer">This is not an emergency dispatch guarantee. SafePath is not a police service. For immediate danger, contact the official emergency services directly. Do not wait for an in-app response.</p>
     </form>}
+    </div>
   </main>;
 }
