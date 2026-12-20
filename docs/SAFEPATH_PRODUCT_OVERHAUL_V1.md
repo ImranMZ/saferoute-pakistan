@@ -207,7 +207,7 @@ This is the working acceptance checklist. A route is checked only after its layo
 - [ ] `/data-methodology` — Data explanation: source limits and one shared page frame.
 - [ ] `/about` — About: concise purpose and no duplicated marketing content.
 - [x] `/exhibition` — Retired as a separate experience; redirects to Settings and the shared Sample data mode switch.
-- [ ] `/explore` — Legacy/secondary route: decide whether to redirect or keep and explain.
+- [x] `/explore` — Legacy map URL already redirects to the canonical `/safety-map` page.
 - [ ] `/start` — Onboarding: clear steps, skip/back behaviour and responsive form controls.
 - [x] `/demo` — Retired as a separate experience; redirects to Settings and the shared Sample data mode switch.
 - [x] `/punjab-demo` — Retired as a separate experience; redirects to Settings and the shared Sample data mode switch.
@@ -337,7 +337,7 @@ Initial source observations (baseline commit):
 - Captured the complete source-tree inventory: 38 page routes, 4 API route handlers and the auth callback handler. Replaced broad portal checkboxes with route-level acceptance items so a page is not marked complete after a copy-only change.
 - Simplified the public navigation labels to “Safety map” and “Community”. Reduced the admin mobile navigation to three priority destinations plus an accessible “More” menu, keeping all existing destinations available. Reused the shared mobile menu control styling for consistent sizing and selected-state feedback.
 - Renamed the account page heading to “Account details” and clarified its purpose, removing the overlap with the separate Settings page.
-- Retired four standalone demonstration routes: `/exhibition`, `/demo` and `/punjab-demo` now redirect to Settings, while `/simulation/moderation` redirects to the permission-protected admin Reports page. Removed the three CSS files used only by those retired experiences; existing routes remain compatible through redirects.
+- Retired four standalone demonstration routes: `/exhibition`, `/demo` and `/punjab-demo` now redirect to Settings, while `/simulation/moderation` redirects to the permission-protected admin Reports page. Confirmed the older `/explore` route already redirects to the canonical Safety map. Removed the three CSS files used only by those retired experiences; existing routes remain compatible through redirects.
 - Made the field officer workspace respect Sample data mode. It no longer loads live unit/assignment data, starts device-location sharing or allows shift/assignment updates while sample mode is enabled; the page explains how to return to live operations.
 - Removed notification preference switches that were not connected to a live notification service, removed duplicate Account/Emergency links in Settings and rewrote the Notifications page to consistently say “Sample data mode”. The UI now states clearly that live account, SMS, email and push notifications are not available.
 - Changed the sample-mode off label from “Live data” to “Normal data” so pages are not presented as live when their data source may be unavailable; clarified that sample mode blocks live dispatch and location updates.
