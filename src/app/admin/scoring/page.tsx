@@ -59,7 +59,7 @@ export default function ScoringLabPage() {
       <section className="admin-main scoring-main">
         <header className="admin-heading">
           <div><p className="admin-kicker">SAFETY METHODOLOGY · {syntheticMode ? "SAMPLE DATA MODE" : "LIVE DATA"}</p><h1>Safety methodology</h1><p>Review the evidence standards and data-quality checks required before any area-level indicator is published.</p></div>
-          <span className="scoring-state-pill">{syntheticMode ? "Synthetic examples · scoring disabled" : "Not published · scoring disabled"}</span>
+          <span className="scoring-state-pill">{syntheticMode ? "Sample examples · scoring not available" : "Not published · scoring disabled"}</span>
         </header>
         {error && <p className="admin-alert error" role="alert">{error}</p>}
 
