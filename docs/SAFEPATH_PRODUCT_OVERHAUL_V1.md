@@ -453,3 +453,17 @@ The overhaul is complete only when:
 - [x] Field-officer workspace: assignment and operational notice surfaces.
 - [x] Shared admin/public navigation retained within the shared navigation styling foundation.
 - [ ] Route-level functionality and visual acceptance are still pending; styling does not certify workflow correctness.
+
+
+## Functional workflow implementation checkpoint — 20 December 2026
+
+This checkpoint adds real local-only behaviour to previously read-only sample workflows. It does not mark any route accepted; full route, browser, permission and accessibility checks remain required.
+
+- Added browser-local overrides for sample admin report decisions, conflict declarations and escalation state. These overrides survive page reloads and are applied to the generated sample report dataset.
+- Admin Reports now records sample review decisions and escalation actions locally, updates the visible queue and creates sample audit/notification entries. These actions never write to production report tables or trigger dispatch.
+- Admin Audit now includes locally recorded sample workflow events alongside generated training examples.
+- Admin Assistance Operations now supports registering a fictional sample unit, marking sample requests under review and recording sample unit assignments in the current page session. No real unit or officer is contacted.
+- Field Officer workspace now presents fictional sample assignments and supports local start/end shift and assignment state transitions. Sample mode does not access device location, send coordinates or contact dispatch.
+- Live authentication and server-side permission checks remain in place before admin/field operation pages are exposed; Sample data mode does not grant roles or permissions.
+
+Still outstanding: persist sample patrol unit/assignment changes across reloads; inspect and validate all remaining public/admin routes and their controls; run automated build/type/lint checks on the latest head; verify all live and sample-mode data boundaries; complete real-browser responsive, keyboard and screen-reader acceptance. No route has been marked complete based solely on these changes.
