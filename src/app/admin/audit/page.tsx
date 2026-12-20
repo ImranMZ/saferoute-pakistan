@@ -37,6 +37,7 @@ export default function AdminAuditPage() {
       const supabase = createSupabaseBrowserClient();
       const { data: auth, error: authError } = await supabase.auth.getUser();
       if (authError || !auth.user) { setAllowed(false); return; }
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const { data: access, error: accessError } = await (supabase as any).rpc("has_permission", { p_permission: "audit.read" });
       if (accessError) throw accessError;
       if (!access) { setAllowed(false); return; }
