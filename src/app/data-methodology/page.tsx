@@ -1,4 +1,3 @@
-import Link from "next/link";
 import WorkspaceNavigation from "@/components/workspace-navigation";
 import "../methodology.css";
 
