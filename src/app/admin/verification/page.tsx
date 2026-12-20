@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import AdminNavigation from "@/components/admin-navigation";
+import { useSyntheticData } from "@/components/synthetic-data-provider";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
@@ -10,6 +11,7 @@ const shortId = (id: string) => id.slice(0, 8);
 const date = (value: string | null) => value ? new Date(value).toLocaleDateString() : "Not recorded";
 
 export default function VerificationPage() {
+  const { enabled: syntheticMode, adminReports: syntheticReports, dataLoading: syntheticLoading, dataError: syntheticError } = useSyntheticData();
   const [allowed, setAllowed] = useState<boolean | null>(null);
   const [rows, setRows] = useState<Row[]>([]);
   const [loading, setLoading] = useState(true);
@@ -27,6 +29,7 @@ export default function VerificationPage() {
       if (accessError) throw accessError;
       if (!access) { setAllowed(false); return; }
       setAllowed(true);
+      if (syntheticMode) { if (syntheticLoading) return; if (syntheticError) throw new Error(syntheticError); setRows(syntheticReports.map((r) => ({ id: r.id, status: r.status, reviewed_at: r.reviewed_at, expires_at: r.expires_at, review_checklist: r.review_checklist, serious_case: r.serious_case }))); return; }
       const { data, error: queryError } = await supabase.from("community_reports")
         .select("id,status,reviewed_at,expires_at,review_checklist,serious_case")
         .order("reviewed_at", { ascending: false }).limit(250);
@@ -36,7 +39,7 @@ export default function VerificationPage() {
       setError(cause instanceof Error ? cause.message : "Verification records could not be loaded.");
       setRows([]);
     } finally { setLoading(false); }
-  }, []);
+  }, [syntheticMode, syntheticReports, syntheticLoading, syntheticError]);
 
   useEffect(() => { void load(); }, [load]);
 
@@ -57,7 +60,7 @@ export default function VerificationPage() {
     <section className="admin-main">
 
       <header className="admin-heading">
-        <div><p className="admin-kicker">EVIDENCE GOVERNANCE</p><h1>Verification workspace</h1><p>Track the state of human review without treating a moderation decision as independent incident confirmation.</p></div>
+        <div><p className="admin-kicker">EVIDENCE GOVERNANCE · {syntheticMode ? "SYNTHETIC READ DATA" : "LIVE DATA"}</p><h1>Verification workspace</h1><p>Track the state of human review without treating a moderation decision as independent incident confirmation.</p></div>
         <button className="admin-button secondary" type="button" onClick={() => void load()} disabled={loading}>Refresh records</button>
       </header>
       <aside className="admin-review-boundary" role="note"><strong>Two distinct decisions</strong><span>Moderation determines whether a community submission meets the platform&apos;s review requirements. Independent incident verification requires separately traceable corroboration. This workspace reports checklist metadata only; it does not certify an incident or publish a safety claim.</span></aside>
@@ -74,7 +77,7 @@ export default function VerificationPage() {
           <div><strong>Report {shortId(row.id)}</strong><small>{row.serious_case ? "Serious case" : "Standard case"} · Reviewed {date(row.reviewed_at)}</small></div>
           <span className={"admin-status-pill " + row.status}>{row.status.replaceAll("_", " ")}</span>
           <div className="admin-verification-meta"><span>Source basis <strong>{String(row.review_checklist?.first_hand_basis ?? "Not recorded").replaceAll("_", " ")}</strong></span><span>Corroboration <strong>{String(row.review_checklist?.corroboration ?? "Not recorded").replaceAll("_", " ")}</strong></span><span>Expiry <strong>{date(row.expires_at)}</strong></span></div>
-        </article>)}</div> : <div className="admin-empty"><strong>{error ? "Records unavailable" : "No verification records yet"}</strong><p>Only real community-report records are shown. Synthetic demonstration scenarios are excluded.</p></div>}
+        </article>)}</div> : <div className="admin-empty"><strong>{error ? "Records unavailable" : "No verification records yet"}</strong><p>{syntheticMode ? "Fictional training records only. Review decisions are disabled in Synthetic Mode." : "Only real community-report records are shown."}</p></div>}
       </section>
       <footer className="admin-audit-footer"><span>Checklist fields are moderator-recorded metadata, not external verification.</span><Link href="/admin/reports">Open moderation queue →</Link></footer>
     </section>
