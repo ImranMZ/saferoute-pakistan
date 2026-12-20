@@ -28,7 +28,7 @@ export default function AdminNavigation() {
   const [collapsed, setCollapsed] = useState(false);
   const active = (href: string, exact?: boolean) => exact ? pathname === href : pathname === href || pathname.startsWith(href + "/");
   return <aside className={collapsed ? "sp-admin-sidebar is-collapsed" : "sp-admin-sidebar"} aria-label="SafePath administration navigation">
-    <Link href="/admin" className="sp-sidebar-brand"><span className="sp-brand-symbol">S</span><span className="sp-brand-copy"><strong>SafePath</strong><small>ADMIN CONSOLE</small></span></Link>
+    <Link href="/admin" className="sp-sidebar-brand"><span className="sp-brand-symbol">S</span><span className="sp-brand-copy"><strong>SafePath</strong><small>OPERATIONS</small></span></Link>
     <div className="sp-admin-security"><span className="sp-admin-security-dot"/><span><strong>Staff-only area</strong><small>For approved staff</small></span></div>
     <div className="sp-sidebar-scroll">
       {groups.map(group => <section className="sp-admin-nav-section" key={group.label}>
