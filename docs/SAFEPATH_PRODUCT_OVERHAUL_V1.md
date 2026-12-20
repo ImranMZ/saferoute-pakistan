@@ -276,6 +276,7 @@ Initial source observations (baseline commit):
 - Renamed the public report-history heading to “My community reports”.
 - Removed the admin Data page's separate Exhibition Mode call-to-action and linked its sample-data coverage section to the existing global Sample data mode setting instead. This reinforces one shared switch rather than presenting a second demo workspace.
 - Rewrote the global sample-data banner and admin setting copy in plain language, removed the “Open Exhibition Mode” prompt from the banner and clarified that sample actions cannot change real records or dispatch real units.
+- Simplified staff-role descriptions and explicitly stated that only Moderator and Admin access is currently active; the other role descriptions are planned, not active permissions.
 - Replaced “Migration pending” with “Planned” in the administrator-facing safeguard register; internal migration-phase language has been removed from the visible descriptions.
 - Aligned admin navigation groups to Operations, Management and Platform.
 - Kept all changes on the isolated overhaul branch and opened draft PR #10 as a review checkpoint; no production deployment was attempted.
