@@ -533,8 +533,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 /* SafePath visual system v2 — one calm, accessible design language across desktop and admin. */
 
-[data-theme="daylight"], 
-
 .nav-rail, .area-panel { background: var(--sp-bg-elevated); border-color: var(--sp-hairline); }
 .brand-mark, .admin-brand-mark { background: var(--sp-accent); }
 .rail-item.active { background: color-mix(in srgb, var(--sp-accent) 12%, transparent); color: var(--sp-accent); }
