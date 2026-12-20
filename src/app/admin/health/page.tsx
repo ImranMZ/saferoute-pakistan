@@ -58,8 +58,7 @@ export default function AdminSystemHealthPage() {
   return <main className="admin-shell">
     <AdminNavigation />
     <section className="admin-main">
-      <aside className="admin-review-boundary" role="note"><strong>SYNTHETIC MODE AVAILABLE · SYSTEM HEALTH</strong><span>Use the isolated training workspace to operate fictional system health data, test workflows and view simulated outcomes. These actions never modify real records or operational systems. <a href="/admin/demo?tab=health">Open synthetic system health workspace →</a></span></aside>
-      
+
       <header className="admin-heading"><div><p className="admin-kicker">PLATFORM OPERATIONS</p><h1>System Health</h1><p>Observable checks and explicit unknowns for the current SafePath environment.</p></div><button className="admin-button secondary" type="button" onClick={() => void runChecks()} disabled={loading}>Run checks</button></header>
       <aside className="admin-review-boundary" role="note"><strong>Scope of these checks</strong><span>These are read-only checks initiated from this admin page. They are not continuous monitoring, uptime guarantees, provider SLAs or emergency-service monitoring.</span></aside>
       {accessError && <p className="admin-alert error" role="alert">{accessError}</p>}
