@@ -76,6 +76,8 @@ export default function AdminDataCentrePage() {
   return <main className="admin-shell">
     <AdminNavigation />
     <section className="admin-main">
+      <aside className="admin-review-boundary" role="note"><strong>SYNTHETIC MODE AVAILABLE · DATA CENTRE</strong><span>Use the isolated training workspace to operate fictional data centre data, test workflows and view simulated outcomes. These actions never modify real records or operational systems. <a href="/admin/demo?tab=data">Open synthetic data centre workspace →</a></span></aside>
+      
       <header className="admin-heading"><div><p className="admin-kicker">DATA PROVENANCE</p><h1>Data Centre</h1><p>Inventory, provenance and readiness of the data currently stored by SafePath.</p></div><button className="admin-button secondary" type="button" onClick={() => void load()} disabled={loading}>Refresh inventory</button></header>
       <aside className="admin-review-boundary" role="note"><strong>Synthetic data is not live incident intelligence</strong><span>Generated safety scenarios are separate from genuine community submissions. Their volume, map positions or sample severity must not be interpreted as actual hazards, verified incidents, crime prevalence or area safety.</span></aside>
       {error && <p className="admin-alert error" role="alert">{error}</p>}
