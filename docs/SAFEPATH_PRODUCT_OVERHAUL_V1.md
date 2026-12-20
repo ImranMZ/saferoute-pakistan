@@ -183,7 +183,7 @@ Each page should contain:
 | Phase | Work | Exit criteria | Status |
 |---|---|---|---|
 | 1 | Repository and product audit | Complete route/component inventory, duplication and risk register | In progress |
-| 2 | Design foundation | One token system and reusable page/component patterns | Not started |
+| 2 | Design foundation | One token system and reusable page/component patterns | Audit in progress |
 | 3 | Public portal | All public journeys use the agreed IA and shared patterns | Not started |
 | 4 | Admin portal | All admin workflows use agreed navigation and page patterns | Not started |
 | 5 | Content and terminology | UI wording reviewed across all routes; internal jargon removed | In progress |
@@ -204,7 +204,8 @@ Initial source observations (baseline commit):
 - `src/app/admin/settings/page.tsx` exposes implementation and migration language in its controls list; rewrite for administrator comprehension and distinguish implemented controls from pending/not-configured controls.
 - Existing admin pages use different permission RPCs and data loading patterns. Audit them before refactoring; do not weaken access checks to make the UI appear consistent.
 - Initial route-level review covered the public home, safety map, journey planner, nearby facilities, community reports and settings, plus admin overview, reports, verification, assistance/patrol, staff, data, system health, audit history, methodology and settings. This is a representative first pass, not yet a full exhaustive route-by-route inventory.
-- The root layout imports multiple global stylesheets. `globals.css`, `safepath-design-foundation.css` and `safepath-design-overrides.css` each declare global/theme tokens. The override layer intentionally establishes the current navy/emerald palette, but token ownership and theme-selector behaviour need a controlled CSS audit before consolidation.
+- The root layout imports multiple global stylesheets. `globals.css`, `safepath-design-foundation.css` and `safepath-design-overrides.css` each declare global/theme tokens. The override layer establishes the current navy/emerald palette, but token ownership and theme-selector behaviour need a controlled CSS audit before consolidation.
+- The first token audit found conflicting definitions for the same variables: display/UI fonts are declared as Bricolage Grotesque/Instrument Sans and later as Inter; card radius appears as 14px, 16px, 18px, 20px, 24px and 26px; motion durations and status/accent colours also vary between layers. Some differences are scoped to theme or desktop media queries, so they must be reconciled deliberately rather than deleted with a broad text replacement.
 - Synthetic Mode provider and safeguards are established work and must be preserved.
 - Initial public and admin navigation wording has been simplified, but the underlying number and grouping of destinations has not yet been structurally reduced.
 - Public home copy now describes the four primary tasks rather than referring to an abstract set of workspaces.
@@ -228,6 +229,7 @@ Initial source observations (baseline commit):
 - Updated the public home page heading and four task descriptions in `src/app/page.tsx`.
 - Clarified the admin overview description and renamed its sample-data indicator to “SAMPLE DATA MODE” in `src/app/admin/page.tsx`.
 - Clarified sample-data language on the public safety map and journey planner so generated scenarios are not confused with verified incidents or live hazard alerts.
+- Began the design-system audit. No stylesheet declarations have been removed yet because the overlapping theme and responsive scopes need a controlled consolidation plan to avoid regressions.
 - Simplified the admin Data, System health, Audit history, Safety methodology, Staff and access, Reports, Verification and Assistance operations page headings and descriptions.
 - Clarified that report approval is a publication decision rather than independent incident confirmation; this safety boundary is now stated in the report review page description.
 - Renamed the public report-history heading to “My community reports”.
