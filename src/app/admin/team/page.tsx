@@ -15,6 +15,8 @@ export default async function AdminTeamPage() {
   return <main className="admin-shell">
     <AdminNavigation />
     <section className="admin-main">
+      <aside className="admin-review-boundary" role="note"><strong>SYNTHETIC MODE AVAILABLE · TEAM & PERMISSIONS</strong><span>Use the isolated training workspace to operate fictional team & permissions data, test workflows and view simulated outcomes. These actions never modify real records or operational systems. <a href="/admin/demo?tab=team">Open synthetic team & permissions workspace →</a></span></aside>
+      
       <header className="admin-heading">
         <div><p className="admin-kicker">ACCESS GOVERNANCE</p><h1>Team & permissions</h1><p>Manage privileged role changes through an auditable, two-person approval workflow.</p></div>
       </header>
