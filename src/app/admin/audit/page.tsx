@@ -43,7 +43,9 @@ export default function AdminAuditPage() {
       if (!access) { setAllowed(false); return; }
       accessVerified = true;
       setAllowed(true);
-      const { data, error: queryError } = await supabase
+      // This RPC is deployed through the database migration and is not yet in generated client types.
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const { data, error: queryError } = await (supabase as any)
         .rpc("get_admin_audit_events", { p_limit: 250, p_offset: 0 });
       if (queryError) throw queryError;
       setEntries((data ?? []).map((row: { event_id: string; report_id: string; actor_id: string; event_type: string; action: string; note: string | null; occurred_at: string; checklist: Record<string, unknown> | null }) => ({ id: row.event_id, report_id: row.report_id, reviewer_id: row.actor_id, event_type: row.event_type, action: row.action, note: row.note, created_at: row.occurred_at, checklist: row.checklist })));
