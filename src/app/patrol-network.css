@@ -2,22 +2,3 @@
 
 .patrol-live-map{position:relative;height:430px;overflow:hidden;border-radius:16px;background:#e9eee6;margin:16px 0 22px}.patrol-live-map-canvas{height:100%;width:100%}.patrol-map-pin{width:32px;height:32px;border:2px solid #fff;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);display:grid;place-items:center;background:#2d6349;color:#fff;font-size:11px;font-weight:800;box-shadow:0 3px 12px #1d342c55}.patrol-map-pin::first-letter{transform:rotate(45deg)}.patrol-map-fallback,.patrol-map-empty{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#627368;background:#edf1e9cc;font-size:13px;pointer-events:none}.patrol-map-empty{inset:auto 16px 16px;background:#fffefa;border-radius:10px;box-shadow:0 3px 15px #233a2c18}@media(max-width:700px){.patrol-live-map{height:320px}}
 
-
-/* Public assistance pages share the same navigation frame as other public tasks. */
-.patrol-workspace {
-  display: grid;
-  grid-template-columns: 252px minmax(0, 1fr);
-  align-items: start;
-  gap: 16px;
-  min-height: 100vh;
-  padding: 16px;
-}
-.patrol-workspace > .patrol-content {
-  min-width: 0;
-  width: min(100%, 1120px);
-  margin: 0 auto;
-}
-@media (max-width: 760px) {
-  .patrol-workspace { grid-template-columns: minmax(0, 1fr); padding: 12px; }
-  .patrol-workspace > .patrol-content { width: 100%; }
-}
