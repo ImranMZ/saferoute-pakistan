@@ -32,8 +32,8 @@ type Review = { id: string; action: string; note: string | null; created_at: str
 type Evidence = { id: string; content_type: string; byte_size: number; created_at: string };
 
 const statuses: { value: QueueFilter; label: string }[] = [
-  { value: "all", label: "All waiting" },
-  { value: "review_due", label: "Expired · re-review" },
+  { value: "all", label: "All reports" },
+  { value: "review_due", label: "Needs re-review" },
   { value: "pending", label: "Pending" },
   { value: "under_review", label: "Under review" },
   { value: "needs_information", label: "Needs information" },
