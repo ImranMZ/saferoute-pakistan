@@ -3,6 +3,8 @@ import AdminNavigation from "@/components/admin-navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 
+export const dynamic = "force-dynamic";
+
 const controls = [
   { title: "Moderator access", state: "Enforced", detail: "Legacy moderation access remains available through the backward-compatible gate. After the Phase 10 migration, workspace-specific capabilities determine access to Verification, Data, Health, Audit and Settings." },
   { title: "Report-level recusal", state: "Enforced", detail: "A moderator who declares a conflict is blocked from reviewing the affected report and its restricted evidence." },
