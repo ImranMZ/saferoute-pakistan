@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import mapboxgl from "mapbox-gl";
 import "mapbox-gl/dist/mapbox-gl.css";
@@ -12,6 +12,7 @@ type Category = "road_hazard" | "street_lighting" | "flooding" | "blocked_route"
 type CityCode = "FSD" | "LHR" | "RWP" | "MUX" | "GUJ" | "SKT" | "BWP" | "SGD";
 type SafetyRecord = { id:string; category:Category; title:string; description:string; severity:"low"|"medium"|"high"; city_code:CityCode; city_label:string; fictional_zone:string; latitude:number; longitude:number; sample_date:string; time_window:"morning"|"day"|"evening"|"night"; synthetic:boolean; publication_status:string; verification_status:string; disclaimer:string };
 type View = "map" | "journey" | "assistance" | "community";
+type PlaceResult = { place_id: number; display_name: string; lat: string; lon: string };
 
 const cities: {code:CityCode;label:string;center:[number,number]}[] = [
   {code:"FSD",label:"Faisalabad",center:[73.0748,31.4181]},{code:"LHR",label:"Lahore",center:[74.3587,31.5204]},
@@ -35,6 +36,11 @@ export default function SafetyMapPage(){
   const [error,setError]=useState("");
   const [mapError,setMapError]=useState("");
   const [mapReady,setMapReady]=useState(false);
+  const [placeQuery,setPlaceQuery]=useState("");
+  const [placeResults,setPlaceResults]=useState<PlaceResult[]>([]);
+  const [placeSearchStatus,setPlaceSearchStatus]=useState("");
+  const [placeSearching,setPlaceSearching]=useState(false);
+  const [selectedPlace,setSelectedPlace]=useState<PlaceResult|null>(null);
   const mapContainer=useRef<HTMLDivElement>(null);
   const mapRef=useRef<mapboxgl.Map|null>(null);
   const markersRef=useRef<mapboxgl.Marker[]>([]);
@@ -88,6 +94,26 @@ export default function SafetyMapPage(){
     return()=>{markersRef.current.forEach(marker=>marker.remove());markersRef.current=[];};
   },[visible,mapReady]);
 
+  async function searchPlaces(event:FormEvent<HTMLFormElement>){
+    event.preventDefault();
+    const query=placeQuery.trim();
+    if(query.length<2){setPlaceSearchStatus("Enter at least two characters to search.");setPlaceResults([]);return;}
+    setPlaceSearching(true);setPlaceSearchStatus("");setPlaceResults([]);
+    try{
+      const response=await fetch("/api/places?q="+encodeURIComponent(query),{cache:"no-store"});
+      const payload=(await response.json()) as {results?:PlaceResult[];error?:string};
+      if(!response.ok)throw new Error(payload.error||"Place search is unavailable.");
+      const results=payload.results??[];setPlaceResults(results);
+      if(!results.length)setPlaceSearchStatus("No matching places found in Pakistan.");
+    }catch(cause){setPlaceSearchStatus(cause instanceof Error?cause.message:"Place search is unavailable right now.");}
+    finally{setPlaceSearching(false);}
+  }
+  function choosePlace(place:PlaceResult){
+    const coordinates:[number,number]=[Number(place.lon),Number(place.lat)];
+    setSelectedPlace(place);setPlaceQuery(place.display_name);setPlaceResults([]);setPlaceSearchStatus("");
+    mapRef.current?.flyTo({center:coordinates,zoom:15,essential:true});
+  }
+
   const hasToken=Boolean(process.env.NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN);
   const categories=Object.keys(categoryLabels) as Category[];
 
@@ -99,6 +125,13 @@ export default function SafetyMapPage(){
         {(Object.keys(viewLabels) as View[]).map(key=><button key={key} type="button" role="tab" aria-selected={view===key} className={view===key?"active":""} onClick={()=>setView(key)}>{viewLabels[key]}</button>)}
       </div>
       {view==="map"&&<>
+        <form className="safety-place-search" onSubmit={searchPlaces}>
+          <label htmlFor="safety-place-query">Find a place or address</label>
+          <div><input id="safety-place-query" value={placeQuery} onChange={event=>setPlaceQuery(event.target.value)} placeholder="Search a neighbourhood or address"/><button type="submit" disabled={placeSearching}>{placeSearching?"…":"Search"}</button></div>
+          {placeSearchStatus&&<p role="status">{placeSearchStatus}</p>}
+          {placeResults.length>0&&<div className="safety-place-results" role="listbox" aria-label="Place search results">{placeResults.map(place=><button type="button" role="option" aria-selected={selectedPlace?.place_id===place.place_id} key={place.place_id} onClick={()=>choosePlace(place)}>{place.display_name}</button>)}<small>Search results © OpenStreetMap contributors</small></div>}
+          {selectedPlace&&<div className="safety-place-selected"><strong>{selectedPlace.display_name}</strong><Link href={"/report?lat="+selectedPlace.lat+"&lng="+selectedPlace.lon}>Report an observation here →</Link></div>}
+        </form>
         <label className="safety-field">City<select value={city} onChange={event=>setCity(event.target.value as CityCode)}>{cities.map(item=><option key={item.code} value={item.code}>{item.label}</option>)}</select></label>
         <label className="safety-field">Hazard category<select value={category} onChange={event=>setCategory(event.target.value as Category|"all")}><option value="all">All categories</option>{categories.map(key=><option key={key} value={key}>{categoryLabels[key]}</option>)}</select></label>
         <div className="safety-filter-row"><label className="safety-field">Sample severity<select value={severity} onChange={event=>setSeverity(event.target.value as typeof severity)}><option value="all">All levels</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label><label className="safety-field">Time window<select value={time} onChange={event=>setTime(event.target.value as typeof time)}><option value="all">All times</option><option value="morning">Morning</option><option value="day">Day</option><option value="evening">Evening</option><option value="night">Night</option></select></label></div>
