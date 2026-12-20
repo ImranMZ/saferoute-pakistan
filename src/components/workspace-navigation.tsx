@@ -56,7 +56,14 @@ export default function WorkspaceNavigation() {
   const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
-  const active = (item: Item) => item.exact ? pathname === item.href : pathname === item.href || pathname.startsWith(item.href + "/");
+  const active = (item: Item) => {
+    const relatedRoutes: Record<string, string[]> = {
+      "/nearby": ["/nearby", "/request-assistance", "/my-assistance", "/sos"],
+      "/my-reports": ["/my-reports", "/report"],
+    };
+    const routes = relatedRoutes[item.href] ?? [item.href];
+    return routes.some((route) => item.exact ? pathname === route : pathname === route || pathname.startsWith(route + "/"));
+  };
   const secondaryActive = [...personal, ...account].some(active);
   return <aside className={collapsed ? "sp-sidebar is-collapsed" : "sp-sidebar"} aria-label="SafePath workspace navigation">
     <Link className="sp-sidebar-brand" href="/" aria-label="SafePath home"><span className="sp-brand-symbol">S</span><span className="sp-brand-copy"><strong>SafePath</strong><small>SAFETY, WITH CLARITY</small></span></Link>
