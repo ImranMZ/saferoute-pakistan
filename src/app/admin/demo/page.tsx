@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import AdminNavigation from "@/components/admin-navigation";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import fixture from "@/data/synthetic-punjab-fixture.json";
@@ -53,7 +52,6 @@ export default function SyntheticAdminDemoPage() {
   const [loading, setLoading] = useState(true);
   const [data, setData] = useState<DemoState | null>(null);
   const [tab, setTab] = useState<"reports" | "verification" | "team" | "patrol" | "alerts" | "data" | "health" | "scoring" | "settings" | "audit">("reports");
-  const params = useSearchParams();
   const [demoControls, setDemoControls] = useState({ publicPublishing: false, automatedDispatch: false, retentionPolicy: true });
   const [scoreWeights, setScoreWeights] = useState({ evidence: 40, freshness: 30, corroboration: 30 });
   const [search, setSearch] = useState("");
