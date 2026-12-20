@@ -2,55 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  color-scheme: light;
-  --sp-bg: #f7f3e9;
-  --sp-bg-elevated: #fffdf6;
-  --sp-surface: #e9eee5;
-  --sp-surface-glass: rgb(255 253 246 / 90%);
-  --sp-text: #183b35;
-  --sp-text-muted: #64766f;
-  --sp-hairline: rgb(24 59 53 / 12%);
-  --sp-accent: #267d70;
-  --sp-on-accent: #ffffff;
-  --sp-safer: #24613a;
-  --sp-moderate: #76500b;
-  --sp-elevated: #8f402d;
-  --sp-high: #8d315a;
-  --sp-radius-card: 20px;
-  --sp-radius-pill: 999px;
-  --sp-motion-fast: 120ms;
-  --sp-motion-base: 240ms;
-  --sp-motion-slow: 480ms;
-  --sp-motion-hero: 900ms;
-  --sp-font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --sp-font-ui: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
-  --sp-font-urdu: "Noto Nastaliq Urdu", serif;
-}
+/* Shared light-theme tokens are defined in safepath-design-overrides.css. */
 
-[data-theme="daylight"] {
-  color-scheme: light;
-  --sp-bg: #f5f7ff;
-  --sp-bg-elevated: #ffffff;
-  --sp-surface: #e8edff;
-  --sp-surface-glass: rgb(255 255 255 / 78%);
-  --sp-text: #18203d;
-  --sp-text-muted: #626d91;
-  --sp-hairline: rgb(24 32 61 / 12%);
-}
 
-[data-theme="cream-teal"] {
-  color-scheme: light;
-  --sp-bg: #f7f3e9;
-  --sp-bg-elevated: #fffdf6;
-  --sp-surface: #e9eee5;
-  --sp-surface-glass: rgb(255 253 246 / 82%);
-  --sp-text: #183b35;
-  --sp-text-muted: #64766f;
-  --sp-hairline: rgb(24 59 53 / 12%);
-  --sp-accent: #267d70;
-  --sp-on-accent: #ffffff;
-}
+
+
+
+
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -574,42 +532,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 
 /* SafePath visual system v2 — one calm, accessible design language across desktop and admin. */
-:root {
-  color-scheme: light;
-  --sp-bg: #f3f7f5;
-  --sp-bg-elevated: #ffffff;
-  --sp-surface: #e9f0ed;
-  --sp-surface-glass: rgb(255 255 255 / 90%);
-  --sp-text: #152e29;
-  --sp-text-muted: #5f746d;
-  --sp-hairline: rgb(21 46 41 / 12%);
-  --sp-accent: #087f70;
-  --sp-on-accent: #ffffff;
-  --sp-safer: #247348;
-  --sp-moderate: #94620e;
-  --sp-elevated: #ad5735;
-  --sp-high: #a43d55;
-  --sp-sos: #c43f4b;
-  --sp-radius-card: 16px;
-  --sp-radius-pill: 999px;
-  --sp-motion-fast: 120ms;
-  --sp-motion-base: 200ms;
-  --sp-motion-slow: 360ms;
-  --sp-motion-hero: 700ms;
-}
-[data-theme="daylight"], [data-theme="cream-teal"] {
-  color-scheme: light;
-  --sp-bg: #f3f7f5;
-  --sp-bg-elevated: #ffffff;
-  --sp-surface: #e9f0ed;
-  --sp-surface-glass: rgb(255 255 255 / 90%);
-  --sp-text: #152e29;
-  --sp-text-muted: #5f746d;
-  --sp-hairline: rgb(21 46 41 / 12%);
-  --sp-accent: #087f70;
-  --sp-on-accent: #ffffff;
-}
-:root { --border-subtle: var(--sp-hairline); }
+
+[data-theme="daylight"], 
+
 .nav-rail, .area-panel { background: var(--sp-bg-elevated); border-color: var(--sp-hairline); }
 .brand-mark, .admin-brand-mark { background: var(--sp-accent); }
 .rail-item.active { background: color-mix(in srgb, var(--sp-accent) 12%, transparent); color: var(--sp-accent); }
@@ -711,21 +636,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 
 /* SafePath Light v2 — desktop map-home visual system and workspace refinement. */
-:root {
-  --sp-bg:#f3f7f5;
-  --sp-bg-elevated:#ffffff;
-  --sp-surface:#e9f1ed;
-  --sp-surface-glass:rgb(255 255 255 / 94%);
-  --sp-text:#15372f;
-  --sp-text-muted:#61766e;
-  --sp-hairline:rgb(21 55 47 / 12%);
-  --sp-accent:#16796d;
-  --sp-on-accent:#ffffff;
-  --sp-safer:#287347;
-  --sp-moderate:#94620b;
-  --sp-elevated:#a34b32;
-  --sp-high:#a23c55;
-}
+
 .workspace { grid-template-columns:72px minmax(340px,380px) minmax(0,1fr); background:var(--sp-bg); }
 .nav-rail { gap:9px; padding:22px 10px; background:#fff; border-right:1px solid var(--sp-hairline); }
 .brand-mark { width:36px;height:36px;margin-bottom:14px;border-radius:12px;background:var(--sp-accent);box-shadow:0 5px 12px rgb(22 121 109 / 18%); }
