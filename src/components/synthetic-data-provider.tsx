@@ -170,7 +170,7 @@ export function SyntheticDataProvider({ children }: { children: ReactNode }) {
               review_note: status === "pending" ? null : "Synthetic training review note.",
               expires_at: status === "approved" ? new Date(Date.now() - (index % 4 === 0 ? 86400000 : -86400000)).toISOString() : null,
               review_checklist: { first_hand_basis: "direct_witness", time_checked: true, time_verified: index % 2 === 0, location_checked: true, location_verified: index % 3 !== 0, corroboration: index % 4 === 0 ? "independent" : "single_source", privacy_reviewed: true, evidence_reviewed: true, rationale: "Synthetic example for interface training only." },
-            };
+            } as SyntheticAdminReport;
           }));
           setMapPoints([...mapped, ...mappedLahore]);
         }
