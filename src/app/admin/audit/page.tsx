@@ -82,7 +82,7 @@ export default function AdminAuditPage() {
         <div><p className="admin-kicker">PLATFORM RECORDS · {syntheticMode ? "SAMPLE DATA MODE" : "LIVE DATA"}</p><h1>Audit history</h1><p>Review report decisions and restricted operational events in one access-controlled timeline.</p></div>
         <button className="admin-button secondary" type="button" onClick={() => void load()} disabled={loading}>Refresh history</button>
       </header>
-      <section className="admin-audit-notice"><strong>Audit scope</strong><p>{syntheticMode ? "This is a fictional training timeline. Events are generated from synthetic records and are not production audit events." : "This timeline combines moderation status changes, conflict declarations, escalation actions and private-evidence access metadata."} Sensitive rationale text and evidence identifiers are deliberately omitted from non-review events. Records for reports you are recused from are excluded.</p></section>
+      <section className="admin-audit-notice"><strong>Audit scope</strong><p>{syntheticMode ? "This is a fictional training timeline. Events are generated from synthetic records and are not production audit events." : "This timeline combines moderation status changes, conflict declarations, escalation actions and private-evidence access metadata."} Private notes and evidence details are hidden unless your role allows access. Reports you are not allowed to review are not shown.</p></section>
       {error && <p className="admin-alert error" role="alert">{error}</p>}
       <section className="admin-panel admin-audit-panel">
         <div className="admin-panel-heading"><h2>Accountability events</h2><span>{entries.length} loaded · newest first</span></div>
