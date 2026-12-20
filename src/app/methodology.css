@@ -24,14 +24,3 @@
 .methodology-footer{padding:38px clamp(22px,12vw,180px);display:flex;justify-content:space-between;align-items:center;gap:25px;background:#eaf0eb}.methodology-footer strong{color:#1c423d}.methodology-footer p{max-width:650px;color:#63736f;font-size:13px;line-height:1.6;margin:8px 0 0}.methodology-footer a{color:#176b61;font-weight:700;text-decoration:none;font-size:13px;white-space:nowrap}
 @media(max-width:700px){.methodology-hero{padding-top:52px}.methodology-principles{grid-template-columns:1fr}.methodology-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.methodology-footer{align-items:flex-start;flex-direction:column}}
 
-
-/* Shared public workspace frame for the methodology page. */
-.methodology-workspace { align-items: start; }
-.methodology-workspace > .methodology-page {
-  min-width: 0;
-  width: 100%;
-  border: 1px solid var(--sp-hairline);
-  border-radius: var(--sp-radius-card);
-  overflow: hidden;
-  box-shadow: var(--sp-shadow-card);
-}
