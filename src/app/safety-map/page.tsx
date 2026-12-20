@@ -14,6 +14,31 @@ type SafetyRecord = { id:string; category:Category; title:string; description:st
 type View = "map" | "journey" | "assistance" | "community";
 type PlaceResult = { place_id: number; display_name: string; lat: string; lon: string };
 
+function isSafetyRecord(value: unknown): value is SafetyRecord {
+  if (!value || typeof value !== "object") return false;
+  const row = value as Record<string, unknown>;
+  const categories: Category[] = ["road_hazard", "street_lighting", "flooding", "blocked_route", "open_drain", "exposed_wiring", "construction", "accessibility", "environmental", "public_disturbance"];
+  const cityCodes: CityCode[] = ["FSD", "LHR", "RWP", "MUX", "GUJ", "SKT", "BWP", "SGD"];
+  const severities = ["low", "medium", "high"];
+  const timeWindows = ["morning", "day", "evening", "night"];
+  return typeof row.id === "string"
+    && typeof row.title === "string"
+    && typeof row.description === "string"
+    && categories.includes(row.category as Category)
+    && cityCodes.includes(row.city_code as CityCode)
+    && severities.includes(row.severity as string)
+    && timeWindows.includes(row.time_window as string)
+    && typeof row.city_label === "string"
+    && typeof row.fictional_zone === "string"
+    && typeof row.sample_date === "string"
+    && typeof row.latitude === "number" && Number.isFinite(row.latitude)
+    && typeof row.longitude === "number" && Number.isFinite(row.longitude)
+    && row.synthetic === true
+    && row.publication_status === "synthetic_only"
+    && row.verification_status === "not_applicable_synthetic"
+    && row.disclaimer === "SYNTHETIC DATA — NOT A REAL HAZARD, REPORT, OR INCIDENT LOCATION";
+}
+
 const cities: {code:CityCode;label:string;center:[number,number]}[] = [
   {code:"FSD",label:"Faisalabad",center:[73.0748,31.4181]},{code:"LHR",label:"Lahore",center:[74.3587,31.5204]},
   {code:"RWP",label:"Rawalpindi",center:[73.0169,33.5651]},{code:"MUX",label:"Multan",center:[71.5249,30.1575]},
@@ -56,7 +81,7 @@ export default function SafetyMapPage(){
         .eq("city_code",city).eq("synthetic",true).eq("publication_status","synthetic_only")
         .order("sample_date",{ascending:false});
       if(queryError)throw queryError;
-      const safe=(data??[]).filter((row: SafetyRecord)=>row.synthetic===true&&row.publication_status==="synthetic_only"&&row.verification_status==="not_applicable_synthetic"&&row.disclaimer==="SYNTHETIC DATA — NOT A REAL HAZARD, REPORT, OR INCIDENT LOCATION"&&Number.isFinite(row.latitude)&&Number.isFinite(row.longitude)) as SafetyRecord[];
+      const safe=(data??[]).filter(isSafetyRecord);
       setRecords(safe);
       if(safe.length===0)setError("No synthetic records were returned for this city. The dataset may not be installed.");
     }catch(cause){setRecords([]);setError(cause instanceof Error?cause.message:"Safety dataset could not be loaded.");}
