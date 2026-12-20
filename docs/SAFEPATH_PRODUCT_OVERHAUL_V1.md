@@ -103,7 +103,8 @@ The following routes were confirmed from current navigation references and sourc
 | Public/support | `/data-methodology` | Data explanation | Reviewed |
 | Public/support | `/about` | About SafePath | Route reference confirmed |
 | Public/support | `/sos` | Emergency options | Reviewed; external actions blocked in sample mode |
-| Public/support | `/exhibition` | Demonstration experience | Not promoted in primary navigation; review whether route can be retired |\n| Public/support | `/demo`, `/punjab-demo`, `/simulation/moderation` | Legacy sample/demo routes | Not promoted in Settings; route/link audit pending |
+| Public/support | `/exhibition` | Demonstration experience | Not promoted in primary navigation; review whether route can be retired |
+| Public/support | `/demo`, `/punjab-demo`, `/simulation/moderation` | Legacy sample/demo routes | Not promoted in Settings; route/link audit pending |
 | Public/auth | `/login`, `/forgot-password`, `/reset-password` | Authentication | Route reference confirmed |
 | Admin | `/admin` | Overview | Reviewed |
 | Admin | `/admin/reports` | Reports | Reviewed |
