@@ -89,7 +89,7 @@ export default function AccountPage() {
     <main id="main-content" className="saved-workspace" data-theme="cream-teal">
       <WorkspaceNavigation />
       <section className="saved-panel account-panel">
-        <header className="saved-header"><span className="section-kicker">ACCOUNT</span><h1>Profile & settings</h1><p>{syntheticEnabled ? "Practice profile preferences are stored only in this browser; no account is created." : "Manage the profile details attached to your SafePath sign-in."}</p></header>
+        <header className="saved-header"><span className="section-kicker">ACCOUNT</span><h1>Account details</h1><p>{syntheticEnabled ? "Try changing a sample profile. Changes stay in this browser." : "Update the name shown on your profile or change your password."}</p></header>
         {loading ? <p className="saved-empty" role="status">Loading account…</p> : error && !email ? <div className="saved-empty" role="alert"><strong>{syntheticEnabled ? "Simulation profile" : "Sign in required"}</strong><p>{error}</p><Link href="/login">Sign in</Link></div> : (
           <form className="account-form" onSubmit={saveProfile}>
             {!syntheticEnabled && <><label htmlFor="account-email">Email address</label><input id="account-email" type="email" value={email} readOnly /></>}
