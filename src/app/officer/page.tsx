@@ -25,7 +25,7 @@ export default function OfficerPortalPage(){
   if(!unit?.on_duty||!navigator.geolocation)return;
   watchId.current=navigator.geolocation.watchPosition(async p=>{
    if(Date.now()-lastSent.current<15000)return;lastSent.current=Date.now();
-   try{const {error:e}=await createSupabaseBrowserClient().rpc("report_patrol_location",{p_unit_id:unit.id,p_latitude:p.coords.latitude,p_longitude:p.coords.longitude,p_accuracy_m:p.coords.accuracy});if(e)throw e;setMessage("On-duty location updated.");}
+   try{const db=createSupabaseBrowserClient() as any;const {error:e}=await db.rpc("report_patrol_location",{p_unit_id:unit.id,p_latitude:p.coords.latitude,p_longitude:p.coords.longitude,p_accuracy_m:p.coords.accuracy});if(e)throw e;setMessage("On-duty location updated.");}
    catch(e){setError(e instanceof Error?e.message:"Location update failed.");}
   },()=>setError("Location access is required while on duty. Turn location permission on to share your unit position."),{enableHighAccuracy:true,maximumAge:5000,timeout:15000});
   return()=>{if(watchId.current!==null)navigator.geolocation.clearWatch(watchId.current);};
