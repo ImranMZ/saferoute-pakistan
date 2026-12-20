@@ -23,6 +23,7 @@ type SafeRide = {
   startedAt: string;
   lastPosition: [number, number] | null;
   deviationSamples: number;
+  deviationAcknowledged?: boolean;
   checkInAt: string | null;
   checkInReason: "route_deviation" | "arrival_overdue" | null;
   checkInStatus: CheckInStatus;
@@ -250,7 +251,7 @@ export default function RideSafetyPage() {
       const next: SafeRide = {
         id: crypto.randomUUID(), provider, origin, destination, departureAt: departure.toISOString(), arrivalAt: arrival.toISOString(),
         route, contact: selectedContact, startedAt: new Date().toISOString(),
-        lastPosition: [position.coords.longitude, position.coords.latitude], deviationSamples: 0,
+        lastPosition: [position.coords.longitude, position.coords.latitude], deviationSamples: 0, deviationAcknowledged: false,
         checkInAt: null, checkInReason: null, checkInStatus: "none", tracking: "active",
       };
       updateRide(next);
@@ -266,11 +267,13 @@ export default function RideSafetyPage() {
         if (!current || current.id !== ride.id || current.tracking !== "active") return current;
         const offRoute = distanceToRouteKm(point, current.route) > 0.75;
         const samples = offRoute ? current.deviationSamples + 1 : 0;
-        const shouldCheckIn = samples >= 3 && current.checkInStatus !== "pending" && current.checkInStatus !== "unanswered";
+        const acknowledged = offRoute ? Boolean(current.deviationAcknowledged) : false;
+        const shouldCheckIn = samples >= 3 && !acknowledged && current.checkInStatus !== "pending" && current.checkInStatus !== "unanswered";
         const next: SafeRide = {
           ...current,
           lastPosition: point,
           deviationSamples: samples,
+          deviationAcknowledged: acknowledged,
           checkInAt: shouldCheckIn ? new Date().toISOString() : current.checkInAt,
           checkInReason: shouldCheckIn ? "route_deviation" : current.checkInReason,
           checkInStatus: shouldCheckIn ? "pending" : current.checkInStatus,
@@ -323,7 +326,7 @@ export default function RideSafetyPage() {
 
   function confirmSafe() {
     if (!ride) return;
-    updateRide({ ...ride, checkInAt: null, checkInReason: null, checkInStatus: "confirmed", deviationSamples: 0 });
+    updateRide({ ...ride, checkInAt: null, checkInReason: ride.checkInReason, checkInStatus: "confirmed", deviationSamples: 0, deviationAcknowledged: ride.checkInReason === "route_deviation" ? true : Boolean(ride.deviationAcknowledged) });
     setStatus("Safety confirmed. Your journey monitoring remains active.");
   }
   async function routeChanged() {
@@ -333,10 +336,10 @@ export default function RideSafetyPage() {
       const response = await fetch("/api/routes", { method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ origin: ride.lastPosition, destination: ride.destination.coordinates, mode: "driving" }) });
       const payload = await response.json() as { routes?: Array<{ geometry?: { coordinates?: [number, number][] } }>; error?: string };
       if (!response.ok || !payload.routes?.[0]?.geometry?.coordinates?.length) throw new Error(payload.error || "A revised route could not be calculated.");
-      updateRide({ ...ride, origin: { label: "Updated from current location", coordinates: ride.lastPosition }, route: payload.routes[0].geometry.coordinates, checkInAt: null, checkInReason: null, checkInStatus: "none", deviationSamples: 0 });
+      updateRide({ ...ride, origin: { label: "Updated from current location", coordinates: ride.lastPosition }, route: payload.routes[0].geometry.coordinates, checkInAt: null, checkInReason: null, checkInStatus: "none", deviationSamples: 0, deviationAcknowledged: false });
       setStatus("Route updated from your latest location. Monitoring continues.");
     } catch (cause) {
-      updateRide({ ...ride, checkInAt: null, checkInReason: null, checkInStatus: "none", deviationSamples: 0, tracking: "unavailable" });
+      updateRide({ ...ride, checkInAt: null, checkInReason: null, checkInStatus: "none", deviationSamples: 0, deviationAcknowledged: false, tracking: "unavailable" });
       setStatus((cause instanceof Error ? cause.message : "Route update failed.") + " Monitoring is paused to avoid repeated false deviation alerts. Resume after checking your route.");
     }
   }
