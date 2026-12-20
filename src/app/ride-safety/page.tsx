@@ -150,7 +150,8 @@ export default function RideSafetyPage() {
 
   useEffect(() => {
     let active = true;
-    void createSupabaseBrowserClient().auth.getUser().then(async ({ data, error }) => {
+    try {
+      void createSupabaseBrowserClient().auth.getUser().then(async ({ data, error }) => {
       if (!active) return;
       if (error) setStatus("Account details could not be loaded.");
       const id = data.user?.id ?? null;
@@ -158,13 +159,18 @@ export default function RideSafetyPage() {
       if (id) await loadContacts(id);
       setRide(readStoredRide());
       setAuthLoading(false);
-    }).catch(() => {
-      if (active) {
-        setUserId(null);
-        setRide(readStoredRide());
-        setAuthLoading(false);
-      }
-    });
+      }).catch(() => {
+        if (active) {
+          setUserId(null);
+          setRide(readStoredRide());
+          setAuthLoading(false);
+        }
+      });
+    } catch {
+      setUserId(null);
+      setRide(readStoredRide());
+      setAuthLoading(false);
+    }
     return () => { active = false; };
   }, [loadContacts]);
 
@@ -289,7 +295,7 @@ export default function RideSafetyPage() {
       setRide(current => {
         if (!current || current.id !== ride.id || current.checkInStatus === "pending" || current.checkInStatus === "unanswered") return current;
         const overdue = Date.now() > new Date(current.arrivalAt).getTime() + 10 * 60_000;
-        if (!overdue) return current;
+        if (!overdue || (current.checkInReason === "arrival_overdue" && current.checkInStatus === "confirmed")) return current;
         const next = { ...current, checkInAt: new Date().toISOString(), checkInReason: "arrival_overdue" as const, checkInStatus: "pending" as const };
         persistRide(next);
         return next;
@@ -335,8 +341,7 @@ export default function RideSafetyPage() {
       ". Please contact the passenger and check on them. This alert is not confirmation of an emergency."
     : "";
 
-  async function searchIncidentPlace(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  async function searchIncidentPlace() {
     const query = incidentPlaceQuery.trim();
     if (query.length < 2) { setReportError("Enter at least two characters for the incident location."); return; }
     setIncidentSearching(true);
@@ -492,7 +497,7 @@ export default function RideSafetyPage() {
               <label className="ride-field">Ride service<select value={reportProvider} onChange={event => setReportProvider(event.target.value as RideProvider)}>{providers.map(item => <option key={item} value={item}>{item}</option>)}</select></label>
               <label className="ride-field">What happened?<select value={reportIssue} onChange={event => setReportIssue(event.target.value)}>{issues.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
               <label className="ride-field">Incident date and time<input type="datetime-local" value={incidentAt} onChange={event => setIncidentAt(event.target.value)} required/></label>
-              <div className="ride-field"><span>Incident location</span><form className="ride-search-row" onSubmit={searchIncidentPlace}><input value={incidentPlaceQuery} onChange={event => { setIncidentPlaceQuery(event.target.value); setIncidentPlace(null); }} placeholder="Search the incident location"/><button type="submit" disabled={incidentSearching}>{incidentSearching ? "…" : "Find"}</button></form><button type="button" className="ride-text-button" onClick={useCurrentIncidentLocation}>Use my current location</button>{incidentPlace && <p className="ride-selected-place">✓ {incidentPlace.label}</p>}{incidentResults.length > 0 && <div className="ride-place-results">{incidentResults.map(item => <button type="button" key={item.place_id + item.display_name} onClick={() => { setIncidentPlace({ label: item.display_name, coordinates: [Number(item.lon), Number(item.lat)] }); setIncidentPlaceQuery(item.display_name); setIncidentResults([]); }}>{item.display_name}</button>)}</div>}</div>
+              <div className="ride-field"><span>Incident location</span><div className="ride-search-row"><input value={incidentPlaceQuery} onChange={event => { setIncidentPlaceQuery(event.target.value); setIncidentPlace(null); }} placeholder="Search the incident location"/><button type="button" onClick={() => void searchIncidentPlace()} disabled={incidentSearching}>{incidentSearching ? "…" : "Find"}</button></div><button type="button" className="ride-text-button" onClick={useCurrentIncidentLocation}>Use my current location</button>{incidentPlace && <p className="ride-selected-place">✓ {incidentPlace.label}</p>}{incidentResults.length > 0 && <div className="ride-place-results">{incidentResults.map(item => <button type="button" key={item.place_id + item.display_name} onClick={() => { setIncidentPlace({ label: item.display_name, coordinates: [Number(item.lon), Number(item.lat)] }); setIncidentPlaceQuery(item.display_name); setIncidentResults([]); }}>{item.display_name}</button>)}</div>}</div>
               <label className="ride-field">Describe what happened<textarea value={reportDescription} onChange={event => setReportDescription(event.target.value)} minLength={10} maxLength={1800} rows={5} placeholder="Describe what you personally experienced. Avoid public accusations or unnecessary personal details." required/></label>
               {reportError && <p className="ride-error" role="alert">{reportError}</p>}
               {reportMessage && <p className="ride-success" role="status">{reportMessage}</p>}
