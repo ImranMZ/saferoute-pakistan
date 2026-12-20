@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { categoryLabel, categorySummary } from "@/lib/synthetic/formatters";
 import MapCanvas from "@/components/map-canvas";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { useSyntheticData } from "@/components/synthetic-data-provider";
@@ -10,8 +11,6 @@ import "./punjab-demo.css";
 
 const PUNJAB_CENTER: [number, number] = [72.6, 31.7];
 
-function categoryLabel(value: string) { return value.replaceAll("_", " ").split(" ").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" "); }
-function categorySummary(value: string, city: string) { return `An illustrative community report concerning ${categoryLabel(value).toLowerCase()} in ${city}. This generated example does not describe a real incident.`; }
 const RECORD_DISCLAIMER = "SYNTHETIC PUNJAB DEMONSTRATION — NOT A REAL INCIDENT";
 const MAP_DISCLAIMER = "SYNTHETIC PUNJAB MAP POINT — NOT A REAL INCIDENT LOCATION";
 

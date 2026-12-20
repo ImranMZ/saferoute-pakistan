@@ -1,3 +1,4 @@
+/* Consolidated from src/app/safepath-modern.css; original order preserved. */
 /* SafePath Emerald Command design system
    Shared visual language: deep navy shell, cool mist workspace, emerald actions. */
 :root,
@@ -286,4 +287,343 @@ body { font-family: var(--sp-font-ui); }
   .notification-card { align-items: stretch; flex-direction: column; gap: 14px; padding: 17px; }
   .notification-card .saved-card-actions { width: 100%; }
   .notification-card .saved-card-actions button { width: 100%; }
+}
+
+
+/* Consolidated from src/app/safepath-readability.css; original order preserved. */
+/* SafePath Readability & Visual Consistency Layer
+   Loaded after the existing feature styles so every workspace shares the same rules. */
+:root {
+  color-scheme: light;
+  --sp-bg: #f4f7fa;
+  --sp-bg-elevated: #ffffff;
+  --sp-surface: #eaf0f4;
+  --sp-text: #17283b;
+  --sp-text-muted: #526579;
+  --sp-hairline: #d8e1e8;
+  --sp-accent: #087a61;
+  --sp-accent-strong: #06634f;
+  --sp-on-accent: #ffffff;
+  --sp-forest: #0b1930;
+  --sp-danger: #b42332;
+  --sp-warning: #8a5700;
+  --sp-success: #08634f;
+  --sp-radius-card: 18px;
+  --sp-shadow-card: 0 10px 28px rgb(18 42 63 / 6%);
+  --sp-font-ui: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --sp-font-display: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  color: var(--sp-text);
+  background: var(--sp-bg);
+  font-family: var(--sp-font-ui);
+  font-size: 16px;
+  line-height: 1.58;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+:where(main, section, article, aside, header, footer) { min-width: 0; }
+:where(h1,h2,h3,h4) {
+  color: var(--sp-text);
+  font-family: var(--sp-font-display);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -.025em;
+  text-wrap: pretty;
+}
+:where(h1) { font-size: clamp(1.8rem, 2.5vw, 2.15rem); }
+:where(h2) { font-size: clamp(1.25rem, 1.8vw, 1.5rem); }
+:where(h3) { font-size: 1.125rem; }
+:where(p,li,dd,dt) { line-height: 1.62; }
+:where(small) { font-size: .875rem; }
+:where(a) { text-underline-offset: .18em; }
+:where(button,input,select,textarea) { font: inherit; }
+:where(input,select,textarea) { color: var(--sp-text); }
+:where(input::placeholder,textarea::placeholder) { color: #66798b; opacity: 1; }
+:where(button,a,[role="button"],input,select,textarea):focus-visible {
+  outline: 3px solid #087a61 !important;
+  outline-offset: 3px !important;
+}
+::selection { background: #c6e9dc; color: #0b1930; }
+
+/* Shared page rhythm and content alignment */
+.workspace, .explore-workspace, .route-workspace, .settings-workspace, .saved-workspace,
+.safety-map-workspace, .dashboard-overview-page, .admin-shell {
+  background: var(--sp-bg) !important;
+}
+.dashboard-overview, .admin-main {
+  width: 100%;
+  max-width: 1600px;
+  min-width: 0;
+  margin-inline: auto;
+}
+.dashboard-overview { padding: clamp(22px, 3vw, 42px) clamp(18px, 3vw, 48px) 48px; }
+.admin-main { padding: clamp(22px, 3vw, 42px) clamp(18px, 3vw, 48px) 52px; }
+.dashboard-overview-header, .admin-heading, .safety-map-header,
+.notifications-header, .help-hero, .patrol-page-header {
+  max-width: 1100px;
+}
+.dashboard-overview-header h1, .admin-heading h1, .safety-map-header h1,
+.notifications-header h1, .help-hero h1, .patrol-hero h1,
+.area-panel h1, .explore-panel h1, .route-panel h1, .settings-panel h1, .saved-panel h1 {
+  margin-block: 0 10px;
+  font-size: clamp(1.85rem, 2.6vw, 2.35rem);
+  line-height: 1.18;
+  letter-spacing: -.035em;
+}
+.dashboard-overview-header p, .admin-heading p, .notifications-header p,
+.help-hero p, .patrol-hero > p:last-child {
+  max-width: 760px;
+  color: var(--sp-text-muted);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.dashboard-overview-grid, .dashboard-workspace-grid { gap: 18px; }
+
+/* Consistent panels, cards and information surfaces */
+:where(.dashboard-workspace-card,.admin-panel,.admin-metric-card,.admin-entry-card,
+.area-panel,.explore-panel,.route-panel,.settings-panel,.saved-panel,.safety-map-sidebar,
+.patrol-form,.patrol-confirmation,.patrol-empty,.patrol-request-list article,
+.patrol-assignment,.patrol-unit-card,.report-card,.sos-card,.methodology-hero,
+.methodology-section,.help-topic-card,.help-question,.notifications-panel,
+.notification-card,.ride-safety-card,.ride-panel,.ride-card) {
+  border-color: var(--sp-hairline);
+  border-radius: var(--sp-radius-card);
+  background: var(--sp-bg-elevated);
+  box-shadow: var(--sp-shadow-card);
+}
+:where(.dashboard-workspace-card,.admin-panel,.admin-metric-card,.admin-entry-card,
+.area-panel,.explore-panel,.route-panel,.settings-panel,.saved-panel,
+.safety-map-sidebar,.patrol-form,.patrol-confirmation,.report-card,.sos-card,
+.methodology-section,.help-topic-card,.help-question,.notification-card) {
+  color: var(--sp-text);
+}
+:where(.dashboard-workspace-card,.admin-panel,.area-panel,.explore-panel,
+.route-panel,.settings-panel,.saved-panel,.report-card,.sos-card) {
+  padding: clamp(18px, 2vw, 26px);
+}
+:where(.dashboard-workspace-card h2,.admin-panel-heading h2,.admin-entry-card h2,
+.area-panel h2,.explore-panel h2,.route-panel h2,.settings-panel h2,
+.saved-panel h2,.safety-record h2,.notification-card h2) {
+  color: var(--sp-text);
+  font-size: 1.125rem;
+  line-height: 1.35;
+}
+:where(.dashboard-workspace-card p,.admin-entry-card p,.admin-note,
+.admin-panel-heading > span,.safety-map-header p,.safety-map-footer,
+.safety-empty-note,.notification-card p,.help-answer) {
+  color: var(--sp-text-muted);
+}
+:where(.section-kicker,.route-heading .section-kicker,.explore-heading .section-kicker,
+.admin-kicker) {
+  color: #08634f;
+  font-size: .75rem;
+  font-weight: 750;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+/* Readable controls, labels, validation and touch targets */
+:where(label,.patrol-field,.settings-field,.report-form label,.admin-review-form label) {
+  color: #263b50;
+  font-size: .9rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+:where(input:not([type="checkbox"]):not([type="radio"]),select,textarea) {
+  min-height: 46px;
+  border-color: #cbd7e0;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--sp-text);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+:where(textarea) { min-height: 112px; padding-block: 12px; }
+:where(input,select,textarea):focus {
+  border-color: var(--sp-accent);
+  box-shadow: 0 0 0 3px rgb(8 122 97 / 12%);
+}
+:where(button,.admin-button,.route-submit,.route-save-button,.trip-start-button,
+.settings-synthetic-action,.report-submit,.auth-submit,.safety-feature-link,
+.patrol-button,.sos-primary) {
+  min-height: 44px;
+  border-radius: 11px;
+  font-size: .9375rem;
+  font-weight: 650;
+  line-height: 1.25;
+}
+:where(button:disabled,input:disabled,select:disabled,textarea:disabled) {
+  cursor: not-allowed;
+  opacity: .62;
+}
+
+/* Status and metadata: pair colour with visible text, never colour alone */
+:where(.admin-demo-badge,.help-static-label,.patrol-location-confirmed,
+.patrol-notice,.safety-map-count,.safety-view-tabs button.active) {
+  font-weight: 700;
+}
+:where(.admin-demo-badge,.help-static-label,.patrol-location-confirmed) {
+  border-color: #b8ddce;
+  background: #e8f5ef;
+  color: #075f4d;
+}
+:where(.help-notice,.route-synthetic-context) {
+  border-color: #e8d8b8;
+  background: #fff8eb;
+  color: #624817;
+}
+
+/* Navigation: improve label legibility without changing its information architecture */
+.sp-sidebar, .sp-admin-sidebar { background: #0b1930; }
+.sp-nav-link { min-height: 45px; font-size: .875rem; font-weight: 650; }
+.sp-nav-section-label { color: #a8b9ca; font-size: .6875rem; letter-spacing: .12em; }
+.sp-brand-copy strong { font-size: 1.2rem; }
+.sp-brand-copy small { font-size: .625rem; }
+.sp-sos-link strong { font-size: .8125rem; }
+.sp-sos-link small { font-size: .6875rem; color: #f0c3c6; }
+.sp-collapse-button { min-height: 40px; font-size: .8125rem; }
+
+/* Tables and dense operational views */
+:where(table) { width: 100%; border-collapse: separate; border-spacing: 0; color: var(--sp-text); }
+:where(th) { color: #344b60; font-size: .8125rem; font-weight: 750; text-align: left; }
+:where(td) { color: #263b50; font-size: .9rem; line-height: 1.5; }
+:where(th,td) { padding: 12px 14px; border-bottom: 1px solid var(--sp-hairline); vertical-align: middle; }
+:where(tr:hover td) { background: #f7fafb; }
+
+/* Keep maps and urgent workflows visually distinct and operationally clear */
+.safety-map-canvas-panel, .patrol-live-map { border-color: var(--sp-hairline); }
+.safety-map-legend, .safety-selected-card, .safety-map-topbar > div {
+  border-color: var(--sp-hairline);
+  color: var(--sp-text);
+}
+.sos-page { background: #fff7f7; }
+.sos-primary { background: var(--sp-danger); color: #fff; }
+.sos-primary:hover { background: #941c29; }
+.sos-alert-card { border-color: #e9c6ca; background: #fff; }
+:where(.ride-safety-page,.ride-safety-workspace) { color: var(--sp-text); }
+
+/* Responsive rhythm and minimum touch targets */
+@media (max-width: 1050px) {
+  .dashboard-overview, .admin-main { padding-inline: 20px; }
+}
+@media (max-width: 760px) {
+  html { font-size: 16px; }
+  body { font-size: 16px; }
+  .dashboard-overview, .admin-main { padding: 18px 12px 34px; }
+  .dashboard-overview-header h1, .admin-heading h1, .safety-map-header h1,
+  .notifications-header h1, .help-hero h1 { font-size: 1.8rem; }
+  .sp-mobile-nav .sp-nav-link, .sp-mobile-more { font-size: .625rem; }
+  .sp-mobile-nav .sp-nav-link { min-height: 52px; }
+  .sp-mobile-nav .sp-nav-icon { width: 20px; height: 20px; }
+  :where(button,.admin-button,.route-submit,.report-submit,.patrol-button) { min-height: 44px; }
+  :where(.dashboard-workspace-card,.admin-panel,.area-panel,.explore-panel,
+  .route-panel,.settings-panel,.saved-panel,.report-card,.sos-card) {
+    padding: 18px;
+  }
+  :where(table) { min-width: 620px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+
+/* Whole-product responsive pass — user, admin, maps, forms and exhibition. */
+*,*::before,*::after{box-sizing:border-box}
+img,svg,video,canvas{max-width:100%}
+pre,code{max-width:100%;overflow-wrap:anywhere}
+:where(main,section,article,aside,div,form){min-width:0}
+:where(input,select,textarea,button){max-width:100%}
+:where(p,h1,h2,h3,h4,a,button,label,td,th){overflow-wrap:anywhere}
+:where(.dashboard-overview-grid,.dashboard-workspace-grid,.admin-metrics,.admin-metric-grid,.admin-entry-grid,.safety-feature-grid,.route-results,.route-options,.area-grid,.explore-grid,.settings-grid,.saved-grid){grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+:where(.admin-panel,.admin-metric-card,.admin-entry-card,.dashboard-workspace-card,.area-panel,.explore-panel,.route-panel,.settings-panel,.saved-panel,.report-card,.sos-card,.ride-safety-card,.ride-panel,.ride-card){min-width:0}
+:where(.admin-table-wrap,.table-wrap,.data-table-wrap,.report-table-wrap){max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+:where(table){width:100%}
+:where(.map-container,.map-canvas,.safety-map-canvas-panel,.patrol-live-map,.emergency-map,.route-map-container){min-width:0;max-width:100%}
+:where(.admin-heading,.dashboard-overview-header,.safety-map-header,.notifications-header,.help-hero,.patrol-page-header){min-width:0}
+:where(.admin-actions,.admin-panel-heading,.dashboard-overview-header,.safety-map-topbar,.route-actions,.form-actions){flex-wrap:wrap}
+:where(.admin-filters,.safety-view-tabs,.route-mode-tabs){max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+:where(.report-form,.patrol-form,.admin-review-form,.settings-form,.ride-setup-card form){min-width:0}
+:where(.report-form input,.report-form select,.report-form textarea,.patrol-form input,.patrol-form select,.patrol-form textarea,.settings-form input,.settings-form select,.settings-form textarea){width:100%;min-width:0}
+:where(.dashboard-overview-page,.admin-shell,.workspace,.explore-workspace,.route-workspace,.settings-workspace,.saved-workspace,.safety-map-workspace,.help-workspace,.notifications-workspace,.ride-safety-workspace){max-width:100%;min-width:0}
+@media(max-width:1100px){
+  .workspace,.route-workspace,.explore-workspace,.safety-map-workspace{grid-template-columns:220px minmax(0,1fr)!important}
+  .workspace:has(.route-panel),.route-workspace,.explore-workspace,.safety-map-workspace{grid-template-columns:220px minmax(0,1fr)!important}
+  .workspace .route-panel,.route-workspace .route-panel,.explore-workspace .explore-panel,.safety-map-workspace .safety-map-sidebar{grid-column:2;grid-row:1}
+  .workspace .route-map,.route-workspace .route-map,.explore-workspace .explore-map,.safety-map-workspace .safety-map-canvas-panel{grid-column:2;min-height:420px}
+}
+@media(max-width:760px){
+  html{scroll-padding-top:12px}
+  body{overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}
+  .workspace,.explore-workspace,.route-workspace,.settings-workspace,.saved-workspace,.safety-map-workspace,.dashboard-overview-page,.admin-shell,.help-workspace,.notifications-workspace,.ride-safety-workspace{
+    display:flex!important;flex-direction:column!important;width:100%;max-width:100%;min-height:100dvh;gap:12px!important;padding:12px 12px calc(104px + env(safe-area-inset-bottom))!important
+  }
+  .sp-sidebar,.sp-admin-sidebar{right:8px;bottom:calc(8px + env(safe-area-inset-bottom));left:8px;width:auto;max-width:none}
+  .sp-mobile-nav{min-height:68px;padding:7px 5px;gap:3px}
+  .sp-mobile-nav .sp-nav-link{flex:1 1 0;min-width:0;min-height:52px;gap:5px;padding:5px 1px;font-size:10px;line-height:1.1;text-align:center;white-space:normal}
+  .sp-mobile-nav .sp-nav-link>span:not(.sp-nav-icon){display:block;max-width:100%}
+  .sp-mobile-nav .sp-nav-icon{width:20px;height:20px;flex:0 0 20px}
+  .sp-mobile-more{min-height:52px;font-size:10px;line-height:1.1}
+  .sp-mobile-sos{flex-basis:48px;width:48px;height:48px;font-size:11px}
+  .sp-mobile-more-menu{grid-template-columns:1fr;width:min(360px,calc(100vw - 24px));max-height:min(65vh,520px);padding:9px}
+  .sp-mobile-more-menu .sp-nav-link{min-height:46px;font-size:12px}
+  .sp-admin-sidebar .sp-mobile-nav{justify-content:flex-start;overflow-x:auto}
+  .sp-admin-sidebar .sp-mobile-nav .sp-nav-link{flex:0 0 74px;min-height:52px}
+  .sp-admin-mobile-return{flex:0 0 66px;min-height:52px;font-size:10px}
+  .dashboard-overview,.admin-main{width:100%;max-width:none;margin:0;padding:12px 2px 22px!important}
+  .dashboard-overview-header,.admin-heading,.safety-map-header,.notifications-header,.help-hero{margin-bottom:16px}
+  .dashboard-overview-header h1,.admin-heading h1,.safety-map-header h1,.notifications-header h1,.help-hero h1{font-size:clamp(1.65rem,7vw,2rem);line-height:1.16}
+  .dashboard-overview-grid,.dashboard-workspace-grid,.admin-metrics,.admin-metric-grid,.admin-entry-grid,.safety-feature-grid{grid-template-columns:minmax(0,1fr)!important;gap:12px}
+  :where(.dashboard-workspace-card,.admin-panel,.area-panel,.explore-panel,.route-panel,.settings-panel,.saved-panel,.report-card,.sos-card){width:100%;padding:16px!important;border-radius:15px}
+  .workspace .route-panel,.route-workspace .route-panel,.explore-workspace .explore-panel,.safety-map-workspace .safety-map-sidebar{grid-column:auto;grid-row:auto;width:100%}
+  .workspace .route-map,.route-workspace .route-map,.explore-workspace .explore-map,.safety-map-workspace .safety-map-canvas-panel{grid-column:auto;width:100%;min-height:clamp(300px,58vh,520px)}
+  .safety-map-canvas-panel,.patrol-live-map{height:clamp(300px,58vh,520px);min-height:300px}
+  .safety-map-topbar{flex-wrap:wrap;gap:8px}
+  .safety-map-topbar>div{max-width:100%}
+  .ride-safety-panel{width:100%;max-width:none;padding:20px 14px 28px}
+  .ride-setup-grid,.ride-active-layout,.ride-journey-summary,.ride-active-meta{grid-template-columns:minmax(0,1fr)!important}
+  .ride-active-actions{display:grid;grid-template-columns:minmax(0,1fr)}
+  .ride-active-actions>*{width:100%;min-width:0}
+  .ride-safety-hero{flex-wrap:wrap;gap:12px}
+  .exhibition-main{width:100%;padding:20px 14px calc(110px + env(safe-area-inset-bottom))}
+  .exhibition-header,.exhibition-control{align-items:stretch;flex-direction:column;gap:14px}
+  .exhibition-state{align-self:flex-start}
+  .exhibition-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .exhibition-scenario-grid,.exhibition-record-grid{grid-template-columns:minmax(0,1fr)}
+  .exhibition-filters{grid-template-columns:minmax(0,1fr)}
+  .exhibition-section-heading{align-items:flex-start;flex-direction:column;gap:8px}
+  .help-topic-grid{grid-template-columns:minmax(0,1fr)!important}
+  .admin-panel-heading{align-items:flex-start;flex-wrap:wrap;gap:10px}
+  .admin-filters{display:flex;flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px}
+  :where(.admin-filters button,.safety-view-tabs button){flex:0 0 auto;min-height:42px}
+  :where(table){min-width:600px}
+  :where(.admin-table-wrap,.table-wrap,.data-table-wrap,.report-table-wrap){margin-inline:-4px;width:calc(100% + 8px)}
+  :where(.admin-actions,.form-actions,.route-actions){display:grid;grid-template-columns:minmax(0,1fr);width:100%}
+  :where(.admin-actions>*,.form-actions>*,.route-actions>*){width:100%;min-width:0}
+  :where(button,a[role=button],input,select,textarea){scroll-margin-bottom:120px}
+  .auth-experience{min-height:100dvh;padding:18px 12px}
+  .auth-panel,.start-shell{width:100%;max-width:100%;padding:22px 16px}
+  .start-wizard-grid{grid-template-columns:minmax(0,1fr)!important}
+  .sos-page{min-height:100dvh;padding:18px 12px 28px}
+  .sos-card{width:100%;max-width:100%;padding:20px 16px}
+}
+@media(max-width:420px){
+  .sp-mobile-nav{gap:1px;padding-inline:3px}
+  .sp-mobile-nav .sp-nav-link{font-size:9px}
+  .sp-mobile-nav .sp-nav-icon{width:18px;height:18px;flex-basis:18px}
+  .sp-mobile-sos{flex-basis:43px;width:43px;height:43px}
+  .dashboard-overview,.admin-main{padding-inline:0!important}
+  .exhibition-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .exhibition-metrics article{padding:13px}
+}
+@media(min-width:761px) and (max-width:1100px){
+  .dashboard-overview-page,.admin-shell{grid-template-columns:220px minmax(0,1fr)!important}
+  .dashboard-overview,.admin-main{padding:22px 18px 36px}
+  .dashboard-overview-grid,.dashboard-workspace-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .exhibition-main{padding-inline:24px}
 }

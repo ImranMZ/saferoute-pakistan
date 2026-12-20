@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import "./safepath-fixes.css";
-import "./voyager-desktop.css";
-import "./voyager-foundation.css";
+import "./safepath-design-foundation.css";
 import "./help-centre.css";
 import "./emergency-features.css";
 import "./patrol-network.css";
 import "./safety-map.css";
-import "./safepath-modern.css";
-import "./safepath-readability.css";
+import "./safepath-design-overrides.css";
 import { SyntheticDataProvider } from "@/components/synthetic-data-provider";
 import SyntheticModeBanner from "@/components/synthetic-mode-banner";
 import QuickSosAccess from "@/components/quick-sos-access";

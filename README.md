@@ -12,6 +12,8 @@ A Pakistan-focused safety-information and route-awareness platform. SafePath pro
 - Community reporting and moderator review workflows with structured verification, recusal/conflict controls, escalation and audit records.
 - SOS/trusted-contact interface supports consent-confirmed contacts and user-initiated location sharing. It does **not** send automatic SMS, dispatch responders or initiate emergency calls.
 - Admin overview, moderation tools, Scoring Lab readiness gates and audit history.
+- Safe Arrival ride monitoring with planned-route deviation and overdue-arrival check-ins; contact alerts are user-initiated through messaging apps.
+- Interconnected Exhibition Mode with explicitly labelled fictional workflows across journey, ride safety, SOS preview, facilities, assistance, patrol, community, moderation, notifications and administration.
 - A global Synthetic Mode switch in `/settings` controls the illustrative dataset experience. Synthetic records and map points remain clearly identified as fictional, isolated from real community reports and excluded from real safety claims. The Punjab fixture contains 144 generated scenarios across 12 city/district contexts; the Lahore fixture contains 48 records. The switch is a user-interface preference and does not alter database permissions.
 - Public data-methodology page: [/data-methodology](https://safepath-2024csf056-7681.vercel.app/data-methodology).
 
@@ -33,7 +35,7 @@ See:
 **Before continuing development, read [docs/CURRENT_STATUS.md](docs/CURRENT_STATUS.md).** It is the canonical checklist of completed work, outstanding acceptance gates and blockers, maintained to prevent duplicate implementation.
 
 
-Development is ongoing on the `fix/design-fixes` branch. The Voyager-inspired desktop redesign and cleanup changes are source changes only; do not assume they are deployed. Full authenticated browser acceptance, real moderator role testing, live provider verification, Mapbox token origin restriction and final accessibility/release sign-off remain outstanding.
+The latest consolidated application implementation is on `feat/safety-data-map`. Repository cleanup work is proposed separately on `chore/safepath-repository-cleanup`; neither branch should be assumed deployed. Full authenticated browser acceptance, real moderator role testing, live provider verification, Mapbox token origin restriction and final accessibility/release sign-off remain outstanding.
 
 Read the [Final project closeout report](docs/FINAL_CLOSEOUT_REPORT.md) for the verified status and remaining launch gates.
 
@@ -65,7 +67,8 @@ Never expose Supabase secret/service-role keys in browser code or commit them to
 - `npm run start` — serve the production build.
 - `npm run lint` — ESLint.
 - `node scripts/generate-synthetic-dataset.mjs` — regenerate the deterministic fictional fixture.
-- `node scripts/validate-synthetic-dataset.mjs` — validate synthetic fixture safeguards (also run in CI).
+- `npm run validate:demo` — validate the Lahore synthetic fixture safeguards.
+- `node scripts/validate-synthetic-dataset.mjs` — direct equivalent of the validation command above.
 - `npm run seed:demo` — upsert the 48 validated Lahore synthetic scenarios and fictional map points into Supabase.
 - `node scripts/generate-punjab-synthetic-dataset.mjs` — regenerate the deterministic 144-record Punjab fixture.
 - `npm run validate:punjab-demo` — validate Punjab fixture safeguards (also run in CI).
