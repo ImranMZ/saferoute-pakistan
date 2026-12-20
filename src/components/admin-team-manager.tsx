@@ -45,6 +45,7 @@ export default function AdminTeamManager() {
     setError("");
     try {
       const supabase = createSupabaseBrowserClient();
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const db = supabase as any;
       const { data: auth, error: authError } = await supabase.auth.getUser();
       if (authError || !auth.user) throw new Error("Your session is unavailable. Sign in again.");
@@ -73,6 +74,7 @@ export default function AdminTeamManager() {
     setBusy(true); setError(""); setNotice("");
     try {
       const supabase = createSupabaseBrowserClient();
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const { error: rpcError } = await (supabase as any).rpc("request_admin_role_change", {
         p_target_user_id: form.target.trim(),
         p_role: form.role,
@@ -93,6 +95,7 @@ export default function AdminTeamManager() {
     setBusy(true); setError(""); setNotice("");
     try {
       const supabase = createSupabaseBrowserClient();
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const { error: rpcError } = await (supabase as any).rpc("decide_admin_role_change", {
         p_request_id: requestId,
         p_decision: decision,
@@ -117,7 +120,7 @@ export default function AdminTeamManager() {
           <section className="admin-team-manager-grid">
             <form className="admin-panel admin-team-request" onSubmit={submitRequest}>
               <div className="admin-panel-heading"><h2>Request a role change</h2><span>Admin only</span></div>
-              <p className="admin-note">Use the target account's Supabase Auth UUID. This tool does not search for or expose staff email addresses.</p>
+              <p className="admin-note">Use the target account&apos;s Supabase Auth UUID. This tool does not search for or expose staff email addresses.</p>
               <label>Target Auth user ID<input required value={form.target} onChange={(event) => setForm({ ...form, target: event.target.value })} placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" /></label>
               <div className="admin-team-fields">
                 <label>Role<select value={form.role} onChange={(event) => setForm({ ...form, role: event.target.value as Role })}>
