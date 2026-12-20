@@ -14,12 +14,27 @@ const cache = new Map<string, { expiresAt: number; results: NominatimPlace[] }>(
 let lastRequestAt = 0;
 
 export async function GET(request: Request) {
-  const query = new URL(request.url).searchParams.get("q")?.trim();
+  const searchParams = new URL(request.url).searchParams;
+  const query = searchParams.get("q")?.trim();
+  const kind = searchParams.get("kind") ?? "all";
+  const placeKinds: Record<string, string> = {
+    police: "police station",
+    university: "university",
+    hospital: "hospital",
+    fire_station: "fire station",
+    clinic: "clinic",
+    pharmacy: "pharmacy",
+    school: "school",
+    bus_station: "bus station",
+  };
   if (!query || query.length < 2 || query.length > 160) {
-    return NextResponse.json({ error: "Enter a place name between 2 and 160 characters." }, { status: 400 });
+    return NextResponse.json({ error: "Enter a city, neighbourhood or place name between 2 and 160 characters." }, { status: 400 });
   }
-
-  const key = query.toLocaleLowerCase("en");
+  if (kind !== "all" && !Object.hasOwn(placeKinds, kind)) {
+    return NextResponse.json({ error: "Choose a supported place category." }, { status: 400 });
+  }
+  const searchQuery = kind === "all" ? query : `${placeKinds[kind]} ${query}`;
+  const key = `${kind}:${query.toLocaleLowerCase("en")}`;
   const cached = cache.get(key);
   if (cached && cached.expiresAt > Date.now()) {
     return NextResponse.json({ results: cached.results }, { headers: { "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800" } });
@@ -63,10 +78,10 @@ export async function GET(request: Request) {
   }
 
   const params = new URLSearchParams({
-    q: query,
+    q: searchQuery,
     format: "jsonv2",
     addressdetails: "1",
-    limit: "5",
+    limit: "10",
     countrycodes: "pk",
   });
 
@@ -129,7 +144,7 @@ export async function GET(request: Request) {
           const details = ["street", "district", "city", "state", "country"].flatMap((key) => key in properties && typeof properties[key] === "string" ? [properties[key] as string] : []);
           const displayName = [name, ...details].filter((part, partIndex, all) => part && all.indexOf(part) === partIndex).join(", ");
           return displayName ? [{ place_id: "osm_id" in properties && typeof properties.osm_id === "number" ? properties.osm_id : index + 1, display_name: displayName, lat: String(lat), lon: String(lon) }] : [];
-        }).slice(0, 5);
+        }).slice(0, 10);
       }
     }
 
