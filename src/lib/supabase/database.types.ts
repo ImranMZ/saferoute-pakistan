@@ -30,6 +30,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assigned_by?: string | null
           assigned_unit_id?: string | null
@@ -60,22 +61,7 @@ export type Database = {
           status?: string
           updated_at?: string
         }
-        Relationships: [
-          {
-            foreignKeyName: "assistance_requests_assigned_unit_id_fkey"
-            columns: ["assigned_unit_id"]
-            isOneToOne: false
-            referencedRelation: "patrol_units"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "assistance_requests_requester_id_fkey"
-            columns: ["requester_id"]
-            isOneToOne: false
-            referencedRelation: "users"
-            referencedColumns: ["id"]
-          }
-        ]
+        Relationships: []
       }
       community_report_evidence: {
         Row: {
