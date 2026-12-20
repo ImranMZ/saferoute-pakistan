@@ -60,7 +60,7 @@ export default async function AdminSettingsPage() {
           <li>Approving a community report is a publication decision. It does not independently prove that an incident occurred.</li>
         </ul>
       </section>
-      <footer className="admin-audit-footer"><span>Settings changes are limited to the controls shown above.</span><Link href="/admin/audit">View review history →</Link></footer>
+      <footer className="admin-audit-footer"><span>Settings changes are limited to the controls shown above.</span><Link href="/admin/audit">View audit history →</Link></footer>
     </section>
   </main>;
 }
