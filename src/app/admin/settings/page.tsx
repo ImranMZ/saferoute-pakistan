@@ -7,11 +7,11 @@ import AdminSyntheticModeSetting from "@/components/admin-synthetic-mode-setting
 export const dynamic = "force-dynamic";
 
 const controls = [
-  { title: "Moderator access", state: "Enforced", detail: "Only accounts with the required staff permissions can open restricted review tools." },
-  { title: "Conflict of interest checks", state: "Enforced", detail: "A moderator who reports a conflict cannot review the affected report or access its restricted evidence." },
-  { title: "Private evidence access", state: "Enforced", detail: "Restricted evidence requires a fresh permission check. Access is recorded for accountability." },
-  { title: "Review history", state: "Enforced", detail: "Report decisions keep a record of the reviewer, action, time and review note." },
-  { title: "Escalated report handling", state: "Enforced", detail: "Escalation requires an authorised action and a reason. It does not send emergency services or guarantee a response." },
+  { title: "Moderator access", state: "Active", detail: "Only accounts with the required staff permissions can open restricted review tools." },
+  { title: "Conflict of interest checks", state: "Active", detail: "A moderator who reports a conflict cannot review the affected report or access its restricted evidence." },
+  { title: "Private evidence access", state: "Active", detail: "Restricted evidence requires a fresh permission check. Access is recorded for accountability." },
+  { title: "Review history", state: "Active", detail: "Report decisions keep a record of the reviewer, action, time and review note." },
+  { title: "Escalated report handling", state: "Active", detail: "Escalation requires an authorised action and a reason. It does not send emergency services or guarantee a response." },
   { title: "Detailed staff roles", state: "Planned", detail: "The expanded staff-role and permission model is not fully available yet. Existing access checks remain in force." },
   { title: "Two-person approval for privileged access", state: "Planned", detail: "A separate authorised staff member must approve privileged role changes once this workflow is fully enabled." },
   { title: "Data retention schedule", state: "Not configured", detail: "A centrally managed retention schedule and automated enforcement are not currently available." },
@@ -26,7 +26,7 @@ export default async function AdminSettingsPage() {
   const { data: access, error: accessError } = await (supabase as any).rpc("has_permission", { p_permission: "settings.read" });
   if (accessError || !access) redirect("/admin");
 
-  const enforced = controls.filter((item) => item.state === "Enforced").length;
+  const enforced = controls.filter((item) => item.state === "Active").length;
   const pending = controls.length - enforced;
 
   return <main className="admin-shell">
