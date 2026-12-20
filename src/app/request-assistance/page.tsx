@@ -20,7 +20,7 @@ const categories = [
 ] as const;
 
 export default function RequestAssistancePage() {
-  const { enabled: syntheticMode } = useSyntheticData();
+  const { enabled: syntheticMode, mapPoints } = useSyntheticData();
   const [service,setService]=useState("police");
   const [category,setCategory]=useState("feeling_unsafe");
   const [description,setDescription]=useState("");
@@ -33,6 +33,13 @@ export default function RequestAssistancePage() {
 
   function locate() {
     setError(""); setSuccess("");
+    if (syntheticMode) {
+      const samplePoint = mapPoints[0];
+      if (!samplePoint) { setError("Sample location is not available. Check that sample data has loaded."); return; }
+      setCoords({ latitude: samplePoint.coordinates[1], longitude: samplePoint.coordinates[0] });
+      setSuccess("Using a generated sample location. Your device location is not accessed.");
+      return;
+    }
     if(!navigator.geolocation){setError("Location is not supported by this browser.");return;}
     setLocating(true);
     navigator.geolocation.getCurrentPosition(p=>{setCoords({latitude:p.coords.latitude,longitude:p.coords.longitude});setLocating(false);},
@@ -89,7 +96,7 @@ export default function RequestAssistancePage() {
         <label className="patrol-field">Additional details (optional)<textarea value={description} onChange={e=>setDescription(e.target.value)} maxLength={1200} rows={4} placeholder="Describe what is happening, landmarks or any important safety information…"/></label>
       </section>
       <section className="patrol-form-section"><span className="patrol-step">03</span><div><h2>Confirm your location</h2><p>Your coordinates are shared with the authorised operations team only when you submit this request. {syntheticMode ? "In sample data mode, the request stays in this browser and is not sent to a dispatcher." : ""}</p></div>
-        <button type="button" className="patrol-button secondary" onClick={locate} disabled={locating}>{locating?"Finding your location…":coords?"Refresh current location":"Use my current location"}</button>
+        <button type="button" className="patrol-button secondary" onClick={locate} disabled={locating}>{locating?"Finding your location…":coords?(syntheticMode?"Use sample location":"Refresh current location"):(syntheticMode?"Use sample location":"Use my current location")}</button>
         {coords&&<p className="patrol-location-confirmed">Location ready · {coords.latitude.toFixed(5)}, {coords.longitude.toFixed(5)}</p>}
       </section>
       {error&&<p className="patrol-error" role="alert">{error}</p>}
