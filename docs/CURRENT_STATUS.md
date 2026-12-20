@@ -258,3 +258,228 @@ The site-wide Illustrative dataset mode now has a browser-local workspace layer 
 - City-centre coordinates are approximate map starting views, not official administrative boundary definitions. Cross-device sync and automatic city detection are not implemented.
 - Source commits: `82c8c1197ffbd8f0d41fa9c60478ad4d97cc8c2e`, `89d4b1db9df9db6d17a6e8df019a7d32900c47c8`, `2955f94b83e138e4e852446fedb36e441ad822f8`, `f0f7a7b2f07b927090aa59d77dfeb5400ab1239e`, `de738934d276d67f4f0b998486502de819f57552`, `5d0ac32bf761a6fd1e3e5ace2bc5773431a36a51`, `4a1ddc3aa1f176edb737b9ca83bf6f820e76d2ca`.
 - GitHub CI, Vercel deployment and browser acceptance remain pending.
+
+
+### Login and registration experience redesign (2026-12-20)
+- Reworked `/login` into a responsive split-screen entry experience: an illustrative night-city map/route hero on desktop and a focused email/password panel.
+- Added subtle animated route tracing and location pulses using inline SVG/CSS; no autoplay video, external wallpaper dependency or live-location/incident implication.
+- Mobile layout prioritizes the account form and hides the large decorative hero to keep sign-in compact.
+- Preserved existing Supabase email/password sign-in, email confirmation, registration, password recovery link, guest continuation and post-authentication `/start` flow. No SMS/OTP added.
+- Added reduced-motion and forced-colors handling plus visible keyboard focus styling.
+- Source commits: `0e88b231401f0d5864e16935afdbb2f3a1a8637c` (login page) and `236c95f201bde3495afa682bf9e7f8946e6f2ccf` (styles).
+- Source implementation only; GitHub CI, browser/device visual checks and deployment are pending.
+
+
+## Voyager-inspired desktop redesign (2026-12-20)
+
+- Added `src/app/voyager-desktop.css` and loaded it after the existing application styles from `src/app/layout.tsx`.
+- Established a desktop-only visual layer at widths above 760px: forest-green / sage / white palette, rounded white navigation and content surfaces, softer form fields, refined cards and map overlays, and a Voyager-inspired photographic split authentication layout.
+- Applied shared styling to the existing dashboard, Explore, journey planner, saved/account/settings, reporting, SOS, and admin page class systems without replacing page logic or data integrations.
+- Responsive/mobile styling is intentionally left unchanged by the new theme; the current mobile breakpoints and component behaviour remain in place.
+- This is a first desktop visual foundation pass, not a completed page-by-page visual acceptance. Browser review, screenshot comparison, contrast checks, and route-by-route regression testing remain outstanding. No deployment was triggered and no PR was merged.
+
+- Follow-up desktop refinement added explicit page composition for the map dashboard, onboarding wizard, report/notification surfaces, SOS and moderator workspace, plus wider desktop grid sizing. Commit: `aef7c1c597cf6bedb46cad1ae656cbcd1786e4ab`.
+- Corrected desktop wizard styling selectors to match the actual `.start-wizard-card.is-selected` component markup; no onboarding behaviour changed.
+
+- Desktop visual QA checkpoint: GitHub Actions completed successfully for the latest theme/status commits (`5e9dfd9`, `a828f25`) and preceding Voyager desktop commits. The latest available Vercel preview lookup is stale at `8c233c8`; no preview deployment was found for current commit `a828f25862bd16e6fdcf4132166e2cf2b9732a4f`. Browser-based 1440×900 rendering review could not be performed because Browser Use returned an insufficient-credits error. Actual visual acceptance remains pending; CI success does not prove rendered layout correctness.
+
+- Continued Voyager desktop redesign without browser testing at the user's direction. Added desktop styling for saved places, notifications, account, trip details, My Reports, moderation review queues/details, data methodology, and password recovery pages. Commit: `22a9f270bfa8fabdf4487734a5eb7829f1961983`. Testing and rendered visual QA intentionally skipped; no deployment or merge performed.
+
+
+## Code cleanup checkpoint (2026-12-20)
+- Removed the obsolete navy/purple authentication CSS block from `globals.css` and replaced it with shared SafePath theme-token styling. This removes conflicting legacy colours while preserving the existing auth class hooks and responsive structure.
+- Updated README implementation notes to describe Synthetic Mode accurately and removed stale claims that the latest source is already deployed/production-ready.
+- Kept the synthetic dataset inspection routes, fixtures, migrations and seed/validation scripts because they are still used by the Synthetic Mode/data-transparency workflow. No database migrations, API handlers, auth flows, or user data paths were deleted.
+- Did not delete files solely because their names contain “demo” or “synthetic”; those files still support the explicit Synthetic Mode feature. Unused-code and dependency removal would require reference/build analysis, which was intentionally not claimed here.
+- Testing skipped at the user's direction. No merge or deployment performed.
+
+
+## Authentication hero and onboarding interaction follow-up — 2026-12-20
+- Replaced the desktop authentication panel's suppressed route-art treatment with an animated hero: slow landscape drift, animated route trace, breathing location orbits, floating pins and pulsing location indicators. The existing reduced-motion preference disables these effects. The animation is CSS-based and does not depend on autoplay video or third-party streaming.
+- The onboarding source already contained a 280ms selection-feedback timer for role and city cards and automatic navigation for the destination cards. This source-level presence is not proof of runtime behaviour; no browser acceptance test was run, in line with the user's instruction to skip testing. The wizard's automatic progression therefore remains **unverified**, not marked complete.
+- No test, merge or deployment was performed.
+
+
+## 2026-12-20 — Signup hero and onboarding interaction correction
+- Reworked the desktop signup/sign-in scenic hero so the landscape itself is rendered on an independently animated background layer with a slow, visible cinematic drift; the route trace, location pulses and lighting remain layered above it. Reduced-motion preference disables the motion.
+- Hardened onboarding auto-advance feedback: selected cards are briefly locked during the 280ms transition, the active stage exposes its busy/live state to assistive technology, and selection feedback is cleared before the next step. Role and city choices advance to the next step; the final destination choice saves preferences and navigates automatically. The restricted official-access confirmation remains an explicit security checkpoint and is not an auto-granted role.
+- Source changes only. Per the user's instruction, no tests or browser checks were run; visual/runtime acceptance remains unverified. No merge or deployment was performed.
+
+## Voyager-inspired redesign — 2026-12-20
+
+- The approved direction is **A: Voyager-inspired SafePath**. This is a full desktop-first experience redesign, not a cosmetic CSS pass.
+- Design brief and implementation sequence: [`docs/VOYAGER_REDESIGN.md`](./VOYAGER_REDESIGN.md).
+- Scope includes the shared application frame, authentication hero, auto-advancing onboarding, map workspaces, supporting workflows and admin/moderation surfaces.
+- Existing product behavior, privacy boundaries, synthetic-data separation, accessibility and role permissions must be preserved.
+- Implementation has not yet been completed. No browser QA, tests or CI were run, in accordance with the user's instruction to skip testing. No merge or deployment was performed.
+
+### Voyager foundation and first reference screens — 2026-12-20
+
+- Added `src/app/voyager-foundation.css` and loaded it after the existing desktop styling layer. It establishes the shared ivory / forest / sage token system, desktop surface and control foundations, focus treatment, and reduced-motion-aware animation rules.
+- Reworked the desktop authentication split-screen styling. The landscape hero, animated route trace, location pins and ambient motion remain present for both sign-in and create-account modes; the mobile form remains available without the desktop hero.
+- Moved onboarding wizard styling out of the page's inline style block into the shared foundation. The three-step visual card layout and existing 280 ms selection-to-next-step behavior remain in the page logic.
+- Existing Supabase email/password auth, guest access, preferences persistence, city choices, destination routing and official-role permission boundary were retained.
+- This is the first foundation/reference-screen pass, not completion of the whole app redesign. No tests, CI or browser QA were run, per user instruction. No merge or deployment was performed.
+
+
+### Voyager map workspaces — dashboard, Explore and journey planning (2026-12-20)
+
+- Extended the shared ivory / forest / sage foundation across the desktop map dashboard, Explore and journey-planning workspaces.
+- Standardised workspace backgrounds, panel surfaces, editorial headings, search fields, selected-place cards, category and route cards, map overlays, mode controls, result lists, status messages and footer treatments.
+- Kept the existing three-column desktop map composition and preserved the current page components, Mapbox map integration, route provider calls, place-selection flow, saved-item handling and Synthetic Mode disclosures.
+- Changed dashboard and Explore place-search requests to avoid browser force-caching, matching the journey planner's fresh-search approach.
+- The update is a source/style pass only. At the user's direction, no tests, CI or browser visual checks were run. The rendered layout and search behaviour remain unverified; no merge or deployment was performed.
+
+
+### Voyager supporting workspaces — Saved, Trip, Reports, Account and Settings (2026-12-20)
+
+- Extended the shared Voyager desktop design system across the saved-items library, Trip mode, My Reports, account profile and settings/preferences centre.
+- Added consistent ivory workspace framing, forest-green editorial headings, sage surfaces, rounded cards, search/action button language, quiet borders, status chips and focus/reduced-motion-aware interaction styling.
+- Refined Saved place/route rows and empty states; Trip connectivity, route stops, self-reported progress, metrics and offline disclaimers; report status cards and notices; account form controls; and the eight-section settings centre with sticky section navigation and accessible custom switches.
+- Existing Supabase account/profile operations, browser-local trip storage, saved-item removal, report loading, settings persistence and Synthetic Mode boundaries were not intentionally changed.
+- Source/style pass only. Per the user's standing instruction, no tests, CI or browser visual checks were run. Rendered layout and runtime behaviour remain unverified; no merge or deployment was performed.
+
+
+### Voyager supporting workflows — report submission and SOS (2026-12-20)
+- Added a desktop-first two-column composition for the report submission form, including coordinated category/description, coordinate, date and private evidence controls, clear validation feedback and privacy guidance.
+- Refined the personal SOS workspace with a wide editorial introduction, location-sharing panel, trusted-contact list and contact form, plus clear action hierarchy and limitation notice.
+- Notification cards continue to use the shared Voyager saved-workspace/card language; moderator overview and queue retain the existing role-restricted admin design layer.
+- Preserved existing report submission, private evidence handling, trusted-contact CRUD, consent confirmation and user-initiated location sharing logic. No automatic emergency dispatch, SMS or notification delivery was added.
+- Source/style commit: `e0a96791c2ee5b20022dd386eb42568f1aae4364`.
+- Per the user's standing instruction, no tests, CI or browser visual checks were run. Rendered layout and runtime behaviour remain unverified. No merge or deployment was performed.
+
+
+### Voyager desktop consistency and stylesheet consolidation pass — 2026-12-20
+- Added a final desktop token layer to align the older desktop stylesheet with the newer Voyager foundation: warm ivory backgrounds, forest-green primary actions, sage selected states, consistent borders and shared card elevation.
+- Normalised secondary/primary button states across navigation, saved items, trip, SOS, reporting, account, settings and admin surfaces while retaining the SOS action's distinct emergency-red emphasis.
+- Refined notifications header wrapping and card hierarchy, added tablet-width desktop layout fallbacks for saved/report/admin/SOS/auth, and reinforced reduced-motion behavior.
+- Changes are deliberately scoped to desktop breakpoints; the existing mobile stylesheet and mobile page layouts were not redesigned in this pass.
+- Source/style commit: `0481b9ca1611780af7f20cad27b13d6e7f96e3a1`.
+- No tests, CI, lint, build or browser checks were run, per the user's instruction. CSS cascade and rendered appearance remain unverified. No merge or deployment was performed.
+
+
+### Expandable horizontal desktop navigation — source implementation added (2026-12-20)
+- Replaced the vertical icon rail with one shared WorkspaceNavigation component on the dashboard, Explore, journey planner, Saved, Trip, Account and Settings workspaces.
+- Added readable text labels and active-page highlighting for Dashboard, Explore, Plan Journey, Saved, My Trips and Reports. Account, Settings, Notifications and Data methodology are grouped under an expandable More menu; SOS remains a distinct emergency action.
+- Added a user-controlled expand/collapse toggle. Expanded mode shows brand and full labels; collapsed mode retains icon navigation with accessible labels and titles.
+- Added sticky desktop placement, responsive wrapping at tablet widths and a compact mobile layout. Existing page content and data/action logic were left unchanged.
+- Source commits: shared component 61d470bb3a70bc2c5d3175259a2709d87b0595db; page integration commits b05a9c4, 2e2ab00, 7be2d2d, 89dc15f, 571a8af, ad9f9e9, 9ffec9f; styling 1ea97d94c4c1155bd6319af94dafefc0ae1b1473.
+- No tests, lint, build or browser checks were run, in line with the user's standing instruction. Rendered layout, responsive behavior and interaction acceptance remain unverified. No merge or deployment was performed.
+
+### SafePath Admin Console — implementation specification (2026-12-20)
+
+- Added `docs/ADMIN_CONSOLE_IMPLEMENTATION_SPEC.md` on `fix/design-fixes`.
+- The specification defines the full-scope Admin Console, hierarchical role and permission model, human-led moderation, page/route structure, screen-level requirements, logical data domains, service boundaries, security/privacy constraints, notifications, phased delivery and acceptance criteria.
+- This is a documentation/architecture deliverable only. No application code, database schema, RLS policy, role assignment or deployment was changed.
+- The next engineering step is a read-only reconciliation of the existing admin routes, Supabase migrations, generated types, role functions and RLS before implementing Phase 1. No tests, CI or browser QA were run; no merge or deployment was performed.
+
+
+### SafePath Admin Console — Phase 1 foundation and navigation (2026-12-20)
+
+- Added `src/components/admin-navigation.tsx` as the shared Admin Console navigation component.
+- Replaced the duplicated vertical admin rails on Overview, Moderation, Scoring Lab and Audit Logs with one expandable horizontal command bar.
+- Added active-route indication, readable labels, accessible expand/collapse control, a restricted-workspace indicator and a direct return link to the main map workspace.
+- Applied the desktop Voyager treatment: white elevated navigation surface, warm green/sage accents, restrained borders and sticky placement. Existing page content, report queries, review actions, audit reads and the `has_moderator_access` checks were retained.
+- This phase does not add new roles, permissions, admin routes, database tables or RLS policies. The existing database role model still consists of `moderator` and `admin`; the broader hierarchical role design remains a later, separately gated backend phase. Navigation visibility is not an authorization boundary.
+- Source changes committed on `fix/design-fixes`. No tests, lint, build, CI or browser checks were run, per the user's instruction. Rendered layout and runtime behavior remain unverified. No merge or deployment was performed.
+
+
+### SafePath Admin Console — Phase 2 moderation workspace (2026-12-20)
+
+- Enhanced the existing moderation queue with searchable report content/category/reference/coordinates, configurable priority/oldest/newest sorting, and compact live queue summaries for pending, serious open, escalated and review-due reports.
+- Improved report cards with separate submitted/observed timestamps, clearer status/serious/escalation labels and a visible report reference in the detail panel.
+- Refined desktop and mobile queue/detail styling, including a bounded scrolling queue, responsive summary metrics, clearer review form hierarchy and search/filter controls.
+- Added an explicit in-context safety boundary: moderator approval is a human review decision, not independent incident verification and not an automatic public safety publication.
+- Preserved the existing human review checklist and decision flow, report-level permission check, conflict declaration/recusal, escalation RPCs, restricted evidence access and review history. No assignment workflow was added because the current inspected report model does not expose an established assignment field or service; assignment/reassignment remains deferred pending a backend design and authorization path.
+- No new role, permission, table, RLS policy or automated decision was introduced. Existing report access remains gated by `has_moderator_access` and `can_review_community_report`.
+- Source changes committed on `fix/design-fixes`. No tests, lint, build, CI or browser checks were run, per the user's instruction. Runtime and rendered layout remain unverified. No merge or deployment was performed.
+
+
+## Admin Console Phase 4 — Data Centre and System Health (2026-12-20)
+
+- Added `/admin/data`, a moderator-gated, read-only data inventory showing exact database counts for genuine community submissions and the two separate illustrative datasets (`demo_scenarios` and `punjab_demo_scenarios`). It displays bounded metadata previews and the existing dataset provenance fields; it does not expose report descriptions, reporter identities or private evidence.
+- Added an explicit data boundary: illustrative rows are not live incident intelligence, verified incidents, crime prevalence or area safety. The page identifies the lack of a dedicated external-source registry and live incident-feed table in the inspected schema, and lists the provenance, licensing, refresh, coverage and privacy controls still needed.
+- Added `/admin/health`, a moderator-gated, manual read-only check of the current authenticated Supabase session and database queries against the report and demo tables. It explicitly marks map rendering and geocoding/routing provider status as not checked rather than implying a successful provider connection from configuration alone.
+- The health page states that it is not continuous monitoring and does not claim email/SMS, storage, deployment, database saturation, provider latency or background-job health. No alerts, schedules or system settings are created.
+- Added both pages to the horizontal admin navigation and Admin overview, with Voyager styling.
+- Schema inspection found public community-report/evidence/review tables, the two illustrative demo dataset families, profiles, saved items and trusted contacts; private moderation role/conflict/escalation/evidence-access/rate-limit tables; no dedicated external-source registry or incident-ingestion table.
+- All changes are source implementation on `fix/design-fixes`. No tests, lint, build, CI or browser checks were run, per the user's instruction. No merge or deployment was performed.
+
+
+## Admin Console Phase 5 — Settings & governance (2026-12-20)
+
+- Added `/admin/settings`, a moderator-gated, read-only governance register documenting existing access, recusal, evidence-access, review-history and escalation safeguards alongside controls that are not configured.
+- Added clear boundaries for secrets, role assignment, retention and privileged policy changes. No service-role keys, provider tokens or other secrets are displayed.
+- Explicitly kept settings non-editable: the current authorization model does not provide action-specific permissions, a governed settings store, two-person approval or a complete administrative audit workflow. Exposing browser-side toggles would imply controls that are not enforced server-side.
+- Added Settings to the expandable Admin navigation and the overview workspace cards; added Voyager styling.
+- Existing audit history remains a bounded moderation-review log, not a complete security or administrative event export. Conflict, escalation and evidence-access events remain in restricted database storage and are not falsely presented as fully browsable in the current audit UI.
+- Source implementation on `fix/design-fixes`. No tests, lint, build, CI or browser checks were run, per the user's instruction. No merge or deployment was performed.
+
+
+## Admin Console Phase 6 — Unified audit & accountability (2026-12-20)
+
+- Added a permission-checked database function that combines moderation status transitions, conflict declarations, escalation actions and private evidence-access metadata into one paginated timeline.
+- The database function requires moderator authentication, caps page size, and filters every event through the report-specific recusal check. It does not grant direct access to private audit tables.
+- Non-review events expose event type, action, actor, report and timestamp only. Conflict/escalation rationale and evidence identifiers remain private.
+- Updated `/admin/audit` to use the unified RPC, filter by event category and label actors consistently.
+- Scope remains limited to available moderation/security audit sources; it is not a complete platform-wide security log. No role-specific auditor permissions exist yet.
+- Migration must be applied to Supabase before the unified RPC can be used. Source changes are on `fix/design-fixes`.
+- No tests, lint, build, CI or browser checks were run, per the user's instruction. No merge or deployment was performed.
+
+
+## Admin Console Phase 7 — Administrator access boundary (2026-12-20)
+
+- Added an additive database migration defining `private.is_admin()` and authenticated-only `public.has_admin_access()`, based on the existing `admin` role in the private role registry.
+- Preserved the existing `private.is_moderator()` gate and moderator workflows. No moderator is promoted, and no role is assigned or revoked.
+- The new RPC returns only a boolean and does not expose the private role registry or staff identities.
+- Updated the Team & Permissions workspace to document the separate administrator gate and the remaining role-governance gaps.
+- This is an authorization primitive only, not a full role hierarchy or permission matrix. Role mutation, invitations, suspension, account recovery, two-person approval, auditor role and admin-action audit events remain deferred.
+- Apply `supabase/migrations/20261220133000_admin_access_boundary.sql` to Supabase before relying on `public.has_admin_access()`. Migration application and runtime acceptance remain pending.
+- No tests, lint, build, CI or browser checks were run, per the user's standing instruction. No merge or deployment was performed.
+
+
+## Admin Console Phase 8 — Privileged role-change workflow (2026-12-20)
+
+- Added a private request/approval workflow for grants and revocations of the existing `moderator` and `admin` roles.
+- Only admins can create, list or decide requests. A distinct second admin must approve/reject; requesters cannot decide their own requests.
+- Approved role mutation and the corresponding private audit insert occur in the same database transaction. The final administrator cannot be removed.
+- Added bounded request listing and private audit storage; no direct browser access to either private table is granted.
+- No role changes or account provisioning are performed by the migration. Requests use Auth UUIDs; no staff directory or email exposure is added.
+- The workflow deliberately does not add Super Admin, Senior Moderator, Data Reviewer or Read-only Auditor roles because current routes and RLS still share a moderator gate. Those roles require a coordinated permission migration across every workspace and data operation.
+- Apply Phase 7 migration `20261220133000_admin_access_boundary.sql` first, then `20261220140000_admin_role_change_workflow.sql`. Neither migration was applied to Supabase from this task.
+- No tests, lint, build, CI or browser checks were run, per the user's standing instruction. No merge or deployment was performed.
+
+
+## Admin Console Phase 9 — Team management interface (2026-12-20)
+
+- Connected the Team workspace to the Phase 8 request/list/decision RPCs through an administrator-gated client interface.
+- Added role-change request submission for existing moderator/admin roles, Auth UUID targeting, reason validation, pending-first queue, and separate approve/reject decisions with mandatory rationale.
+- Database RPCs remain the security boundary; the UI does not query private role tables. The requester cannot decide their own request and the final administrator cannot be removed.
+- Added a clear migration-not-applied message and updated the governance register. The interface is not operational until Phase 7 and Phase 8 migrations are applied in order.
+- No staff directory, email exposure, invitations, suspension, account recovery or additional hierarchy roles were added.
+- Source changes are on `fix/design-fixes`. No tests, lint, build, CI or browser checks were run, per the user's instruction. No Supabase migrations were applied, no role was changed, and no merge or deployment was performed.
+
+
+## Admin Console Phase 10 — Hierarchical roles and capability permissions (2026-12-20)
+
+- Added the six-role model: Super Admin, Admin, Senior Moderator, Moderator, Data Reviewer and Read-only Auditor.
+- Added a private role-to-capability matrix and authenticated capability-check RPCs. Legacy moderator/admin gates remain compatible but now derive from the capability model.
+- Extended the Phase 8 role-change workflow and private audit constraints to the six roles. Super Admin requests/decisions require an existing Super Admin, and the final Super Admin cannot be removed.
+- Updated Team to show the six-role catalogue and role request options. Super Admin request/decision controls are additionally gated in the UI; database checks remain authoritative.
+- Aligned Verification, Data Centre, System Health, Audit and Settings with their named capability checks. The auditor timeline omits moderation notes and checklist details.
+- Added migration `20261220150000_admin_role_hierarchy_and_permissions.sql` and Phase 10 documentation.
+- No role was assigned. The first Super Admin must be bootstrapped by a trusted database operator after identity confirmation. The live migration inventory did not contain Phases 6–10; migrations remain unapplied.
+- This is the permission foundation, not yet a complete platform-wide enforcement audit. Every API, server action, storage operation and RLS policy still needs a role-by-role review before declaring the hierarchy fully enforced.
+- Source changes are on `fix/design-fixes`. No tests, lint, build, CI or browser checks were run, per the user's instruction. No Supabase migration was applied, no role was changed, and no merge or deployment was performed.
+
+
+## Update 2.0 — Nearby Emergency Facilities & SOS (2026-12-20)
+
+- Added `/nearby` with nearest-three default, View All, category filters for hospitals/clinics, police, pharmacies and rescue facilities, straight-line distance, directions and a Mapbox map.
+- Nearby directory records are queried from OpenStreetMap Overpass with provider fallback and short in-memory caching. Facility availability, opening status and completeness are not guaranteed; the UI explains this limitation.
+- Added an explicit user action to use browser geolocation; Faisalabad city centre is the initial fallback.
+- Added a global floating SOS shortcut while retaining the existing navigation SOS link and dedicated `/sos` page.
+- SOS now presents an editable message preview, trusted-contact selection and explicit WhatsApp/SMS/device-share handoff. The user must confirm sending inside the selected app; SafePath does not automatically dispatch or send messages.
+- Added `docs/UPDATE_2_0_NEARBY_SOS.md`.
+- Urdu support and offline mode were not included in this implementation.
+- Source changes are on `fix/design-fixes`. No tests, lint, build, CI or browser checks were run, per the user's instruction. No merge or deployment was performed.

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import WorkspaceNavigation from "@/components/workspace-navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import AccountStatus from "@/components/account-status";
@@ -86,16 +87,7 @@ export default function AccountPage() {
 
   return (
     <main id="main-content" className="saved-workspace" data-theme="cream-teal">
-      <nav className="nav-rail" aria-label="Main navigation">
-        <Link className="brand-mark" href="/" aria-label="SafePath home">S</Link><div className="rail-divider" />
-        <Link className="rail-item" href="/" aria-label="Map" title="Map">⌖</Link>
-        <Link className="rail-item" href="/routes" aria-label="Routes" title="Routes">↗</Link>
-        <Link className="rail-item" href="/explore" aria-label="Explore" title="Explore">◎</Link>
-        <Link className="rail-item" href="/saved" aria-label="Saved" title="Saved">☆</Link>
-        <Link className="rail-item" href="/my-reports" aria-label="My reports" title="My reports">▤</Link>
-        <Link className="rail-item" href="/settings" aria-label="Settings" title="Settings">⚙</Link>
-        <div className="rail-spacer" /><Link className="rail-sos" href="/sos" aria-label="SOS">SOS</Link>
-      </nav>
+      <WorkspaceNavigation />
       <section className="saved-panel account-panel">
         <header className="saved-header"><span className="section-kicker">ACCOUNT</span><h1>Profile & settings</h1><p>{syntheticEnabled ? "Practice profile preferences are stored only in this browser; no account is created." : "Manage the profile details attached to your SafePath sign-in."}</p></header>
         {loading ? <p className="saved-empty" role="status">Loading account…</p> : error && !email ? <div className="saved-empty" role="alert"><strong>{syntheticEnabled ? "Simulation profile" : "Sign in required"}</strong><p>{error}</p><Link href="/login">Sign in</Link></div> : (

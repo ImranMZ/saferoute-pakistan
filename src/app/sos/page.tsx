@@ -28,6 +28,7 @@ export default function SosPage() {
   const [error, setError] = useState("");
   const [sharing, setSharing] = useState(false);
   const [sharePayload, setSharePayload] = useState("");
+  const [selectedContactId, setSelectedContactId] = useState("");
 
   const loadContacts = useCallback(async () => {
     setLoading(true);
@@ -164,13 +165,37 @@ export default function SosPage() {
     navigator.geolocation.getCurrentPosition((position) => {
       const { latitude, longitude } = position.coords;
       const url = "https://www.google.com/maps?q=" + latitude + "," + longitude;
-      setSharePayload("I may need help. My current location: " + url);
-      setMessage("Your location is ready on this device. Tap Open share sheet to choose a recipient.");
+      setSharePayload("I may need help. My current location is: " + url + ". Please contact me.");
+      setMessage("Review and edit your message, choose a trusted contact, then select how you want to share it. Nothing has been sent.");
       setSharing(false);
     }, () => {
       setError("Location access was denied or unavailable. You can still call a trusted contact below.");
       setSharing(false);
     }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 });
+  }
+
+  function getSelectedContact() { return contacts.find((contact) => contact.id === selectedContactId) ?? null; }
+
+  function contactWhatsAppNumber(phoneNumber: string) {
+    let digits = phoneNumber.replace(/\D/g, "");
+    if (digits.startsWith("0")) digits = "92" + digits.slice(1);
+    else if (!digits.startsWith("92")) digits = "92" + digits;
+    return digits;
+  }
+
+  function shareViaWhatsApp() {
+    const contact = getSelectedContact();
+    if (!contact || !sharePayload.trim()) { setError("Choose a trusted contact and review the message first."); return; }
+    window.open("https://wa.me/" + contactWhatsAppNumber(contact.phone) + "?text=" + encodeURIComponent(sharePayload.trim()), "_blank", "noopener,noreferrer");
+    setMessage("WhatsApp opened with your reviewed message. Check the recipient and press Send in WhatsApp.");
+  }
+
+  function shareViaSms() {
+    const contact = getSelectedContact();
+    if (!contact || !sharePayload.trim()) { setError("Choose a trusted contact and review the message first."); return; }
+    const phoneNumber = contact.phone.replace(/[^+0-9]/g, "");
+    window.location.href = "sms:" + phoneNumber + "?body=" + encodeURIComponent(sharePayload.trim());
+    setMessage("Your messaging app should open with the reviewed message. Check the recipient and press Send there.");
   }
 
   async function sharePreparedLocation() {
@@ -203,12 +228,26 @@ export default function SosPage() {
         <section className="sos-alert-card" aria-labelledby="sos-share-title">
           <div className="sos-alert-mark" aria-hidden="true">!</div>
           <div>
-            <h2 id="sos-share-title">Share my current location</h2>
-            <p>SafePath asks your browser for your location, then opens your device’s share sheet. You choose who receives it; no automatic emergency dispatch or SMS is sent.</p>
+            <h2 id="sos-share-title">Prepare an SOS message</h2>
+            <p>Get your current location, review or edit the message, choose a trusted contact and select a sharing method. SafePath never sends it automatically.</p>
             <button className="sos-primary" type="button" onClick={shareLocation} disabled={sharing}>
-              {sharing ? "Getting your location…" : "Get current location"}
+              {sharing ? "Getting your location…" : sharePayload ? "Refresh my location" : "Get current location"}
             </button>
-            {sharePayload && <button className="sos-secondary" type="button" onClick={sharePreparedLocation}>Open share sheet</button>}
+            {sharePayload && <div className="sos-share-review">
+              <label htmlFor="sos-message-preview">Review your message</label>
+              <textarea id="sos-message-preview" value={sharePayload} onChange={(event) => setSharePayload(event.target.value)} rows={4} maxLength={1000} />
+              <label htmlFor="sos-share-contact">Choose a trusted contact</label>
+              <select id="sos-share-contact" value={selectedContactId} onChange={(event) => setSelectedContactId(event.target.value)}>
+                <option value="">Choose contact…</option>
+                {contacts.map((contact) => <option key={contact.id} value={contact.id}>{contact.name} · {contact.phone}</option>)}
+              </select>
+              <div className="sos-share-actions">
+                <button className="sos-secondary" type="button" onClick={shareViaWhatsApp} disabled={!selectedContactId}>WhatsApp</button>
+                <button className="sos-secondary" type="button" onClick={shareViaSms} disabled={!selectedContactId}>SMS</button>
+                <button className="sos-secondary" type="button" onClick={sharePreparedLocation}>Device share sheet</button>
+              </div>
+              <p className="sos-share-disclaimer">No message is sent by SafePath. WhatsApp, SMS or your device share sheet opens with the draft; you must confirm and send it there.</p>
+            </div>}
           </div>
         </section>
 

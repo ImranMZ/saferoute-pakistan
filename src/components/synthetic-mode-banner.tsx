@@ -8,7 +8,7 @@ export default function SyntheticModeBanner() {
   return (
     <aside className="synthetic-mode-banner" role="status" aria-live="polite">
       <strong>Illustrative data mode is ON</strong>
-      <span>{dataLoading ? "Loading the Punjab dataset…" : dataError ? "Dataset unavailable — no illustrative records are being shown." : `${records.length} illustrative community records are active across SafePath.`}</span>
+      <span>{dataLoading ? "Loading the Punjab dataset…" : dataError ? "Dataset unavailable — no illustrative records are being shown." : `${records.length} map and community examples are active. Open Exhibition Mode for connected workflows.`}</span>
       <span className="synthetic-mode-disclaimer">Generated examples, not verified real incidents or measured safety conditions.</span>
     </aside>
   );

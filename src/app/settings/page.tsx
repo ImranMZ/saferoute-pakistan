@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import WorkspaceNavigation from "@/components/workspace-navigation";
 import { useCallback, useEffect, useState } from "react";
 import { useSyntheticData } from "@/components/synthetic-data-provider";
 
@@ -70,11 +71,7 @@ export default function SettingsPage() {
   const reset = () => setPrefs(defaults);
 
   return <main id="main-content" className="saved-workspace settings-workspace" data-theme="cream-teal">
-    <nav className="nav-rail" aria-label="Main navigation">
-      <Link className="brand-mark" href="/" aria-label="SafePath home">S</Link><div className="rail-divider" />
-      <Link className="rail-item" href="/" aria-label="Map" title="Map">⌖</Link><Link className="rail-item" href="/routes" aria-label="Routes" title="Routes">↗</Link><Link className="rail-item" href="/explore" aria-label="Explore" title="Explore">◎</Link><Link className="rail-item" href="/saved" aria-label="Saved" title="Saved">☆</Link><Link className="rail-item" href="/my-reports" aria-label="My reports" title="My reports">▤</Link>
-      <div className="rail-spacer" /><Link className="rail-sos" href="/sos" aria-label="SOS">SOS</Link>
-    </nav>
+    <WorkspaceNavigation />
     <section className="saved-panel settings-panel">
       <header className="settings-hero"><div><span className="section-kicker">YOUR SAFEPATH</span><h1>Settings & preferences</h1><p>Shape how SafePath looks, keeps you informed and supports your journeys. Preferences are saved in this browser.</p></div><span className="settings-save-state" role="status">{!loaded ? "Loading…" : saved ? "✓ Preferences saved" : "Up to date"}</span></header>
       <nav className="settings-jump-nav" aria-label="Settings sections">
@@ -128,11 +125,11 @@ export default function SettingsPage() {
 
       <Section id="data" eyebrow="07 · DATA & TRANSPARENCY" title="Data management" description="Understand the information shown by SafePath and control the illustrative dataset experience.">
         <div className="settings-synthetic-card">
-          <div><span className="synthetic-setting-eyebrow">SITE-WIDE DATA DISPLAY</span><h3>Illustrative dataset mode</h3><p>ON loads isolated Lahore and Punjab illustrative records into supported map and walkthrough features. OFF returns to the normal real-data view. Illustrative records are never verified incidents.</p></div>
+          <div><span className="synthetic-setting-eyebrow">SITE-WIDE DATA DISPLAY</span><h3>Illustrative dataset mode</h3><p>ON enables clearly labelled synthetic map examples and connected exhibition workflows. OFF hides synthetic examples. Real user records and operational emergency workflows remain separate.</p></div>
           <div className="settings-synthetic-action"><strong className={enabled ? "settings-enabled" : ""}>{!ready ? "Loading…" : enabled ? "ON · Illustrative" : "OFF · Real-data view"}</strong><button type="button" role="switch" aria-checked={enabled} aria-label="Illustrative dataset mode" className={"synthetic-switch" + (enabled ? " is-on" : "")} disabled={!ready} onClick={() => setEnabled(!enabled)}><span /></button></div>
         </div>
         <p className="settings-inline-note">{enabled ? dataLoading ? "Loading illustrative records…" : dataError || `${records.length} illustrative records loaded.` : "Illustrative data is currently disabled."} The preference is stored on this device and does not change database permissions.</p>
-        <div className="settings-link-grid"><Link href="/data-methodology">Data methodology & limitations <span>→</span></Link>{enabled && <Link href="/punjab-demo">Punjab illustrative dataset <span>→</span></Link>}{enabled && <Link href="/demo">Lahore illustrative dataset <span>→</span></Link>}{enabled && <Link href="/simulation/moderation">Practice moderation <span>→</span></Link>}</div>
+        <div className="settings-link-grid"><Link href="/data-methodology">Data methodology & limitations <span>→</span></Link>{enabled && <Link href="/punjab-demo">Punjab illustrative dataset <span>→</span></Link>}{enabled && <Link href="/demo">Lahore illustrative dataset <span>→</span></Link>}{enabled && <Link href="/simulation/moderation">Practice moderation <span>→</span></Link>}{enabled && <Link href="/exhibition">Open connected Exhibition Mode <span>→</span></Link>}</div>
       </Section>
 
       <Section id="account" eyebrow="08 · ACCOUNT" title="Account" description="Manage your sign-in details and personal SafePath records.">

@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { mapSyntheticPoints, type SyntheticMapPoint } from "@/lib/synthetic/map-points";
 
 const STORAGE_KEY = "safepath.internal-demo.enabled.v2";
 
@@ -14,15 +15,6 @@ export type SyntheticRecord = {
   category: string;
   scenario: string;
   incident_date: string;
-};
-
-export type SyntheticMapPoint = {
-  coordinates: [number, number];
-  category: string;
-  scenario: string;
-  incidentDate: string;
-  zone: string;
-  timeWindow: string;
 };
 
 type SyntheticDataContextValue = {
@@ -113,35 +105,9 @@ export function SyntheticDataProvider({ children }: { children: ReactNode }) {
         if (lahorePoints.some((point) => point.synthetic !== true || point.disclaimer !== "SYNTHETIC DEMO MARKER — NOT A REAL INCIDENT LOCATION" || !["morning", "day", "evening", "night"].includes(point.time_window) || !Number.isFinite(point.latitude) || !Number.isFinite(point.longitude))) {
           throw new Error("A Lahore map location failed its integrity checks. No illustrative locations were loaded.");
         }
-        const byId = new Map(rows.map((row) => [row.id, row]));
-        const mapped = points.flatMap((point) => {
-          const record = byId.get(point.scenario_id);
-          if (!record) return [];
-          const city = record.city_label.replace(" (synthetic demonstration context)", "");
-          const windows: Record<string, string> = { morning: "Dawn", day: "Day", evening: "Dusk", night: "Night" };
-          return [{
-            coordinates: [point.longitude, point.latitude] as [number, number],
-            category: record.category,
-            scenario: record.scenario,
-            incidentDate: record.incident_date,
-            zone: city,
-            timeWindow: windows[point.time_window],
-          }];
-        });
-        const lahoreById = new Map(lahoreRows.map((row) => [row.id, row]));
-        const mappedLahore = lahorePoints.flatMap((point) => {
-          const record = lahoreById.get(point.scenario_id);
-          if (!record) return [];
-          const windows: Record<string, string> = { morning: "Dawn", day: "Day", evening: "Dusk", night: "Night" };
-          return [{
-            coordinates: [point.longitude, point.latitude] as [number, number],
-            category: record.category,
-            scenario: record.scenario,
-            incidentDate: record.incident_date,
-            zone: "Lahore",
-            timeWindow: windows[point.time_window],
-          }];
-        });
+
+        const mapped = mapSyntheticPoints(rows, points, { stripPunjabContext: true });
+        const mappedLahore = mapSyntheticPoints(lahoreRows, lahorePoints, { zoneLabel: "Lahore" });
         if (rows.length !== 144 || points.length !== rows.length || mapped.length !== points.length || lahoreRows.length !== 48 || lahorePoints.length !== lahoreRows.length || mappedLahore.length !== lahorePoints.length) {
           throw new Error("The illustrative datasets are incomplete or their records and map locations do not match.");
         }
