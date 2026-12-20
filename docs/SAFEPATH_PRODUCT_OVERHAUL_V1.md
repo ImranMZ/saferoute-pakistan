@@ -203,6 +203,8 @@ Initial source observations (baseline commit):
 - `src/app/admin/page.tsx` presents moderation metrics and a restricted access check; retain the permission boundary while improving the overview.
 - `src/app/admin/settings/page.tsx` exposes implementation and migration language in its controls list; rewrite for administrator comprehension and distinguish implemented controls from pending/not-configured controls.
 - Existing admin pages use different permission RPCs and data loading patterns. Audit them before refactoring; do not weaken access checks to make the UI appear consistent.
+- Initial route-level review covered the public home, safety map, journey planner, nearby facilities, community reports and settings, plus admin overview, reports, verification, assistance/patrol, staff, data, system health, audit history, methodology and settings. This is a representative first pass, not yet a full exhaustive route-by-route inventory.
+- The root layout imports multiple global stylesheets. `globals.css`, `safepath-design-foundation.css` and `safepath-design-overrides.css` each declare global/theme tokens. The override layer intentionally establishes the current navy/emerald palette, but token ownership and theme-selector behaviour need a controlled CSS audit before consolidation.
 - Synthetic Mode provider and safeguards are established work and must be preserved.
 - Initial public and admin navigation wording has been simplified, but the underlying number and grouping of destinations has not yet been structurally reduced.
 - Public home copy now describes the four primary tasks rather than referring to an abstract set of workspaces.
@@ -227,9 +229,11 @@ Initial source observations (baseline commit):
 - Clarified the admin overview description and renamed its sample-data indicator to “SAMPLE DATA MODE” in `src/app/admin/page.tsx`.
 - Clarified sample-data language on the public safety map and journey planner so generated scenarios are not confused with verified incidents or live hazard alerts.
 - Simplified the admin Data, System health, Audit history, Safety methodology and Staff and access page headings and descriptions.
+- Replaced “Migration pending” with “Planned” in the administrator-facing safeguard register; internal migration-phase language has been removed from the visible descriptions.
+- Aligned admin navigation groups to Operations, Management and Platform.
 - Kept all changes on the isolated overhaul branch; no production deployment was attempted.
 - These are the first content/navigation improvements, not completion of the full redesign. Route consolidation, page layouts, shared component work and stylesheet consolidation remain outstanding.
-- No production deployment attempted. No manual tests, lint, build or browser QA were run.
+- No production deployment attempted. No manual tests, lint, build or browser QA were run. A workflow-run lookup for the latest documentation commit returned no push-triggered run.
 
 ### Progress update template
 
