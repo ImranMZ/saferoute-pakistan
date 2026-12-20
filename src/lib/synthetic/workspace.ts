@@ -62,9 +62,10 @@ export type SyntheticWorkspace = {
   notifications: SimulatedNotification[];
   assistanceRequests: SimulatedAssistanceRequest[];
   audit: SyntheticAuditEntry[];
+  adminReportOverrides: Record<string, Record<string, unknown>>;
 };
 
-const emptyWorkspace = (): SyntheticWorkspace => ({ reports: [], savedItems: [], notifications: [], assistanceRequests: [], audit: [] });
+const emptyWorkspace = (): SyntheticWorkspace => ({ reports: [], savedItems: [], notifications: [], assistanceRequests: [], audit: [], adminReportOverrides: {} });
 
 export function readSyntheticWorkspace(): SyntheticWorkspace {
   if (typeof window === "undefined") return emptyWorkspace();
@@ -78,6 +79,7 @@ export function readSyntheticWorkspace(): SyntheticWorkspace {
       notifications: Array.isArray(value.notifications) ? value.notifications : [],
       assistanceRequests: Array.isArray(value.assistanceRequests) ? value.assistanceRequests : [],
       audit: Array.isArray(value.audit) ? value.audit : [],
+      adminReportOverrides: value.adminReportOverrides && typeof value.adminReportOverrides === "object" ? value.adminReportOverrides : {},
     };
   } catch {
     return emptyWorkspace();
@@ -154,6 +156,15 @@ export function removeSimulatedSavedItem(id: string): void {
 export function markSyntheticNotificationRead(id: string): void {
   const workspace = readSyntheticWorkspace();
   workspace.notifications = workspace.notifications.map((item) => item.id === id ? { ...item, read: true } : item);
+  writeSyntheticWorkspace(workspace);
+}
+
+export function updateSyntheticAdminReport(id: string, patch: Record<string, unknown>, action: string, note: string | null = null): void {
+  const workspace = readSyntheticWorkspace();
+  workspace.adminReportOverrides[id] = { ...(workspace.adminReportOverrides[id] ?? {}), ...patch };
+  const created_at = new Date().toISOString();
+  workspace.audit.unshift({ id: crypto.randomUUID(), report_id: id, action, note, created_at, reviewer_label: "Local simulation workflow" });
+  workspace.notifications.unshift({ id: crypto.randomUUID(), title: "Sample report workflow updated", message: `A sample report action was recorded: ${action.replaceAll("_", " ")}. No production record was changed.`, created_at, read: false });
   writeSyntheticWorkspace(workspace);
 }
 
