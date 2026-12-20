@@ -6,28 +6,28 @@ import { useState, type ReactNode } from "react";
 
 type Item = { href: string; label: string; icon: string; exact?: boolean };
 const primary: Item[] = [
-  { href: "/", label: "Dashboard", icon: "home", exact: true },
+  { href: "/", label: "Home", icon: "home", exact: true },
   { href: "/safety-map", label: "Explore Safety", icon: "map" },
-  { href: "/routes", label: "Journeys", icon: "route" },
-  { href: "/nearby", label: "Get Help", icon: "life" },
-  { href: "/my-reports", label: "Community", icon: "users" },
+  { href: "/routes", label: "Plan journey", icon: "route" },
+  { href: "/nearby", label: "Get help", icon: "life" },
+  { href: "/my-reports", label: "Community reports", icon: "users" },
 ];
 const personal: Item[] = [
   { href: "/saved", label: "Saved places", icon: "bookmark" },
   { href: "/trip", label: "My trips", icon: "clock" },
   { href: "/ride-safety", label: "Ride Safety", icon: "shield" },
-  { href: "/request-assistance", label: "Request assistance", icon: "hand" },
-  { href: "/my-assistance", label: "Assistance history", icon: "history" },
+  { href: "/request-assistance", label: "Ask for assistance", icon: "hand" },
+  { href: "/my-assistance", label: "My assistance requests", icon: "history" },
   { href: "/report", label: "Submit a report", icon: "file" },
 ];
 const account: Item[] = [
   { href: "/notifications", label: "Notifications", icon: "bell" },
   { href: "/account", label: "Account", icon: "user" },
   { href: "/settings", label: "Settings", icon: "settings" },
-  { href: "/exhibition", label: "Exhibition Mode", icon: "info" },
-  { href: "/data-methodology", label: "Data methodology", icon: "info" },
+  { href: "/exhibition", label: "Demo and exhibition", icon: "info" },
+  { href: "/data-methodology", label: "How safety data works", icon: "info" },
   { href: "/help", label: "Help centre", icon: "help" },
-  { href: "/about", label: "About the founder", icon: "user" },
+  { href: "/about", label: "About SafePath", icon: "user" },
 ];
 
 function Icon({ name }: { name: string }) {
@@ -65,13 +65,13 @@ export default function WorkspaceNavigation() {
   const active = (item: Item) => item.exact ? pathname === item.href : pathname === item.href || pathname.startsWith(item.href + "/");
   const secondaryActive = [...personal, ...account].some(active);
   return <aside className={collapsed ? "sp-sidebar is-collapsed" : "sp-sidebar"} aria-label="SafePath workspace navigation">
-    <Link className="sp-sidebar-brand" href="/" aria-label="SafePath dashboard"><span className="sp-brand-symbol">S</span><span className="sp-brand-copy"><strong>SafePath</strong><small>SAFETY, WITH CLARITY</small></span></Link>
+    <Link className="sp-sidebar-brand" href="/" aria-label="SafePath home"><span className="sp-brand-symbol">S</span><span className="sp-brand-copy"><strong>SafePath</strong><small>SAFETY, WITH CLARITY</small></span></Link>
     <div className="sp-sidebar-scroll">
-      <p className="sp-nav-section-label">WORKSPACE</p>
+      <p className="sp-nav-section-label">MAIN</p>
       <nav className="sp-nav-group" aria-label="Main navigation">{primary.map(item => <NavLink key={item.href} item={item} active={active(item)}/>)}</nav>
-      <p className="sp-nav-section-label">YOUR SAFEPATH</p>
+      <p className="sp-nav-section-label">YOUR ACTIVITY</p>
       <nav className="sp-nav-group" aria-label="Personal navigation">{personal.map(item => <NavLink key={item.href} item={item} active={active(item)}/>)}</nav>
-      <p className="sp-nav-section-label">PREFERENCES</p>
+      <p className="sp-nav-section-label">ACCOUNT & HELP</p>
       <nav className="sp-nav-group" aria-label="Account navigation">{account.map(item => <NavLink key={item.href} item={item} active={active(item)}/>)}</nav>
     </div>
     <div className="sp-sidebar-bottom">
