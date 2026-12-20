@@ -125,11 +125,11 @@ export default function SettingsPage() {
 
       <Section id="data" eyebrow="07 · DATA & TRANSPARENCY" title="Data management" description="Understand the information shown by SafePath and control the illustrative dataset experience.">
         <div className="settings-synthetic-card">
-          <div><span className="synthetic-setting-eyebrow">SITE-WIDE DATA DISPLAY</span><h3>Illustrative dataset mode</h3><p>ON enables clearly labelled synthetic map examples and connected exhibition workflows. OFF hides synthetic examples. Real user records and operational emergency workflows remain separate.</p></div>
-          <div className="settings-synthetic-action"><strong className={enabled ? "settings-enabled" : ""}>{!ready ? "Loading…" : enabled ? "ON · Illustrative" : "OFF · Real-data view"}</strong><button type="button" role="switch" aria-checked={enabled} aria-label="Illustrative dataset mode" className={"synthetic-switch" + (enabled ? " is-on" : "")} disabled={!ready} onClick={() => setEnabled(!enabled)}><span /></button></div>
+          <div><span className="synthetic-setting-eyebrow">SHARED SETTING</span><h3>Sample data mode</h3><p>When on, supported public and admin pages show clearly labelled sample records. When off, pages use their normal data sources. Sample actions do not create real reports or assistance requests.</p></div>
+          <div className="settings-synthetic-action"><strong className={enabled ? "settings-enabled" : ""}>{!ready ? "Loading…" : enabled ? "ON · Sample data" : "OFF · Live data"}</strong><button type="button" role="switch" aria-checked={enabled} aria-label="Sample data mode" className={"synthetic-switch" + (enabled ? " is-on" : "")} disabled={!ready} onClick={() => setEnabled(!enabled)}><span /></button></div>
         </div>
         <p className="settings-inline-note">{enabled ? dataLoading ? "Loading illustrative records…" : dataError || `${records.length} illustrative records loaded.` : "Illustrative data is currently disabled."} The preference is stored on this device and does not change database permissions.</p>
-        <div className="settings-link-grid"><Link href="/data-methodology">Data methodology & limitations <span>→</span></Link>{enabled && <Link href="/punjab-demo">Punjab illustrative dataset <span>→</span></Link>}{enabled && <Link href="/demo">Lahore illustrative dataset <span>→</span></Link>}{enabled && <Link href="/simulation/moderation">Practice moderation <span>→</span></Link>}{enabled && <Link href="/exhibition">Open connected Exhibition Mode <span>→</span></Link>}</div>
+        <div className="settings-link-grid"><Link href="/data-methodology">How SafePath uses sample data and its limits <span>→</span></Link></div>
       </Section>
 
       <Section id="account" eyebrow="08 · ACCOUNT" title="Account" description="Manage your sign-in details and personal SafePath records.">
