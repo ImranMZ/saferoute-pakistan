@@ -297,10 +297,13 @@ Initial source observations (baseline commit):
 - Standardised report queue and overview wording (“All reports”, “Needs re-review”) and changed the administrator-facing safeguard status from “Enforced” to “Active”.
 - Explicitly stated that only Moderator and Admin access is currently active; other role descriptions are planned, not active permissions.
 
+- Removed the methodology page's duplicate internal footer, retaining one concise data-integrity note above the shared site footer.
+- Updated the sign-in experience to use the shared SafePath palette rather than a separate green/cream colour system.
+
 ### Validation and release status
 
 - GitHub Actions CI run `50661326820` completed successfully on commit `1c072095a5ad96df494159be7de8e827f68723f0`. Synthetic fixture safeguards, Punjab fixture checks, accessibility baseline, lint and production build passed for the application changes in that commit.
-- Subsequent sample-mode, public layout and CSS token consolidation changes are not covered by that run and still require CI validation.
+- GitHub Actions CI run `50662849063` completed successfully on the latest PR head `5591fb7858833f496fde3ee55fec06a2a125dc29`. The validate job passed after the subsequent sample-mode, public layout and CSS token consolidation changes.
 - No manual tests or browser QA were run.
 - Vercel continues to report the known build-rate-limit failure. No production deployment was attempted.
 - The draft PR is a work checkpoint, not a release-ready change. Route consolidation, the remaining page-by-page audit, legacy component CSS review, accessibility/responsive review and final validation remain outstanding.
