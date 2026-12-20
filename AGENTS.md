@@ -1,46 +1,50 @@
 # SafePath OpenCode instructions
 
-This repository is SafePath Pakistan. Use this file as the operating procedure for Cloudflare build diagnostics.
+This repository is SafePath Pakistan. Follow the current phase exactly.
 
 ## Scope and safety
 
-- Work only on the branch `opencode/cloudflare-repair` unless the user explicitly asks otherwise.
-- This task is diagnostics and build validation, not deployment.
-- Do not run `wrangler deploy`, `wrangler publish`, `opennextjs-cloudflare deploy`, `opennextjs-cloudflare upload`, `npm run cf:deploy`, or `npm run cf:upload`.
-- Do not change production Cloudflare resources, secrets, environment variables, Supabase data, database migrations, or GitHub repository settings.
-- Do not edit application source/configuration files while gathering diagnostics. ChatGPT will review the report and prepare code fixes. Only create/update the diagnostics report described below.
-- Do not run unit, integration, end-to-end, browser, or visual tests. The user has requested build diagnostics only.
-- Never print, copy, or include secret values, tokens, passwords, private keys, or complete environment files in terminal output or reports. Redact values. Report only whether a required variable is present or absent.
-- Do not invent missing environment values. If a build requires a variable that is absent, report its name only.
-- Do not use `npm install` to rewrite the lockfile. Use `npm ci`.
+- Work only on `opencode/cloudflare-repair`.
+- This phase authorizes correcting dependency metadata only: `package.json`, the root `package-lock.json`, and this diagnostics report. Do not modify application source, Next.js/Cloudflare configuration, Supabase migrations/data, secrets, environment variables, GitHub settings, or production Cloudflare resources.
+- Do not deploy, upload, publish, or start a preview server. Never run `wrangler deploy`, `wrangler publish`, `opennextjs-cloudflare deploy`, `opennextjs-cloudflare upload`, `npm run cf:deploy`, or `npm run cf:upload`.
+- Do not run unit, integration, end-to-end, browser, or visual tests. The user authorized only dependency repair plus typecheck, lint, and Cloudflare build diagnostics.
+- Never print, copy, or include secret values, tokens, passwords, private keys, or complete environment files. Report environment variable names only.
+- Do not use broad `any` casts, lint suppressions, or configuration relaxations to hide errors.
+- Preserve unrelated working-tree changes; do not reset, clean, or force-push.
 
-## Diagnostic procedure
+## Phase 2: repair dependency lock
 
-1. Record the current branch and full Git commit SHA.
-2. Record Node.js and npm versions.
-3. Install exact locked dependencies with `npm ci`.
-4. Run each command separately and capture its complete stdout/stderr and exit code:
-   - `npx tsc --noEmit`
-   - `npm run lint`
-   - `npx opennextjs-cloudflare build`
-5. Run all three checks even if an earlier check fails, unless dependency installation failed. Do not deploy or start a preview server.
-6. The Cloudflare production build is the decisive compatibility check. Preserve the full first fatal error and relevant surrounding output. Do not truncate logs.
-7. If a command fails because an environment variable is missing, report the variable name only. Never include the variable value.
-8. Do not attempt speculative fixes or silence errors with broad `any` casts, lint disables, or configuration relaxations.
+1. Confirm branch is exactly `opencode/cloudflare-repair`; record current full commit SHA, Node.js version, and npm version.
+2. Inspect `package.json`, existing Git history, and package compatibility requirements.
+3. The root currently has no `package-lock.json` or `npm-shrinkwrap.json`. Create a committed npm lockfile.
+4. The current `devDependencies` specify `"@opennextjs/cloudflare": "latest"` and `"wrangler": "latest"`. Replace both with exact version numbers (no caret, tilde, wildcard, or `latest`).
+5. Choose versions based on actual package metadata, not guesses:
+   - Query npm registry metadata for candidate versions, peer dependencies, and Node engine requirements (for example `npm view @opennextjs/cloudflare version peerDependencies engines` and `npm view wrangler version engines`).
+   - Select mutually compatible stable versions that support this repository's Next.js 15.5.9 and Node.js 24.14.1.
+   - If the latest versions are incompatible, choose compatible stable versions and briefly record why. Do not downgrade Next.js/React or change unrelated dependencies.
+6. Update only those two dependency entries to exact versions and generate/update the root lockfile with npm. Do not use `--force` or `--legacy-peer-deps` to bypass conflicts. If dependency resolution reports a genuine conflict, stop and document it rather than suppressing it.
+7. Use `npm ci` to verify the generated lockfile installs cleanly. Do not run `npm install` after the lockfile has been generated.
+8. If `npm ci` fails, capture the complete relevant error, do not proceed to checks, and document the blocker.
 
-## Report handoff
+## Phase 2 checks (only if npm ci succeeds)
 
-Create or replace only `reports/opencode-cloudflare-diagnostics.md`. Include:
+Run each separately and capture complete relevant stdout/stderr and exit code:
+1. `npx tsc --noEmit`
+2. `npm run lint`
+3. `npx opennextjs-cloudflare build`
 
-- timestamp (UTC)
-- branch and full commit SHA
-- Node.js and npm versions
-- whether `npm ci` succeeded
-- each command, exit code, and complete relevant output
-- a concise list of fatal errors with file paths and line numbers
-- missing environment variable NAMES only (if any)
-- confirmation that no deployment command was run and no application source files were changed
+Run all three even if an earlier check fails. The OpenNext command is build-only; do not run preview, deploy, upload, or publish commands. Do not run any other tests.
 
-Do not include secrets or environment-file contents. Commit and push the report to the current `opencode/cloudflare-repair` branch with a message such as `Add OpenCode Cloudflare diagnostics report`. Do not merge the branch into master.
+## Report and commit
 
-After the report is pushed, provide the report path, branch name, and commit SHA in the OpenCode response so the user can share the result with ChatGPT.
+Update only `reports/opencode-cloudflare-diagnostics.md` as the report file. Include:
+- timestamp UTC, branch, full starting and final commit SHAs, Node/npm versions
+- exact selected versions and brief compatibility rationale
+- whether `package.json` and `package-lock.json` were changed
+- `npm ci` result and exit code
+- each authorized check's result, exit code, and complete relevant output
+- fatal errors with file paths and line numbers; warnings separately
+- missing environment variable NAMES only, if any
+- explicit confirmation that no application source/config, production resource, secret, Supabase data, or deployment was changed/run
+
+Commit the dependency metadata and report on `opencode/cloudflare-repair` with a clear commit message. Do not merge into `master`. Do not deploy. At the end, provide the final branch, commit SHA, changed file list, and concise results.
