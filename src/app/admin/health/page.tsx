@@ -62,7 +62,7 @@ export default function AdminSystemHealthPage() {
     <AdminNavigation />
     <section className="admin-main">
 
-      <header className="admin-heading"><div><p className="admin-kicker">PLATFORM OPERATIONS · {syntheticMode ? "SYNTHETIC READ DATA" : "LIVE DATA"}</p><h1>System Health</h1><p>{syntheticMode ? "Synthetic fixture and simulated service-state checks. No live infrastructure is probed." : "Observable checks and explicit unknowns for the current SafePath environment."}</p></div><button className="admin-button secondary" type="button" onClick={() => void runChecks()} disabled={loading}>{syntheticMode ? "Refresh simulation" : "Run checks"}</button></header>
+      <header className="admin-heading"><div><p className="admin-kicker">PLATFORM OPERATIONS · {syntheticMode ? "SAMPLE DATA MODE" : "LIVE DATA"}</p><h1>System health</h1><p>{syntheticMode ? "Synthetic fixture and simulated service-state checks. No live infrastructure is probed." : "View the service checks available for this environment. Items that are not monitored are listed below."}</p></div><button className="admin-button secondary" type="button" onClick={() => void runChecks()} disabled={loading}>{syntheticMode ? "Refresh sample checks" : "Run checks"}</button></header>
       <aside className="admin-review-boundary" role="note"><strong>Scope of these checks</strong><span>These are read-only checks initiated from this admin page. They are not continuous monitoring, uptime guarantees, provider SLAs or emergency-service monitoring.</span></aside>
       {accessError && <p className="admin-alert error" role="alert">{accessError}</p>}
       {checkedAt && <p className="admin-health-timestamp">Last checked {new Date(checkedAt).toLocaleString()}</p>}
