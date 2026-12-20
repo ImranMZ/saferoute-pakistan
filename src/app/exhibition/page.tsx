@@ -33,7 +33,9 @@ export default function ExhibitionPage() {
   const load = useCallback(async () => {
     setLoading(true); setError("");
     try {
-      const db = createSupabaseBrowserClient();
+      // Exhibition table is introduced by a migration newer than the generated client schema.
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const db = createSupabaseBrowserClient() as any;
       const { data, error: queryError } = await db.from("exhibition_synthetic_records")
         .select("id,scenario_id,workflow_group,feature,record_type,title,status,city_label,fictional_zone,occurred_at,summary,related_ids,payload,synthetic,publication_status,disclaimer,dataset_version")
         .order("scenario_id").order("occurred_at");
