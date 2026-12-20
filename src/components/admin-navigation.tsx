@@ -26,6 +26,7 @@ const groups = [
 export default function AdminNavigation() {
   const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const active = (href: string, exact?: boolean) => exact ? pathname === href : pathname === href || pathname.startsWith(href + "/");
   return <aside className={collapsed ? "sp-admin-sidebar is-collapsed" : "sp-admin-sidebar"} aria-label="SafePath administration navigation">
     <Link href="/admin" className="sp-sidebar-brand"><span className="sp-brand-symbol">S</span><span className="sp-brand-copy"><strong>SafePath</strong><small>OPERATIONS</small></span></Link>
@@ -46,8 +47,9 @@ export default function AdminNavigation() {
       <button type="button" className="sp-collapse-button" onClick={() => setCollapsed(value => !value)} aria-expanded={!collapsed}><span aria-hidden="true">{collapsed ? "›" : "‹"}</span><span>Collapse menu</span></button>
     </div>
     <nav className="sp-mobile-nav" aria-label="Administration quick navigation">
-      {groups.flatMap(group => group.items).map(item => <Link key={item.href} href={item.href} className={active(item.href,item.exact) ? "sp-nav-link is-active" : "sp-nav-link"}><span className="sp-admin-nav-monogram">{item.icon}</span><span>{item.label}</span></Link>)}
-      <Link href="/" className="sp-admin-mobile-return">Public portal</Link>
+      {groups[0].items.slice(0, 3).map(item => <Link key={item.href} href={item.href} className={active(item.href,item.exact) ? "sp-nav-link is-active" : "sp-nav-link"} aria-current={active(item.href,item.exact) ? "page" : undefined}><span className="sp-admin-nav-monogram" aria-hidden="true">{item.icon}</span><span>{item.label}</span></Link>)}
+      <button type="button" className={groups.flatMap(group => group.items).slice(3).some(item => active(item.href,item.exact)) || moreOpen ? "sp-nav-link is-active" : "sp-nav-link"} onClick={() => setMoreOpen(value => !value)} aria-expanded={moreOpen}><span className="sp-admin-nav-monogram" aria-hidden="true">···</span><span>More</span></button>
+      {moreOpen && <div className="sp-mobile-more-menu">{groups.flatMap(group => group.items).slice(3).map(item => <Link key={item.href} href={item.href} className={active(item.href,item.exact) ? "sp-nav-link is-active" : "sp-nav-link"} aria-current={active(item.href,item.exact) ? "page" : undefined}><span className="sp-admin-nav-monogram" aria-hidden="true">{item.icon}</span><span>{item.label}</span></Link>)}<Link href="/" className="sp-admin-mobile-return">Open public portal</Link></div>}
     </nav>
   </aside>;
 }
