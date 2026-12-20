@@ -74,8 +74,7 @@ export default function AdminAuditPage() {
   return <main className="admin-shell">
     <AdminNavigation />
     <section className="admin-main">
-      <aside className="admin-review-boundary" role="note"><strong>SYNTHETIC MODE AVAILABLE · AUDIT LOGS</strong><span>Use the isolated training workspace to operate fictional audit logs data, test workflows and view simulated outcomes. These actions never modify real records or operational systems. <a href="/admin/demo?tab=audit">Open synthetic audit logs workspace →</a></span></aside>
-      
+
       <header className="admin-heading">
         <div><p className="admin-kicker">SAFEPATH GOVERNANCE</p><h1>Unified audit log</h1><p>Moderation decisions and restricted operational events in one permission-checked timeline.</p></div>
         <button className="admin-button secondary" type="button" onClick={() => void load()} disabled={loading}>Refresh history</button>
