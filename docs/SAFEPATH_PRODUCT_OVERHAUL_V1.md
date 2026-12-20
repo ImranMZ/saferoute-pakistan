@@ -443,3 +443,13 @@ The overhaul is complete only when:
 - [x] Saved places and trips: record cards, route progress and offline/data limitation notes.
 - [x] Login: retained map-led identity with clearer form, feedback and action states.
 - [ ] Password recovery/reset and remaining supporting routes still need page-specific pass and final QA.
+
+
+### Page-family implementation pass — remaining supporting screens
+
+- [x] Password recovery and reset: shared authentication form, feedback and privacy treatments.
+- [x] Onboarding wizard: progress, choice selection, step surfaces and responsive action layout.
+- [x] Admin overview: dashboard metrics and destination-card hierarchy.
+- [x] Field-officer workspace: assignment and operational notice surfaces.
+- [x] Shared admin/public navigation retained within the shared navigation styling foundation.
+- [ ] Route-level functionality and visual acceptance are still pending; styling does not certify workflow correctness.
