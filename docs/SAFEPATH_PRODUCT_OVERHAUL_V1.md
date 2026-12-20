@@ -430,3 +430,16 @@ The overhaul is complete only when:
 - [x] Help centre: task-oriented topic cards and information notices.
 - [x] Admin patrol, verification and team: operational record panels, metrics and governance surfaces.
 - [ ] Final route-by-route interaction, keyboard, contrast and viewport checks remain outstanding.
+
+
+### Page-family implementation pass — platform and account
+
+- [x] Admin data and health: dataset/readiness and provider-status panels.
+- [x] Admin audit: searchable record surface, timeline entries and rationale details.
+- [x] Admin scoring: explicit non-published-score boundary, methodology dimensions and readiness gates.
+- [x] Admin settings/governance: consistent governance panels and metrics.
+- [x] Data methodology: principle cards, dark explanatory section, tier treatments and integrity boundary.
+- [x] About and account: profile presentation, disclaimer and account form hierarchy.
+- [x] Saved places and trips: record cards, route progress and offline/data limitation notes.
+- [x] Login: retained map-led identity with clearer form, feedback and action states.
+- [ ] Password recovery/reset and remaining supporting routes still need page-specific pass and final QA.
