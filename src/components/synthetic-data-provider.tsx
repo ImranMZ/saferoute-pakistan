@@ -15,6 +15,17 @@ export type SyntheticRecord = {
   category: string;
   scenario: string;
   incident_date: string;
+  latitude: number;
+  longitude: number;
+  status: "pending" | "under_review" | "needs_information" | "approved" | "rejected";
+  serious_case: boolean;
+  escalation_status: "none" | "open" | "acknowledged" | "resolved";
+  escalation_reason: string | null;
+  escalated_at: string | null;
+  reviewed_at: string | null;
+  review_note: string | null;
+  expires_at: string | null;
+  review_checklist: Record<string, unknown>;
 };
 
 type SyntheticDataContextValue = {
@@ -23,6 +34,7 @@ type SyntheticDataContextValue = {
   setEnabled: (enabled: boolean) => void;
   records: SyntheticRecord[];
   mapPoints: SyntheticMapPoint[];
+  adminReports: SyntheticRecord[];
   dataLoading: boolean;
   dataError: string;
 };
@@ -39,6 +51,7 @@ export function SyntheticDataProvider({ children }: { children: ReactNode }) {
   const [mapPoints, setMapPoints] = useState<SyntheticMapPoint[]>([]);
   const [dataLoading, setDataLoading] = useState(false);
   const [dataError, setDataError] = useState("");
+  const [adminReports, setAdminReports] = useState<SyntheticRecord[]>([]);
 
   useEffect(() => {
     try {
@@ -62,6 +75,7 @@ export function SyntheticDataProvider({ children }: { children: ReactNode }) {
     if (!ready || !enabled) {
       setRecords([]);
       setMapPoints([]);
+      setAdminReports([]);
       setDataError("");
       setDataLoading(false);
       return;
@@ -162,7 +176,7 @@ export function SyntheticDataProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <SyntheticDataContext.Provider value={{ enabled, ready, setEnabled, records, mapPoints, dataLoading, dataError }}>
+    <SyntheticDataContext.Provider value={{ enabled, ready, setEnabled, records, mapPoints, adminReports, dataLoading, dataError }}>
       {children}
     </SyntheticDataContext.Provider>
   );
