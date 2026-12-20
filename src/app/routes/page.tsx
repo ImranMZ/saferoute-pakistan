@@ -206,7 +206,7 @@ export default function RoutesPage() {
             .select("id,category,title,description,severity,city_label,fictional_zone,latitude,longitude,sample_date,time_window,synthetic,publication_status,verification_status,disclaimer")
             .eq("synthetic",true).eq("publication_status","synthetic_only").eq("verification_status","not_applicable_synthetic");
           if(contextError)throw contextError;
-          const valid=(rows??[]).filter((row: SyntheticRouteHazard)=>row.synthetic===true&&row.publication_status==="synthetic_only"&&row.verification_status==="not_applicable_synthetic"&&row.disclaimer==="SYNTHETIC DATA — NOT A REAL HAZARD, REPORT, OR INCIDENT LOCATION"&&Number.isFinite(row.latitude)&&Number.isFinite(row.longitude)) as SyntheticRouteHazard[];
+          const valid=(rows??[]).filter(row=>row.synthetic===true&&row.publication_status==="synthetic_only"&&row.verification_status==="not_applicable_synthetic"&&row.disclaimer==="SYNTHETIC DATA — NOT A REAL HAZARD, REPORT, OR INCIDENT LOCATION"&&(row.severity==="low"||row.severity==="medium"||row.severity==="high")&&Number.isFinite(row.latitude)&&Number.isFinite(row.longitude)) as unknown as SyntheticRouteHazard[];
           setSyntheticRouteRecords(valid);
         }catch(cause){setRouteContextError(cause instanceof Error?cause.message:"Synthetic route context could not be loaded.");}
         finally{setRouteContextLoading(false);}
