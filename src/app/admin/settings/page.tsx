@@ -12,8 +12,8 @@ const controls = [
   { title: "Private evidence access", state: "Enforced", detail: "Restricted evidence requires a fresh permission check. Access is recorded for accountability." },
   { title: "Review history", state: "Enforced", detail: "Report decisions keep a record of the reviewer, action, time and review note." },
   { title: "Escalated report handling", state: "Enforced", detail: "Escalation requires an authorised action and a reason. It does not send emergency services or guarantee a response." },
-  { title: "Detailed staff roles", state: "Migration pending", detail: "The expanded staff-role and permission model is not fully available yet. Existing access checks remain in force." },
-  { title: "Two-person approval for privileged access", state: "Migration pending", detail: "A separate authorised staff member must approve privileged role changes once this workflow is fully enabled." },
+  { title: "Detailed staff roles", state: "Planned", detail: "The expanded staff-role and permission model is not fully available yet. Existing access checks remain in force." },
+  { title: "Two-person approval for privileged access", state: "Planned", detail: "A separate authorised staff member must approve privileged role changes once this workflow is fully enabled." },
   { title: "Data retention schedule", state: "Not configured", detail: "A centrally managed retention schedule and automated enforcement are not currently available." },
   { title: "Platform configuration", state: "Not configured", detail: "A managed settings register is not available. Provider keys and other secrets are kept outside this page." },
 ];
