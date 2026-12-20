@@ -79,6 +79,45 @@ Candidate existing routes:
 
 Do not merge routes until their permissions, data sources and workflows have been inspected. Platform can use a secondary navigation or tabs where that improves clarity.
 
+## 3.3 Route inventory — first pass
+
+The following routes were confirmed from current navigation references and source files. This is a working inventory, not a complete filesystem listing. Routes marked as supporting/internal must be checked for direct-entry behaviour, inbound links and whether they should remain in normal navigation.
+
+| Experience | Route | Initial classification | Audit state |
+|---|---|---|---|
+| Public | `/` | Home | Reviewed |
+| Public | `/safety-map` | Safety map | Reviewed |
+| Public | `/routes` | Journey planning | Reviewed |
+| Public | `/nearby` | Nearby help/facilities | Reviewed |
+| Public | `/my-reports` | Community report history | Reviewed |
+| Public | `/report` | Submit a report | Route reference confirmed |
+| Public | `/request-assistance` | Request assistance | Route reference confirmed |
+| Public | `/my-assistance` | Assistance history | Route reference confirmed |
+| Public | `/saved` | Saved places | Route reference confirmed |
+| Public | `/trip` | Saved/current trips | Route reference confirmed |
+| Public | `/ride-safety` | Ride safety | Route reference confirmed |
+| Public | `/notifications` | Notifications | Route reference confirmed |
+| Public | `/account` | Account | Route reference confirmed |
+| Public | `/settings` | Settings and sample data mode | Reviewed |
+| Public/support | `/help` | Help centre | Route reference confirmed |
+| Public/support | `/data-methodology` | Data explanation | Route reference confirmed |
+| Public/support | `/about` | About SafePath | Route reference confirmed |
+| Public/support | `/sos` | Emergency options | Route reference confirmed |
+| Public/support | `/exhibition` | Demonstration experience | Review whether still needed beside global sample data mode |
+| Public/auth | `/login`, `/forgot-password`, `/reset-password` | Authentication | Route reference confirmed |
+| Admin | `/admin` | Overview | Reviewed |
+| Admin | `/admin/reports` | Reports | Reviewed |
+| Admin | `/admin/patrol` | Assistance operations | Reviewed |
+| Admin | `/admin/verification` | Verification | Reviewed |
+| Admin | `/admin/team` | Staff and access | Reviewed |
+| Admin | `/admin/data` | Data | Reviewed |
+| Admin | `/admin/health` | System health | Reviewed |
+| Admin | `/admin/audit` | Audit history | Reviewed |
+| Admin | `/admin/scoring` | Safety methodology | Reviewed |
+| Admin | `/admin/settings` | Settings and sample data mode | Reviewed |
+
+Next inventory pass must inspect every route's source, inbound links, form actions, permission gates, data queries, loading/error/empty states and responsive structure. A navigation reference alone does not prove that a route is complete or functional.
+
 ## 4. Shared design foundation
 
 ### 4.1 Visual direction
