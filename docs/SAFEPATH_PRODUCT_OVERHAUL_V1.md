@@ -335,7 +335,7 @@ Initial source observations (baseline commit):
 - Removed the methodology page's duplicate internal footer, retaining one concise data-integrity note above the shared site footer.
 - Updated the sign-in experience to use the shared SafePath palette rather than a separate green/cream colour system.
 - Captured the complete source-tree inventory: 38 page routes, 4 API route handlers and the auth callback handler. Replaced broad portal checkboxes with route-level acceptance items so a page is not marked complete after a copy-only change.
-- Simplified the public navigation labels to “Safety map” and “Community”. Reduced the admin mobile navigation to three priority destinations plus an accessible “More” menu, keeping all existing destinations available.
+- Simplified the public navigation labels to “Safety map” and “Community”. Reduced the admin mobile navigation to three priority destinations plus an accessible “More” menu, keeping all existing destinations available. Reused the shared mobile menu control styling for consistent sizing and selected-state feedback.
 
 ### 2026-12-20 — Route inventory and mobile navigation pass
 
