@@ -1150,7 +1150,7 @@ body[data-sp-theme="light"]{color-scheme:light}
   color: var(--sp-text);
 }
 .report-workspace .report-card {
-  width: min(100%, 1000px);
+  width: min(100%, 760px);
   margin: 0 auto;
 }
 @media (max-width: 760px) {
