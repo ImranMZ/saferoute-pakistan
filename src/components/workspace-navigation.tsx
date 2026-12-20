@@ -7,10 +7,10 @@ import { useState, type ReactNode } from "react";
 type Item = { href: string; label: string; icon: string; exact?: boolean };
 const primary: Item[] = [
   { href: "/", label: "Home", icon: "home", exact: true },
-  { href: "/safety-map", label: "Explore Safety", icon: "map" },
+  { href: "/safety-map", label: "Safety map", icon: "map" },
   { href: "/routes", label: "Plan journey", icon: "route" },
   { href: "/nearby", label: "Get help", icon: "life" },
-  { href: "/my-reports", label: "Community reports", icon: "users" },
+  { href: "/my-reports", label: "Community", icon: "users" },
 ];
 const personal: Item[] = [
   { href: "/saved", label: "Saved places", icon: "bookmark" },
