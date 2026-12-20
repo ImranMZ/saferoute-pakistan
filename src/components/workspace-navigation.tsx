@@ -15,6 +15,7 @@ const primary: Item[] = [
 const personal: Item[] = [
   { href: "/saved", label: "Saved places", icon: "bookmark" },
   { href: "/trip", label: "My trips", icon: "clock" },
+  { href: "/ride-safety", label: "Ride Safety", icon: "shield" },
   { href: "/request-assistance", label: "Request assistance", icon: "hand" },
   { href: "/my-assistance", label: "Assistance history", icon: "history" },
   { href: "/report", label: "Submit a report", icon: "file" },
@@ -36,6 +37,7 @@ function Icon({ name }: { name: string }) {
     users: <><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></>,
     bookmark: <path d="M6 4h12v17l-6-4-6 4z"/>,
     clock: <><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></>,
+    shield: <><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/></>,
     hand: <><path d="M8 12V5a2 2 0 0 1 4 0v6-8a2 2 0 0 1 4 0v9-6a2 2 0 0 1 4 0v9c0 4-3 7-7 7h-1c-2 0-4-1-5-3l-3-4a2 2 0 0 1 3-3z"/></>,
     history: <><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5m4-1v5l3 2"/></>,
     file: <><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8m-8 4h8"/></>,
