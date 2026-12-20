@@ -159,7 +159,7 @@ export default function SafetyMapPage(){
   return <main id="main-content" className="safety-map-workspace" data-theme="cream-teal">
     <WorkspaceNavigation/>
     <section className="safety-map-sidebar">
-      <header className="safety-map-header"><span className="section-kicker">SAFEPATH · SYNTHETIC DATASET</span><h1>Safety Map</h1><p>Explore generated safety scenarios, plan journeys, find assistance and submit community observations.</p></header>
+      <header className="safety-map-header"><span className="section-kicker">SAFEPATH · ILLUSTRATIVE SAMPLE DATA</span><h1>Safety Map</h1><p>Explore illustrative area scenarios. They are not verified incident reports or live hazard alerts.</p></header>
       <div className="safety-view-tabs" role="tablist" aria-label="Safety Map workspaces">
         {(Object.keys(viewLabels) as View[]).map(key=><button key={key} type="button" role="tab" aria-selected={view===key} className={view===key?"active":""} onClick={()=>setView(key)}>{viewLabels[key]}</button>)}
       </div>
