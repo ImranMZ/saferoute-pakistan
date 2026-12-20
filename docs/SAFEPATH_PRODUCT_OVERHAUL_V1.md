@@ -234,6 +234,7 @@ Initial source observations (baseline commit):
 - Clarified that report approval is a publication decision rather than independent incident confirmation; this safety boundary is now stated in the report review page description.
 - Renamed the public report-history heading to “My community reports”.
 - Removed the admin Data page's separate Exhibition Mode call-to-action and linked its sample-data coverage section to the existing global Sample data mode setting instead. This reinforces one shared switch rather than presenting a second demo workspace.
+- Rewrote the global sample-data banner and admin setting copy in plain language, removed the “Open Exhibition Mode” prompt from the banner and clarified that sample actions cannot change real records or dispatch real units.
 - Replaced “Migration pending” with “Planned” in the administrator-facing safeguard register; internal migration-phase language has been removed from the visible descriptions.
 - Aligned admin navigation groups to Operations, Management and Platform.
 - Kept all changes on the isolated overhaul branch; no production deployment was attempted.
