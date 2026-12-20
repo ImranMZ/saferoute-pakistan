@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { categoryLabel, categorySummary } from "@/lib/synthetic/formatters";
 import MapCanvas from "@/components/map-canvas";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { useSyntheticData } from "@/components/synthetic-data-provider";
