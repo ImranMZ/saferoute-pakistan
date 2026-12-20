@@ -16,7 +16,6 @@ assert(/\.skip-link:focus-visible/.test(css), "Skip link must become visible on 
 
 const pages = [
   "src/app/page.tsx",
-  "src/app/explore/page.tsx",
   "src/app/routes/page.tsx",
   "src/app/report/page.tsx",
   "src/app/sos/page.tsx",
@@ -26,6 +25,10 @@ const pages = [
   "src/app/saved/page.tsx",
   "src/app/admin/page.tsx",
 ];
+const explore = read("src/app/explore/page.tsx");
+const safetyMap = read("src/app/safety-map/page.tsx");
+assert(explore.includes('redirect("/safety-map")') && /<main\\b[^>]*id="main-content"/.test(safetyMap), "Explore redirect must lead to the canonical Safety Map main-content target.");
+
 for (const path of pages) {
   const source = read(path);
   assert(/<main\b[^>]*id="main-content"/.test(source), `${path} must provide a main-content skip-link target.`);
