@@ -7,7 +7,6 @@ import { useState } from "react";
 const groups = [
   { label: "COMMAND", items: [
     { href: "/admin", label: "Overview", icon: "OV", exact: true },
-    { href: "/admin/demo", label: "Synthetic demo", icon: "SD" },
     { href: "/admin/patrol", label: "Patrol operations", icon: "PT" },
     { href: "/admin/reports", label: "Moderation", icon: "MO" },
     { href: "/admin/verification", label: "Verification", icon: "VR" },
