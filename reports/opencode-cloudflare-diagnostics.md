@@ -293,3 +293,21 @@ Error: Command failed: npm run build
 - Corrected the malformed `try{\\n` source fragment by replacing the literal backslash-n sequences with actual line breaks. The patrol-table compatibility comment and existing officer portal logic were preserved.
 - No dependency versions, application configuration, Supabase data/migrations, secrets, or Cloudflare resources were changed.
 - No tests, typecheck, lint, build, preview, upload, publish, or deployment commands were run from this repair operation. The Phase 2 diagnostic failures therefore remain unverified after this source correction.
+
+
+## Phase 4 — reported source and lint repairs
+
+- Branch: `opencode/cloudflare-repair`.
+- Changes made directly on this branch:
+  - `src/app/officer/page.tsx`: corrected literal escaped line breaks that caused the TypeScript, ESLint parser, and Next.js build failures.
+  - `src/app/admin/patrol/page.tsx`: removed the unused `assigning` state.
+  - `src/app/ride-safety/page.tsx`: captured the active ride ID and check-in timestamp inside effects so callbacks no longer close over the entire changing ride object; the geolocation watcher is not restarted for every location update.
+  - `src/app/routes/page.tsx`: removed unused synthetic-data values from the hook destructuring.
+  - `src/app/safety-map/page.tsx`: captured the initial map center in a ref; city changes continue to be handled by the separate map fly-to effect.
+  - `src/components/emergency-facilities-map.tsx`: captured the initial center in a ref; subsequent center changes continue to be handled by the existing fly-to effect.
+  - `src/components/map-canvas.tsx`: memoized the visible synthetic points array to keep the effect dependency stable.
+  - `src/components/patrol-live-map.tsx`: memoized positioned units and made the marker effect depend on that memoized value.
+- These edits address all 10 warning instances enumerated in the Phase 2 report. They have not yet been confirmed by a fresh ESLint run.
+- The 26 npm audit findings (5 low, 14 moderate, 3 high, 4 critical) have **not** been changed. The Phase 2 report contains only the aggregate count, not advisory IDs, affected package paths, or fixed-version ranges. The current execution tools cannot run npm against the registry, and repository network access is unavailable. Updating transitive packages without the advisory details would be guesswork and could break the pinned Next.js/OpenNext compatibility. No blind `npm audit fix` or forced upgrade was applied.
+- Verification status: no fresh `npm ci`, `npm audit`, `npx tsc --noEmit`, `npm run lint`, or `npx opennextjs-cloudflare build` was possible in this environment. Phase 2 results remain the last executed diagnostics; the source changes above are committed but unverified by execution.
+- No deployment, preview, upload, publish, merge, secret change, environment change, Supabase data/migration change, or production Cloudflare resource change was made.
