@@ -233,6 +233,7 @@ Initial source observations (baseline commit):
 - Simplified the admin Data, System health, Audit history, Safety methodology, Staff and access, Reports, Verification and Assistance operations page headings and descriptions.
 - Clarified that report approval is a publication decision rather than independent incident confirmation; this safety boundary is now stated in the report review page description.
 - Renamed the public report-history heading to “My community reports”.
+- Removed the admin Data page's separate Exhibition Mode call-to-action and linked its sample-data coverage section to the existing global Sample data mode setting instead. This reinforces one shared switch rather than presenting a second demo workspace.
 - Replaced “Migration pending” with “Planned” in the administrator-facing safeguard register; internal migration-phase language has been removed from the visible descriptions.
 - Aligned admin navigation groups to Operations, Management and Platform.
 - Kept all changes on the isolated overhaul branch; no production deployment was attempted.
