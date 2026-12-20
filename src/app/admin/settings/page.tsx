@@ -47,7 +47,7 @@ export default async function AdminSettingsPage() {
         <div className="admin-governance-list">
           {controls.map((item) => <article key={item.title}>
             <div><strong>{item.title}</strong><p>{item.detail}</p></div>
-            <span className={item.state === "Enforced" ? "admin-governance-state enforced" : "admin-governance-state pending"}>{item.state}</span>
+            <span className={item.state === "Active" ? "admin-governance-state enforced" : "admin-governance-state pending"}>{item.state}</span>
           </article>)}
         </div>
       </section>
