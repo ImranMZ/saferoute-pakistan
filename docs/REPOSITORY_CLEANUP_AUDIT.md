@@ -1,0 +1,43 @@
+# SafePath Repository Cleanup Audit
+
+## Changes made in this cleanup branch
+
+- Extracted the duplicated synthetic-record category label and summary helpers into `src/lib/synthetic/formatters.ts`.
+- Updated both legacy demonstration pages to import the shared helpers:
+  - `src/app/demo/page.tsx`
+  - `src/app/punjab-demo/page.tsx`
+
+This removes duplicated formatting logic without changing the dataset or page behaviour.
+
+## Files deliberately retained
+
+### Demonstration routes and data
+
+The `/demo` and `/punjab-demo` routes are older experiences, but they are not currently dead code. The global synthetic-data provider still reads both the Lahore demo tables and Punjab demo tables, and the settings/map experience consumes that provider. Removing the routes, fixtures, seed scripts, or tables without first redesigning those dependencies could break existing synthetic-data workflows.
+
+The newer `/exhibition` experience is the preferred guided exhibition surface. A future retirement should migrate any still-needed map examples and settings behaviour to the newer data model before removing the older tables and routes.
+
+### CSS
+
+The global layout imports several historical and newer stylesheets in a deliberate cascade. The Voyager foundation, Voyager desktop, Emerald Command, and readability layers contain overlapping tokens and selectors, but overlap alone does not prove that a file is unused. They should be consolidated only after selector and page coverage analysis; deleting one now could regress routes that still depend on legacy class names.
+
+### Supabase migrations
+
+Keep all applied migrations, including corrective and security-hardening migrations. They are an ordered database history, not disposable duplicate files. Do not squash or delete them from the repository after they have been applied to the shared Supabase project.
+
+### Documentation
+
+The large implementation-plan and current-status documents contain historical context. Archive or replace them only after extracting current operational guidance and checking references. Do not discard them as part of a size-only cleanup.
+
+## Recommended next cleanup phases
+
+1. Consolidate the synthetic-data provider so one current synthetic source supports settings, map examples, and Exhibition Mode; then retire the old demo routes/tables and their seed scripts in a coordinated change.
+2. Audit CSS selectors and route coverage, then merge the historical style layers while preserving cascade order and responsive behaviour.
+3. Review route and component imports for genuinely unreachable UI, duplicate components, and dead exports.
+4. Review package dependencies against actual imports before removing any dependency.
+5. Archive historical documentation after writing a concise current architecture and operational guide.
+6. After the cleanup is complete, bring the default `master` branch up to date with the consolidated implementation through a reviewed PR.
+
+## Verification status
+
+No tests, lint, build, CI, or browser checks were run as part of this change. The branch was checked through GitHub file readback and commit comparison only. Run the project's agreed release checks before merging or deploying.
