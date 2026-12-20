@@ -1,8 +1,8 @@
 # SafePath Voyager-inspired redesign
 
-**Status:** Design direction approved; implementation in progress  
+**Status:** Approved design direction; shared system implemented across the application source  
 **Target:** Desktop-first, with existing mobile behavior preserved until its dedicated pass  
-**Working branch:** `fix/design-fixes`
+**Canonical branch:** `master`
 
 ## Product direction
 
@@ -46,14 +46,11 @@ Apply the shared system to dashboard, Explore, route planning, saved places, tri
 - Selecting an official role must never grant moderator/admin permissions.
 - Do not remove routes, components, data contracts or accessibility behavior as part of visual cleanup without checking their references and purpose.
 
-## Implementation sequence
+## Implementation status
 
-1. Foundation: consolidate tokens, typography, shared shell/navigation and reusable interaction primitives.
-2. Authentication and onboarding: complete the split hero and auto-advance wizard as the reference flows.
-3. Map workspaces: dashboard, Explore and route planner.
-4. Supporting workflows: saved/trips, reports, SOS, notifications, account/settings and methodology.
-5. Admin/moderation: align the separate operational workspace without weakening safety affordances.
-6. Cleanup: remove superseded styles and dead code only after reference checks; update canonical status documentation.
+The shared Voyager foundation, authentication hero, onboarding wizard, map and journey workspaces, supporting workflows and admin/moderation visual alignment have been implemented in the consolidated application. The later Emerald Command refinement is the current global theme: deep navy navigation, emerald actions, cool mist workspace surfaces and white content panels. The shared stylesheet is imported by the root layout.
+
+The canonical implementation is on `master`. This records source-code status only; it does not claim local checkout synchronization, successful browser visual acceptance or production deployment.
 
 ## Acceptance boundary
 
