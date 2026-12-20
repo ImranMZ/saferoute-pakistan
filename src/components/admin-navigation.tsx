@@ -11,12 +11,12 @@ const groups = [
     { href: "/admin/reports", label: "Reports", icon: "MO" },
     { href: "/admin/verification", label: "Verification", icon: "VR" },
   ]},
-  { label: "STAFF & PLATFORM", items: [
+  { label: "MANAGEMENT", items: [
     { href: "/admin/team", label: "Staff & access", icon: "TM" },
     { href: "/admin/data", label: "Data", icon: "DT" },
     { href: "/admin/health", label: "System health", icon: "SY" },
   ]},
-  { label: "RECORDS & SETTINGS", items: [
+  { label: "PLATFORM", items: [
     { href: "/admin/scoring", label: "Safety methodology", icon: "DM" },
     { href: "/admin/audit", label: "Audit history", icon: "AU" },
     { href: "/admin/settings", label: "Settings", icon: "ST" },
