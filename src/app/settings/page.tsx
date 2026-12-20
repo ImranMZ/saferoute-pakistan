@@ -11,12 +11,6 @@ type Preferences = {
   mapLabels: boolean;
   compactLayout: boolean;
   reducedMotion: boolean;
-  reportUpdates: boolean;
-  moderationUpdates: boolean;
-  savedAreaUpdates: boolean;
-  trustedContactUpdates: boolean;
-  locationSharingDefault: boolean;
-  profileDiscoverability: boolean;
   rememberTravelMode: boolean;
   travelMode: "driving" | "walking" | "cycling";
   preferMainRoads: boolean;
@@ -27,8 +21,7 @@ type Preferences = {
 const KEY = "safepath.preferences.v1";
 const defaults: Preferences = {
   theme: "system", textSize: "standard", mapLabels: true, compactLayout: false, reducedMotion: false,
-  reportUpdates: true, moderationUpdates: true, savedAreaUpdates: false, trustedContactUpdates: true,
-  locationSharingDefault: false, profileDiscoverability: false, rememberTravelMode: true,
+  rememberTravelMode: true,
   travelMode: "driving", preferMainRoads: true, avoidUnpaved: true, stepFree: false, emergencyNote: "",
 };
 
@@ -86,20 +79,14 @@ export default function SettingsPage() {
         <Toggle label="Show map place labels" description="Keep useful place names visible on map views." checked={prefs.mapLabels} onChange={v => update("mapLabels", v)} />
       </Section>
 
-      <Section id="notifications" eyebrow="02 · UPDATES" title="Notifications" description="Choose which in-app updates you want SafePath to prepare for you.">
-        <Toggle label="My report updates" description="Status changes and requests for more information." checked={prefs.reportUpdates} onChange={v => update("reportUpdates", v)} />
-        <Toggle label="Moderation updates" description="Updates when a submitted report moves through review." checked={prefs.moderationUpdates} onChange={v => update("moderationUpdates", v)} />
-        <Toggle label="Saved-area updates" description="In-app updates related to places you have saved." checked={prefs.savedAreaUpdates} onChange={v => update("savedAreaUpdates", v)} />
-        <Toggle label="Trusted-contact activity" description="Show updates related to consent-based contact sharing." checked={prefs.trustedContactUpdates} onChange={v => update("trustedContactUpdates", v)} />
-        <p className="settings-inline-note">These preferences control the SafePath interface only. They do not enable SMS, email or background push delivery.</p>
-        <Link className="settings-inline-link" href="/notifications">Open notifications →</Link>
+      <Section id="notifications" eyebrow="02 · UPDATES" title="Notifications" description="View updates available inside SafePath.">
+        <p className="settings-inline-note">Live account notifications are not available yet. Sample updates appear on the Notifications page when Sample data mode is on. SafePath does not send SMS, email or background push notifications.</p>
+        <Link className="settings-inline-link" href="/notifications">View notifications →</Link>
       </Section>
 
-      <Section id="privacy" eyebrow="03 · CONTROL" title="Privacy & security" description="Set conservative defaults for personal information and location sharing.">
-        <Toggle label="Allow location sharing by default" description="Off is recommended. Location sharing should remain an intentional, per-session action." checked={prefs.locationSharingDefault} onChange={v => update("locationSharingDefault", v)} />
-        <Toggle label="Make my profile discoverable" description="Keep off unless a future connected feature explicitly needs profile discovery." checked={prefs.profileDiscoverability} onChange={v => update("profileDiscoverability", v)} />
-        <p className="settings-inline-note">These are saved preferences, not server-side access controls. Actual location sharing still requires your explicit action and browser permission.</p>
-        <div className="settings-link-grid"><Link href="/account">Profile & password <span>→</span></Link><Link href="/sos">Trusted contacts & sharing <span>→</span></Link></div>
+      <Section id="privacy" eyebrow="03 · CONTROL" title="Privacy & security" description="Location sharing stays off until you choose a feature that needs it and allow browser access.">
+        <p className="settings-inline-note">These settings do not grant access to your account or location. SafePath asks for location permission when a feature needs it. You can stop sharing by ending that activity.</p>
+        <div className="settings-link-grid"><Link href="/sos">Trusted contacts and emergency sharing <span>→</span></Link></div>
       </Section>
 
       <Section id="journeys" eyebrow="04 · TRAVEL" title="Journey preferences" description="Set defaults to use when planning a route. These preferences do not guarantee road or accessibility conditions.">
@@ -113,7 +100,7 @@ export default function SettingsPage() {
 
       <Section id="emergency" eyebrow="05 · PREPAREDNESS" title="Emergency settings" description="Keep trusted contacts and useful personal instructions easy to reach. SafePath does not dispatch emergency services.">
         <label className="settings-field"><span>Personal emergency note (stored on this device)</span><textarea rows={3} maxLength={500} value={prefs.emergencyNote} onChange={e => update("emergencyNote", e.target.value)} placeholder="Optional: details you may want to remember in an emergency. Avoid passwords or highly sensitive information." /></label>
-        <div className="settings-link-grid"><Link href="/sos">Manage trusted contacts <span>→</span></Link><Link href="/sos">Open emergency tools <span>→</span></Link></div>
+        <div className="settings-link-grid"><Link href="/sos">Open emergency options <span>→</span></Link></div>
         <p className="settings-inline-note">For immediate danger in Pakistan, contact the appropriate local emergency service directly. SafePath is not an emergency-response service.</p>
       </Section>
 
@@ -123,19 +110,19 @@ export default function SettingsPage() {
         <p className="settings-inline-note">Keyboard navigation and visible focus indicators remain available independently of these preferences.</p>
       </Section>
 
-      <Section id="data" eyebrow="07 · DATA & TRANSPARENCY" title="Data management" description="Understand the information shown by SafePath and control the illustrative dataset experience.">
+      <Section id="data" eyebrow="07 · DATA & TRANSPARENCY" title="Data management" description="Understand the information shown by SafePath and control the sample data experience.">
         <div className="settings-synthetic-card">
           <div><span className="synthetic-setting-eyebrow">SHARED SETTING</span><h3>Sample data mode</h3><p>When on, supported public and admin pages show clearly labelled sample records. When off, pages use their normal data sources. Sample actions do not create real reports or assistance requests.</p></div>
           <div className="settings-synthetic-action"><strong className={enabled ? "settings-enabled" : ""}>{!ready ? "Loading…" : enabled ? "ON · Sample data" : "OFF · Live data"}</strong><button type="button" role="switch" aria-checked={enabled} aria-label="Sample data mode" className={"synthetic-switch" + (enabled ? " is-on" : "")} disabled={!ready} onClick={() => setEnabled(!enabled)}><span /></button></div>
         </div>
-        <p className="settings-inline-note">{enabled ? dataLoading ? "Loading illustrative records…" : dataError || `${records.length} illustrative records loaded.` : "Sample data mode is off."} This setting is saved on this device and does not change your account permissions.</p>
+        <p className="settings-inline-note">{enabled ? dataLoading ? "Loading sample records…" : dataError || `${records.length} sample records loaded.` : "Sample data mode is off."} This setting is saved on this device and does not change your account permissions.</p>
         {enabled && <p className="settings-inline-note">Live ride tracking is paused in sample data mode. Nearby facilities remain public directory listings, and saved journeys remain your own device data.</p>}
         <div className="settings-link-grid"><Link href="/data-methodology">How SafePath uses sample data and its limits <span>→</span></Link></div>
       </Section>
 
       <Section id="account" eyebrow="08 · ACCOUNT" title="Account" description="Manage your sign-in details and personal SafePath records.">
         <div className="settings-link-grid"><Link href="/account">Profile & password <span>→</span></Link><Link href="/my-reports">My reports <span>→</span></Link><Link href="/saved">Saved places & routes <span>→</span></Link><Link href="/forgot-password">Reset password <span>→</span></Link></div>
-        <p className="settings-inline-note">Account deletion and export are not currently available in this screen. No account or database records are deleted when resetting preferences.</p>
+        
       </Section>
 
       <footer className="settings-footer"><span>Preferences are stored locally in this browser.</span><button type="button" className="trip-secondary" onClick={reset}>Reset preferences</button><Link href="/">Back to SafePath map →</Link></footer>
